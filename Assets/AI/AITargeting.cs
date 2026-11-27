@@ -43,6 +43,7 @@ namespace HexTactica.AI {
             if (!Player.Hostile(defender.owner, attacker.owner) || defender.tile.occupier != defender) return false;
             if (!attacker.CanAttack(from) || !attacker.CanTarget(defender)) return false;
             if (!GameController.Targetable(defender) || !FogOfWar.CanTarget(attacker.owner, defender)) return false;
+            if (AIGuide.BarsFire(attacker, defender)) return false;   // the mission's guidance: ignored, or in ground not to be fired into
             return CombatMath.InFireRange(attacker, from, defender.tile, defender);
         }
 
@@ -54,6 +55,7 @@ namespace HexTactica.AI {
             if (attacker == null || defender == null || defender.tile == null) return a;
             if (!attacker.CanAttack(from)) return a;
             if (!Player.Hostile(defender.owner, attacker.owner)) return a;
+            if (AIGuide.BarsFire(attacker, defender)) return a;   // the mission's guidance: ignored, or in ground not to be fired into
 
             if (!CombatMath.InFireRange(attacker, from, defender.tile, defender)) return a;   // range, and line of fire
             // The game's own rule for offering an attack (Unit.CanAttack(Unit)): a target it can attack at all, for damage.
@@ -120,6 +122,8 @@ namespace HexTactica.AI {
             if (o.defenderRetreats) value += targetWorth * 0.2f;
             // The side's mission objective may want this attack (a scenario's "go for the city": its holder).
             if (map != null && map.objective != null) value += map.objective.AttackBonus(attacker, defender, o) * targetWorth;
+            // A unit committed to a target (the mission's guidance, AIGuide.Commit) fights whoever holds it.
+            if (map != null && map.guide != null) value += map.guide.CommitAttack(attacker, defender, o) * targetWorth;
             // Suppressing it has worth too: the pips it silences do not answer our blows still to
             // come this turn (the group plans count that exactly; this is the single shot's share).
             if (o.defenderSuppressed && o.suppressionAdded > 0)

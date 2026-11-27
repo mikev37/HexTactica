@@ -307,6 +307,7 @@ namespace HexTactica.AI {
             for (int i = 0; i < Building.all.Count; i++) {
                 Building b = Building.all[i];
                 if (b == null || b.tile == null || !Player.Hostile(b.owner, map.player)) continue;
+                if (AIGuide.IgnoredBy(map.player, b)) continue;   // the mission's guidance ignores it
                 int d = map.Travel(null, from, b.tile);
                 if (d < bestDistance) { best = b; bestDistance = d; }
             }

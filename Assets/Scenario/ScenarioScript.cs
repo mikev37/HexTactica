@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Defective.JSON;
 using UnityEngine;
+using HexTactica.AI;
 
 /// <summary>
 /// A scenario's script: its triggers (when this happens, do these things), run while the game is played. One per game
@@ -147,6 +148,7 @@ public class ScenarioScript : MonoBehaviour {
         else clock += Mathf.Max(0f, dt);
         ReapplyReveals();
         if (aiGoals.Count > 0) ApplyAIGoals();   // (an AI given to a side after it was set, a load: it gets it too)
+        if (guidesDirty) ApplyAIGuides();
         if (!snapshotTaken) Snapshot(); else Observe();
         FollowMarkers();
         RunActions();
@@ -688,6 +690,7 @@ public class ScenarioScript : MonoBehaviour {
 
     void OnTurnStarted(Player p) {
         changed = true;
+        if (aiGuides.Count > 0) { if (p != null) CheckCommitments(p); guidesDirty = true; }
         if (!Counting || GameController.gc == null || GameController.gc.gameOver) return;
         if (p != null) {
             SideTurns st = turnStarts.Find(x => x.Id == p.id);
@@ -818,6 +821,42 @@ public class ScenarioScript : MonoBehaviour {
     /// <summary>The ground made safe from damage or not (Protect Ground, in order): kept in a save.</summary>
     List<ShownReveal> protectedGround = new List<ShownReveal>();
     List<AIGoalData> aiGoals = new List<AIGoalData>();
+    /// <summary>The AI guidance done (AI No-Go Zone, Avoid Zone, Ignore, Commit, Bias), in order: kept in a save.</summary>
+    List<AIGuideData> aiGuides = new List<AIGuideData>();
+    /// <summary>Each commitment's units, chosen when it was set (chosen again after a load).</summary>
+    readonly Dictionary<AIGuideData, List<Unit>> committed = new Dictionary<AIGuideData, List<Unit>>();
+    /// <summary>The AIs' guides are to be made again (guidance changed, a turn started, units came or went, a load).</summary>
+    bool guidesDirty;
+
+    /// <summary>
+    /// Each AI side's guide from the guidance kept (ScenarioAIGuide), on its AIPlayer; an AI whose guide changed thinks
+    /// again on it. Made again whenever it may have changed: its units named or of a kind are those of the moment.
+    /// </summary>
+    void ApplyAIGuides() {
+        guidesDirty = false;
+        List<AIGuideData> gone = new List<AIGuideData>();
+        foreach (AIGuideData k in committed.Keys) if (!aiGuides.Contains(k)) gone.Add(k);
+        foreach (AIGuideData k in gone) committed.Remove(k);
+        foreach (Player p in ScenarioGame.Players) {
+            if (p == null) continue;
+            AIPlayer ai = p.GetComponent<AIPlayer>();
+            if (ai == null) continue;
+            AIGuide g = aiGuides.Count > 0 ? ScenarioAIGuide.Build(p, aiGuides, committed) : null;
+            if (g != null && g.Empty) g = null;
+            AIGuide was = ai.guidance;
+            ai.guidance = g;
+            if ((was == null) != (g == null) || (g != null && g.content != was.content)) ai.BoardChangedByScript();
+        }
+    }
+
+    /// <summary>At <paramref name="p"/>'s turn start: its commitments achieved since (taken, destroyed, reached and held) are done.</summary>
+    void CheckCommitments(Player p) {
+        foreach (AIGuideData d in aiGuides) {
+            if (d.Done || d.Action == null || d.Action.Type != TriggerActionType.AICommit || !ScenarioGame.SideIs(p, d.Action.Side)) continue;
+            List<Unit> us; committed.TryGetValue(d, out us);
+            if (ScenarioAIGuide.Achieved(d, us)) d.Done = true;
+        }
+    }
 
     /// <summary>Each side's AI objective as set (Set AI Objective): on its AI as its mission objective, or off it again.</summary>
     void ApplyAIGoals() {
@@ -918,6 +957,14 @@ public class ScenarioScript : MonoBehaviour {
     }
 
     void Do(ScenarioTrigger t, TriggerAction a, RunningActions r) {
+        if (aiGuides.Count > 0) guidesDirty = true;   // (any action may bring units a guide names, or take them away)
+        if (ScenarioAIGuide.IsGuide(a.Type)) {
+            if (a.On && a.Type != TriggerActionType.AIIgnore && a.Type != TriggerActionType.AIBias && ScenarioGame.Tile(a.TileX, a.TileY) == null) { Warn(t, a.Type + ": no tile at (" + a.TileX + "," + a.TileY + ")."); return; }
+            ScenarioAIGuide.Apply(aiGuides, a, committed);
+            if (a.On && a.Type == TriggerActionType.AICommit && committed.Count > 0 && committed[aiGuides[aiGuides.Count - 1]].Count == 0) Warn(t, "AI Commit: no unit of that side matches.");
+            guidesDirty = true;
+            return;
+        }
         switch (a.Type) {
             case TriggerActionType.Dialogue:
                 if (a.Lines == null || a.Lines.Count == 0) { Warn(t, "a Dialogue action has no lines."); return; }
@@ -1257,6 +1304,7 @@ public class ScenarioScript : MonoBehaviour {
             d.Bonuses = bonuses;
             d.Reveals = reveals;
             d.AIGoals = aiGoals;
+            d.AIGuides = aiGuides;
             d.Protected = protectedGround;
         }
         return ScenarioJson.Write(d, withState);
@@ -1301,6 +1349,9 @@ public class ScenarioScript : MonoBehaviour {
         reveals = d.Reveals ?? new List<ShownReveal>();
         revealsApplied = -1;
         aiGoals = d.AIGoals ?? new List<AIGoalData>();
+        aiGuides = d.AIGuides ?? new List<AIGuideData>();
+        committed.Clear();
+        guidesDirty = true;
         protectedGround = d.Protected ?? new List<ShownReveal>();
         HexGenerator.forAllTiles(x => { x.indestructible = false; return 0; });
         foreach (ShownReveal g in protectedGround) Protect(g);

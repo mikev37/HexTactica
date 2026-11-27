@@ -20,6 +20,9 @@ namespace HexTactica.AI {
         /// <summary>The side's mission objective (AIPlayer.objective), read on the main thread as the map is made: an attack's appraisal asks it (AttackBonus).</summary>
         public AIMissionObjective objective;
 
+        /// <summary>The mission's guidance for this side (AIGuide), as in force when the board was last read; null: none.</summary>
+        public AIGuide guide;
+
         /// <summary>Priced as an HQ: an HQ, or a building the mission objective makes worth one (AIMissionObjective.WorthAnHQ).</summary>
         public bool WorthAnHQ(Building b) { return b != null && (b.IsHQ || (objective != null && objective.WorthAnHQ(b))); }
         public readonly AIProfile profile;
@@ -266,6 +269,7 @@ namespace HexTactica.AI {
 
         void Rebuild(bool recalculateThreat) {
             readCount++;
+            guide = AIGuide.Of(player);
             ReadKnownStrikes();
             // Only what the board's changes since the last read could have changed (AIMapCache).
             ReadDelta(); PruneUnitCaches();
@@ -294,11 +298,14 @@ namespace HexTactica.AI {
             for (int i = 0; i < all.Count; i++) {
                 Unit u = all[i];
                 if (u == null || u.tile == null || u.Strength <= 0) continue;
-                if (u.owner == player) ownUnits.Add(u); else if (Player.Hostile(u.owner, player)) enemyUnits.Add(u);   // (an ally's: neither)
+                // A unit the mission's guidance ignores is no enemy as far as the plans go: neither target nor threat
+                // (it still stands on its tile, so nobody walks through it or stops there).
+                bool hostile = Player.Hostile(u.owner, player) && (guide == null || !guide.Ignores(u));
+                if (u.owner == player) ownUnits.Add(u); else if (hostile) enemyUnits.Add(u);   // (an ally's: neither)
 
                 SupplyPoint sp = u.Hub;
                 if (sp != null) {
-                    if (u.owner == player) ownHubs.Add(sp); else if (Player.Hostile(u.owner, player)) enemyHubs.Add(sp);
+                    if (u.owner == player) ownHubs.Add(sp); else if (hostile) enemyHubs.Add(sp);
                 }
             }
 

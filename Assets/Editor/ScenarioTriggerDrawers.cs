@@ -146,11 +146,31 @@ static class TriggerFields {
             case TriggerActionType.HighlightUI: return new[] { "Text", "On", "MarkerId" };
             case TriggerActionType.SetTeam: return new[] { "Side", "Value" };
             case TriggerActionType.ProtectGround: return new[] { "On", "TileX", "TileY", "Radius" };
+            case TriggerActionType.AINoGoZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "NoFire" };
+            case TriggerActionType.AIAvoidZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "Value" };
+            case TriggerActionType.AIIgnore: return new[] { "Side", "On", "MarkerId", "UnitSide", "UnitKind", "UnitTag", "BuildingSide", "BuildingKind", "InArea", "TileX", "TileY", "Radius" };
+            case TriggerActionType.AICommit: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "UnitKind", "UnitTag", "Count" };
+            case TriggerActionType.AIBias: return new[] { "Side", "On", "MarkerId", "Text", "TileX", "TileY", "Value", "UnitKind", "UnitTag" };
         }
         return new string[0];
     }
 
     public static string Label(TriggerActionType a, string field) {
+        if (ScenarioAIGuide.IsGuide(a)) {
+            switch (field) {
+                case "Side": return "Whose AI";
+                case "On": return "On (Off: Switch Off By Name)";
+                case "MarkerId": return "Name (Empty Off: All Of These)";
+                case "Value": return a == TriggerActionType.AIAvoidZone ? "Weight (6 Normal; < 0 Prefers)" : "Strength (6 Normal)";
+                case "Text": return "Compass (N, SE ...; Empty: The Tile)";
+                case "Count": return "How Many (Nearest; 0: All)";
+                case "UnitSide": return "Ignore Units Of";
+                case "UnitKind": return a == TriggerActionType.AIIgnore ? null : "Only Units Of Kind";
+                case "UnitTag": return a == TriggerActionType.AIIgnore ? null : "Only Units Named";
+                case "BuildingSide": return "Ignore Buildings Of";
+                case "NoFire": return "No Fire Into It";
+            }
+        }
         switch (field) {
             case "Side":
                 if (a == TriggerActionType.Win) return "Winner";
@@ -283,6 +303,11 @@ static class TriggerFields {
             case TriggerActionType.PlaceBuilding: return (a.BuildingKind ?? "").Trim() == ScenarioGame.RemoveKind ? "Take the building off " + at : "Put a " + a.BuildingKind + " on " + at + " for " + Side(a.Side);
             case TriggerActionType.SetAIObjective: return a.On ? Side(a.Side) + "'s AI goes for " + at + (a.AsHQ ? " (worth an HQ to it)" : "") : Side(a.Side) + "'s AI back to its own plans";
             case TriggerActionType.ProtectGround: return (a.On ? "Protect" : "Unprotect") + " ground within " + a.Radius + " of " + at;
+            case TriggerActionType.AINoGoZone:
+            case TriggerActionType.AIAvoidZone:
+            case TriggerActionType.AIIgnore:
+            case TriggerActionType.AICommit:
+            case TriggerActionType.AIBias: return DescribeGuide(a, at);
             case TriggerActionType.ShowMarker: return "Marker " + a.Marker + (string.IsNullOrEmpty(a.MarkerId) ? "" : " '" + a.MarkerId + "'") + " at " + (string.IsNullOrEmpty(a.AtUnit) ? at : "'" + a.AtUnit + "'") + (string.IsNullOrEmpty(a.Text) ? "" : ": " + Short(a.Text));
             case TriggerActionType.HideMarker: return string.IsNullOrEmpty(a.MarkerId) ? "Hide every marker" : "Hide marker '" + a.MarkerId + "'";
             case TriggerActionType.PlayMusic: return "Music: " + (string.IsNullOrEmpty(a.Track) ? "a special track" : a.Track) + (a.Loop ? " (loop)" : "");
@@ -311,6 +336,30 @@ static class TriggerFields {
             case TriggerActionType.ResetTrigger: return "Re-arm '" + (string.IsNullOrEmpty(a.Trigger) ? "this trigger" : a.Trigger) + "'";
             case TriggerActionType.PlaySound: return "Sound " + a.Sound;
             case TriggerActionType.Wait: return "Wait " + a.Seconds + " s";
+        }
+        return a.Type.ToString();
+    }
+
+    static string DescribeGuide(TriggerAction a, string at) {
+        string ai = Side(a.Side) + "'s AI";
+        string name = string.IsNullOrEmpty(a.MarkerId) ? "" : " '" + a.MarkerId + "'";
+        string area = a.Radius > 0 ? "within " + a.Radius + " of " + at : at;
+        string some = string.IsNullOrEmpty(a.UnitKind) && string.IsNullOrEmpty(a.UnitTag) ? "" : " (" + (string.IsNullOrEmpty(a.UnitKind) ? "" : a.UnitKind) + (string.IsNullOrEmpty(a.UnitTag) ? "" : " '" + a.UnitTag + "'") + ")";
+        if (!a.On) return ai + ": " + a.Type.ToString().Replace("AI", "").ToLowerInvariant() + (name.Length > 0 ? name : " (all)") + " off";
+        switch (a.Type) {
+            case TriggerActionType.AINoGoZone: return ai + " keeps out of " + area + (a.NoFire ? ", and does not fire into it" : "") + name;
+            case TriggerActionType.AIAvoidZone: return ai + (a.Value < 0 ? " prefers " : " avoids ") + area + " (" + Mathf.Abs(a.Value) + ")" + name;
+            case TriggerActionType.AIIgnore: {
+                bool units = a.UnitSide != TriggerSide.Any || !string.IsNullOrEmpty(a.UnitKind) || !string.IsNullOrEmpty(a.UnitTag);
+                bool buildings = a.BuildingSide != TriggerSide.Any || !string.IsNullOrEmpty(a.BuildingKind);
+                string what = !units && !buildings ? "everything " + area
+                    : (units ? Units(Side(a.UnitSide) + "'s", a.UnitKind, a.UnitTag, a.InArea, a.TileX, a.TileY, a.Radius) : "")
+                      + (units && buildings ? " and " : "")
+                      + (buildings ? Side(a.BuildingSide) + "'s " + (string.IsNullOrEmpty(a.BuildingKind) ? "buildings" : a.BuildingKind) + (a.InArea ? " within " + a.Radius + " of " + at : "") : "");
+                return ai + " ignores " + what + name;
+            }
+            case TriggerActionType.AICommit: return ai + " commits " + (a.Count > 0 ? a.Count + " " : "every ") + (string.IsNullOrEmpty(a.UnitKind) ? "unit" : a.UnitKind) + (string.IsNullOrEmpty(a.UnitTag) ? "" : " '" + a.UnitTag + "'") + " to " + at + name;
+            case TriggerActionType.AIBias: return ai + some + " leans " + (string.IsNullOrEmpty(a.Text) ? "toward " + at : a.Text.Trim()) + " (" + a.Value + ")" + name;
         }
         return a.Type.ToString();
     }

@@ -130,6 +130,7 @@ namespace HexTactica.AI {
                 if (b == null || b.tile == null || !b.Capturable) continue;
                 if (FogOfWar.OwnerAsSeen(map.player, b) == map.player) continue;
                 if (b.IsHQ && attrition) continue;
+                if (AIGuide.IgnoredBy(map.player, b)) continue;   // the mission's guidance ignores it
                 // Only where the army is: on or beside our supplied ground (supply follows the army).
                 // Every building on the map, each with its own capturer, sent the infantry off one by
                 // one ahead of the army, and on ChanceMeeting it lost two thirds of the material.
