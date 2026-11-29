@@ -41,8 +41,10 @@ namespace HexTactica.Testing {
                     // unit looked up by name (GameAssets.Unit: a replay's purchase) is the one a building offers.
                     try { Unit u = Archetype(n); u.name = n; u.gameObject.name = n; r.Add(u.gameObject); } catch (Exception) { }
                 }
-            } else if (type == typeof(GameObject) && path == "Buildings") {
-                foreach (string f in Directory.GetFiles(Path.Combine(Root("Buildings"), "Prefabs"), "*.prefab")) {
+            } else if (type == typeof(GameObject) && (path == "Buildings" || path == GameAssets.CampaignBuildingsFolder)) {
+                string dir = path == "Buildings" ? Path.Combine(Root("Buildings"), "Prefabs") : Root(path);
+                if (!Directory.Exists(dir)) return r.ToArray();
+                foreach (string f in Directory.GetFiles(dir, "*.prefab")) {
                     string n = Path.GetFileNameWithoutExtension(f);
                     try { Building b = LoadBuilding(n); b.name = n; b.gameObject.name = n; r.Add(b.gameObject); } catch (Exception) { }
                 }
@@ -396,6 +398,7 @@ namespace HexTactica.Testing {
 
         static Building ParseBuilding(string name) {
             string path = Path.Combine(Root("Buildings"), "Prefabs", name + ".prefab");
+            if (!File.Exists(path)) path = Path.Combine(Root(GameAssets.CampaignBuildingsFolder), name + ".prefab");   // (campaign-only buildings)
             string text = File.ReadAllText(path);
             string doc = null;
             foreach (string d in text.Split(new[] { "\n--- " }, StringSplitOptions.None)) if (d.Contains("\n  supplyRange:")) doc = d;

@@ -120,6 +120,9 @@ public class Building : MonoBehaviour {
     [Tooltip("Cash gathered per turn for the owner")]
     public int income;
 
+    [Tooltip("Captured, this building becomes that kind (a building prefab's name): a disguised HQ turns into the plain village it looked like. Empty: it stays itself.")]
+    public string becomesOnCapture;
+
     [Header("Supply")]
     [Tooltip("Whether this building supplies the area around it")]
     public bool producesSupply;
@@ -476,7 +479,17 @@ public class Building : MonoBehaviour {
             FogOfWar.Changed();
             if (OwnerChanged != null) OwnerChanged(this, prevOwner);
             if (IsHQ && prevOwner != null && GameController.gc != null) GameController.gc.OnHQCaptured(this, prevOwner);
+            if (!string.IsNullOrEmpty(becomesOnCapture)) BecomeOnCapture();
         }
+    }
+
+    /// <summary>Taken: replaced on its tile by the kind it becomes (becomesOnCapture), for the side that took it.</summary>
+    void BecomeOnCapture() {
+        Building prefab = GameAssets.Building(becomesOnCapture);
+        HexTile at = tile; Player taker = owner;
+        if (prefab == null || at == null || BuildingController.bc == null) return;
+        ScenarioGame.RemoveBuilding(at);
+        BuildingController.bc.Place(taker, prefab, at);
     }
 
     /// <summary>

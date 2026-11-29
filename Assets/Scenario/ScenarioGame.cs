@@ -665,7 +665,15 @@ public static class ScenarioGame {
         }
     }
 
-    public static void RepairBuildings(List<Building> buildings) { foreach (Building b in buildings) if (b != null && b.damage > 0) b.Repair(b.damage); }
+    /// <summary>Repair Building: the damage repaired, and a store (an FOB's) filled to the brim.</summary>
+    public static void RepairBuildings(List<Building> buildings) {
+        foreach (Building b in buildings) {
+            if (b == null) continue;
+            if (b.damage > 0) b.Repair(b.damage);
+            if (b.suppliesMax > 0) b.supplies = b.suppliesMax;
+        }
+        if (Game != null && Game.players != null) foreach (Player p in Game.players) if (p != null) p.Resupply();
+    }
 
     static int Apply(int now, int value, ValueMode mode) { return mode == ValueMode.Add ? now + value : value; }
 

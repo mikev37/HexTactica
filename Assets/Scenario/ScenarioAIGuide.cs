@@ -32,7 +32,7 @@ public static class ScenarioAIGuide {
     static TriggerAction Copy(TriggerAction a) {
         return new TriggerAction {
             Type = a.Type, On = true, Side = a.Side, MarkerId = a.MarkerId ?? "", TileX = a.TileX, TileY = a.TileY, Radius = Mathf.Max(0, a.Radius),
-            Value = a.Value, NoFire = a.NoFire, Text = a.Text ?? "", Count = a.Count, InArea = a.InArea,
+            Value = a.Value, NoFire = a.NoFire, Outside = a.Outside, Text = a.Text ?? "", Count = a.Count, InArea = a.InArea,
             UnitSide = a.UnitSide, UnitKind = a.UnitKind ?? "", UnitTag = a.UnitTag ?? "", BuildingSide = a.BuildingSide, BuildingKind = a.BuildingKind ?? "",
         };
     }
@@ -73,10 +73,10 @@ public static class ScenarioAIGuide {
             HexTile c = ScenarioGame.Tile(a.TileX, a.TileY);
             switch (a.Type) {
                 case TriggerActionType.AINoGoZone:
-                    foreach (HexTile t in Area(c, a.Radius)) g.NoGo(t, !a.NoFire);
+                    foreach (HexTile t in Area(c, a.Radius, a.Outside)) g.NoGo(t, !a.NoFire);
                     break;
                 case TriggerActionType.AIAvoidZone:
-                    foreach (HexTile t in Area(c, a.Radius)) g.Avoid(t, a.Value / 6f);
+                    foreach (HexTile t in Area(c, a.Radius, a.Outside)) g.Avoid(t, a.Value / 6f);
                     break;
                 case TriggerActionType.AIIgnore: Ignore(g, a, c); break;
                 case TriggerActionType.AICommit: {
@@ -122,11 +122,11 @@ public static class ScenarioAIGuide {
         if (buildings) foreach (Building b in ScenarioGame.Buildings(BuildingFilter.Of(a))) g.IgnoreBuilding(b);
     }
 
-    static List<HexTile> Area(HexTile c, int radius) {
+    static List<HexTile> Area(HexTile c, int radius, bool outside = false) {
         List<HexTile> r = new List<HexTile>();
         if (c == null) return r;
         radius = Mathf.Max(0, radius);
-        HexGenerator.forAllTiles(t => { if (t.Distance(c) <= radius) r.Add(t); return 0; });
+        HexGenerator.forAllTiles(t => { if ((t.Distance(c) <= radius) != outside) r.Add(t); return 0; });
         return r;
     }
 }

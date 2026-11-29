@@ -150,8 +150,8 @@ static class TriggerFields {
             case TriggerActionType.SetTeam: return new[] { "Side", "Value" };
             case TriggerActionType.SetAIProfile: return new[] { "Side", "Text" };
             case TriggerActionType.ProtectGround: return new[] { "On", "TileX", "TileY", "Radius" };
-            case TriggerActionType.AINoGoZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "NoFire" };
-            case TriggerActionType.AIAvoidZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "Value" };
+            case TriggerActionType.AINoGoZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "Outside", "NoFire" };
+            case TriggerActionType.AIAvoidZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "Outside", "Value" };
             case TriggerActionType.AIIgnore: return new[] { "Side", "On", "MarkerId", "UnitSide", "UnitKind", "UnitTag", "BuildingSide", "BuildingKind", "InArea", "TileX", "TileY", "Radius" };
             case TriggerActionType.AICommit: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "UnitKind", "UnitTag", "Count" };
             case TriggerActionType.AIBias: return new[] { "Side", "On", "MarkerId", "Text", "TileX", "TileY", "Value", "UnitKind", "UnitTag" };
@@ -354,7 +354,7 @@ static class TriggerFields {
         string some = string.IsNullOrEmpty(a.UnitKind) && string.IsNullOrEmpty(a.UnitTag) ? "" : " (" + (string.IsNullOrEmpty(a.UnitKind) ? "" : a.UnitKind) + (string.IsNullOrEmpty(a.UnitTag) ? "" : " '" + a.UnitTag + "'") + ")";
         if (!a.On) return ai + ": " + a.Type.ToString().Replace("AI", "").ToLowerInvariant() + (name.Length > 0 ? name : " (all)") + " off";
         switch (a.Type) {
-            case TriggerActionType.AINoGoZone: return ai + " keeps out of " + area + (a.NoFire ? ", and does not fire into it" : "") + name;
+            case TriggerActionType.AINoGoZone: return ai + (a.Outside ? " keeps inside " : " keeps out of ") + area + (a.NoFire ? ", and does not fire into it" : "") + name;
             case TriggerActionType.AIAvoidZone: return ai + (a.Value < 0 ? " prefers " : " avoids ") + area + " (" + Mathf.Abs(a.Value) + ")" + name;
             case TriggerActionType.AIIgnore: {
                 bool units = a.UnitSide != TriggerSide.Any || !string.IsNullOrEmpty(a.UnitKind) || !string.IsNullOrEmpty(a.UnitTag);
