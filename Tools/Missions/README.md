@@ -1,5 +1,21 @@
 # Mission build scripts (Act 1)
 
+## scenario.py: read, check and edit a scenario without Unity
+```
+python3 Tools/Missions/scenario.py show  FILE [TRIGGER...]   # sides, rules, one line per trigger; or those triggers in full
+python3 Tools/Missions/scenario.py map   FILE                # the board as text
+python3 Tools/Missions/scenario.py units FILE [SIDE]         # one line per unit
+python3 Tools/Missions/scenario.py export FILE [OUT]         # triggers as readable YAML (defaults left out, names not numbers)
+python3 Tools/Missions/scenario.py import FILE [IN]          # that YAML back, in Save Scenario's exact layout; runs check
+python3 Tools/Missions/scenario.py check FILE...             # names that point nowhere, tiles off the board, unknown sides
+python3 Tools/Missions/scenario.py canon FILE                # rewrite in Save Scenario's layout
+python3 Tools/Missions/scenario.py schema                    # regenerate schema.json after changing the trigger classes
+```
+- **For agents:** read a mission with `show` and `export`, not the raw .dat. For 1.7 the YAML is 17 KB; the file is 222 KB.
+- **Small edits:** export, edit the YAML, import. Triggers you didn't touch come back byte for byte, so the owner's Unity saves diff cleanly.
+- **How it writes:** a Python copy of the game's writer (ScenarioJson plus Defective JSON's pretty print), driven by `schema.json`. It was checked byte for byte against the game's own output for all 34 scenario scripts in the repo, and takes well under a second.
+- **schema.json:** generated from the code (`Tests/ScenarioSchema.cs`). After adding a field, condition or action, run `scenario.py schema`. `check` warns when a file has a field the schema doesn't know.
+
 These Python scripts write the campaign scenario files in `Assets/Resources/Campaign/Scenarios/`. A mission's triggers are written here as code (`say(...)`, `spawn(...)`, `trigger(...)`) rather than clicked together in the inspector. The output is the same file Save Scenario writes, line for line.
 
 Run from the repo root: `python3 Tools/Missions/<script>.py "$PWD"`.
@@ -18,6 +34,6 @@ The `build_*` scripts rebuild the whole mission from the proposed map. If the ow
 
 ## Helpers
 - `patch.py`: the trigger vocabulary (dialogue, camera, markers, spawns, orders, parts) and the condition and action numbers.
-- `unity_dat.py`: writes the file in Save Scenario's exact layout. It runs the test harness once (`PROBE=canon`), so the script section is written by the game's own serializer. That makes each build take a minute or two.
+- `unity_dat.py`: the builders' writer; it calls `scenario.save`.
 - `flags.py`: edits a mission flag's overrides in Campaign.unity.
 - `dump.py`: prints a scenario's triggers, for reading.

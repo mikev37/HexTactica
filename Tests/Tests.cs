@@ -86,11 +86,17 @@ public static class Tests {
         if (probe == "export") { Scenarios.Export(); return 0; }
         // PROBE=canon IN=a.dat OUT=b.txt: the scenario script of a.dat as the game's Save Scenario writes it (LevelEditor.BoardJson), for the campaign builders.
         if (probe == "canon") {
-            Defective.JSON.JSONObject board = new Defective.JSON.JSONObject(System.IO.File.ReadAllText(Environment.GetEnvironmentVariable("IN")));
-            ScenarioScriptData d = ScenarioJson.Read<ScenarioScriptData>(board.GetField(ScenarioScript.FileKey));
-            System.IO.File.WriteAllText(Environment.GetEnvironmentVariable("OUT"), ScenarioJson.Write(d, true).Print(true));
+            // (IN and OUT may each be a list, split by '|': one compile for many files.)
+            string[] ins = Environment.GetEnvironmentVariable("IN").Split('|'), outs = Environment.GetEnvironmentVariable("OUT").Split('|');
+            for (int i = 0; i < ins.Length; i++) {
+                Defective.JSON.JSONObject board = new Defective.JSON.JSONObject(System.IO.File.ReadAllText(ins[i]));
+                ScenarioScriptData d = ScenarioJson.Read<ScenarioScriptData>(board.GetField(ScenarioScript.FileKey));
+                System.IO.File.WriteAllText(outs[i], ScenarioJson.Write(d, true).Print(true));
+            }
             return 0;
         }
+        // PROBE=schema OUT=Tools/Missions/schema.json: the script's classes and enums, for Tools/Missions/scenario.py.
+        if (probe == "schema") { System.IO.File.WriteAllText(Environment.GetEnvironmentVariable("OUT"), ScenarioSchema.Dump()); return 0; }
         if (probe == "game") {
             Scenarios.Narrate(Environment.GetEnvironmentVariable("FILE"),
                 int.Parse(Environment.GetEnvironmentVariable("ROUNDS") ?? "30"), tweak);

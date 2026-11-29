@@ -9,6 +9,7 @@
 
 ## Missions
 - **Mission files** are written by the scripts in `Tools/Missions` (see its README). Keep every build script in the repo, never in a scratch folder outside it.
+- **Reading and editing a mission:** use `Tools/Missions/scenario.py` (`show`, `map`, `export`/`import`, `check`), not the raw .dat. Run `check` after any change to a mission. After changing the trigger classes, run `scenario.py schema`.
 - **The script:** the owner's script is the source. Fix obvious typos in the owner's lines, and say plainly which lines are Claude's.
 - **Decisions:** record a mission's decisions in its project doc, and keep that doc and the Act 1 script doc current, including the open questions.
 - **Code a trigger needs:** making it is Claude's job, without asking. Don't bloat the UI or the codebase, and use existing properties before adding new ones.
