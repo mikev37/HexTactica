@@ -1947,7 +1947,7 @@ public static partial class Scenarios {
                 return fits;
             }
             case "profileAsset": {
-                Dictionary<string, string> asset = ProfileAsset();
+                Dictionary<string, string> asset = ProfileAsset(Path.Combine(PrefabLoader.AssetsRoot, "AI", "TestProfile.asset"));
                 AIProfile def = ScriptableObject.CreateInstance<AIProfile>();
                 List<string> missing = new List<string>(), differ = new List<string>();
                 foreach (System.Reflection.FieldInfo fi in typeof(AIProfile).GetFields()) {
@@ -5833,6 +5833,26 @@ public static partial class Scenarios {
     /// </summary>
     public static void Duel(string name, int rounds, Action<AIProfile> blue, Action<AIProfile> red, string root) {
         ScenarioFile.Loaded l = ScenarioFile.Load(Find(name), "Full", blue, red);
+        // Each side plays with the profile its file names (players' aiProfile, as the game does: FrontEndSettings), with
+        // SET_BLUE / SET_RED on top; PROFILES=off: the code's defaults for both (before 2026-11-29 the duel always did that).
+        if (Environment.GetEnvironmentVariable("PROFILES") != "off") {
+            string json = File.ReadAllText(l.path);
+            foreach (Player pl in new[] { l.ai, l.other }) {
+                AIPlayer ap = pl == null ? null : pl.GetComponent<AIPlayer>(); if (ap == null || ap.profile == null) continue;
+                string named = "";
+                Defective.JSON.JSONObject players = new Defective.JSON.JSONObject(json).GetField("players");
+                if (players != null && players.list != null)
+                    foreach (Defective.JSON.JSONObject pd in players.list) {
+                        Defective.JSON.JSONObject id = pd.GetField("id"), ai = pd.GetField("aiProfile");
+                        if (id != null && id.isNumber && id.longValue == pl.id && ai != null && ai.isString) named = ai.stringValue;
+                    }
+                string file = ProfileAssetPath(named);
+                Console.WriteLine("profile for " + pl.personal_name + ": " + (named == "" ? "(none named)" : named) + " -> " + (file != null ? Path.GetFileName(file) : "code defaults"));
+                if (file == null) continue;
+                ApplyProfileAsset(ap.profile, file);
+                Action<AIProfile> tw = pl == l.ai ? blue : red; if (tw != null) tw(ap.profile);
+            }
+        }
         UseOldAI(l);
         // STATS=1: the game recorded (GameLog) and, at the end, the post-game report read back from its game.log, as
         // the post-game screen reads it.
@@ -6210,8 +6230,20 @@ public static partial class Scenarios {
     /// the HQ falls. Does it get its supply to the enemy HQ, and how fast?
     /// </summary>
     /// <summary>The values in Assets/AI/TestProfile.asset (the profile the game's scene uses) onto <paramref name="p"/>.</summary>
-    public static void ApplyProfileAsset(AIProfile p) {
-        foreach (KeyValuePair<string, string> kv in ProfileAsset()) {
+    public static void ApplyProfileAsset(AIProfile p) { ApplyProfileAsset(p, Path.Combine(PrefabLoader.AssetsRoot, "AI", "TestProfile.asset")); }
+
+    /// <summary>The profile asset under Assets/AI whose profileName (else file name) is <paramref name="name"/>; null for "" or none.</summary>
+    public static string ProfileAssetPath(string name) {
+        if (string.IsNullOrEmpty(name)) return null;
+        string dir = Path.Combine(PrefabLoader.AssetsRoot, "AI");
+        string[] files = Directory.GetFiles(dir, "*.asset"); Array.Sort(files, StringComparer.Ordinal);
+        foreach (string f in files) if (ProfileAsset(f).TryGetValue("profileName", out string pn) && pn == name) return f;
+        foreach (string f in files) if (Path.GetFileNameWithoutExtension(f) == name) return f;
+        return null;
+    }
+
+    public static void ApplyProfileAsset(AIProfile p, string path) {
+        foreach (KeyValuePair<string, string> kv in ProfileAsset(path)) {
             System.Reflection.FieldInfo fi = typeof(AIProfile).GetField(kv.Key);
             if (fi == null || fi.IsStatic) continue;
             try {
@@ -6222,9 +6254,8 @@ public static partial class Scenarios {
         }
     }
 
-    static Dictionary<string, string> ProfileAsset() {
+    static Dictionary<string, string> ProfileAsset(string path) {
         Dictionary<string, string> d = new Dictionary<string, string>();
-        string path = Path.Combine(PrefabLoader.AssetsRoot, "AI", "TestProfile.asset");
         if (!File.Exists(path)) return d;
         foreach (string line in File.ReadAllLines(path)) {
             Match m = Regex.Match(line, @"^  (\w+):\s*(.*)$");
