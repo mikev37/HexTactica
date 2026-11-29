@@ -6471,10 +6471,11 @@ public static partial class Scenarios {
                 Building hqb = GameController.HQOf(p);
                 if (hqb == null || hqb.tile == null) continue;
                 int sign = hqb.tile.x < 0 ? -1 : 1;
+                int awayFrom = 0; int.TryParse(Environment.GetEnvironmentVariable("AWAYDIST") ?? "0", out awayFrom);   // > 0: away = farther than this from the HQ
                 int inS = 0, outS = 0; List<string> where = new List<string>();
                 foreach (Unit u in p.units) {
                     if (u == null || u.tile == null || u.trasnporter != null || u.Hub != null || LocomotionRules.IsAirborne(u.locomotion) || LocomotionRules.IsNaval(u.locomotion)) continue;
-                    if (u.tile.x * sign > 5) continue;   // home band
+                    if (awayFrom > 0 ? u.tile.Distance(hqb.tile) <= awayFrom : u.tile.x * sign > 5) continue;   // home
                     bool sup = r.DepthAt(u.tile) > 0;
                     if (sup) inS++; else outS++;
                     where.Add(u.name.Split(' ')[0] + Pos(u.tile) + (sup ? "+" : "-"));
@@ -6483,10 +6484,10 @@ public static partial class Scenarios {
                 foreach (Unit u in p.units) {
                     if (u == null || u.Hub == null || u.trasnporter == null) continue;
                     Unit c = SupplyNetwork.Outermost(u.trasnporter);
-                    if (c == null || c.tile == null || !LocomotionRules.IsNaval(c.locomotion)) continue;
+                    if (c == null || c.tile == null || (awayFrom == 0 && !LocomotionRules.IsNaval(c.locomotion))) continue;
                     List<HexTile> rt; r.routes.TryGetValue(u.Hub, out rt);
                     HexTile ld; r.landings.TryGetValue(u.Hub, out ld); SupplyPoint via; r.linkedThrough.TryGetValue(u.Hub, out via);
-                    ships.Add(Pos(c.tile) + (r.connectedHubs.Contains(u.Hub) ? " linked" + (via != null ? " via ship " + Pos(SupplyNetwork.Outermost(via.myUnit.trasnporter).tile) : ld != null ? " beside " + Pos(ld) + (ld.building != null ? " (" + ld.building.name.Replace("(Clone)", "") + ")" : ld.occupier != null ? " (" + ld.occupier.name + ")" : "") : "") + " route " + (rt != null ? rt.Count : 0) : " CUT OFF"));
+                    ships.Add(c.name.Split(' ')[0] + Pos(c.tile) + (r.connectedHubs.Contains(u.Hub) ? " linked" + (via != null ? " via ship " + Pos(SupplyNetwork.Outermost(via.myUnit.trasnporter).tile) : ld != null ? " beside " + Pos(ld) + (ld.building != null ? " (" + ld.building.name.Replace("(Clone)", "") + ")" : ld.occupier != null ? " (" + ld.occupier.name + ")" : "") : "") + " route " + (rt != null ? rt.Count : 0) : " CUT OFF"));
                 }
                 Console.WriteLine("  AWAY " + p.personal_name + ": " + inS + " in supply, " + outS + " out: " + string.Join(" ", where.ToArray()));
                 Console.WriteLine("  SHIPS " + p.personal_name + ": " + string.Join("; ", ships.ToArray()));
