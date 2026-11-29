@@ -1,0 +1,14 @@
+# Working on HexTactica
+
+## Tests
+- **Scenario or campaign content only** (triggers, maps, dialogue, flags): don't run the test suite. If you're unsure how a trigger will play, write one temporary probe, run just that probe, then delete it.
+- **Code changes:** run only the checks that cover the code you touched: `bash Tests/run.sh Assets ONLY=<check name>`. A check that lives in `Tests/ScenarioTriggerChecks.cs` needs `PROBE=export bash Tests/run.sh Assets` first, so its scenario file is exported.
+- **Full suite** (`ONLY=rules`): only before merging a large engine change.
+- **After an export**, revert the five files that always drift: `git checkout -- Tests/Scenarios/{ai-strike-fire,script-strike,strike-log-replay,strike-missile,strike-save}.dat`. Delete any `Tests/Scenarios/zz-*.dat`.
+- **No per-mission tests in the repo.** Every new trigger condition or action gets one rule check.
+
+## Missions
+- **Mission files** are written by the scripts in `Tools/Missions` (see its README). Keep every build script in the repo, never in a scratch folder outside it.
+- **The script:** the owner's script is the source. Fix obvious typos in the owner's lines, and say plainly which lines are Claude's.
+- **Decisions:** record a mission's decisions in its project doc, and keep that doc and the Act 1 script doc current, including the open questions.
+- **Code a trigger needs:** making it is Claude's job, without asking. Don't bloat the UI or the codebase, and use existing properties before adding new ones.
