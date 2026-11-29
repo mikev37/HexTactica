@@ -15,9 +15,17 @@ d = S.load(os.path.join(HERE, "maps", "1.8-proposed.dat"))
 US, JORI, LOYAL = 0, 112, 113
 OUR_HQ, DECOY, JORI_HQ, INTOPS, HIDEOUT = (12, 0), (2, -1), (-12, 0), (8, -12), (0, -11)
 FOBS = [(11, -9), (-13, 9), (-5, 10)]
-ENTRY = [(13, -9), (-13, 10), (-6, 13)]      # where each FOB's waves come on: the map edge nearest it, away from both Federation HQs
+# A wave is 10 units split between the loyalists' four places (owner, 2026-11-29): each place's share comes on at the
+# map edge nearest it (away from both Federation HQs), only while the loyalists still hold it.
+SOURCES = [  # (name, the place, its kind, where its share comes on, its share)
+    ("the hideout", HIDEOUT, "Hideout", (0, -13), ["Supplies", "Truck", "Artillery"]),
+    ("FOB 1", FOBS[0], "FOB", (13, -9), ["Recon Union Variant", "Grunt Union Variant", "Bandit"]),
+    ("FOB 2", FOBS[1], "FOB", (-13, 10), ["Grunt Union Variant", "Bandit"]),
+    ("FOB 3", FOBS[2], "FOB", (-6, 13), ["Bandit", "Bandit"]),
+]
+assert sum(len(s[4]) for s in SOURCES) == 10
 ANNA_AT = (-3, -6)
-WAVE = ["Supplies", "Recon Union Variant", "Grunt Union Variant", "Grunt Union Variant", "Bandit", "Bandit", "Bandit", "Bandit", "Truck", "Artillery"]
+OUR_ROCKETS = (5, 6)                         # the one rocket launcher we start with; the other two come with the reinforcements
 BLAKIAN = {"Conscript": "Bandit", "Grunt": "Grunt Union Variant", "Recon": "Recon Union Variant", "IFV": "IFV Union Variant"}
 
 # ---------------------------------------------------------------- sides and rules
@@ -53,6 +61,8 @@ for u in d["units"]:
     u = copy.deepcopy(u); k = S.kind(u); xy = (u["x"], u["y"])
     if u["owner_id"] in reinforce and u.get("personalName"):     # (the owner named every reinforcement mark)
         reinforce[u["owner_id"]].append((k, xy)); continue
+    if u["owner_id"] == US and k == "Rocket Artillery" and xy != OUR_ROCKETS:   # (one rocket launcher on the field, two with the reinforcements: owner)
+        reinforce[US].append((k, xy)); continue
     if k == "Anna": continue
     if u["owner_id"] == JORI and k.startswith("Conscript"): with_anna.append((k, xy)); continue
     if u["owner_id"] == LOYAL and k in BLAKIAN: u["gameobject_name"] = BLAKIAN[k] + "(Clone)"
@@ -84,25 +94,28 @@ gen.append(trig("8.4 He's cheating", "UnitAttacked", [
     {"Type": A["HideMarker"], "MarkerId": "ops"}],
     Side=US, KilledBy=JORI, KillerKind="Rocket Artillery", Unseen=True))
 
-# The waves: every 3 turns from day 3, one from each FOB still the loyalists', which is restocked as it comes; none once the hideout falls.
+# The waves: every 3 turns from day 3 (the loyalists' turn), each place still the loyalists' sends its share, and an FOB is
+# restocked as its share comes; none once the hideout falls.
 waves = []
-for i, (fob, entry) in enumerate(zip(FOBS, ENTRY), 1):
-    gen.append(trig("FOB %d theirs" % i, "BuildingOwned", [], Enabled=False, Side=LOYAL, BuildingKind="FOB", InArea=True, TileX=fob[0], TileY=fob[1]))
+for i, (label, at, bk, entry, share) in enumerate(SOURCES):
+    held = "%s theirs" % (label[0].upper() + label[1:])
+    gen.append(trig(held, "BuildingOwned", [], Enabled=False, Side=LOYAL, BuildingKind=bk, InArea=True, TileX=at[0], TileY=at[1]))
     for first, day, tag in ((True, 3, "First Wave"), (False, 6, "Wave")):
-        name = ("First wave from FOB %d" if first else "Wave from FOB %d") % i
+        name = ("First wave from %s" if first else "Wave from %s") % label
         part = "Loyalists' day %d" % day
         if not any(t["Name"] == part for t in gen):
             gen.append(trig(part, "DayReached", [], Enabled=False, Side=LOYAL, Value=day))
-        acts = [spawn(LOYAL, k, entry, tag, out_of_sight=True) for k in WAVE]
-        acts.append({"Type": A["RepairBuilding"], "BuildingSide": LOYAL, "BuildingKind": "FOB", "InArea": True, "TileX": fob[0], "TileY": fob[1]})
-        gen.append(trig(name, "AllOf", acts, Parts=[part, "FOB %d theirs" % i], **({} if first else {"Repeat": True, "RepeatEvery": 3, "TurnsOf": LOYAL})))
+        acts = [spawn(LOYAL, k, entry, tag, out_of_sight=True) for k in share]
+        if bk == "FOB":
+            acts.append({"Type": A["RepairBuilding"], "BuildingSide": LOYAL, "BuildingKind": "FOB", "InArea": True, "TileX": at[0], "TileY": at[1]})
+        gen.append(trig(name, "AllOf", acts, Parts=[part, held], **({} if first else {"Repeat": True, "RepeatEvery": 3, "TurnsOf": LOYAL})))
         waves.append(name)
 # (The first wave's trigger the story's "First wave here" waits on is FOB 1's: point it at any of the three.)
 for t in story:
     if t["Name"] == "First wave here":
-        t.update({"Condition": C["AnyOf"], "Parts": ["First wave %d out" % i for i in (1, 2, 3)]}); t.pop("AfterTrigger", None)
-for i in (1, 2, 3):
-    gen.append(trig("First wave %d out" % i, "AfterTrigger", [], Enabled=False, AfterTrigger="First wave from FOB %d" % i))
+        t.update({"Condition": C["AnyOf"], "Parts": ["First wave out from %s" % src[0] for src in SOURCES]}); t.pop("AfterTrigger", None)
+for src in SOURCES:
+    gen.append(trig("First wave out from %s" % src[0], "AfterTrigger", [], Enabled=False, AfterTrigger="First wave from %s" % src[0]))
 for t in story:
     if t["Name"] == "8.14 Gurgen brought to justice":
         t["Actions"] += [{"Type": A["DisableTrigger"], "Trigger": w} for w in waves]

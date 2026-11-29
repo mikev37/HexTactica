@@ -63,13 +63,13 @@
 - name: First wave here
   when: AfterTrigger
   Enabled: false
-  AfterTrigger: First wave from FOB 1
+  AfterTrigger: First wave from the hideout
 - name: First wave mostly gone
   when: UnitsAtMost
   Enabled: false
   Side: Blakian Loyalists
   UnitTag: First Wave
-  Value: 6
+  Value: 2   # (80% of the 10 gone)
 - name: Ours near the hideout
   when: UnitsInArea
   Enabled: false
