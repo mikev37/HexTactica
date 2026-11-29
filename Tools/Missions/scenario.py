@@ -154,6 +154,12 @@ def _is_side(f): return "SideChoice" in f["tags"]
 # ------------------------------------------------------------------ YAML: only what differs from the defaults
 import yaml
 
+class _Loader(yaml.SafeLoader): pass
+# (YAML 1.1 reads On, Off, Yes and No as booleans; here only true and false are: "On" is an action's field.)
+_Loader.yaml_implicit_resolvers = {k: [(tag, rx) for tag, rx in v if tag != "tag:yaml.org,2002:bool"] for k, v in yaml.SafeLoader.yaml_implicit_resolvers.items()}
+import re as _re
+_Loader.add_implicit_resolver("tag:yaml.org,2002:bool", _re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"), list("tTfF"))
+
 class _Flow(list): pass
 yaml.add_representer(_Flow, lambda r, v: r.represent_sequence("tag:yaml.org,2002:seq", v, flow_style=True))
 def _str_rep(r, v):
@@ -254,7 +260,7 @@ def _action_in(a, d):
     return o
 
 def from_yaml(text, d):
-    ts = yaml.safe_load(text) or []
+    ts = yaml.load(text, Loader=_Loader) or []
     out = []
     for t in ts:
         t = dict(t)
@@ -369,7 +375,7 @@ def check(d, path=""):
         if names.count(n) > 1: bad("two triggers named %r" % n)
     sides = set(side_names(d))
     units = set(_assets("Units")) | set(_assets("CampaignUnits")) | set(_assets(os.path.join("Characters")))
-    buildings = _assets("Buildings")
+    buildings = _assets("Buildings") | _assets("CampaignBuildings")
     chars = _assets("Characters")
     markers = _assets("ScenarioMarkers") | {""}
     tags = {u.get("personalName", "") for u in d.get("units", [])}

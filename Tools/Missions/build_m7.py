@@ -114,8 +114,7 @@ add(trigger("Who they leave alone", LevelStart, [
 add(trigger("Jori holds", TurnStarted, [hold(JORI, "")], Side=JORI, Repeat=True))
 add(trigger("The cordon holds", TurnStarted, [hold(BLAKIA, "Jori's Cordon")], Side=BLAKIA, Repeat=True))
 add(trigger("Bunker guard holds", TurnStarted, [hold(BLAKIA, "Airport Bunker Guard")], Side=BLAKIA, Repeat=True))
-# The Union has no HQ here: its troops are fed (not its aircraft's fuel and bombs: those come from the airport).
-add(trigger("Union fed", TurnStarted, [{"Type": SetStat, "UnitSide": UNION, "UnitTag": "", "Stat": 3, "Value": 99, "Mode": 0}], Side=UNION, Repeat=True))
+# (No feeding for the Union: it is Blakia's ally, so it lives on Blakia's supply. Owner, 2026-11-29.)
 
 # ---------------------------------------------------------------- Jori, holed up
 add(trigger("7.10 Jori's first turn", TurnStarted, [say(("Jori", "We will never surrender! Death before dishonor!"))], Side=JORI, Count=1))
