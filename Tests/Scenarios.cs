@@ -6466,6 +6466,35 @@ public static partial class Scenarios {
         foreach (Player p in GameController.gc.players) {
             if (p == null) continue;
             SupplyNetwork.Result r = SupplyNetwork.Solve(p, false);
+            if (Environment.GetEnvironmentVariable("SCORE") != null && p.personal_name == Environment.GetEnvironmentVariable("SCORESIDE")) {
+                // Score the supply unit at SCORE=x,y (its own tile or its carrier's) at each tile of TILES=x,y;x,y...:
+                // the shortlist's rough value (ProxyValue) and the exact one (ExactValue), and whether the network links it there.
+                string[] at = Environment.GetEnvironmentVariable("SCORE").Split(',');
+                HexTile from = Rig.At(int.Parse(at[0]), int.Parse(at[1]));
+                Unit carrierU = from != null ? from.occupier : null;
+                SupplyPoint hub = null;
+                if (carrierU != null) { if (carrierU.Hub != null) hub = carrierU.Hub; else foreach (Unit c in carrierU.transported) if (c != null && c.Hub != null) hub = c.Hub; }
+                if (hub == null) { Console.WriteLine("  SCORE no supply unit at " + Pos(from)); continue; }
+                AIPlayer aiP = p.GetComponent<AIPlayer>();
+                AIProfile prof = aiP != null && aiP.Profile != null ? aiP.Profile : ScriptableObject.CreateInstance<AIProfile>();
+                AIMap m = new AIMap(p, prof);
+                SupplyNetwork.Result without = SupplyNetwork.SolveWithout(p, hub);
+                AISupplyPlanner.DebugLog = Console.WriteLine;
+                foreach (string tt in Environment.GetEnvironmentVariable("TILES").Split(';')) {
+                    string[] xy = tt.Split(',');
+                    HexTile t = Rig.At(int.Parse(xy[0]), int.Parse(xy[1]));
+                    if (t == null) continue;
+                    float proxy = AISupplyPlanner.ProxyValue(hub, t, m, without);
+                    float exact = AISupplyPlanner.ExactValue(hub, t, m, prof);
+                    var bf = typeof(AISupplyPlanner).GetField("breakdown", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+                    var bd = (Dictionary<HexTile, string>)bf.GetValue(null); string why; if (bd.TryGetValue(t, out why)) Console.WriteLine("    " + why); bd.Clear();
+                    SupplyNetwork.Result hyp = SupplyNetwork.Solve(p, false, hub, t);
+                    Console.WriteLine("  SCORE " + (carrierU.Hub != null ? "on foot" : "aboard " + carrierU.name.Split(' ')[0]) + " at " + Pos(t) + ": rough " + proxy.ToString("0") + ", exact " + exact.ToString("0")
+                        + ", supplied ground without it " + (without.DepthAt(t) > 0) + ", linked there (exact solve) " + hyp.connectedHubs.Contains(hub));
+                }
+                AISupplyPlanner.DebugLog = null;
+                continue;
+            }
             if (Environment.GetEnvironmentVariable("AWAY") == "1") {
                 // Units far from home (beyond the home band: |x| <= 5 from the HQ's side, or across): in supply, and by what.
                 Building hqb = GameController.HQOf(p);

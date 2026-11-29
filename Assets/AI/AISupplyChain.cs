@@ -141,7 +141,7 @@ namespace HexTactica.AI {
                 if (sx > bestSteps || (sx == bestSteps && !CombatMath.Precedes(x, best))) continue;
                 best = x; bestSteps = sx;
             }
-            if (DebugLog != null && best == null) DebugLog("   chain: leap with the truck at (" + truck.tile.x + "," + truck.tile.y + "): " + nT + " tiles, " + nOcc + " taken, " + nAhead + " ahead of the army, " + nRisk + " risky, " + nUnlinked + " not linked");
+            if (DebugLog != null && (best == null || every != null)) DebugLog("   chain: leap with the truck at (" + truck.tile.x + "," + truck.tile.y + "): " + nT + " tiles, " + nOcc + " taken, " + nAhead + " ahead of the army, " + nRisk + " risky, " + nUnlinked + " not linked");
             return best == null ? null : new Leap { truck = truck, tile = best, board = board };
         }
 
