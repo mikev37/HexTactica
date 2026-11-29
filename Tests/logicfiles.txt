@@ -39,6 +39,7 @@ Supply/SupplyLines.cs
 AI/AIHeap.cs
 AI/AIPath.cs
 AI/AIProfile.cs
+AI/AIFixes.cs
 AI/AIPerf.cs
 AI/AIParallel.cs
 AI/AIMapCache.cs
@@ -46,6 +47,7 @@ AI/AIMap.cs
 AI/AIMapRead.cs
 AI/AIAction.cs
 AI/AITransportPlanner.cs
+AI/AITransportRoutes.cs
 AI/AIAssault.cs
 AI/AISupplyPlanner.cs
 AI/AITargeting.cs

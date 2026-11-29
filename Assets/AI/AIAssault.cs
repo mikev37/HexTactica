@@ -621,9 +621,13 @@ namespace HexTactica.AI {
                 if (forSupply && (hurt || (!CarriesHub(t) && !early) || !SpareSlot(t, c))) continue;
                 // ... and only where the supply's ride takes it at least a move nearer its ground (an early seat too: six riders on
                 // RiverCrossing got into supply trucks that held their links, and were let out again having gone nowhere).
-                if (forSupply) {
-                    HexTile to;
-                    if (ground == null || supplyGoing == null || !supplyGoing.TryGetValue(t, out to) || to == null) continue;
+                // Any other transport with a published route (AIFixes.Routes, AITransportRoutes): the same — it gets in only if
+                // the route takes it nearer its ground than its walk would (it got in on a guess, the transport went elsewhere).
+                HexTile route = null;
+                bool routed = !forSupply && !overWater && !hurt && AIFixes.Routes && ground != null && supplyGoing != null && supplyGoing.TryGetValue(t, out route) && route != null;
+                if (forSupply || routed) {
+                    HexTile to = route;
+                    if (!routed && (ground == null || supplyGoing == null || !supplyGoing.TryGetValue(t, out to) || to == null)) continue;
                     if (to == t.tile) continue;   // it holds where it stands: no ride (the rider was let out again having gone nowhere)
                     if (map.Travel(c, to, ground) + Mathf.Max(1, c.moveRange) > map.Travel(c, c.tile, ground)) continue;
                 }

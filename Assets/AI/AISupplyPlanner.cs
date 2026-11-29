@@ -60,9 +60,24 @@ namespace HexTactica.AI {
         /// put, and every unit that advanced had to turn back before it starved.
         /// </summary>
         static float IntentCoverage(AIMap map, AIProfile profile, Unit hubUnit, System.Func<HexTile, int> depthAfter) {
-            if (map.intents == null) return 0f;
             const int cap = 12;
             float total = 0f;
+            // Our units out of supply where they stand, heading nowhere out of supply (AIFixes.GapCoverage): the same, for
+            // the ground they stand on. (Only contested ground and the units' destinations counted: an army out of supply
+            // between fights, with no contested ground about, gave a supply unit no reason to come up.)
+            if (AIFixes.GapCoverage)
+                for (int i = 0; i < map.ownUnits.Count; i++) {
+                    Unit u = map.ownUnits[i];
+                    if (u == null || u.tile == null || u == hubUnit || u.Hub != null || u.Firepower <= 0 || u.trasnporter != null || u.Strength <= 0) continue;
+                    HexTile dest;
+                    if (map.intents != null && map.intents.TryGetValue(u, out dest) && dest != null && map.SupplyDepth(dest) <= 0) continue;   // counted below
+                    if (map.SupplyDepth(u.tile) > 0) continue;
+                    int before = AIMap.GapToSupply(u.tile, map.SupplyDepth, cap);
+                    if (before == 0) continue;
+                    int after = AIMap.GapToSupply(u.tile, depthAfter, cap);
+                    total += (before - after) / (float)before * AIScore.Worth(u) * profile.intentSupplyWeight;
+                }
+            if (map.intents == null) return total;
             foreach (KeyValuePair<Unit, HexTile> kv in map.intents) {
                 Unit u = kv.Key;
                 HexTile dest = kv.Value;
@@ -106,8 +121,12 @@ namespace HexTactica.AI {
                 score += AIScore.Worth(u) * need;
             }
 
-            // A relay is connected if it stands where the network reaches *without it*.
-            bool connected = FrontLine || without.DepthAt(at) > 0;
+            // A relay is connected if it stands where the network reaches *without it*; aboard, where its transport could
+            // reach that ground in a move, as the network links it (AIFixes.CarriedLinkTest: on supplied ground only, a carried
+            // supply unit's linked posts off it ranked as stranded and the shortlist threw them away).
+            Unit carrier = SupplyNetwork.Outermost(hub.myUnit.trasnporter);
+            bool connected = FrontLine || without.DepthAt(at) > 0
+                || (AIFixes.CarriedLinkTest && carrier != null && !LocomotionRules.IsNaval(hub.myUnit.locomotion) && SupplyNetwork.WithinMoveOfSupply(carrier, at, without));
             // Cut off, and the further from the network the worse: so a cut-off supply unit makes its way
             // back (it stood still, every tile it could reach as bad as the next).
             if (!connected) score -= AIScore.Worth(hub.myUnit) * (1f + (LocomotionRules.IsNaval(hub.myUnit.locomotion) ? 0f : 0.5f * AIMap.GapToSupply(at, t => without.DepthAt(t), 12)));
@@ -248,9 +267,25 @@ namespace HexTactica.AI {
             Unit unit = hub.myUnit;
 
             MoveField reach = map.ReachHorizon(unit);
+            // Aboard a transport that can hold supply where it stops (AIFixes.CarriedCandidates): placed over the transport's
+            // drive tonight, staying aboard — supply goes in transports, and aboard it reaches as far as the transport moves.
+            // (Placed over its own walk, a supply unit in an APC chose among tiles two steps from it.)
+            Unit carrier = unit.trasnporter;
+            bool carried = AIFixes.CarriedCandidates && carrier != null && carrier.tile != null && carrier.trasnporter == null && Transporting.IsTransport(carrier)
+                && carrier.Firepower <= 1 && !LocomotionRules.IsNaval(carrier.locomotion)
+                && !(LocomotionRules.IsAirborne(carrier.locomotion) && LocomotionRules.NeedsBase(carrier.locomotion) && !LocomotionRules.ResuppliedInSupply(carrier.locomotion));
+            MoveField drive = carried ? map.ReachThisTurn(carrier) : null;
 
             // Shortlist by proxy.
             List<HexTile> candidates = new List<HexTile>();
+            if (carried) {
+                bool spent = !carrier.active;
+                foreach (HexTile t in drive.Tiles) {
+                    if (t != carrier.tile && (spent || !drive.ReachableThisTurn(t) || !AIPath.CanFinishTurnOn(carrier, t) || t.occupier != null)) continue;
+                    if (t != carrier.tile && (AIAir.BlocksBuildSlot(carrier, t, map) || !AIAir.MayEndOn(carrier, t, map))) continue;
+                    candidates.Add(t);
+                }
+            } else
             foreach (HexTile t in reach.Tiles) {
                 if (!AIPath.CanFinishTurnOn(unit, t)) continue;
                 candidates.Add(t);
@@ -324,6 +359,19 @@ namespace HexTactica.AI {
                 }
             }
 
+            // Carried: what the transport could lose there tonight, with the supply aboard (it goes down with it).
+            if (carried)
+                foreach (HexTile t in shortlist) {
+                    if (!exact.ContainsKey(t)) continue;
+                    float lost = 0f;
+                    AIWorld.Outcome reply = AIWorld.Evaluate(carrier, t, new AttackAppraisal(), map, map.replyCache, false);
+                    reply.lost.TryGetValue(carrier, out lost);
+                    lost = Mathf.Max(lost, map.KnownLoss(carrier, t));
+                    if (lost <= 0f) continue;
+                    float share = Mathf.Clamp01(lost / Mathf.Max(1f, carrier.Strength));
+                    exact[t] -= (lost * AIScore.Worth(carrier) + share * unit.Strength * AIScore.Worth(unit)) * Mathf.Max(1f, profile.loadedTransportRisk);
+                }
+
             // Standing still has to beat moving by a margin, or hubs jitter.
             if (unit.tile != null && exact.ContainsKey(unit.tile)) {
                 exact[unit.tile] += AIScore.StayBonus(unit, 0.02f);
@@ -333,6 +381,15 @@ namespace HexTactica.AI {
                 float v;
                 return exact.TryGetValue(t, out v) ? v : 0f;
             };
+            float here = unit.tile != null && exact.ContainsKey(unit.tile) ? exact[unit.tile] : 0f;
+
+            if (carried) {
+                // It stays aboard: the transport takes it to the best of tonight's posts (or holds), no ride to plan.
+                HexTile best = null; float bv = float.MinValue;
+                foreach (KeyValuePair<HexTile, float> kv in exact) if (kv.Value > bv || (Mathf.Abs(kv.Value - bv) <= 0.001f && CombatMath.Precedes(kv.Key, best))) { bv = kv.Value; best = kv.Key; }
+                if (best == null) return null;
+                return new TransportPlan { cargo = unit, transport = carrier, rendezvous = carrier.tile, dropoff = best, destination = best, stayAboard = true, value = bv, score = bv, gain = bv - here };
+            }
 
             TransportPlan plan = AITransportPlanner.Plan(unit, map, profile, valueOf, shortlist, reserved);
             // A ride for a supply unit ends with it still aboard: the transport parks on the tile
@@ -341,6 +398,7 @@ namespace HexTactica.AI {
                 plan.stayAboard = true;
                 if (plan.destination != null && plan.transport.CanEnter(plan.destination)) plan.dropoff = plan.destination;
             }
+            if (plan != null) plan.gain = valueOf(plan.destination) - here;
             return plan;
         }
 

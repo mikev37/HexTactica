@@ -170,14 +170,6 @@ namespace HexTactica.AI {
                 int n = Size(o);
                 if (n > 0) l.tasks.Add(new Task { front = o, goal = Goal(o, map), size = n, ordinary = o.ordinaryFront });
             }
-            // The campaign's fronts first, largest first; the ordinary fronts (the fallback, kept inside
-            // our supply) after them. Between equals, the campaign's priority, then the board.
-            l.tasks.Sort((a, b) => {
-                if (a.ordinary != b.ordinary) return a.ordinary ? 1 : -1;
-                int c = b.size.CompareTo(a.size); if (c != 0) return c;
-                c = b.front.priority.CompareTo(a.front.priority); if (c != 0) return c;
-                return CombatMath.CompareTiles(a.front.target, b.front.target);
-            });
             foreach (Task t in l.tasks)
                 foreach (Unit u in t.front.units) if (u != null && u.tile != null && u.Firepower > 0 && u.Hub == null && map.SupplyDepth(u.tile) <= 0) t.unsupplied += AIScore.Worth(u) * u.Strength;
             foreach (Task t in l.tasks) {
@@ -193,6 +185,29 @@ namespace HexTactica.AI {
                     if (d < yd || (d == yd && t.yard != null && CombatMath.CompareTiles(b.tile, t.yard.tile) < 0)) { yd = d; t.yard = b; }
                 }
             }
+            // Which front's chain is chosen first (AIFixes.FrontsBySize): a front across water with none of our supply there
+            // (it needs supply carried over: AISupplyChain links at sea), then the one with the most out of supply, then the
+            // largest, the campaign's and the ordinary ones together (the campaign's first only between equals). (Campaign
+            // fronts first whatever their size: a one-unit Secure took the chain links, and Jori's fourteen-unit army, an
+            // ordinary front, was left "chain short, nothing spare" and starved.) Between equals, the campaign's priority,
+            // then the board. Off: the campaign's fronts first, largest first, then the ordinary ones.
+            if (AIFixes.FrontsBySize)
+                l.tasks.Sort((a, b) => {
+                    bool ab = a.acrossWater && a.bare, bb = b.acrossWater && b.bare;
+                    if (ab != bb) return ab ? -1 : 1;
+                    int c = b.unsupplied.CompareTo(a.unsupplied); if (c != 0) return c;
+                    c = b.size.CompareTo(a.size); if (c != 0) return c;
+                    if (a.ordinary != b.ordinary) return a.ordinary ? 1 : -1;
+                    c = b.front.priority.CompareTo(a.front.priority); if (c != 0) return c;
+                    return CombatMath.CompareTiles(a.front.target, b.front.target);
+                });
+            else
+                l.tasks.Sort((a, b) => {
+                    if (a.ordinary != b.ordinary) return a.ordinary ? 1 : -1;
+                    int c = b.size.CompareTo(a.size); if (c != 0) return c;
+                    c = b.front.priority.CompareTo(a.front.priority); if (c != 0) return c;
+                    return CombatMath.CompareTiles(a.front.target, b.front.target);
+                });
             // Only supply units joined to the network now: one cut off moves as a unit (AISupplyPlanner),
             // which brings it back to our supply first.
             SupplyNetwork.Result now = SupplyNetwork.SolveAll(map.player, new Dictionary<SupplyPoint, HexTile>());
