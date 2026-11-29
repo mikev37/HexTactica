@@ -1947,7 +1947,7 @@ public static partial class Scenarios {
                 return fits;
             }
             case "profileAsset": {
-                Dictionary<string, string> asset = ProfileAsset();
+                Dictionary<string, string> asset = ProfileAsset(Path.Combine(PrefabLoader.AssetsRoot, "AI", "TestProfile.asset"));
                 AIProfile def = ScriptableObject.CreateInstance<AIProfile>();
                 List<string> missing = new List<string>(), differ = new List<string>();
                 foreach (System.Reflection.FieldInfo fi in typeof(AIProfile).GetFields()) {
@@ -5833,6 +5833,26 @@ public static partial class Scenarios {
     /// </summary>
     public static void Duel(string name, int rounds, Action<AIProfile> blue, Action<AIProfile> red, string root) {
         ScenarioFile.Loaded l = ScenarioFile.Load(Find(name), "Full", blue, red);
+        // Each side plays with the profile its file names (players' aiProfile, as the game does: FrontEndSettings), with
+        // SET_BLUE / SET_RED on top; PROFILES=off: the code's defaults for both (before 2026-11-29 the duel always did that).
+        if (Environment.GetEnvironmentVariable("PROFILES") != "off") {
+            string json = File.ReadAllText(l.path);
+            foreach (Player pl in new[] { l.ai, l.other }) {
+                AIPlayer ap = pl == null ? null : pl.GetComponent<AIPlayer>(); if (ap == null || ap.profile == null) continue;
+                string named = "";
+                Defective.JSON.JSONObject players = new Defective.JSON.JSONObject(json).GetField("players");
+                if (players != null && players.list != null)
+                    foreach (Defective.JSON.JSONObject pd in players.list) {
+                        Defective.JSON.JSONObject id = pd.GetField("id"), ai = pd.GetField("aiProfile");
+                        if (id != null && id.isNumber && id.longValue == pl.id && ai != null && ai.isString) named = ai.stringValue;
+                    }
+                string file = ProfileAssetPath(named);
+                Console.WriteLine("profile for " + pl.personal_name + ": " + (named == "" ? "(none named)" : named) + " -> " + (file != null ? Path.GetFileName(file) : "code defaults"));
+                if (file == null) continue;
+                ApplyProfileAsset(ap.profile, file);
+                Action<AIProfile> tw = pl == l.ai ? blue : red; if (tw != null) tw(ap.profile);
+            }
+        }
         UseOldAI(l);
         // STATS=1: the game recorded (GameLog) and, at the end, the post-game report read back from its game.log, as
         // the post-game screen reads it.
@@ -6210,8 +6230,20 @@ public static partial class Scenarios {
     /// the HQ falls. Does it get its supply to the enemy HQ, and how fast?
     /// </summary>
     /// <summary>The values in Assets/AI/TestProfile.asset (the profile the game's scene uses) onto <paramref name="p"/>.</summary>
-    public static void ApplyProfileAsset(AIProfile p) {
-        foreach (KeyValuePair<string, string> kv in ProfileAsset()) {
+    public static void ApplyProfileAsset(AIProfile p) { ApplyProfileAsset(p, Path.Combine(PrefabLoader.AssetsRoot, "AI", "TestProfile.asset")); }
+
+    /// <summary>The profile asset under Assets/AI whose profileName (else file name) is <paramref name="name"/>; null for "" or none.</summary>
+    public static string ProfileAssetPath(string name) {
+        if (string.IsNullOrEmpty(name)) return null;
+        string dir = Path.Combine(PrefabLoader.AssetsRoot, "AI");
+        string[] files = Directory.GetFiles(dir, "*.asset"); Array.Sort(files, StringComparer.Ordinal);
+        foreach (string f in files) if (ProfileAsset(f).TryGetValue("profileName", out string pn) && pn == name) return f;
+        foreach (string f in files) if (Path.GetFileNameWithoutExtension(f) == name) return f;
+        return null;
+    }
+
+    public static void ApplyProfileAsset(AIProfile p, string path) {
+        foreach (KeyValuePair<string, string> kv in ProfileAsset(path)) {
             System.Reflection.FieldInfo fi = typeof(AIProfile).GetField(kv.Key);
             if (fi == null || fi.IsStatic) continue;
             try {
@@ -6222,9 +6254,8 @@ public static partial class Scenarios {
         }
     }
 
-    static Dictionary<string, string> ProfileAsset() {
+    static Dictionary<string, string> ProfileAsset(string path) {
         Dictionary<string, string> d = new Dictionary<string, string>();
-        string path = Path.Combine(PrefabLoader.AssetsRoot, "AI", "TestProfile.asset");
         if (!File.Exists(path)) return d;
         foreach (string line in File.ReadAllLines(path)) {
             Match m = Regex.Match(line, @"^  (\w+):\s*(.*)$");
@@ -6466,15 +6497,45 @@ public static partial class Scenarios {
         foreach (Player p in GameController.gc.players) {
             if (p == null) continue;
             SupplyNetwork.Result r = SupplyNetwork.Solve(p, false);
+            if (Environment.GetEnvironmentVariable("SCORE") != null && p.personal_name == Environment.GetEnvironmentVariable("SCORESIDE")) {
+                // Score the supply unit at SCORE=x,y (its own tile or its carrier's) at each tile of TILES=x,y;x,y...:
+                // the shortlist's rough value (ProxyValue) and the exact one (ExactValue), and whether the network links it there.
+                string[] at = Environment.GetEnvironmentVariable("SCORE").Split(',');
+                HexTile from = Rig.At(int.Parse(at[0]), int.Parse(at[1]));
+                Unit carrierU = from != null ? from.occupier : null;
+                SupplyPoint hub = null;
+                if (carrierU != null) { if (carrierU.Hub != null) hub = carrierU.Hub; else foreach (Unit c in carrierU.transported) if (c != null && c.Hub != null) hub = c.Hub; }
+                if (hub == null) { Console.WriteLine("  SCORE no supply unit at " + Pos(from)); continue; }
+                AIPlayer aiP = p.GetComponent<AIPlayer>();
+                AIProfile prof = aiP != null && aiP.Profile != null ? aiP.Profile : ScriptableObject.CreateInstance<AIProfile>();
+                AIMap m = new AIMap(p, prof);
+                SupplyNetwork.Result without = SupplyNetwork.SolveWithout(p, hub);
+                AISupplyPlanner.DebugLog = Console.WriteLine;
+                foreach (string tt in Environment.GetEnvironmentVariable("TILES").Split(';')) {
+                    string[] xy = tt.Split(',');
+                    HexTile t = Rig.At(int.Parse(xy[0]), int.Parse(xy[1]));
+                    if (t == null) continue;
+                    float proxy = AISupplyPlanner.ProxyValue(hub, t, m, without);
+                    float exact = AISupplyPlanner.ExactValue(hub, t, m, prof);
+                    var bf = typeof(AISupplyPlanner).GetField("breakdown", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+                    var bd = (Dictionary<HexTile, string>)bf.GetValue(null); string why; if (bd.TryGetValue(t, out why)) Console.WriteLine("    " + why); bd.Clear();
+                    SupplyNetwork.Result hyp = SupplyNetwork.Solve(p, false, hub, t);
+                    Console.WriteLine("  SCORE " + (carrierU.Hub != null ? "on foot" : "aboard " + carrierU.name.Split(' ')[0]) + " at " + Pos(t) + ": rough " + proxy.ToString("0") + ", exact " + exact.ToString("0")
+                        + ", supplied ground without it " + (without.DepthAt(t) > 0) + ", linked there (exact solve) " + hyp.connectedHubs.Contains(hub));
+                }
+                AISupplyPlanner.DebugLog = null;
+                continue;
+            }
             if (Environment.GetEnvironmentVariable("AWAY") == "1") {
                 // Units far from home (beyond the home band: |x| <= 5 from the HQ's side, or across): in supply, and by what.
                 Building hqb = GameController.HQOf(p);
                 if (hqb == null || hqb.tile == null) continue;
                 int sign = hqb.tile.x < 0 ? -1 : 1;
+                int awayFrom = 0; int.TryParse(Environment.GetEnvironmentVariable("AWAYDIST") ?? "0", out awayFrom);   // > 0: away = farther than this from the HQ
                 int inS = 0, outS = 0; List<string> where = new List<string>();
                 foreach (Unit u in p.units) {
                     if (u == null || u.tile == null || u.trasnporter != null || u.Hub != null || LocomotionRules.IsAirborne(u.locomotion) || LocomotionRules.IsNaval(u.locomotion)) continue;
-                    if (u.tile.x * sign > 5) continue;   // home band
+                    if (awayFrom > 0 ? u.tile.Distance(hqb.tile) <= awayFrom : u.tile.x * sign > 5) continue;   // home
                     bool sup = r.DepthAt(u.tile) > 0;
                     if (sup) inS++; else outS++;
                     where.Add(u.name.Split(' ')[0] + Pos(u.tile) + (sup ? "+" : "-"));
@@ -6483,10 +6544,10 @@ public static partial class Scenarios {
                 foreach (Unit u in p.units) {
                     if (u == null || u.Hub == null || u.trasnporter == null) continue;
                     Unit c = SupplyNetwork.Outermost(u.trasnporter);
-                    if (c == null || c.tile == null || !LocomotionRules.IsNaval(c.locomotion)) continue;
+                    if (c == null || c.tile == null || (awayFrom == 0 && !LocomotionRules.IsNaval(c.locomotion))) continue;
                     List<HexTile> rt; r.routes.TryGetValue(u.Hub, out rt);
                     HexTile ld; r.landings.TryGetValue(u.Hub, out ld); SupplyPoint via; r.linkedThrough.TryGetValue(u.Hub, out via);
-                    ships.Add(Pos(c.tile) + (r.connectedHubs.Contains(u.Hub) ? " linked" + (via != null ? " via ship " + Pos(SupplyNetwork.Outermost(via.myUnit.trasnporter).tile) : ld != null ? " beside " + Pos(ld) + (ld.building != null ? " (" + ld.building.name.Replace("(Clone)", "") + ")" : ld.occupier != null ? " (" + ld.occupier.name + ")" : "") : "") + " route " + (rt != null ? rt.Count : 0) : " CUT OFF"));
+                    ships.Add(c.name.Split(' ')[0] + Pos(c.tile) + (r.connectedHubs.Contains(u.Hub) ? " linked" + (via != null ? " via ship " + Pos(SupplyNetwork.Outermost(via.myUnit.trasnporter).tile) : ld != null ? " beside " + Pos(ld) + (ld.building != null ? " (" + ld.building.name.Replace("(Clone)", "") + ")" : ld.occupier != null ? " (" + ld.occupier.name + ")" : "") : "") + " route " + (rt != null ? rt.Count : 0) : " CUT OFF"));
                 }
                 Console.WriteLine("  AWAY " + p.personal_name + ": " + inS + " in supply, " + outS + " out: " + string.Join(" ", where.ToArray()));
                 Console.WriteLine("  SHIPS " + p.personal_name + ": " + string.Join("; ", ships.ToArray()));

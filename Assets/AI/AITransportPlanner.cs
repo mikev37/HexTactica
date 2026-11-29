@@ -17,6 +17,9 @@ namespace HexTactica.AI {
         public float score;             // value after the time penalty
         /// <summary>A supply leap (AIPlayer.SupplyLeap): the cargo, a supply unit, stays aboard at the drop-off — aboard, it is linked while its transport could reach supplied ground in one move.</summary>
         public bool stayAboard;
+        /// <summary>A supply unit's plan (AISupplyPlanner.PlanHub): what the destination is worth over standing where it is — what a
+        /// ride is worth to the supply, for its transport to weigh against riders (AIFixes.Replan).</summary>
+        public float gain;
         public bool usesTransport { get { return transport != null; } }
 
         public override string ToString() {
@@ -437,7 +440,10 @@ namespace HexTactica.AI {
                     if (plan.rendezvous == null || transport.tile == plan.rendezvous) return AIAction.Wait(transport, "supply leap: waiting for its supply unit");
                 } else {
                     if (plan.dropoff == null || transport.tile == plan.dropoff) {
-                        HexTile off = rider != null ? DropTile(transport, rider, transport.tile, null) : null;
+                        // Holding: it keeps its riders unless it would be destroyed here (AIFixes.HoldKeepsRiders); they get off
+                        // themselves if they would rather walk (AIFixes.RidersLeave). (Not a ship: it holds off the shore to land them.)
+                        bool keep = AIFixes.HoldKeepsRiders && AITransportRoutes.Plans(transport) && map.ExpectedLoss(transport, transport.tile) < transport.Strength - 0.01f;
+                        HexTile off = rider != null && !keep ? DropTile(transport, rider, transport.tile, null) : null;
                         if (off != null) return AIAction.Disembark(transport, rider, off, "supply link: lets its rider out");
                         return AIAction.Wait(transport, "supply leap: holds, carrying supply");
                     }

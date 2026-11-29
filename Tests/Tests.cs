@@ -40,6 +40,13 @@ public static class Tests {
         if (args.Length > 0) PrefabLoader.AssetsRoot = args[0];
         if (args.Length > 1) Scenarios.Dir = args[1];
         ApplySet();
+        // AIFIX_OFF=name,name: those switches of HexTactica.AI.AIFixes off (AIFIX_OFF=all: every one), to measure a fix on its own.
+        string fixesOff = Environment.GetEnvironmentVariable("AIFIX_OFF");
+        if (!string.IsNullOrEmpty(fixesOff)) {
+            if (fixesOff == "all") { foreach (System.Reflection.FieldInfo f in typeof(HexTactica.AI.AIFixes).GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)) if (f.FieldType == typeof(bool)) f.SetValue(null, false); }
+            else foreach (string n in fixesOff.Split(',')) if (!HexTactica.AI.AIFixes.Set(n, false)) { Console.WriteLine("AIFIX_OFF: no switch " + n); return 2; }
+            Console.WriteLine("AI fixes off: " + fixesOff);
+        }
         UnityEngine.Resources.Provider = PrefabLoader.ResourcesProvider;
         // Every action the AI carries out is held to what a player could order (AIExecutor.WhyIllegal): counted,
         // the first of each kind shown, the total printed when the run ends. LEGAL=off: no check.

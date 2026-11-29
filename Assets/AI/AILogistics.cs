@@ -170,14 +170,6 @@ namespace HexTactica.AI {
                 int n = Size(o);
                 if (n > 0) l.tasks.Add(new Task { front = o, goal = Goal(o, map), size = n, ordinary = o.ordinaryFront });
             }
-            // The campaign's fronts first, largest first; the ordinary fronts (the fallback, kept inside
-            // our supply) after them. Between equals, the campaign's priority, then the board.
-            l.tasks.Sort((a, b) => {
-                if (a.ordinary != b.ordinary) return a.ordinary ? 1 : -1;
-                int c = b.size.CompareTo(a.size); if (c != 0) return c;
-                c = b.front.priority.CompareTo(a.front.priority); if (c != 0) return c;
-                return CombatMath.CompareTiles(a.front.target, b.front.target);
-            });
             foreach (Task t in l.tasks)
                 foreach (Unit u in t.front.units) if (u != null && u.tile != null && u.Firepower > 0 && u.Hub == null && map.SupplyDepth(u.tile) <= 0) t.unsupplied += AIScore.Worth(u) * u.Strength;
             foreach (Task t in l.tasks) {
@@ -193,6 +185,29 @@ namespace HexTactica.AI {
                     if (d < yd || (d == yd && t.yard != null && CombatMath.CompareTiles(b.tile, t.yard.tile) < 0)) { yd = d; t.yard = b; }
                 }
             }
+            // Which front's chain is chosen first (AIFixes.FrontsBySize): a front across water with none of our supply there
+            // (it needs supply carried over: AISupplyChain links at sea), then the one with the most out of supply, then the
+            // largest, the campaign's and the ordinary ones together (the campaign's first only between equals). (Campaign
+            // fronts first whatever their size: a one-unit Secure took the chain links, and Jori's fourteen-unit army, an
+            // ordinary front, was left "chain short, nothing spare" and starved.) Between equals, the campaign's priority,
+            // then the board. Off: the campaign's fronts first, largest first, then the ordinary ones.
+            if (AIFixes.FrontsBySize)
+                l.tasks.Sort((a, b) => {
+                    bool ab = a.acrossWater && a.bare, bb = b.acrossWater && b.bare;
+                    if (ab != bb) return ab ? -1 : 1;
+                    int c = b.unsupplied.CompareTo(a.unsupplied); if (c != 0) return c;
+                    c = b.size.CompareTo(a.size); if (c != 0) return c;
+                    if (a.ordinary != b.ordinary) return a.ordinary ? 1 : -1;
+                    c = b.front.priority.CompareTo(a.front.priority); if (c != 0) return c;
+                    return CombatMath.CompareTiles(a.front.target, b.front.target);
+                });
+            else
+                l.tasks.Sort((a, b) => {
+                    if (a.ordinary != b.ordinary) return a.ordinary ? 1 : -1;
+                    int c = b.size.CompareTo(a.size); if (c != 0) return c;
+                    c = b.front.priority.CompareTo(a.front.priority); if (c != 0) return c;
+                    return CombatMath.CompareTiles(a.front.target, b.front.target);
+                });
             // Only supply units joined to the network now: one cut off moves as a unit (AISupplyPlanner),
             // which brings it back to our supply first.
             SupplyNetwork.Result now = SupplyNetwork.SolveAll(map.player, new Dictionary<SupplyPoint, HexTile>());
@@ -224,13 +239,23 @@ namespace HexTactica.AI {
 
             // The logistics chains first, largest front first. Choosing them, the chain connects no one
             // (it is choosing who its links are).
+            // A link one front's chain released for crowding is not another front's link this turn, and the links the fronts
+            // before it kept are kept for spacing (AIFixes.NoRetake: released beside the HQ by one front, the same supply unit
+            // was the next front's only link, and held there).
+            HashSet<SupplyPoint> released = new HashSet<SupplyPoint>();
+            List<HexTile> wasKept = AISupplyChain.KeptElsewhere;
+            try {
             foreach (Task t in l.tasks) {
                 if (pool.Count == 0) { t.gap = t.short_ = t.unsupplied > 0f; continue; }
-                AISupplyChain.Plan p = Chain(map, t, pool, null, reservedTrucks, new HashSet<SupplyPoint>());
+                List<SupplyPoint> offer = pool;
+                if (AIFixes.NoRetake) { offer = new List<SupplyPoint>(); foreach (SupplyPoint h in pool) if (!released.Contains(h)) offer.Add(h); AISupplyChain.KeptElsewhere = new List<HexTile>(l.linkTiles.Values); }
+                AISupplyChain.Plan p = Chain(map, t, offer, null, reservedTrucks, new HashSet<SupplyPoint>());
                 foreach (KeyValuePair<SupplyPoint, HexTile> lk in p.links) { if (!pool.Contains(lk.Key)) continue; t.chain.Add(lk.Key); l.chainOf[lk.Key] = t; l.linkTiles[lk.Key] = lk.Value; }
                 foreach (SupplyPoint h in t.chain) pool.Remove(h);
+                foreach (SupplyPoint h in p.released) released.Add(h);
                 t.gap = p.reachSteps > 0 && t.unsupplied > 0f;
             }
+            } finally { AISupplyChain.KeptElsewhere = wasKept; }
 
             // A supply unit aboard a ship is a link at sea, never a front's own to be put ashore: the chain of
             // the front across water nearest it keeps it (aboard, linked where the ship can be: AISupplyChain).
