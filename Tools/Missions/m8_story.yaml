@@ -1,0 +1,344 @@
+# 1.8 Trial by Combat: the story triggers (the owner's script, Act 1 script doc, Mission 8). build_m8.py adds the
+# generated ones (the waves, the reinforcements, the spawns with Anna) and imports this file with scenario.py.
+# Places: our HQ (12,0); Jori's decoy HQ (2,-1), his real HQ (-12,0), his Int Ops (8,-12); Gurgen's hideout (0,-11);
+# the loyalists' FOBs (11,-9), (-13,9), (-5,10).
+
+# ---------------------------------------------------------------- named conditions
+- name: Jori's turn
+  when: DayReached
+  Enabled: false
+  Side: Army Group Blue
+- name: Our turn
+  when: DayReached
+  Enabled: false
+  Side: Army Group Central
+- name: Ours near the decoy
+  when: UnitsInArea
+  Enabled: false
+  Side: Army Group Central
+  InArea: true
+  TileX: 2
+  TileY: -1
+  Radius: 5
+- name: Jori hostile
+  when: AfterTrigger
+  Enabled: false
+  AfterTrigger: 8.13 Under arrest
+- name: Ours on the decoy
+  when: UnitsInArea
+  Enabled: false
+  Side: Army Group Central
+  UnitKind: Grunt
+  InArea: true
+  TileX: 2
+  TileY: -1
+- name: Ours at an FOB
+  when: AnyOf
+  Enabled: false
+  Parts: [Ours near FOB 1, Ours near FOB 2, Ours near FOB 3]
+- name: Ours near FOB 1
+  when: UnitsInArea
+  Enabled: false
+  Side: Army Group Central
+  InArea: true
+  TileX: 11
+  TileY: -9
+  Radius: 3
+- name: Ours near FOB 2
+  when: UnitsInArea
+  Enabled: false
+  Side: Army Group Central
+  InArea: true
+  TileX: -13
+  TileY: 9
+  Radius: 3
+- name: Ours near FOB 3
+  when: UnitsInArea
+  Enabled: false
+  Side: Army Group Central
+  InArea: true
+  TileX: -5
+  TileY: 10
+  Radius: 3
+- name: First wave here
+  when: AfterTrigger
+  Enabled: false
+  AfterTrigger: First wave from the hideout
+- name: First wave mostly gone
+  when: UnitsAtMost
+  Enabled: false
+  Side: Blakian Loyalists
+  UnitTag: First Wave
+  Value: 2   # (80% of the 10 gone)
+- name: Ours near the hideout
+  when: UnitsInArea
+  Enabled: false
+  Side: Army Group Central
+  InArea: true
+  TileX: 0
+  TileY: -11
+  Radius: 6
+- name: First wave beaten
+  when: AllOf
+  Enabled: false
+  Parts: [First wave here, First wave mostly gone, Our turn]
+- name: Three of Jori's killed by us
+  when: UnitKilled
+  Enabled: false
+  Side: Army Group Blue
+  KilledBy: Army Group Central
+  Count: 3
+- name: Three of ours killed by Jori
+  when: UnitKilled
+  Enabled: false
+  Side: Army Group Central
+  KilledBy: Army Group Blue
+  Count: 3
+- name: Ten of Jori's killed by us
+  when: UnitKilled
+  Enabled: false
+  Side: Army Group Blue
+  KilledBy: Army Group Central
+  Count: 10
+- name: A turn since Gena's warning
+  when: TurnStarted
+  Enabled: false
+  Side: Army Group Central
+- name: A turn of Jori's since the decoy
+  when: TurnStarted
+  Enabled: false
+  Side: Army Group Blue
+- name: A turn of ours since the decoy
+  when: TurnStarted
+  Enabled: false
+  Side: Army Group Central
+- name: Our HQ ours
+  when: BuildingOwned
+  Enabled: false
+  Side: Army Group Central
+  BuildingKind: HQ
+  InArea: true
+  TileX: 12
+  TileY: 0
+
+# ---------------------------------------------------------------- the start
+- name: 8.1 Keep your forces at the ready
+  when: LevelStart
+  do:
+  - Dialogue:
+    - "Gena: We don't want to provoke any more escalation; we've already made our point clear. Keep your forces at the ready."
+  # (Jori fights the loyalists half-heartedly: he keeps within 4 of his decoy HQ until he turns hostile.)
+  - AINoGoZone: {Side: Army Group Blue, On: true, MarkerId: Jori's ground, TileX: 2, TileY: -1, Radius: 4, Outside: true}
+- name: 8.2 No peace
+  when: UnitAttacked
+  Side: Army Group Central
+  KilledBy: Blakian Loyalists
+  do:
+  - Dialogue:
+    - "Blakian Elder: You will find no peace while our people suffer under your boot! Death to the Federation puppets!"
+    - "Gena: See? These savages can't be reasoned with, Commander."
+- name: 8.3 A case against Jori
+  when: DayReached
+  Side: Army Group Central
+  Value: 2
+  do:
+  - Dialogue:
+    - "Anna: Commander, I've been building a case against Jori. I have the data logs from the incursion, but we need to act quickly, and Jori is laying low. We need to arrest him to get him away from the Ministry of Defense and into FCI custody, but I can't do that while he's surrounded by his troops."
+    - ": Objective: Capture Jori's HQ."
+
+# ---------------------------------------------------------------- the arrest
+- name: 8.13 Under arrest
+  when: AllOf
+  Parts: [Ours near the decoy, Jori's turn]
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Federation Soldier: Commander Orlov, you are hereby relieved of command for your actions in Blakia! You are under arrest!"
+    - "Jori: What?! You dare?! On what grounds?!"
+    - "Anna: On the grounds that you hired mercenaries, provoked an international incident, and nearly got the entire task force killed. It's all right here."
+    - "Jori: Proof? You think that matters? I'd like to see you try."
+  - SetTeam: {Side: Army Group Blue, Value: 3}
+  - AINoGoZone: {Side: Army Group Blue, MarkerId: Jori's ground}
+  # (His rockets go for the unit that came for him.)
+  - OrderUnits: {UnitSide: Army Group Blue, UnitKind: Rocket Artillery, Target: "{unit}"}
+
+# ---------------------------------------------------------------- Anna behind his lines (her spawn: build_m8.py, 8.4)
+- name: 8.5 Anna in range
+  when: NearEnemy
+  Side: Army Group Central
+  UnitTag: Anna
+  Value: 2
+  ReadyOnly: true
+  do:
+  - Dialogue:
+    - "Anna: My sniper has a 2-tile range, but it's best if we avoid trouble."
+- name: 8.6 Anna near the enemy
+  when: NearEnemy
+  Side: Army Group Central
+  UnitTag: Anna
+  Value: 4
+  do:
+  - Dialogue:
+    - "Anna: As long as I stay more than 1 tile away from an enemy, they will not be able to see me. Use my extended vision to scout ahead."
+- name: 8.7 Cover blown
+  when: UnitSpotted
+  Side: Army Group Central
+  UnitTag: Anna
+  SeenBy: Any
+  do:
+  - CameraFocus: {AtUnit: Anna, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Federation Soldier: Halt! Who goes there?"
+    - "Anna: Damn it, my cover's blown!"
+- name: 8.8 The cheat switched off
+  when: UnitsInArea
+  Side: Army Group Central
+  UnitTag: Anna
+  InArea: true
+  TileX: 8
+  TileY: -12
+  Radius: 1
+  do:
+  - CameraFocus: {TileX: 8, TileY: -12, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Anna: I'm in. Give me a minute... I've disabled his cheat."
+    - "Anna: Commander, I've disabled Jori's command-level intel. The fog of war is now on."
+  - SetAIProfile: {Side: Army Group Blue, Text: Jori All In}
+  - GiveBuilding: {Side: Army Group Central, BuildingKind: Int. Ops, InArea: true, TileX: 8, TileY: -12}
+  - DestroyUnits: {UnitSide: Army Group Central, UnitTag: Anna, Withdraw: true}
+  - DisableTrigger: {Trigger: 8.9 Anna hit}
+  - Dialogue:
+    - "Federation Soldier: We can't see them! I can't target the enemy!"
+    - "Jori: What?!"
+- name: 8.9 Anna hit
+  when: UnitKilled
+  Side: Army Group Central
+  UnitTag: Anna
+  do:
+  - Dialogue:
+    - "Anna: I'm hit! Commander, I'm..."
+  - Lose: {Side: Human}
+
+# ---------------------------------------------------------------- the loyalists (the waves themselves: build_m8.py)
+- name: 8.10 The treeline
+  when: AnyOf
+  Parts: [Ours at an FOB]
+  do:
+  - Dialogue:
+    - "Blakian Elder: You Federation dogs and your puppet regime will be driven from our sacred soil! The Blakian Republic will rise again!"
+- name: 8.10b Enemy contact
+  when: UnitSpotted
+  Side: Blakian Loyalists
+  UnitTag: First Wave
+  SeenBy: Army Group Central
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Federation Soldier: Enemy contact, multiple hostiles! They're coming from the treeline!"
+- name: 8.11 Hold the line
+  when: UnitSpotted
+  Side: Blakian Loyalists
+  UnitTag: Wave
+  SeenBy: Army Group Central
+  do:
+  - Dialogue:
+    - "Gena: Hold the line, Commander! They're trying to break our perimeter."
+- name: 8.12 The president's hideout
+  when: AnyOf
+  Parts: [First wave beaten, Ours near the hideout]
+  do:
+  - Dialogue:
+    - "Gena: That was their opening gambit. More will come."
+    - "Gena: We've discovered the location of the president's hideout. We must take it to end this."
+  - CameraFocus: {TileX: 0, TileY: -11, Zoom: 17, Seconds: 0.8}
+- name: 8.14 Gurgen brought to justice
+  when: BuildingCaptured
+  Side: Army Group Central
+  BuildingKind: Hideout
+  do:
+  - Dialogue:
+    - "Blakian Elder: My army... my country... This is not the end... You will see... We will rise again..."
+    - "Gena: Gurgen has been captured and brought to justice."
+  - BonusStars: {Value: 1, Text: Ended the insurgency.}
+
+# ---------------------------------------------------------------- Jori, hostile
+- name: 8.15 Your own countrymen
+  when: UnitKilled
+  Side: Army Group Blue
+  KilledBy: Army Group Central
+  Count: 3
+  do:
+  - Dialogue:
+    - "Jori: You enjoy spilling the blood of your own countrymen, Commander?"
+- name: 8.16 Made it this far
+  when: UnitsInArea
+  Side: Army Group Central
+  UnitKind: Grunt
+  InArea: true
+  TileX: -12
+  TileY: 0
+  do:
+  - Dialogue:
+    - "Jori: So you've made it this far, have you? You think this is a victory? A medal? The Minister is already drafting the report. You're the one who crossed the Rubicon here, Commander."
+- name: 8.13b The decoy
+  when: AllOf
+  Parts: [Jori hostile, Ours on the decoy]
+  do:
+  - CameraFocus: {TileX: 2, TileY: -1, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Federation Soldier: The VIP is not here! He's fled!"
+  - PlaceBuilding: {BuildingKind: None, TileX: 2, TileY: -1}
+  - RevealArea: {Side: Army Group Central, TileX: -12, TileY: 0, Radius: 2, MarkerId: Jori's HQ, On: true}
+  - CameraFocus: {TileX: -12, TileY: 0, Zoom: 17, Seconds: 0.8}
+  - ResetTrigger: {Trigger: A turn of Jori's since the decoy}
+  - ResetTrigger: {Trigger: A turn of ours since the decoy}
+  - EnableTrigger: {Trigger: 8.17 Jori's reinforcements}
+  - EnableTrigger: {Trigger: 8.18 Our reinforcements}
+- name: 8.19 What the hell
+  when: AnyOf
+  Parts: [Three of Jori's killed by us, Three of ours killed by Jori]
+  do:
+  - Dialogue:
+    - "Gena: What the hell is going on out there?"
+    - ": Objective: Capture the HQ. Try not to kill Federation units."
+  - ResetTrigger: {Trigger: A turn since Gena's warning}
+  - EnableTrigger: {Trigger: 8.20 Too much blood}
+
+# ---------------------------------------------------------------- the end
+- name: 8.20 Too much blood
+  when: AllOf
+  Enabled: false
+  Parts: [A turn since Gena's warning, Ten of Jori's killed by us]
+  do:
+  - DisableTrigger: {Trigger: 8.21 Jori in custody}
+  - Dialogue:
+    - "Kristoff: What an embarrassment."
+    - "Jori: Father?!"
+    - "Kristoff: Stand down. Your conduct is unbecoming of an officer. I'm relieving you of command."
+    - "Jori: No... I can... I can explain..."
+  - BonusStars: {Value: -1, Text: Too much blood spilled.}
+  - Win: {Side: Human}
+- name: 8.21 Jori in custody
+  when: BuildingCaptured
+  Side: Army Group Central
+  BuildingKind: HQ
+  InArea: true
+  TileX: -12
+  TileY: 0
+  do:
+  - DisableTrigger: {Trigger: 8.20 Too much blood}
+  - Dialogue:
+    - "Anna: Jori is in custody. We got him, Commander."
+    - "Kristoff: What an embarrassment... You think I will let the intelligence spooks take my son? He will answer for this in a military court, not a black site. And as for you..."
+  - Win: {Side: Human}
+- name: Our HQ lost
+  when: NoneOf
+  Parts: [Our HQ ours]
+  do:
+  - Lose: {Side: Human}
+- name: Wiped out
+  when: UnitsAtMost
+  Side: Army Group Central
+  Value: 0
+  do:
+  - Lose: {Side: Human}

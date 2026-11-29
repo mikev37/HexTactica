@@ -28,7 +28,8 @@ Run from the repo root: `python3 Tools/Missions/<script>.py "$PWD"`.
 | 1.5 | `build_m5.py` | `maps/1.5-proposed.dat` |
 | 1.6 | `build_m6.py` | `maps/1.6-proposed.dat` (includes the owner's eastern road) |
 | 1.7 | `build_m7.py` | `maps/1.7-proposed.dat` |
-| Campaign flags | `flag_m2.py`, `flag_m5.py`–`flag_m7.py` | `Assets/Scenes/Campaign.unity`. They write the flag's title, briefing, pars and dialogue. |
+| 1.8 | `build_m8.py` + `m8_story.yaml` (the story triggers, in scenario.py's YAML) | `maps/1.8-proposed.dat` |
+| Campaign flags | `flag_m2.py`, `flag_m5.py`–`flag_m8.py` | `Assets/Scenes/Campaign.unity`. They write the flag's title, briefing, pars and dialogue. |
 
 The `build_*` scripts rebuild the whole mission from the proposed map. If the owner edits a built mission's map in Unity, copy that map into `maps/` first, or the rebuild drops the edit.
 

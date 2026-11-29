@@ -504,8 +504,8 @@ public static partial class Scenarios {
              "Sandbox rules: Blue's HQ taken by Red supplies Red nothing (an HQ supplies only the side it began with); retaken, it supplies Blue again. The home side is saved and loaded with the board.");
         make("attrition-rule-hq", "attritionHQ", (a, o) => { Put("Grunt", o, -6, 0); Put("Grunt", a, -3, 2); },
              "Attrition rules: the HQ cannot be captured, a Red grunt standing on it changes nothing.");
-        make("rule-fob-battery", "battery", (a, o) => { Building f = Rig.PlaceBuilding("FOB", a, -4, 0); f.supplies = 0; Put("Grunt", a, -3, 1); },
-             "A Blue FOB inside the HQ's supply is restocked in full each turn; cut off (the HQ lost), it supplies its area for as many turns as it stored, then stops.");
+        make("rule-fob-battery", "battery", (a, o) => { Building f = Rig.PlaceBuilding("FOB", a, -4, 0); f.supplies = 0; Put("Grunt", a, -3, 1); Put("Grunt", a, -4, 0); },
+             "A Blue FOB inside the HQ's supply is restocked in full each turn; cut off (the HQ lost), it supplies its area for as many turns as it stored, then stops, and a squad standing on the empty FOB gets no rations from it either.");
         make("rule-production", "production", (a, o) => { },
              "Blue's HQ builds a Grunt from 3000: it appears on the HQ, spent for the turn, money 3000 less the Grunt's cost.");
         // Air and sea (attrition: these do not test capture).
@@ -1036,20 +1036,22 @@ public static partial class Scenarios {
                 for (int i = 0; i < 2; i++) endTurn();   // one Blue turn connected: restocked in full
                 int charged = fob.supplies;
                 // Cut off: the forward base (and the grunt beside it) moved far from the HQ.
-                Unit g = Rig.At(-3, 1).occupier;
+                Unit g = Rig.At(-3, 1).occupier, sitter = Rig.At(-4, 0).occupier;
                 fob.Occupy(Rig.At(5, -4));
                 g.tile.occupier = null; g.tile = Rig.At(4, -3); g.tile.occupier = g;
+                sitter.tile.occupier = null; sitter.tile = Rig.At(5, -4); sitter.tile.occupier = sitter;
                 List<string> trace = new List<string>();
                 int suppliedTurns = 0;
-                for (int i = 0; i < 12 && !gc.gameOver; i++) {
+                for (int i = 0; i < 18 && !gc.gameOver; i++) {
                     endTurn();
                     if (gc.activePlayer != a) continue;
                     bool supplied = g.tile.isSupplied(a);
                     if (supplied) suppliedTurns++;
                     trace.Add(fob.supplies + (supplied ? "s" : "-"));
                 }
-                detail = "store after one connected turn " + charged + " (max " + fob.suppliesMax + ", supplies area " + fob.producesSupply + ")" + "; cut off, each Blue turn (store, s = grunt supplied): " + string.Join(" ", trace.ToArray());
-                return charged == fob.suppliesMax && suppliedTurns == fob.suppliesMax && fob.supplies == 0;
+                bool unfed = sitter.supplies < sitter.suppliesMax;
+                detail = "store after one connected turn " + charged + " (max " + fob.suppliesMax + ", supplies area " + fob.producesSupply + ")" + "; cut off, each Blue turn (store, s = grunt supplied): " + string.Join(" ", trace.ToArray()) + "; the squad on the empty FOB unfed " + unfed + " (" + sitter.supplies + "/" + sitter.suppliesMax + ")";
+                return charged == fob.suppliesMax && suppliedTurns == fob.suppliesMax && fob.supplies == 0 && unfed;
             }
             case "production": {
                 a.money = 3000;

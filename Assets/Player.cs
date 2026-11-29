@@ -160,7 +160,7 @@ public class Player : MonoBehaviour
             if (service != null) {
                 bool network = (LocomotionRules.ResuppliedInSupply(u.locomotion) || !LocomotionRules.NeedsBase(u.locomotion)) && u.tile.isSupplied(this);
                 Serviced(u, service, network, true);
-                if (network || service.resupply) return Fed.Resupplied;
+                if (network || service.GivesRations) return Fed.Resupplied;
                 // Healed or rearmed but given no rations: it lives on its own, as anywhere else.
                 if (LocomotionRules.NeedsBase(u.locomotion)) { Aloft(u, roster); return Fed.Aloft; }
                 Starve(u);
@@ -216,7 +216,7 @@ public class Player : MonoBehaviour
         if (mayHeal && heal > 0) u.Strength = Mathf.Min(6, u.Strength + heal);
         if (network || b.rearm) u.ammo = u.ammoMax;
         if (network || b.refuel) u.fuel = u.fuelMax;
-        if (network || b.resupply) u.supplies = u.suppliesMax;
+        if (network || b.GivesRations) u.supplies = u.suppliesMax;
     }
 
     /// <summary>Upkeep of an aircraft or ship away from its base (see StartTurn).</summary>

@@ -73,7 +73,7 @@ public class UnitAlarmIcon : MonoBehaviour {
         Building service = Building.ServicingUnder(x);
         if (service != null) {
             bool network = (LocomotionRules.ResuppliedInSupply(x.locomotion) || !LocomotionRules.NeedsBase(x.locomotion)) && supplied;
-            return !(network || service.resupply);
+            return !(network || service.GivesRations);
         }
         if (LocomotionRules.ResuppliedInSupply(x.locomotion) && supplied) return false;
         if (LocomotionRules.NeedsBase(x.locomotion)) return true;

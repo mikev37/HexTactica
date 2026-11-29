@@ -16,6 +16,8 @@ public static class GameAssets {
     static List<Unit> listed;
     /// <summary>The Resources folder of campaign-only units.</summary>
     public const string CampaignUnitsFolder = "CampaignUnits";
+    /// <summary>Campaign-only buildings (a mission's disguised HQ ...): they load by name like the rest, but the map editor's palette doesn't list them.</summary>
+    public const string CampaignBuildingsFolder = "CampaignBuildings";
     static Dictionary<string, Building> buildings;
     static Dictionary<string, TerrainData> terrains;
     static Dictionary<string, Faction> factions;
@@ -31,7 +33,8 @@ public static class GameAssets {
     public static IEnumerable<Unit> AllUnits { get { Load(); return listed; } }
     /// <summary>A unit from the campaign-only folder (never offered in the map editor).</summary>
     public static bool CampaignOnly(Unit u) { Load(); return u != null && !listed.Contains(u) && units.ContainsValue(u); }
-    public static IEnumerable<Building> AllBuildings { get { Load(); return buildings.Values; } }
+    public static IEnumerable<Building> AllBuildings { get { Load(); foreach (KeyValuePair<string, Building> b in buildings) if (!hidden.Contains(b.Key)) yield return b.Value; } }
+    static readonly HashSet<string> hidden = new HashSet<string>();
     public static IEnumerable<TerrainData> AllTerrains { get { Load(); return terrains.Values; } }
     public static IEnumerable<Faction> AllFactions { get { Load(); return factions.Values; } }
 
@@ -72,6 +75,10 @@ public static class GameAssets {
         foreach (GameObject g in Resources.LoadAll<GameObject>("Buildings")) {
             Building b = g != null ? g.GetComponent<Building>() : null;
             if (b != null && !buildings.ContainsKey(g.name)) buildings[g.name] = b;
+        }
+        foreach (GameObject g in Resources.LoadAll<GameObject>(CampaignBuildingsFolder)) {
+            Building b = g != null ? g.GetComponent<Building>() : null;
+            if (b != null && !buildings.ContainsKey(g.name)) { buildings[g.name] = b; hidden.Add(g.name); }
         }
         foreach (TerrainData t in Resources.LoadAll<TerrainData>("Tiles")) if (t != null && !terrains.ContainsKey(t.name)) terrains[t.name] = t;
         foreach (Faction f in Resources.LoadAll<Faction>("Factions")) if (f != null && !factions.ContainsKey(f.name)) factions[f.name] = f;

@@ -169,9 +169,7 @@ add(trigger("6.1 The capital", LevelStart, [
 # of his transports kept back for supply runs.)
 # The bunkers' guards stay in their bunkers (they fight from there: a bunker's infantry never runs).
 add(trigger("Bunkers hold", TurnStarted, [{"Type": Ready, "UnitSide": BLAKIA, "UnitTag": "", "Value": 0, **area(b)} for b in BUNKERS], Side=BLAKIA, Repeat=True))
-# The task force has no base here: it is kept fuelled and armed (aircraft would fall out of the sky otherwise).
-add(trigger("Union supplied", TurnStarted, [{"Type": SetStat, "UnitSide": UNION, "UnitTag": "", "Stat": s, "Value": 99, "Mode": 0} for s in (1, 2, 3)],
-    Side=UNION, Repeat=True))
+# (No feeding for the Union: it is Blakia's ally, so it lives on Blakia's supply. Owner, 2026-11-29.)
 
 # ---------------------------------------------------------------- new units, taught as they are first clicked
 add(trigger("6.2 The IFV", UnitSelected, [cam_unit("{unit}"), say(

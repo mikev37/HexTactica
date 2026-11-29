@@ -325,6 +325,8 @@ public class TriggerAction {
     public bool AsHQ;
     /// <summary>AI No-Go Zone: it does not fire into the zone either (off: it may shoot into it, only not go in).</summary>
     public bool NoFire;
+    /// <summary>AI No-Go / Avoid Zone: the zone is everything farther than Radius from the tile, so the side keeps inside the circle ("Jori doesn't leave his starting area").</summary>
+    public bool Outside;
     /// <summary>Wait: also until nothing on the board is moving or fighting (a scripted move or attack has played out), at most 8 seconds.</summary>
     public bool UntilStill;
     [Tooltip("Spawn Unit: how many to make (each on the nearest free tile it can stand on).")]

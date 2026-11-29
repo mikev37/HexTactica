@@ -93,6 +93,7 @@
   {"name":"Withdraw","type":"bool","default":false,"tags":[]},
   {"name":"AsHQ","type":"bool","default":false,"tags":[]},
   {"name":"NoFire","type":"bool","default":false,"tags":[]},
+  {"name":"Outside","type":"bool","default":false,"tags":[]},
   {"name":"UntilStill","type":"bool","default":false,"tags":[]},
   {"name":"Count","type":"int","default":1,"tags":[]},
   {"name":"Value","type":"int","default":6,"tags":[]},

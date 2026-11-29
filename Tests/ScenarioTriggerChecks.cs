@@ -392,6 +392,17 @@ public static partial class Scenarios {
              },
              "Scenario functions for Act 1, mission 8: Unit Attacked's Unseen (an artillery shot at a squad none of Blue's units can see counts; the same shot with the squad in sight does not); Near Enemy (a squad 3 tiles from an enemy is within 3, not 2; Ready Only waits until it can act); Set AI Profile (Red's AI plays as the profile named).");
         n++;
+        make("script-new-functions-5", "scriptNewFunctions5", (a, o) => {
+                 o.eliminable = false;
+                 Rig.PlaceBuilding("Hideout", o, 2, 0); Rig.PlaceBuilding("FOB", o, -4, 0);
+                 Put("Grunt", a, 2, 0); Put("Grunt", o, 6, 0);
+                 Script(Trig("Keep in", TriggerCondition.LevelStart, null,
+                            Act(TriggerActionType.AINoGoZone, x => { x.Side = Blue; x.On = true; x.TileX = 2; x.TileY = 0; x.Radius = 2; x.Outside = true; })),
+                        Trig("Restock", TriggerCondition.LevelStart, t => { t.Enabled = false; },
+                            Act(TriggerActionType.RepairBuilding, x => { x.BuildingKind = "FOB"; })));
+             },
+             "Scenario pieces for Act 1, mission 8: a campaign building (Resources/CampaignBuildings) loads by name but isn't in the map editor's palette; the Hideout is an HQ that looks like a village and, once captured, becomes a Village of the side that took it; Repair Building fills an FOB's store; an AI No-Go Zone with Outside keeps the side inside the circle.");
+        n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
@@ -1404,6 +1415,25 @@ public static partial class Scenarios {
                 bool seenShot = Fired(s, "Any shot") == 1 && s.Find("Unseen shot").Events == 1;
                 detail = "Near Enemy within 3 not 2 " + near + ", Ready Only waits for a ready squad " + ready + "; Set AI Profile " + profile + " ('" + named + "'); Unseen shot counted " + unseen + " (target hidden " + hidden + "), a shot at a squad in sight not counted " + seenShot + " (any shot fired " + Fired(s, "Any shot") + ")";
                 return near && ready && profile && unseen && seenShot;
+            }
+            case "scriptNewFunctions5": {
+                Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };
+                Building hide = Rig.At(2, 0).building, fob = Rig.At(-4, 0).building;
+                if (hide == null || fob == null) { detail = "not on the board: hideout " + (hide != null) + ", FOB " + (fob != null); return false; }
+                bool hidden = GameAssets.Building("Hideout") != null && !new List<Building>(GameAssets.AllBuildings).Exists(b => b != null && b.name == "Hideout");
+                bool disguised = hide != null && hide.IsHQ && hide.producesSupply && hide.personal_name == "Village";
+                fob.supplies = 0;
+                AIPlayer ai = AIOn(a, s);
+                settle();
+                HexTactica.AI.AIGuide g = ai != null ? ai.guidance : null;
+                bool inside = g != null && g.InNoGo(Rig.At(6, 0)) && g.InNoGo(Rig.At(-4, 0)) && !g.InNoGo(Rig.At(2, 0)) && !g.InNoGo(Rig.At(4, 0));
+                s.Find("Restock").Enabled = true; settle();
+                bool restocked = fob.supplies == fob.suppliesMax && fob.suppliesMax > 0;
+                Building.ResolveCaptures(a); Building.ResolveCaptures(a);
+                Building now = Rig.At(2, 0).building;
+                bool became = now != null && now != hide && now.name.Replace("(Clone)", "").Trim() == "Village" && now.owner == a && !now.IsHQ;
+                detail = "campaign building loads but not in the palette " + hidden + "; Hideout an HQ named Village " + disguised + "; taken, it is a Village of the taker " + became + " (" + (now != null ? now.name + " of " + (now.owner != null ? now.owner.personal_name : "nobody") : "none") + "); FOB restocked " + restocked + " (" + fob.supplies + "/" + fob.suppliesMax + "); kept inside the circle (Outside) " + inside + (g == null ? " (no guide)" : " (6,0) " + g.InNoGo(Rig.At(6, 0)) + " (-4,0) " + g.InNoGo(Rig.At(-4, 0)) + " (2,0) " + g.InNoGo(Rig.At(2, 0)) + " (4,0) " + g.InNoGo(Rig.At(4, 0)));
+                return hidden && disguised && became && restocked && inside;
             }
             case "scriptMissionTally": {
                 GameRecord rec = new GameRecord();

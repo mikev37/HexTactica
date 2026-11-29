@@ -253,6 +253,7 @@
 					"Withdraw":false,
 					"AsHQ":true,
 					"NoFire":false,
+					"Outside":false,
 					"UntilStill":false,
 					"Count":1,
 					"Value":6,
