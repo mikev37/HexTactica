@@ -381,6 +381,17 @@ public static partial class Scenarios {
              },
              "More scenario functions (Act 1, mission 6): Attack Repulsed (a weak Blue squad attacks a Red squad in the forest and comes off worse: counted for Killed By Blue, not Red); Unit Killed's Killer Kind (a Red squad killed by a Blue tank counts for Tank, not Artillery); Spawn Unit At Unit {unit} (made where the dead squad fell); Spawn Unit Target (a squad made aboard a helicopter over the water); a forced boarding order puts a squad aboard where the rules give no way in; Units At Most 0 with Ready Only (none of Blue's units left able to act); Unit Attacked (Red fired on by Blue twice, by a tank once, never by Red or artillery; a weak squad's shot takes less than 6).");
         n++;
+        make("script-new-functions-4", "scriptNewFunctions4", (a, o) => {
+                 Put("Artillery", a, 0, 0); Put("Grunt", o, 3, 0); Put("Grunt", a, -6, 0); Put("Grunt", o, -3, 0);
+                 Script(Trig("Unseen shot", TriggerCondition.UnitAttacked, t => { t.Side = Red; t.KilledBy = Blue; t.Unseen = true; }),
+                        Trig("Any shot", TriggerCondition.UnitAttacked, t => { t.Side = Red; t.KilledBy = Blue; t.Count = 2; }),
+                        Trig("Near 3", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 3; }),
+                        Trig("Near 2", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 2; }),
+                        Trig("Ready near", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 3; t.ReadyOnly = true; }),
+                        Trig("Profile", TriggerCondition.LevelStart, null, Act(TriggerActionType.SetAIProfile, x => { x.Side = Red; x.Text = "Check Profile"; })));
+             },
+             "Scenario functions for Act 1, mission 8: Unit Attacked's Unseen (an artillery shot at a squad none of Blue's units can see counts; the same shot with the squad in sight does not); Near Enemy (a squad 3 tiles from an enemy is within 3, not 2; Ready Only waits until it can act); Set AI Profile (Red's AI plays as the profile named).");
+        n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
@@ -1367,6 +1378,32 @@ public static partial class Scenarios {
                 bool spent = notYet && Fired(s, "All spent") == 1;
                 detail = "Units At Most 0 Ready Only: not while a Blue unit can act, then once all are spent " + spent + "; a squad made aboard a helicopter over the water (Spawn Unit Target) " + aboard + "; a squad 2 tiles off put aboard one over the water (forced boarding, no way in by the rules) " + forcedIn + "; attack held off counted (by Blue, not by Red) " + held + " (Red " + dug.Strength + ", Blue " + weak.RealStrength + "); killed by a tank, not artillery " + byTank + "; spawned where it fell " + spawned + (avenger != null && avenger.tile != null ? " (" + avenger.tile.x + "," + avenger.tile.y + ")" : "") + "; fired on (by Blue twice, by a tank, never by Red or artillery; the weak shot under 6) " + firedOn;
                 return held && byTank && spawned && aboard && forcedIn && spent && firedOn;
+            }
+            case "scriptNewFunctions4": {
+                Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };
+                Unit gun = Rig.At(0, 0).occupier, target = Rig.At(3, 0).occupier, scout = Rig.At(-6, 0).occupier;
+                AIPlayer redAI = o.GetComponent<AIPlayer>() ?? o.gameObject.AddComponent<AIPlayer>();
+                redAI.enabled = false;
+                HexTactica.AI.AIProfile prof = ScriptableObject.CreateInstance<HexTactica.AI.AIProfile>();
+                prof.profileName = "Check Profile";
+                FrontEndSettings.Get.aiProfiles.Add(prof);
+                scout.active = false;
+                settle();
+                bool near = Fired(s, "Near 3") == 1 && Fired(s, "Near 2") == 0 && Fired(s, "Ready near") == 0;
+                scout.active = true; settle();
+                bool ready = Fired(s, "Ready near") == 1;
+                string named = redAI.profile != null ? redAI.profile.profileName : "";
+                bool profile = named == "Check Profile";
+                gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh(); settle();
+                bool hidden = !FogOfWar.Sees(a, target);
+                gun.active = true; ScenarioGame.Order(gun, target, null); settle();
+                bool unseen = hidden && Fired(s, "Unseen shot") == 1;
+                gc.fogOfWar = false; FogOfWar.Changed(); FogOfWar.Refresh(); settle();
+                Unit foe = Rig.At(-3, 0).occupier;
+                scout.active = true; ScenarioGame.Order(scout, foe, null); settle();
+                bool seenShot = Fired(s, "Any shot") == 1 && s.Find("Unseen shot").Events == 1;
+                detail = "Near Enemy within 3 not 2 " + near + ", Ready Only waits for a ready squad " + ready + "; Set AI Profile " + profile + " ('" + named + "'); Unseen shot counted " + unseen + " (target hidden " + hidden + "), a shot at a squad in sight not counted " + seenShot + " (any shot fired " + Fired(s, "Any shot") + ")";
+                return near && ready && profile && unseen && seenShot;
             }
             case "scriptMissionTally": {
                 GameRecord rec = new GameRecord();

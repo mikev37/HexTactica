@@ -376,6 +376,7 @@ public class ScenarioScript : MonoBehaviour {
                 if (SupplyNetwork.Previewing) return t.CutOffMet;
                 return t.CutOffMet = ScenarioGame.CountUnits(uf, ScenarioGame.CutOff) >= count;
             }
+            case TriggerCondition.NearEnemy: { int r = t.Value; return ScenarioGame.CountUnits(uf, u => ScenarioGame.NearEnemy(u, r)) >= count; }
             case TriggerCondition.UnitsExposed: { int c = t.Value; return ScenarioGame.CountUnits(uf, u => u.RealTile != null && u.RealTile.terrain != null && u.RealTile.terrain.cover < c) >= count; }
             case TriggerCondition.UnitsAtMost: return ScenarioGame.CountUnits(uf, CountFilter(t)) <= t.Value;
             case TriggerCondition.UnitsAtLeast: return ScenarioGame.CountUnits(uf, CountFilter(t)) >= t.Value;
@@ -515,7 +516,7 @@ public class ScenarioScript : MonoBehaviour {
         if (UnitController.uc == null || UnitController.uc.units == null) return;
         pass++;
         List<Unit> all = UnitController.uc.units;
-        bool spotting = Uses(TriggerCondition.UnitSpotted) || Uses(TriggerCondition.FiredFromFog);
+        bool spotting = Uses(TriggerCondition.UnitSpotted) || Uses(TriggerCondition.FiredFromFog) || UsesUnseen();
         for (int i = 0; i < all.Count; i++) {
             Unit u = all[i];
             if (u == null) continue;
@@ -541,6 +542,7 @@ public class ScenarioScript : MonoBehaviour {
         if (gone.Count > 0) changed = true;
     }
 
+    bool UsesUnseen() { for (int i = 0; i < triggers.Count; i++) if (triggers[i] != null && triggers[i].Condition == TriggerCondition.UnitAttacked && triggers[i].Unseen) return true; return false; }
     bool Uses(TriggerCondition c) { for (int i = 0; i < triggers.Count; i++) if (triggers[i] != null && triggers[i].Condition == c) return true; return false; }
 
     /// <summary>Which players (bits by their place in GameController.players; not its own side) have <paramref name="u"/> in sight on <paramref name="at"/>.</summary>
@@ -652,9 +654,16 @@ public class ScenarioScript : MonoBehaviour {
             if (i >= 0 && i < 63 && seen.TryGetValue(attacker, out was) && (was.seenBy & (1L << i)) == 0 && Player.Hostile(attacker.owner, defender.owner))
                 Count(TriggerCondition.FiredFromFog, t => ScenarioGame.MatchesAt(attacker, from ?? attacker.RealTile, UnitFilter.Of(t)), attacker);
         }
-        // Fired on (counted where the defender stood, by the attacker's side and kind, and the strength the shot took).
+        // Fired on (counted where the defender stood, by the attacker's side and kind, and the strength the shot took;
+        // Unseen: none of the attacker's side had the defender in sight as of the last frame).
+        bool unseen = false;
+        if (attacker != null && attacker.owner != null && GameController.gc != null) {
+            int ai = GameController.gc.players.IndexOf(attacker.owner);
+            Seen d;
+            unseen = ai >= 0 && ai < 63 && seen.TryGetValue(defender, out d) && (d.seenBy & (1L << ai)) == 0;
+        }
         if (attacker != null)
-            Count(TriggerCondition.UnitAttacked, t => (t.KilledBy == TriggerSide.Any || ScenarioGame.SideIs(attacker.owner, t.KilledBy))
+            Count(TriggerCondition.UnitAttacked, t => (!t.Unseen || unseen) && (t.KilledBy == TriggerSide.Any || ScenarioGame.SideIs(attacker.owner, t.KilledBy))
                                                      && (string.IsNullOrEmpty(t.KillerKind) || ScenarioGame.IsKind(attacker, t.KillerKind))
                                                      && o.damageToDefender >= t.LostAtLeast && ScenarioGame.MatchesAt(defender, fought, UnitFilter.Of(t)), defender);
         // Held: the attacker came off worse than the defender (counted where the defender stood).
@@ -1201,6 +1210,9 @@ public class ScenarioScript : MonoBehaviour {
                 ScenarioGame.HighlightUI(a.Text ?? "", id, a.On);
                 return;
             }
+            case TriggerActionType.SetAIProfile:
+                foreach (Player p in ScenarioGame.Players) if (p != null && ScenarioGame.SideIs(p, a.Side)) ScenarioGame.SetAIProfile(p, a.Text);
+                return;
             case TriggerActionType.SetTeam: {
                 foreach (Player p in ScenarioGame.Players) if (p != null && ScenarioGame.SideIs(p, a.Side)) p.team = Mathf.Max(0, a.Value);
                 FogOfWar.Changed();

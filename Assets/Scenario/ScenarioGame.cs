@@ -218,6 +218,24 @@ public static class ScenarioGame {
         return r;
     }
 
+    /// <summary>Near Enemy: a unit of a side at war with <paramref name="u"/>'s stands within <paramref name="range"/> tiles of it.</summary>
+    public static bool NearEnemy(Unit u, int range) {
+        HexTile at = u.RealTile;
+        if (at == null || UnitController.uc == null) return false;
+        foreach (Unit e in UnitController.uc.units) {
+            if (e == null || e == u || e.RealStrength <= 0 || !Player.Hostile(e.owner, u.owner)) continue;
+            HexTile et = e.RealTile;
+            if (et != null && Distance(et.x, et.y, at.x, at.y) <= range) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Set AI Profile: <paramref name="p"/>'s AI plays with the profile named <paramref name="name"/> from now on ("" or unknown: the default). A save keeps it (PlayerData reads it off the AI).</summary>
+    public static void SetAIProfile(Player p, string name) {
+        AIPlayer ai = p.GetComponent<AIPlayer>();
+        if (ai != null && FrontEndSettings.Get != null) ai.profile = FrontEndSettings.Get.Profile(name ?? "");
+    }
+
     public static int CountUnits(UnitFilter f, Func<Unit, bool> also = null) {
         int n = 0;
         if (UnitController.uc == null || UnitController.uc.units == null) return 0;

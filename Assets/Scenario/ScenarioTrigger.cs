@@ -105,6 +105,8 @@ public enum TriggerCondition {
     AttackRepulsed = 45,
     /// <summary>A unit matching the unit filter was fired on. Killed By: the attacker's side; Killer Kind: the attacker's kind; Lost At Least: only a shot that took that much strength or more (6 from full: killed in one shot). Count times.</summary>
     UnitAttacked = 46,
+    /// <summary>Now: at least *Count* matching units stand within *Value* tiles of an enemy unit (a unit of a side at war with theirs). Ready Only: only units still able to act. "Anna is within 4 of an enemy".</summary>
+    NearEnemy = 47,
 }
 
 /// <summary>What a trigger does. Saved by number: append only (see the top of this file).</summary>
@@ -200,6 +202,8 @@ public enum TriggerActionType {
     AICommit = 44,
     /// <summary>Side's AI leans toward a compass direction (Text: N, NE, E, SE, S, SW, W, NW) or, with no Text, toward the tile, by Value (6 normal): a preference on top of everything else, not an order. Only units named Unit Name or of Unit Kind (empty: the whole side). On off: Marker Id (empty: all).</summary>
     AIBias = 45,
+    /// <summary>*Side*'s AI plays with the profile named *Text* from now on (FrontEndSettings.aiProfiles; empty: the default). "Jori's cheat is switched off": a fog-fair profile. A save keeps it.</summary>
+    SetAIProfile = 46,
 }
 
 /// <summary>SetStat: which of a unit's values. Saved by number: append only.</summary>
@@ -410,6 +414,8 @@ public class ScenarioTrigger {
     public int LostAtLeast;
     /// <summary>Count only units still able to act this turn (not spent): "a unit of ours can still move".</summary>
     public bool ReadyOnly;
+    /// <summary>Unit Attacked: only shots at a unit that none of the attacker's side's units had in sight before the shot ("his rockets hit something his men could not see").</summary>
+    public bool Unseen;
     /// <summary>Unit Killed: only units killed by a unit of this kind (empty: by any). "Their rockets killed one of ours."</summary>
     [ResourceName("Units", typeof(Unit), ResourceKind.Unit)] public string KillerKind = "";
     /// <summary>Unit Killed: only units killed in a fight by a unit of this side (Any: by anyone, or anything).</summary>
