@@ -230,8 +230,10 @@ add(trigger("7.22 Jori reached", UnitsInArea, [cam_unit("Jori"), say(
     *disable("Jori holds", "The cordon holds", "The cordon attacks", "The cordon attackers hold"),
     say_obj("Get Jori's unit clear: more than 6 tiles from any enemy.")], Side=HUMAN, **area(JORI_AT, 3)))   # (Claude's objective text)
 # Once he is ours, the Blakians send a chase from the south edge every 3rd day: 2 recons, 2 grunts, 2 artillery (owner).
-CHASE = ["Recon Union Variant", "Recon Union Variant", "Grunt Union Variant", "Grunt Union Variant", "Artillery", "Artillery"]
-add(trigger("7.23 The chase", AfterTrigger, [spawn(BLAKIA, k, xy, "Blakian Chase", out_of_sight=True) for k, xy in zip(CHASE, south_tiles(6))],
+# Once Blakia's reinforcements come in, it fights without regard for its losses (owner, 2026-11-29).
+FANATICS = {"Type": 46, "Side": BLAKIA, "Text": "Blakian Fanatics"}   # SetAIProfile
+CHASE = ["Recon Union Variant", "Recon Union Variant", "Grunt Union Variant", "Grunt Union Variant", "Artillery", "Bandit", "Bandit", "Bandit"]
+add(trigger("7.23 The chase", AfterTrigger, [spawn(BLAKIA, k, xy, "Blakian Chase", out_of_sight=True) for k, xy in zip(CHASE, south_tiles(len(CHASE)))] + [FANATICS],
     AfterTrigger="7.22 Jori reached", Delay=3, TurnsOf=BLAKIA, Repeat=True, RepeatEvery=3))
 KRISTOFF = ("Kristoff", "I have been briefed on the situation, and will take it from here. There will be no more incursions across the border.")
 add(trigger("7.30 Jori home", AllOf, [*disable("7.31 Jori home, the Union beaten"), cam_unit("Jori"), say(
@@ -253,17 +255,17 @@ add(trigger("7.31 Jori home, the Union beaten", AllOf, [*disable("7.30 Jori home
 # ---------------------------------------------------------------- our reinforcements; Blakia defends its capital
 # (Owner, 2026-11-29: more when we lose 4, and for each push with extra supplies. The units and these lines are Claude's.)
 def ours(kinds, tag): return [spawn(HUMAN, k, OUR_FOB, tag) for k in kinds]
-add(trigger("7.24 Four of ours lost", UnitKilled, [cam_tile(OUR_FOB), *ours(["Grunt Federation Variant", "Grunt Federation Variant", "APC", "Supplies"], "Reinforcements"), say(
-    ("Gena", "Four units down. Command is sending what it can spare: two squads and an APC, with supplies. Make them count."))], Side=HUMAN, Count=4))
+add(trigger("7.24 Four of ours lost", UnitKilled, [cam_tile(OUR_FOB), *ours(["Grunt Federation Variant", "Grunt Federation Variant", "APC", "Rocket Artillery", "Tank Federation Variant"], "Reinforcements"), say(
+    ("Gena", "Four units down. Command is sending two squads, an APC, a rocket battery and a tank. Make them count."))], Side=HUMAN, Count=4))
 for name, at, who, line in (
-        ("7.25 Jori's old bunker", JORIS_BUNKER, "Anna", "Good, you've reached Jori's old bunker. I've got a tank and supplies coming up behind you."),
+        ("7.25 Jori's old bunker", JORIS_BUNKER, "Anna", "Good, you've reached Jori's old bunker. I've got an IFV, a squad and supplies coming up behind you."),
         ("7.26 The southern bunker", SOUTH_BUNKER, "Gena", "That bunker anchors the southern road. Reinforcements and supplies are on their way."),
-        ("7.27 The southern bridge", SOUTH_BRIDGE, "Anna", "The bridge is ours. A tank and fresh supplies are crossing now.")):
-    add(trigger(name, UnitsInArea, [cam_tile(OUR_FOB), *ours(["Tank Federation Variant", "Grunt Federation Variant", "Supplies", "Supplies"], "Reinforcements"),
+        ("7.27 The southern bridge", SOUTH_BRIDGE, "Anna", "The bridge is ours. An IFV, a squad and fresh supplies are crossing now.")):
+    add(trigger(name, UnitsInArea, [cam_tile(OUR_FOB), *ours(["Grunt Federation Variant", "Supplies", "Supplies", "IFV", "Truck"], "Reinforcements"),
         say((who, line))], Side=HUMAN, **area(at, 1)))
 add(trigger("7.28 On their capital", UnitsInArea, [
     *[spawn(BLAKIA, k, BLAKIA_HQ, "Capital Guard", out_of_sight=True) for k in ("Grunt Union Variant", "Grunt Union Variant", "Bandit", "Bandit", "Tank Rebel Variant", "Artillery")],
-    say(("Blakian Elder", "They dare march on our capital? Every Blakian who can hold a rifle, to me!"))], Side=HUMAN, **area(BLAKIA_HQ, 3)))
+    say(("Blakian Elder", "They dare march on our capital? Every Blakian who can hold a rifle, to me!"), ("Blakian Elder", "Blakia will never fall!")), FANATICS], Side=HUMAN, **area(BLAKIA_HQ, 3)))
 
 # ---------------------------------------------------------------- defeat
 add(trigger("7.40 Jori starves", UnitKilled, [say(
