@@ -287,6 +287,58 @@ public static partial class Scenarios {
              },
              "Set AI Objective: Blue's AI (this AI), told to go for the city Red holds (As HQ: the city worth an HQ to it, as its AI map prices it; another city not), has it as its mission objective (ScenarioAIGoal) and its three grunts close on it over two turns, each on a tile of its own (the AI decides who stands where).");
         n++;
+        make("script-ai-nogo", "scriptAINoGo", (a, o) => {
+                 Rig.PlaceBuilding("City", null, -2, 5);
+                 Put("Grunt", a, -2, -4); Put("Tank", a, -2, 1);
+                 Put("Tank", a, 4, -4); Put("Grunt", o, 5, -5); Put("Tank", o, 6, 0);
+                 Script(Trig("Zone", TriggerCondition.LevelStart, null,
+                            Act(TriggerActionType.AICommit, x => { x.Side = Blue; x.TileX = -2; x.TileY = 5; x.UnitKind = "Grunt"; }),
+                            Act(TriggerActionType.AINoGoZone, x => { x.Side = Blue; x.MarkerId = "mid"; x.TileX = -2; x.TileY = 0; x.Radius = 1; }),
+                            Act(TriggerActionType.AINoGoZone, x => { x.Side = Blue; x.MarkerId = "far"; x.TileX = 5; x.TileY = -5; x.NoFire = true; })),
+                        Trig("Lift", TriggerCondition.AfterTrigger, t => { t.Enabled = false; t.AfterTrigger = "Zone"; },
+                            Act(TriggerActionType.AINoGoZone, x => { x.Side = Blue; x.On = false; x.MarkerId = "mid"; })));
+             },
+             "AI No-Go Zone: Blue's grunt is committed to a city (AI Commit) straight across a no-go zone (radius 1 round (-2,0)). Over three turns it never stops in the zone, every move it makes could have been made without entering it, and it still gets on toward the city (a commitment keeps to no-go zones); a tank that starts inside drives out on its first turn and never goes back. A Red grunt inside a second zone with No Fire is never fired on by the Blue tank beside it (an attack the tank could otherwise order). Switched off by name, the first zone goes and the second stays; a save keeps the guidance as it was.");
+        n++;
+        make("script-ai-avoid", "scriptAIAvoid", (a, o) => {
+                 Rig.PlaceBuilding("City", null, -2, 5);
+                 Put("Grunt", a, -2, -4); Put("Tank", o, 6, 0);
+                 Script(Trig("Zone", TriggerCondition.LevelStart, null,
+                            Act(TriggerActionType.SetAIObjective, x => { x.Side = Blue; x.TileX = -2; x.TileY = 5; }),
+                            Act(TriggerActionType.AIAvoidZone, x => { x.Side = Blue; x.MarkerId = "band"; x.TileX = -2; x.TileY = -1; x.Radius = 1; x.Value = 12; }),
+                            Act(TriggerActionType.AIAvoidZone, x => { x.Side = Blue; x.MarkerId = "east"; x.TileX = 0; x.TileY = 6; x.Value = -6; })));
+             },
+             "AI Avoid Zone: Blue's grunt, sent for a city (Set AI Objective) whose straight way runs through avoid ground (weight 12 round (-2,-1)), never stops on it and walks no step of it while a way round in the same turn exists (its quietest path costs nothing); it still gets on toward the city. A negative weight is kept as a prefer zone.");
+        n++;
+        make("script-ai-ignore", "scriptAIIgnore", (a, o) => {
+                 Put("Grunt", a, 5, 0);                                   // beside Red's HQ (6,0): would take it and win
+                 Put("Tank", a, -1, 3); Put("Grunt", o, -1, 4);   // named Bait by the check (a file keeps no names)
+                 Put("Tank", a, 2, -4); Unit hit = Put("Grunt", o, 2, -5); hit.Strength = 3;
+                 Player jori = Rig.AddPlayer("Jori", 300);
+                 Put("Tank", a, -4, 5); Put("Grunt", jori, -4, 6).Strength = 2;
+                 Script(Trig("Orders", TriggerCondition.LevelStart, null,
+                            Act(TriggerActionType.AIIgnore, x => { x.Side = Blue; x.MarkerId = "hq"; x.BuildingSide = Red; x.BuildingKind = "HQ"; }),
+                            Act(TriggerActionType.AIIgnore, x => { x.Side = Blue; x.MarkerId = "bait"; x.UnitSide = Red; x.UnitTag = "Bait"; }),
+                            Act(TriggerActionType.AIIgnore, x => { x.Side = Blue; x.MarkerId = "jori"; x.UnitSide = 300; })));
+             },
+             "AI Ignore: Blue's AI ignores Red's HQ (\"attack everything except our HQ\"), one Red grunt by name, and the whole of a third side (Jori). Over three turns the Blue grunt beside Red's HQ never takes it (it may not stop on it), the tank beside the named grunt never fires on it, nor the tank beside Jori's weak grunt on that; the tank beside an ordinary Red grunt does. The ignored are left out of the AI's enemies (no worth, no threat), and still block the way.");
+        n++;
+        make("script-ai-commit", "scriptAICommit", (a, o) => {
+                 Rig.PlaceBuilding("City", null, -3, 4);
+                 Put("Grunt", a, -1, -2); Put("Grunt", a, 1, -4); Put("Tank", o, 6, 0);
+                 Script(Trig("Go", TriggerCondition.LevelStart, null,
+                            Act(TriggerActionType.AICommit, x => { x.Side = Blue; x.MarkerId = "city"; x.TileX = -3; x.TileY = 4; x.UnitKind = "Grunt"; x.Count = 1; })));
+             },
+             "AI Commit: Blue's AI commits one grunt (the nearest of its grunts) to a neutral city. A free kill (a Red artillery piece down to 1 strength) appears behind it after its first turn: it never turns back for it, never gets further from the city, and takes the city; then the commitment is done (achieved) and binds nobody. The other grunt is not committed.");
+        n++;
+        make("script-ai-bias", "scriptAIBias", (a, o) => {
+                 Put("Grunt", a, -2, -2);
+                 Put("Tank", a, 3, -3); Put("Grunt", o, 3, -2).Strength = 2;
+                 Script(Trig("Lean", TriggerCondition.LevelStart, null,
+                            Act(TriggerActionType.AIBias, x => { x.Side = Blue; x.MarkerId = "north"; x.Text = "N"; x.Value = 12; })));
+             },
+             "AI Bias: Blue's AI leans north (strength 12). Its grunt with nothing else to do drifts north over two turns (left to itself it goes south); its tank, beside a weak Red grunt to its south, still attacks it (a clearly better move is not overridden).");
+        n++;
         make("rule-bystander", "scriptBystander", (a, o) => {
                  Put("Grunt", o, 0, 0); Put("Grunt", a, 2, 0);
                  Script(Trig("Red turns", TriggerCondition.TurnStarted, t => { t.Side = Red; t.Repeat = true; }),
@@ -328,6 +380,17 @@ public static partial class Scenarios {
                         Trig("A shot taking 6", TriggerCondition.UnitAttacked, t => { t.Side = Red; t.LostAtLeast = 6; }));
              },
              "More scenario functions (Act 1, mission 6): Attack Repulsed (a weak Blue squad attacks a Red squad in the forest and comes off worse: counted for Killed By Blue, not Red); Unit Killed's Killer Kind (a Red squad killed by a Blue tank counts for Tank, not Artillery); Spawn Unit At Unit {unit} (made where the dead squad fell); Spawn Unit Target (a squad made aboard a helicopter over the water); a forced boarding order puts a squad aboard where the rules give no way in; Units At Most 0 with Ready Only (none of Blue's units left able to act); Unit Attacked (Red fired on by Blue twice, by a tank once, never by Red or artillery; a weak squad's shot takes less than 6).");
+        n++;
+        make("script-new-functions-4", "scriptNewFunctions4", (a, o) => {
+                 Put("Artillery", a, 0, 0); Put("Grunt", o, 3, 0); Put("Grunt", a, -6, 0); Put("Grunt", o, -3, 0);
+                 Script(Trig("Unseen shot", TriggerCondition.UnitAttacked, t => { t.Side = Red; t.KilledBy = Blue; t.Unseen = true; }),
+                        Trig("Any shot", TriggerCondition.UnitAttacked, t => { t.Side = Red; t.KilledBy = Blue; t.Count = 2; }),
+                        Trig("Near 3", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 3; }),
+                        Trig("Near 2", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 2; }),
+                        Trig("Ready near", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 3; t.ReadyOnly = true; }),
+                        Trig("Profile", TriggerCondition.LevelStart, null, Act(TriggerActionType.SetAIProfile, x => { x.Side = Red; x.Text = "Check Profile"; })));
+             },
+             "Scenario functions for Act 1, mission 8: Unit Attacked's Unseen (an artillery shot at a squad none of Blue's units can see counts; the same shot with the squad in sight does not); Near Enemy (a squad 3 tiles from an enemy is within 3, not 2; Ready Only waits until it can act); Set AI Profile (Red's AI plays as the profile named).");
         n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
@@ -627,6 +690,30 @@ public static partial class Scenarios {
             CampaignProgress.Load();
             try { File.Delete(file); } catch (Exception) { }
         }
+    }
+
+    /// <summary>Blue's AI (the harness's) switched on, and the script's first frames run (its Level Start guidance set).</summary>
+    static AIPlayer AIOn(Player a, ScenarioScript s) {
+        foreach (MonoBehaviour m in a.GetComponents<MonoBehaviour>()) if (m is IAIController) m.enabled = true;
+        s.Tick(0.1f); s.Tick(0.1f);
+        return a.GetComponent<AIPlayer>();
+    }
+
+    /// <summary>Its AI plays <paramref name="a"/>'s whole turn (<paramref name="each"/> after every action); every other side's turn passes; back to <paramref name="a"/>'s.</summary>
+    static void AITurn(AIPlayer ai, Player a, ScenarioScript s, Action each) {
+        GameController gc = Rig.gc;
+        int guard = 0; bool more = true;
+        while (more && gc.activePlayer == a && !gc.gameOver && guard++ < 300) { more = ai.StepOnce(true); if (each != null) each(); s.Tick(0.1f); }
+        guard = 0;
+        while (gc.activePlayer != a && !gc.gameOver && guard++ < 10) { gc.EndTurn(); s.Tick(0.1f); }
+    }
+
+
+    static HashSet<HexTile> Within(int x, int y, int r) {
+        HashSet<HexTile> set = new HashSet<HexTile>();
+        HexTile c = Rig.At(x, y);
+        if (c != null) foreach (HexTile t in Rig.hg.tiles) if (t != null && t.Distance(c) <= r) set.Add(t);
+        return set;
     }
 
     static int Fired(ScenarioScript s, string name) { ScenarioTrigger t = s.Find(name); return t != null ? t.TimesFired : -1; }
@@ -1075,6 +1162,151 @@ public static partial class Scenarios {
                 detail = "objective set on the AI " + set + ", the city worth an HQ to it (not another) " + asHQ + "; Blue's grunts at " + string.Join(" ", at.ToArray()) + ", within 2 of the city " + near + " of " + at.Count;
                 return set && asHQ && near >= 2 && tiles.Count == at.Count;
             }
+            case "scriptAINoGo": {
+                Unit walker = Rig.At(-2, -4).occupier, inside = Rig.At(-2, 1).occupier;
+                AIPlayer ai = AIOn(a, s);
+                Unit tank = Rig.At(4, -4).occupier, red = Rig.At(5, -5).occupier;
+                HexTactica.AI.AIGuide g = ai.guidance;
+                HashSet<HexTile> zone = Within(-2, 0, 1);
+                HexTile city = Rig.At(-2, 5);
+                bool built = g != null && g.InNoGo(Rig.At(-2, 0)) && g.InNoGo(Rig.At(-1, 0)) && !g.InNoGo(Rig.At(0, 0)) && g.NoFireAt(Rig.At(5, -5)) && !g.NoFireAt(Rig.At(-2, 0));
+                bool couldFire = HexTactica.AI.AITargeting.CanOrder(tank, tank.tile, red), barred;
+                using (HexTactica.AI.AIGuide.Use(g)) barred = !HexTactica.AI.AITargeting.CanOrder(tank, tank.tile, red);
+                // The straight way to the city runs through the zone.
+                bool straight = zone.Contains(Rig.At(-2, -1)) && zone.Contains(Rig.At(-2, 0)) && zone.Contains(Rig.At(-2, 1));
+                Dictionary<Unit, HexTile> was = new Dictionary<Unit, HexTile> { { walker, walker.tile }, { inside, inside.tile } };
+                int stopsIn = 0, through = 0, back = 0, insideOutAfter = -1, shots = 0, start = walker.tile.Distance(city);
+                List<string> path = new List<string> { D(walker.tile) };
+                ai.onDecision = (u, act, ok) => { if (act.target == red && (act.kind == HexTactica.AI.AIActionKind.Attack || act.kind == HexTactica.AI.AIActionKind.MoveAndAttack)) shots++; };
+                for (int turn = 0; turn < 3; turn++) {
+                    AITurn(ai, a, s, () => {
+                        foreach (Unit u in new[] { walker, inside }) {
+                            if (u.tile == null || u.tile == was[u]) continue;
+                            if (!zone.Contains(was[u])) {
+                                HexTactica.AI.MoveField f = HexTactica.AI.AIPath.ThisTurnFrom(u, was[u], u.moveRange, t => zone.Contains(t));
+                                if (!f.ReachableThisTurn(u.tile)) through++;
+                            }
+                            if (zone.Contains(u.tile) && u == inside && insideOutAfter >= 0) back++;
+                            was[u] = u.tile;
+                        }
+                    });
+                    path.Add(D(walker.tile));
+                    if (insideOutAfter < 0 && !zone.Contains(inside.tile)) insideOutAfter = turn;
+                    if (zone.Contains(walker.tile)) stopsIn++;
+                }
+                ai.onDecision = null;
+                int end = walker.tile.Distance(city);
+                // Switched off by name: the middle zone goes, the far one stays.
+                s.Find("Lift").Enabled = true;
+                for (int i = 0; i < 6; i++) s.Tick(0.1f);
+                HexTactica.AI.AIGuide g2 = ai.guidance;
+                bool lifted = g2 != null && !g2.InNoGo(Rig.At(-2, 0)) && g2.InNoGo(Rig.At(5, -5));
+                // A save keeps it.
+                long content = g2 != null ? g2.content : 0;
+                Defective.JSON.JSONObject saved = s.ToJson(true);
+                s.Load(new Defective.JSON.JSONObject(saved.Print()), "");
+                s.Tick(0.1f);
+                bool kept = ai.guidance != null && ai.guidance.content == content;
+                detail = "guidance built " + built + "; the straight way crosses the zone " + straight + "; the walker " + string.Join(" -> ", path.ToArray()) + " (" + start + " to " + end + " off the city): stops in the zone " + stopsIn + ", moves only possible through it " + through
+                       + "; the one inside out after turn " + insideOutAfter + ", back in " + back + "; no shot into the No Fire zone: could " + couldFire + ", barred " + barred + ", shots " + shots
+                       + "; switched off by name " + lifted + "; kept by a save " + kept;
+                return built && straight && stopsIn == 0 && through == 0 && insideOutAfter == 0 && back == 0 && couldFire && barred && shots == 0 && lifted && kept && end <= start - 4;
+            }
+            case "scriptAIAvoid": {
+                Unit walker = Rig.At(-2, -4).occupier;
+                AIPlayer ai = AIOn(a, s);
+                HexTactica.AI.AIGuide g = ai.guidance;
+                HashSet<HexTile> band = Within(-2, -1, 1);
+                HexTile city = Rig.At(-2, 5);
+                bool built = g != null && Mathf.Abs(g.AvoidAt(Rig.At(-2, -1)) - 2f) < 0.01f && Mathf.Abs(g.AvoidAt(Rig.At(0, 6)) + 1f) < 0.01f && g.AvoidAt(Rig.At(2, 0)) == 0f;
+                int stopsIn = 0, stepsIn = 0;
+                int start = walker.tile.Distance(city);
+                List<string> path = new List<string> { D(walker.tile) };
+                for (int turn = 0; turn < 3; turn++) {
+                    HexTile from = walker.tile;
+                    Dictionary<HexTile, float> route;
+                    using (HexTactica.AI.AIGuide.Use(g)) route = g.RouteAvoid(walker);
+                    AITurn(ai, a, s, null);
+                    if (walker.tile == from) continue;
+                    path.Add(D(walker.tile));
+                    if (band.Contains(walker.tile)) stopsIn++;
+                    float cost; if (route != null && route.TryGetValue(walker.tile, out cost) && cost > 0f) stepsIn++;
+                }
+                int end = walker.tile.Distance(city);
+                detail = "guidance built " + built + "; the walker " + string.Join(" -> ", path.ToArray()) + ": stops on the avoid ground " + stopsIn + ", ways through it " + stepsIn + ", from " + start + " to " + end + " tiles off the city";
+                return built && stopsIn == 0 && stepsIn == 0 && end <= start - 4;
+            }
+            case "scriptAIIgnore": {
+                Unit bait = Rig.At(-1, 4).occupier;
+                bait.personal_name = "Bait";
+                AIPlayer ai = AIOn(a, s);
+                Player jori = l.sides.Find(p => p.id == 300);
+                Unit grunt = Rig.At(5, 0).occupier, hit = Rig.At(2, -5).occupier, jg = Rig.At(-4, 6).occupier;
+                Building hq = Rig.At(6, 0).building;
+                HexTactica.AI.AIGuide g = ai.guidance;
+                bool built = g != null && g.IgnoresBuilding(hq) && g.Ignores(bait) && !g.Ignores(hit) && jori != null && g.Ignores(jg);
+                bool rules;
+                using (HexTactica.AI.AIGuide.Use(g)) {
+                    HexTactica.AI.AIMap m = new HexTactica.AI.AIMap(a, ai.Profile);
+                    rules = !HexTactica.AI.AIPath.CanFinishTurnOn(grunt, hq.tile) && !m.enemyUnits.Contains(bait) && !m.enemyUnits.Contains(jg) && m.enemyUnits.Contains(hit)
+                         && !HexTactica.AI.AIPath.CanPassThrough(Rig.At(-1, 3).occupier, bait.tile, false);
+                }
+                bool sawBaitBefore = new HexTactica.AI.AIMap(a, ai.Profile).enemyUnits.Contains(bait);
+                int captured = 0, atIgnored = 0, atHit = 0;
+                ai.onDecision = (u, act, ok) => {
+                    if (act.kind != HexTactica.AI.AIActionKind.Attack && act.kind != HexTactica.AI.AIActionKind.MoveAndAttack) return;
+                    if (act.target == bait || act.target == jg) atIgnored++; else if (act.target == hit) atHit++;
+                };
+                for (int turn = 0; turn < 3 && !gc.gameOver; turn++)
+                    AITurn(ai, a, s, () => { if (hq.owner == a || hq.capturingPlayer == a) captured++; });
+                ai.onDecision = null;
+                bool hqHeld = hq.owner == o && captured == 0 && !gc.gameOver;
+                detail = "guidance built " + built + "; not to stop on the HQ, left out of the enemies, still in the way " + rules + " (seen before " + sawBaitBefore + "); Red's HQ " + (hq.owner != null ? hq.owner.personal_name : "-") + ", Blue capturing it " + captured
+                       + "; attacks on the ignored (the named grunt, Jori's) " + atIgnored + ", on the ordinary Red grunt " + atHit;
+                return built && rules && sawBaitBefore && hqHeld && atIgnored == 0 && atHit > 0;
+            }
+            case "scriptAICommit": {
+                Unit runner = Rig.At(-1, -2).occupier, spare = Rig.At(1, -4).occupier;
+                AIPlayer ai = AIOn(a, s);
+                HexTactica.AI.AIGuide g = ai.guidance;
+                HexTile city = Rig.At(-3, 4);
+                bool built = g != null && g.Committed(runner) && !g.Committed(spare) && g.commits.Count == 1 && g.commits[0].target == city;
+                Unit bait = null;
+                int away = 0, shots = 0, last = runner.tile.Distance(city);
+                ai.onDecision = (u, act, ok) => { if (u == runner && bait != null && act.target == bait) shots++; };
+                List<string> path = new List<string> { D(runner.tile) };
+                int turns = 0;
+                for (int turn = 0; turn < 6 && city.building.owner != a; turn++) {
+                    turns++;
+                    AITurn(ai, a, s, () => { if (runner.tile != null) { int d = runner.tile.Distance(city); if (d > last) away++; last = d; } });
+                    path.Add(D(runner.tile));
+                    if (turn == 0) {
+                        // The free kill appears behind it.
+                        foreach (HexTile t in Within(runner.tile.x, runner.tile.y, 2))
+                            if (t.occupier == null && t.building == null && t.Distance(runner.tile) == 2 && t.Distance(city) > runner.tile.Distance(city) && runner.CanEnter(t)) { bait = Put("Artillery", o, t.x, t.y); bait.Strength = 1; break; }
+                    }
+                }
+                ai.onDecision = null;
+                s.Tick(0.1f);
+                bool taken = city.building.owner == a;
+                bool done = ai.guidance == null || ai.guidance.commits.Count == 0;
+                detail = "committed: the nearest grunt, not the other " + built + "; the runner " + string.Join(" -> ", path.ToArray()) + ", steps away from the city " + away + ", shots at the free kill " + shots
+                       + " (" + (bait != null ? "at " + D(bait.tile) + ", " + bait.Strength : "none placed") + "); the city taken " + taken + " in " + turns + " turns; then the commitment done " + done;
+                return built && bait != null && away == 0 && shots == 0 && taken && done;
+            }
+            case "scriptAIBias": {
+                Unit drifter = Rig.At(-2, -2).occupier;
+                AIPlayer ai = AIOn(a, s);
+                Unit red = Rig.At(3, -2).occupier;
+                HexTile start = drifter.tile;
+                HexTactica.AI.AIGuide g = ai.guidance;
+                bool built = g != null && g.biases.Count == 1 && g.biases[0].dy > 0.99f;
+                for (int turn = 0; turn < 2; turn++) AITurn(ai, a, s, null);
+                float north = HexTactica.AI.AIGuide.North(start, drifter.tile, 0f, 1f);
+                bool struck = red == null || red.Strength < 2;
+                detail = "guidance built " + built + "; the drifter " + D(start) + " -> " + D(drifter.tile) + ", " + north.ToString("0.0") + " rows north; the weak Red grunt south of the tank " + (red != null && red.Strength > 0 ? red.Strength + " strength" : "destroyed");
+                return built && north >= 2f && struck;
+            }
             case "scriptBystander": {
                 Player range = Rig.AddPlayer("Range", 200);
                 range.bystander = true;
@@ -1146,6 +1378,32 @@ public static partial class Scenarios {
                 bool spent = notYet && Fired(s, "All spent") == 1;
                 detail = "Units At Most 0 Ready Only: not while a Blue unit can act, then once all are spent " + spent + "; a squad made aboard a helicopter over the water (Spawn Unit Target) " + aboard + "; a squad 2 tiles off put aboard one over the water (forced boarding, no way in by the rules) " + forcedIn + "; attack held off counted (by Blue, not by Red) " + held + " (Red " + dug.Strength + ", Blue " + weak.RealStrength + "); killed by a tank, not artillery " + byTank + "; spawned where it fell " + spawned + (avenger != null && avenger.tile != null ? " (" + avenger.tile.x + "," + avenger.tile.y + ")" : "") + "; fired on (by Blue twice, by a tank, never by Red or artillery; the weak shot under 6) " + firedOn;
                 return held && byTank && spawned && aboard && forcedIn && spent && firedOn;
+            }
+            case "scriptNewFunctions4": {
+                Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };
+                Unit gun = Rig.At(0, 0).occupier, target = Rig.At(3, 0).occupier, scout = Rig.At(-6, 0).occupier;
+                AIPlayer redAI = o.GetComponent<AIPlayer>() ?? o.gameObject.AddComponent<AIPlayer>();
+                redAI.enabled = false;
+                HexTactica.AI.AIProfile prof = ScriptableObject.CreateInstance<HexTactica.AI.AIProfile>();
+                prof.profileName = "Check Profile";
+                FrontEndSettings.Get.aiProfiles.Add(prof);
+                scout.active = false;
+                settle();
+                bool near = Fired(s, "Near 3") == 1 && Fired(s, "Near 2") == 0 && Fired(s, "Ready near") == 0;
+                scout.active = true; settle();
+                bool ready = Fired(s, "Ready near") == 1;
+                string named = redAI.profile != null ? redAI.profile.profileName : "";
+                bool profile = named == "Check Profile";
+                gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh(); settle();
+                bool hidden = !FogOfWar.Sees(a, target);
+                gun.active = true; ScenarioGame.Order(gun, target, null); settle();
+                bool unseen = hidden && Fired(s, "Unseen shot") == 1;
+                gc.fogOfWar = false; FogOfWar.Changed(); FogOfWar.Refresh(); settle();
+                Unit foe = Rig.At(-3, 0).occupier;
+                scout.active = true; ScenarioGame.Order(scout, foe, null); settle();
+                bool seenShot = Fired(s, "Any shot") == 1 && s.Find("Unseen shot").Events == 1;
+                detail = "Near Enemy within 3 not 2 " + near + ", Ready Only waits for a ready squad " + ready + "; Set AI Profile " + profile + " ('" + named + "'); Unseen shot counted " + unseen + " (target hidden " + hidden + "), a shot at a squad in sight not counted " + seenShot + " (any shot fired " + Fired(s, "Any shot") + ")";
+                return near && ready && profile && unseen && seenShot;
             }
             case "scriptMissionTally": {
                 GameRecord rec = new GameRecord();

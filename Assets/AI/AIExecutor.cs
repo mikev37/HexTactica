@@ -152,19 +152,24 @@ namespace HexTactica.AI {
                     return false;
                 }
 
-                case AIActionKind.Unload:
+                case AIActionKind.Unload: {
                     // Drive there first, then put the cargo down (same turn: getting off costs nothing).
+                    bool drove = false;
                     if (action.via != null && action.via != action.unit.tile) {
                         if (!DoMove(action.unit, action.via, headless, map)) return false;
                         if (action.unit.tile != action.via) return true;
+                        drove = true;
                     }
                     Shown(new[] { action.unit.tile, action.destination });
+                    // Never onto ground the mission's guidance closes to this side.
+                    { AIGuide g = AIGuide.Of(action.unit.owner); if (g != null && g.InNoGo(action.destination)) return drove; }
                     if (Transporting.Unload(action.unit, action.target, action.destination)) {
                         map.Invalidate(action.unit);
                         map.Invalidate(action.target);
                         return true;
                     }
                     return false;
+                }
 
                 case AIActionKind.StrikeTile: {
                     Unit striker = action.unit;
@@ -224,7 +229,10 @@ namespace HexTactica.AI {
                 MoveField field;
                 using (FogOfWar.Concealing(unit.owner)) field = map.ReachThisTurn(unit);
                 List<HexTile> steps = new List<HexTile>();
-                if (field.Reachable(dest))
+                AIGuide g = AIGuide.Of(unit.owner);
+                List<HexTile> quiet = g != null && g.HasAvoid ? g.QuietPath(unit, dest) : null;
+                if (quiet != null) steps.AddRange(quiet);
+                else if (field.Reachable(dest))
                     for (HexTile t = dest; t != null && steps.Count < 256; t = t == unit.tile ? null : field.ParentOf(t)) steps.Insert(0, t);
                 if (steps.Count == 0 || steps[0] != unit.tile) { steps.Clear(); steps.Add(unit.tile); steps.Add(dest); }
                 Shown(steps);   // (nothing animates headless: noted for LastActionSeen all the same)
@@ -236,7 +244,10 @@ namespace HexTactica.AI {
                 int steps = field.Reachable(dest) ? field.Get(dest).steps : unit.tile.Distance(dest);
                 unit.TeleportTo(dest, steps, thenAttacks);
             } else {
-                List<HexTile> steps = PathFor(unit, dest, false, map);
+                // Avoid ground on the way (the mission's guidance): the quietest way there this turn, if there is one.
+                AIGuide g = AIGuide.Of(unit.owner);
+                List<HexTile> steps = g != null && g.HasAvoid ? g.QuietPath(unit, dest) : null;
+                if (steps == null) steps = PathFor(unit, dest, false, map);
                 if (steps == null) {
                     Debug.LogWarning("AI: " + unit.name + " cannot reach (" + dest.x + "," + dest.y + ") on the board as it stands: it stays put");
                     return false;
@@ -259,6 +270,7 @@ namespace HexTactica.AI {
             // Under fog of war only what its side sees (it may have planned on where it believed an enemy was).
             if (!FogOfWar.CanTarget(attacker.owner, defender)) return false;
             if (!CombatMath.InFireRange(attacker, attacker.tile, defender.tile, defender)) return false;   // range, and line of fire
+            if (AIGuide.BarsFire(attacker, defender)) return false;   // the mission's guidance: never on what it ignores, nor into ground it may not fire into
 
             Shown(new[] { attacker.tile, defender.tile });
             attacker.OrderAttack(defender);

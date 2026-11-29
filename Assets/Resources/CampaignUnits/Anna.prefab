@@ -14,6 +14,10 @@ PrefabInstance:
 
 '
       objectReference: {fileID: 0}
+    - target: {fileID: 2273671077130080472, guid: 0c52d4d97b843ce4a9f97a014413d509, type: 3}
+      propertyPath: visionRange
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 5814766672982776228, guid: 0c52d4d97b843ce4a9f97a014413d509, type: 3}
       propertyPath: m_Name
       value: Anna

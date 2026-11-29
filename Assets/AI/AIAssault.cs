@@ -182,7 +182,8 @@ namespace HexTactica.AI {
 
         /// <summary>A building <paramref name="c"/> could go and take: not ours, capturable, and nobody of ours already on it.</summary>
         static bool Takeable(Building b, Unit c) {
-            return b != null && b.tile != null && Player.Hostile(b.owner, c.owner) && b.Capturable && (b.tile.occupier == null || b.tile.occupier == c || b.tile.occupier.owner != c.owner);
+            return b != null && b.tile != null && Player.Hostile(b.owner, c.owner) && b.Capturable && (b.tile.occupier == null || b.tile.occupier == c || b.tile.occupier.owner != c.owner)
+                && !AIGuide.IgnoredBy(c.owner, b);   // the mission's guidance ignores it
         }
 
         /// <summary>Is <paramref name="c"/> taking a building: on one not ours that it can capture?</summary>
@@ -239,7 +240,7 @@ namespace HexTactica.AI {
             foreach (Unit c in riders) strikeReach = Mathf.Max(strikeReach, 1 + (c.moveAndAttack ? c.moveRange : 0) + Mathf.Max(1, c.AttackRange));
             List<HexTile> targets = new List<HexTile>();
             foreach (Unit e in map.enemyUnits) if (e != null && e.tile != null && e.Strength > 0) targets.Add(e.tile);
-            foreach (Building b in Building.all) if (b != null && b.tile != null && Player.Hostile(b.owner, t.owner) && b.Capturable && (b.tile.occupier == null || b.tile.occupier.owner != t.owner)) targets.Add(b.tile);
+            foreach (Building b in Building.all) if (b != null && b.tile != null && Player.Hostile(b.owner, t.owner) && b.Capturable && (b.tile.occupier == null || b.tile.occupier.owner != t.owner) && !AIGuide.IgnoredBy(t.owner, b)) targets.Add(b.tile);
             // (Neighbouring stops share landing tiles: each rider's strike from each tile is worked out once.)
             Dictionary<long, Strike> strikeAt = new Dictionary<long, Strike>();
             foreach (HexTile via in stops) {

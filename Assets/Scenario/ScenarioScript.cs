@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Defective.JSON;
 using UnityEngine;
+using HexTactica.AI;
 
 /// <summary>
 /// A scenario's script: its triggers (when this happens, do these things), run while the game is played. One per game
@@ -147,6 +148,7 @@ public class ScenarioScript : MonoBehaviour {
         else clock += Mathf.Max(0f, dt);
         ReapplyReveals();
         if (aiGoals.Count > 0) ApplyAIGoals();   // (an AI given to a side after it was set, a load: it gets it too)
+        if (guidesDirty) ApplyAIGuides();
         if (!snapshotTaken) Snapshot(); else Observe();
         FollowMarkers();
         RunActions();
@@ -374,6 +376,7 @@ public class ScenarioScript : MonoBehaviour {
                 if (SupplyNetwork.Previewing) return t.CutOffMet;
                 return t.CutOffMet = ScenarioGame.CountUnits(uf, ScenarioGame.CutOff) >= count;
             }
+            case TriggerCondition.NearEnemy: { int r = t.Value; return ScenarioGame.CountUnits(uf, u => ScenarioGame.NearEnemy(u, r)) >= count; }
             case TriggerCondition.UnitsExposed: { int c = t.Value; return ScenarioGame.CountUnits(uf, u => u.RealTile != null && u.RealTile.terrain != null && u.RealTile.terrain.cover < c) >= count; }
             case TriggerCondition.UnitsAtMost: return ScenarioGame.CountUnits(uf, CountFilter(t)) <= t.Value;
             case TriggerCondition.UnitsAtLeast: return ScenarioGame.CountUnits(uf, CountFilter(t)) >= t.Value;
@@ -513,7 +516,7 @@ public class ScenarioScript : MonoBehaviour {
         if (UnitController.uc == null || UnitController.uc.units == null) return;
         pass++;
         List<Unit> all = UnitController.uc.units;
-        bool spotting = Uses(TriggerCondition.UnitSpotted) || Uses(TriggerCondition.FiredFromFog);
+        bool spotting = Uses(TriggerCondition.UnitSpotted) || Uses(TriggerCondition.FiredFromFog) || UsesUnseen();
         for (int i = 0; i < all.Count; i++) {
             Unit u = all[i];
             if (u == null) continue;
@@ -539,6 +542,7 @@ public class ScenarioScript : MonoBehaviour {
         if (gone.Count > 0) changed = true;
     }
 
+    bool UsesUnseen() { for (int i = 0; i < triggers.Count; i++) if (triggers[i] != null && triggers[i].Condition == TriggerCondition.UnitAttacked && triggers[i].Unseen) return true; return false; }
     bool Uses(TriggerCondition c) { for (int i = 0; i < triggers.Count; i++) if (triggers[i] != null && triggers[i].Condition == c) return true; return false; }
 
     /// <summary>Which players (bits by their place in GameController.players; not its own side) have <paramref name="u"/> in sight on <paramref name="at"/>.</summary>
@@ -650,9 +654,16 @@ public class ScenarioScript : MonoBehaviour {
             if (i >= 0 && i < 63 && seen.TryGetValue(attacker, out was) && (was.seenBy & (1L << i)) == 0 && Player.Hostile(attacker.owner, defender.owner))
                 Count(TriggerCondition.FiredFromFog, t => ScenarioGame.MatchesAt(attacker, from ?? attacker.RealTile, UnitFilter.Of(t)), attacker);
         }
-        // Fired on (counted where the defender stood, by the attacker's side and kind, and the strength the shot took).
+        // Fired on (counted where the defender stood, by the attacker's side and kind, and the strength the shot took;
+        // Unseen: none of the attacker's side had the defender in sight as of the last frame).
+        bool unseen = false;
+        if (attacker != null && attacker.owner != null && GameController.gc != null) {
+            int ai = GameController.gc.players.IndexOf(attacker.owner);
+            Seen d;
+            unseen = ai >= 0 && ai < 63 && seen.TryGetValue(defender, out d) && (d.seenBy & (1L << ai)) == 0;
+        }
         if (attacker != null)
-            Count(TriggerCondition.UnitAttacked, t => (t.KilledBy == TriggerSide.Any || ScenarioGame.SideIs(attacker.owner, t.KilledBy))
+            Count(TriggerCondition.UnitAttacked, t => (!t.Unseen || unseen) && (t.KilledBy == TriggerSide.Any || ScenarioGame.SideIs(attacker.owner, t.KilledBy))
                                                      && (string.IsNullOrEmpty(t.KillerKind) || ScenarioGame.IsKind(attacker, t.KillerKind))
                                                      && o.damageToDefender >= t.LostAtLeast && ScenarioGame.MatchesAt(defender, fought, UnitFilter.Of(t)), defender);
         // Held: the attacker came off worse than the defender (counted where the defender stood).
@@ -694,6 +705,7 @@ public class ScenarioScript : MonoBehaviour {
 
     void OnTurnStarted(Player p) {
         changed = true;
+        if (aiGuides.Count > 0) { if (p != null) CheckCommitments(p); guidesDirty = true; }
         if (!Counting || GameController.gc == null || GameController.gc.gameOver) return;
         if (p != null) {
             SideTurns st = turnStarts.Find(x => x.Id == p.id);
@@ -824,6 +836,42 @@ public class ScenarioScript : MonoBehaviour {
     /// <summary>The ground made safe from damage or not (Protect Ground, in order): kept in a save.</summary>
     List<ShownReveal> protectedGround = new List<ShownReveal>();
     List<AIGoalData> aiGoals = new List<AIGoalData>();
+    /// <summary>The AI guidance done (AI No-Go Zone, Avoid Zone, Ignore, Commit, Bias), in order: kept in a save.</summary>
+    List<AIGuideData> aiGuides = new List<AIGuideData>();
+    /// <summary>Each commitment's units, chosen when it was set (chosen again after a load).</summary>
+    readonly Dictionary<AIGuideData, List<Unit>> committed = new Dictionary<AIGuideData, List<Unit>>();
+    /// <summary>The AIs' guides are to be made again (guidance changed, a turn started, units came or went, a load).</summary>
+    bool guidesDirty;
+
+    /// <summary>
+    /// Each AI side's guide from the guidance kept (ScenarioAIGuide), on its AIPlayer; an AI whose guide changed thinks
+    /// again on it. Made again whenever it may have changed: its units named or of a kind are those of the moment.
+    /// </summary>
+    void ApplyAIGuides() {
+        guidesDirty = false;
+        List<AIGuideData> gone = new List<AIGuideData>();
+        foreach (AIGuideData k in committed.Keys) if (!aiGuides.Contains(k)) gone.Add(k);
+        foreach (AIGuideData k in gone) committed.Remove(k);
+        foreach (Player p in ScenarioGame.Players) {
+            if (p == null) continue;
+            AIPlayer ai = p.GetComponent<AIPlayer>();
+            if (ai == null) continue;
+            AIGuide g = aiGuides.Count > 0 ? ScenarioAIGuide.Build(p, aiGuides, committed) : null;
+            if (g != null && g.Empty) g = null;
+            AIGuide was = ai.guidance;
+            ai.guidance = g;
+            if ((was == null) != (g == null) || (g != null && g.content != was.content)) ai.BoardChangedByScript();
+        }
+    }
+
+    /// <summary>At <paramref name="p"/>'s turn start: its commitments achieved since (taken, destroyed, reached and held) are done.</summary>
+    void CheckCommitments(Player p) {
+        foreach (AIGuideData d in aiGuides) {
+            if (d.Done || d.Action == null || d.Action.Type != TriggerActionType.AICommit || !ScenarioGame.SideIs(p, d.Action.Side)) continue;
+            List<Unit> us; committed.TryGetValue(d, out us);
+            if (ScenarioAIGuide.Achieved(d, us)) d.Done = true;
+        }
+    }
 
     /// <summary>Each side's AI objective as set (Set AI Objective): on its AI as its mission objective, or off it again.</summary>
     void ApplyAIGoals() {
@@ -924,6 +972,14 @@ public class ScenarioScript : MonoBehaviour {
     }
 
     void Do(ScenarioTrigger t, TriggerAction a, RunningActions r) {
+        if (aiGuides.Count > 0) guidesDirty = true;   // (any action may bring units a guide names, or take them away)
+        if (ScenarioAIGuide.IsGuide(a.Type)) {
+            if (a.On && a.Type != TriggerActionType.AIIgnore && a.Type != TriggerActionType.AIBias && ScenarioGame.Tile(a.TileX, a.TileY) == null) { Warn(t, a.Type + ": no tile at (" + a.TileX + "," + a.TileY + ")."); return; }
+            ScenarioAIGuide.Apply(aiGuides, a, committed);
+            if (a.On && a.Type == TriggerActionType.AICommit && committed.Count > 0 && committed[aiGuides[aiGuides.Count - 1]].Count == 0) Warn(t, "AI Commit: no unit of that side matches.");
+            guidesDirty = true;
+            return;
+        }
         switch (a.Type) {
             case TriggerActionType.Dialogue:
                 if (a.Lines == null || a.Lines.Count == 0) { Warn(t, "a Dialogue action has no lines."); return; }
@@ -1154,6 +1210,9 @@ public class ScenarioScript : MonoBehaviour {
                 ScenarioGame.HighlightUI(a.Text ?? "", id, a.On);
                 return;
             }
+            case TriggerActionType.SetAIProfile:
+                foreach (Player p in ScenarioGame.Players) if (p != null && ScenarioGame.SideIs(p, a.Side)) ScenarioGame.SetAIProfile(p, a.Text);
+                return;
             case TriggerActionType.SetTeam: {
                 foreach (Player p in ScenarioGame.Players) if (p != null && ScenarioGame.SideIs(p, a.Side)) p.team = Mathf.Max(0, a.Value);
                 FogOfWar.Changed();
@@ -1263,6 +1322,7 @@ public class ScenarioScript : MonoBehaviour {
             d.Bonuses = bonuses;
             d.Reveals = reveals;
             d.AIGoals = aiGoals;
+            d.AIGuides = aiGuides;
             d.Protected = protectedGround;
         }
         return ScenarioJson.Write(d, withState);
@@ -1307,6 +1367,9 @@ public class ScenarioScript : MonoBehaviour {
         reveals = d.Reveals ?? new List<ShownReveal>();
         revealsApplied = -1;
         aiGoals = d.AIGoals ?? new List<AIGoalData>();
+        aiGuides = d.AIGuides ?? new List<AIGuideData>();
+        committed.Clear();
+        guidesDirty = true;
         protectedGround = d.Protected ?? new List<ShownReveal>();
         HexGenerator.forAllTiles(x => { x.indestructible = false; return 0; });
         foreach (ShownReveal g in protectedGround) Protect(g);

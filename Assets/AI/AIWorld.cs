@@ -553,6 +553,7 @@ namespace HexTactica.AI {
         /// <summary>A building's worth to whoever holds it, in gold (AIProfile building values; an HQ that can change hands: the game).</summary>
         public static float BuildingWorth(Building b, AIMap map) {
             if (b == null || !b.Capturable) return 0f;
+            if (map.guide != null && map.guide.IgnoresBuilding(b)) return 0f;   // the mission's guidance ignores it: nothing to take or lose there
             if (b.IsHQ) return map.BoardStake * Mathf.Max(0f, map.profile.hqCaptureWeight);
             AIProfile p = map.profile;
             // A destroyed building earns, supplies and builds nothing (until it is repaired).

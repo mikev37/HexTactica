@@ -413,6 +413,7 @@ namespace HexTactica.AI {
                 Player owner = FogOfWar.OwnerAsSeen(map.player, b);
                 if (!Player.Hostile(owner, map.player)) continue;   // ours, or an ally's
                 if (b.IsHQ && attrition) continue;   // out of play
+                if (AIGuide.IgnoredBy(map.player, b)) continue;   // the mission's guidance ignores it
                 list.Add(new CampaignObjective { kind = CampaignKind.Secure, target = b.tile, building = b, lasting = true });
             }
 

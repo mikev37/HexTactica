@@ -153,3 +153,5 @@ Multiplayer/MpFolderStore.cs
 Multiplayer/MultiplayerSettings.cs
 Multiplayer/Mp.cs
 Multiplayer/MpSession.cs
+Scenario/ScenarioAIGuide.cs
+AI/AIGuide.cs

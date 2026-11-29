@@ -68,6 +68,9 @@ namespace HexTactica.AI {
             if (all != null) foreach (Unit u in all) if (u != null && (u.tile != null || u.trasnporter != null) && u.Strength > 0) now[u] = MarkOf(u);
             // The layout (terrain and buildings' places, kinds, damage) for movement; owners, damage and stores for supply.
             long ts = LayoutSignature(), bs = 17;
+            // The mission's guidance shapes every unit's reach (no-go ground): a change to it is a change of layout.
+            AIGuide g = AIGuide.Of(player);
+            if (g != null) ts = ts * 31 + g.stamp;
             foreach (Building b in Building.all)
                 if (b != null) bs = bs * 31 + ((b.owner != null ? b.owner.GetHashCode() : 1) ^ (b.damage * 7919) ^ (b.health * 31337) ^ (b.supplies * 65537));
             bool first = marks == null;

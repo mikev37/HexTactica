@@ -88,8 +88,12 @@ namespace HexTactica.AI {
         public static float Value(Unit u, HexTile from, HexTile target, Player me) {
             float killBonus = 1.35f;
             float v = 0f;
+            // The mission's guidance: no strike on ground not to be fired into, nor one that would hit what it ignores.
+            AIGuide g = AIGuide.Of(me);
+            if (g != null && g.NoFireAt(target)) return 0f;
             foreach (StrikeHit h in Strikes.Preview(u, from, target, me)) {
                 Unit o = h.unit;
+                if (g != null && g.Ignores(o)) return 0f;
                 float worth = AIScore.Worth(o) * h.damage * (h.dies ? killBonus : 1f);
                 if (Player.Hostile(o.owner, me)) {
                     if (u.ballistic && o.moveRange > 0 && o.locomotion != Locomotion.Immobile) worth *= MayMoveAway;
@@ -98,6 +102,7 @@ namespace HexTactica.AI {
             }
             // A hostile building it would damage: a small part of its worth, so ties go to the one that also hurts it.
             Building b = target.building;
+            if (b != null && g != null && g.IgnoresBuilding(b)) return 0f;
             if (b != null && Player.Hostile(b.owner, me) && u.buildingDamage > 0 && b.health > 0 && !b.Destroyed)
                 v += 100f * Mathf.Min(u.buildingDamage, b.health - b.damage);
             return v;
