@@ -323,6 +323,35 @@ namespace HexTactica.AI {
                     if (map.TurnsToContact(unit) > profile.objectiveContactTurns && map.SupplyDepth(o.stop) <= 0 && map.TurnsToSupply(unit, o.stop) > profile.campaignDipTurns) { x = -AIScore.OutOfSupplyCost(unit, o.stop, map) * hunger; o.world.score += x; o.Extra("outOfSupply", x); }
                 }
             }
+            // The mission's guidance (AIGuide): avoid and prefer ground, biases, a commitment's pull, the way out of a
+            // no-go zone. Weighed with the rest of the world: a lean, never an order.
+            AIGuide guide = AIGuide.Of(unit.owner);
+            if (guide != null) {
+                Dictionary<HexTile, float> route = guide.RouteAvoid(unit);
+                float[] leans = new float[options.Count];
+                for (int i = 0; i < options.Count; i++) {
+                    Option o = options[i];
+                    string terms;
+                    float x = guide.StopValue(unit, o.stop, map, route, out leans[i], out terms);
+                    if (x == 0f) continue;
+                    o.world.score += x; o.Extra("guide(" + terms + ")", x);
+                }
+                // A lean never makes a move that is worse than a shot (without it) the better: the fight is still taken.
+                float bestShot = float.NegativeInfinity;
+                foreach (Option o in options) if (o.shot.valid) bestShot = Mathf.Max(bestShot, o.world.score);
+                if (!float.IsNegativeInfinity(bestShot)) {
+                    float margin = Mathf.Max(profile.worldTieMin, profile.worldTie * worth) + 1f;
+                    for (int i = 0; i < options.Count; i++) {
+                        Option o = options[i];
+                        if (o.shot.valid || leans[i] <= 0f) continue;
+                        float without = o.world.score - leans[i];
+                        if (without >= bestShot || o.world.score < bestShot - margin) continue;
+                        float was = o.world.score;
+                        o.world.score = Mathf.Max(without, bestShot - margin);
+                        o.Extra("leanBelowShot", o.world.score - was);
+                    }
+                }
+            }
             // A unit that could fight does not go capturing instead: with
             // an attack open to it, standing on a building to take it earns it nothing.
             // (A capture move is held below the best attack; anything else — falling back, say — is judged as usual.)

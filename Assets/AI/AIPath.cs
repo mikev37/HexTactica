@@ -156,6 +156,7 @@ namespace HexTactica.AI {
         public static bool CanFinishTurnOn(Unit mover, HexTile t) {
             if (t == null) return false;
             if (!mover.CanEnter(t)) return false;
+            if (AIGuide.BarsStop(mover, t)) return false;   // a mission's no-go ground, or a building it ignores (its AI only)
             if (t.occupier == null) return true;
             return t.occupier == mover;   // its own tile always counts
         }
@@ -164,6 +165,7 @@ namespace HexTactica.AI {
         public static bool CanPassThrough(Unit mover, HexTile t, bool ignoreEnemies) {
             if (t == null) return false;
             if (!mover.CanEnter(t)) return false;
+            if (AIGuide.BarsPassage(mover, t)) return false;   // a mission's no-go ground (its AI only)
             if (t.occupier == null) return true;
             if (t.occupier == mover) return true;
             if (Player.Friendly(t.occupier.owner, mover.owner)) return true;   // our own, or an ally's: passed through

@@ -190,6 +190,16 @@ public enum TriggerActionType {
     PlaceBuilding = 39,
     /// <summary>Side's AI goes for the tile (On; off: its own plans again): a building there is to be taken, whoever holds it is to be fought. The AI decides who goes where and who pulls back (ScenarioAIGoal). Value: how strongly, 6 normal. As HQ: the building there is worth as much to it as an HQ (a win condition): it plans for it as for an HQ.</summary>
     SetAIObjective = 40,
+    /// <summary>Side's AI never moves onto, ends a turn on, unloads onto or captures within Radius of the tile (On; off: the zones named Marker Id, empty: all of them). It may fire into it unless No Fire. A unit inside leaves and does not come back.</summary>
+    AINoGoZone = 41,
+    /// <summary>Side's AI counts every tile within Radius of the tile against a move that goes in or stops there, by Value (6 normal; negative: it prefers that ground). On off: the zones named Marker Id (empty: all).</summary>
+    AIAvoidZone = 42,
+    /// <summary>Side's AI acts as if these were not there as targets (no attack, no capture, no worth, no threat), though it still cannot walk through or stop on them: the units matching the unit filter, the buildings matching the building filter, or (neither given, In Area) everything within Radius of the tile; a side named alone (Unit Side) and nothing else: that whole side. On off: those named Marker Id (empty: all).</summary>
+    AIIgnore = 43,
+    /// <summary>Side's AI sends exactly these units (Unit Kind, Unit Name; Count of them nearest the tile, 0: all) for the tile or the building on it, and nothing else may have them, until it is achieved (taken, destroyed, or reached and held to Side's next turn) or switched off (On off: Marker Id, empty: all). They choose their own way and fights, and keep to no-go zones.</summary>
+    AICommit = 44,
+    /// <summary>Side's AI leans toward a compass direction (Text: N, NE, E, SE, S, SW, W, NW) or, with no Text, toward the tile, by Value (6 normal): a preference on top of everything else, not an order. Only units named Unit Name or of Unit Kind (empty: the whole side). On off: Marker Id (empty: all).</summary>
+    AIBias = 45,
 }
 
 /// <summary>SetStat: which of a unit's values. Saved by number: append only.</summary>
@@ -309,6 +319,8 @@ public class TriggerAction {
     public bool Withdraw;
     /// <summary>Set AI Objective: the building on the tile is worth an HQ to that side's AI (a mission's win condition).</summary>
     public bool AsHQ;
+    /// <summary>AI No-Go Zone: it does not fire into the zone either (off: it may shoot into it, only not go in).</summary>
+    public bool NoFire;
     /// <summary>Wait: also until nothing on the board is moving or fighting (a scripted move or attack has played out), at most 8 seconds.</summary>
     public bool UntilStill;
     [Tooltip("Spawn Unit: how many to make (each on the nearest free tile it can stand on).")]
@@ -508,6 +520,15 @@ public class ScenarioScriptData {
     [ScenarioState] public List<ShownReveal> Reveals = new List<ShownReveal>();
     [ScenarioState] public List<ShownReveal> Protected = new List<ShownReveal>();
     [ScenarioState] public List<AIGoalData> AIGoals = new List<AIGoalData>();
+    [ScenarioState] public List<AIGuideData> AIGuides = new List<AIGuideData>();
+}
+
+/// <summary>A mission's guidance for a side's AI (AI No-Go Zone, AI Avoid Zone, AI Ignore, AI Commit, AI Bias): the action as it was done, kept in a save.</summary>
+[Serializable]
+public class AIGuideData {
+    public TriggerAction Action = new TriggerAction();
+    /// <summary>AI Commit: achieved (taken, destroyed, or reached and held): it no longer binds its units.</summary>
+    public bool Done;
 }
 
 /// <summary>A side's AI objective from Set AI Objective (kept in a save).</summary>

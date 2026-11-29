@@ -23,6 +23,8 @@ public class AIPlayer : MonoBehaviour, IAIController {
 
     public Player player;
     public AIMissionObjective objective;
+    /// <summary>The mission's guidance for this side (ScenarioScript: AI No-Go, Avoid, Ignore, Commit, Bias); null: none. Read-only once set (AIGuide).</summary>
+    public AIGuide guidance;
     public HexTactica.AI.AIProfile profile;
 
     [Tooltip("Seconds between visible actions. Ignored in headless mode.")]
@@ -70,10 +72,43 @@ public class AIPlayer : MonoBehaviour, IAIController {
 
     /// <summary>The front <paramref name="u"/> fights on: its task force's, or, in the fight, the ordinary front it falls in.</summary>
     Front FrontOf(Unit u) {
+        Front cf;
+        if (u != null && commitFront.TryGetValue(u, out cf)) return cf;   // committed by the mission: its target's front, in the fight or not
         if (Released(u)) { Front r = AIStrategic.FrontFor(u, releasedFronts); if (r != null) return r; }
         return AIStrategic.FrontFor(u, fronts);
     }
     readonly HashSet<HexTile> assaultMemory = new HashSet<HexTile>();
+
+    /// <summary>This turn's front for each unit the mission's guidance commits (AIGuide.Commit).</summary>
+    readonly Dictionary<Unit, Front> commitFront = new Dictionary<Unit, Front>();
+
+    /// <summary>
+    /// The mission's commitments (AIGuide.Commit): exactly the units given go for the target, and nothing else has them.
+    /// They are taken off every task force and front the campaign made, and each commitment gets a front of its own, on the
+    /// offensive, aimed at its target (worth an HQ if the mission makes it one). The units still choose their way and
+    /// their fights: the front only says where they are going (and AIGuide.StopValue makes every step there count).
+    /// </summary>
+    void ApplyCommitments() {
+        commitFront.Clear();
+        AIGuide g = AIGuide.Of(player);
+        if (g == null || g.commits.Count == 0) return;
+        HashSet<Unit> mine = new HashSet<Unit>();
+        foreach (AIGuide.Commit c in g.commits) foreach (Unit u in c.units) if (u != null && u.owner == player && u.Strength > 0) mine.Add(u);
+        if (mine.Count == 0) return;
+        if (campaign != null) foreach (CampaignObjective o in campaign.objectives) o.units.RemoveAll(mine.Contains);
+        foreach (Front f in fronts) f.assigned.RemoveAll(mine.Contains);
+        if (releasedFronts != null) foreach (Front f in releasedFronts) f.assigned.RemoveAll(mine.Contains);
+        foreach (AIGuide.Commit c in g.commits) {
+            Front f = new Front { center = c.target, objectiveTile = c.target, posture = Posture.Aggressive, priority = 1e6f };
+            f.objective = c.building != null && c.building.owner != player ? c.building : null;
+            f.objectiveIsHQ = f.objective != null && map.WorthAnHQ(f.objective);
+            f.objectiveValue = map.BoardStake;
+            foreach (Unit u in c.units) if (mine.Contains(u) && !commitFront.ContainsKey(u)) { f.assigned.Add(u); commitFront[u] = f; }
+            if (f.assigned.Count == 0) continue;
+            fronts.Add(f);
+            if (Trace != null) Trace("   commitment '" + c.name + "': " + f.assigned.Count + " units go for (" + c.target.x + "," + c.target.y + ")");
+        }
+    }
     List<Objective> objectives = new List<Objective>();
     /// <summary>This turn's group-plan steps (AIPlan), by unit, consumed as each unit acts.</summary>
     readonly Dictionary<Unit, PlanStep> planned = new Dictionary<Unit, PlanStep>();
@@ -248,7 +283,8 @@ public class AIPlayer : MonoBehaviour, IAIController {
     Thought Think(BoardView v, bool prepare, bool refresh) {
         // The supply solver's per-thread what-if settings are this thought's only (put back after: a thought redone on
         // the main thread must not leave them there).
-        using (SupplyNetwork.AsPlayed()) return ThinkInner(v, prepare, refresh);
+        using (SupplyNetwork.AsPlayed())
+        using (AIGuide.Use(guidance)) return ThinkInner(v, prepare, refresh);
     }
 
     Thought ThinkInner(BoardView v, bool prepare, bool refresh) {
@@ -274,6 +310,7 @@ public class AIPlayer : MonoBehaviour, IAIController {
                 action = KeepLinks(action);
                 action = SupplyStaysAboard(unit, action);
                 action = OffFacilities(action);
+                action = Guided(action);
                 // Never an attack that deals nothing: move to the tile it would fire from, or hold.
                 if ((action.kind == AIActionKind.Attack || action.kind == AIActionKind.MoveAndAttack) && action.target != null && action.target.tile != null) {
                     HexTile from = action.kind == AIActionKind.MoveAndAttack && action.destination != null ? action.destination : unit.tile;
@@ -346,6 +383,81 @@ public class AIPlayer : MonoBehaviour, IAIController {
         return AIAction.Move(u, best, a.score, a.reason + "; not onto our facility at " + a.destination.x + "," + a.destination.y);
     }
 
+    /// <summary>
+    /// The mission's guidance has the last word on a decision, whichever planner made it (AIGuide; the tactical choice
+    /// already keeps to it, but a transport's ride, a supply run or a group plan may not): no shot at what it ignores or
+    /// into ground it may not fire into, no move, unload or boarding onto no-go ground, nor onto a building it ignores
+    /// that it could take; and a unit left standing in a no-go zone, or on such a building, steps out of it instead.
+    /// </summary>
+    AIAction Guided(AIAction a) {
+        AIGuide g = AIGuide.Of(player);
+        if (g == null || a.unit == null || a.unit.tile == null) return a;
+        Unit u = a.unit;
+        string tag = " (the mission's guidance)";
+        switch (a.kind) {
+            case AIActionKind.Attack:
+                if (AIGuide.BarsFire(u, a.target)) a = AIAction.Wait(u, a.reason + "; no shot at " + Name(a.target) + tag);
+                break;
+            case AIActionKind.MoveAndAttack:
+                if (AIGuide.BarsFire(u, a.target)) a = a.destination != null && a.destination != u.tile ? AIAction.Move(u, a.destination, a.score, a.reason + "; no shot at " + Name(a.target) + tag) : AIAction.Wait(u, a.reason + "; no shot at " + Name(a.target) + tag);
+                break;
+            case AIActionKind.StrikeTile:
+                if (a.destination != null && (g.NoFireAt(a.destination) || (g.HasIgnore && StrikeHitsIgnored(u, a.destination, g)))) a = AIAction.Wait(u, a.reason + "; no strike there" + tag);
+                break;
+            case AIActionKind.Unload: {
+                HexTile anchor = a.via ?? u.tile;
+                if (g.InNoGo(a.destination) || (anchor != u.tile && AIGuide.BarsStop(u, anchor)) || (a.target != null && a.destination != null && AIGuide.BarsStop(a.target, a.destination)))
+                    a = AIAction.Wait(u, a.reason + "; not onto no-go ground" + tag);
+                break;
+            }
+            case AIActionKind.Load:
+                if (a.transport != null && a.transport.tile != null && g.InNoGo(a.transport.tile) && !g.InNoGo(u.tile)) a = AIAction.Wait(u, a.reason + "; its transport is on no-go ground" + tag);
+                break;
+        }
+        if ((a.kind == AIActionKind.Move || a.kind == AIActionKind.MoveAndAttack) && a.destination != null && a.destination != u.tile && AIGuide.BarsStop(u, a.destination)) {
+            HexTile to = Nearest(u, a.destination, g);
+            a = to == null || to == u.tile ? AIAction.Wait(u, a.reason + "; not onto (" + a.destination.x + "," + a.destination.y + ")" + tag)
+                                           : AIAction.Move(u, to, a.score, a.reason + "; not onto (" + a.destination.x + "," + a.destination.y + "), as near as it may" + tag);
+        }
+        // Left where it may not stay: inside a no-go zone, or on a building it ignores and would go on taking.
+        bool stuckIn = g.InNoGo(u.tile) || (u.tile.building != null && u.tile.building.owner != player && Building.CanCapture(u) && g.IgnoresBuilding(u.tile.building));
+        if (stuckIn && u.trasnporter == null && (a.kind == AIActionKind.Wait || a.kind == AIActionKind.Capture || a.kind == AIActionKind.Attack)) {
+            HexTile to = Nearest(u, null, g);
+            if (to != null && to != u.tile) a = a.kind == AIActionKind.Attack && u.moveAndAttack && CanFireFrom(u, to, a.target)
+                ? AIAction.MoveStrike(u, to, a.target, a.score, a.reason + "; steps out first" + tag)
+                : AIAction.Move(u, to, a.score, a.reason + "; steps out" + tag);
+        }
+        return a;
+    }
+
+    static string Name(Unit u) { return u == null ? "-" : u.name.Replace("(Clone)", ""); }
+
+    static bool CanFireFrom(Unit u, HexTile from, Unit target) {
+        return target != null && target.tile != null && CombatMath.InFireRange(u, from, target.tile, target) && u.CanAttack(from);
+    }
+
+    static bool StrikeHitsIgnored(Unit u, HexTile aim, AIGuide g) {
+        foreach (StrikeHit h in Strikes.Preview(u, u.tile, aim, u.owner)) if (g.Ignores(h.unit)) return true;
+        return aim.building != null && g.IgnoresBuilding(aim.building);
+    }
+
+    /// <summary>
+    /// The tile <paramref name="u"/> can end on this turn nearest <paramref name="near"/> (null: nearest where it stands)
+    /// that the guidance allows, the shallowest in a no-go zone it is leaving first; null if none.
+    /// </summary>
+    HexTile Nearest(Unit u, HexTile near, AIGuide g) {
+        MoveField f = map.ReachThisTurn(u);
+        HexTile best = null; int bd = int.MaxValue;
+        HexTile from = near ?? u.tile;
+        foreach (HexTile t in f.Tiles) {
+            if (!f.ReachableThisTurn(t) || (t != u.tile && !AIPath.CanFinishTurnOn(u, t)) || !AIAir.MayEndOn(u, t, map)) continue;
+            if (t.building != null && t.building.owner != player && Building.CanCapture(u) && g.IgnoresBuilding(t.building)) continue;
+            int d = g.Depth(t) * 1000 + t.Distance(from);
+            if (d < bd || (d == bd && best != null && CombatMath.Precedes(t, best))) { bd = d; best = t; }
+        }
+        return best;
+    }
+
     AIAction KeepLinks(AIAction a) {
         if (Profile.hubLinkPenalty <= 0f || a.unit == null || a.unit.tile == null) return a;
         if (a.kind != AIActionKind.Unload && a.kind != AIActionKind.Move && a.kind != AIActionKind.MoveAndAttack) return a;
@@ -393,6 +505,10 @@ public class AIPlayer : MonoBehaviour, IAIController {
 
     /// <summary>Carry out a thought on the real board (main thread).</summary>
     Outcome Act(Thought t, bool headless) {
+        using (AIGuide.Use(guidance)) return ActInner(t, headless);
+    }
+
+    Outcome ActInner(Thought t, bool headless) {
         if (t.endTurn) {
             using (NewView().Enter()) {
                 // With the campaign's logistics, supply and transports are bought on the fronts' pressure (AIProduction).
@@ -440,6 +556,10 @@ public class AIPlayer : MonoBehaviour, IAIController {
 
     /// <summary>Carry out one decided action, with the bookkeeping after it. True if it did something.</summary>
     bool Run(Unit unit, AIAction action, bool headless) {
+        using (AIGuide.Use(guidance)) return RunInner(unit, action, headless);
+    }
+
+    bool RunInner(Unit unit, AIAction action, bool headless) {
         {
             long __x = AIPerf.Begin();
             HexTile wasAt = unit.tile;
@@ -849,7 +969,9 @@ public class AIPlayer : MonoBehaviour, IAIController {
         BoardView v = NewView();
         AIMap carry = map;
         int generation = ++speculationGeneration;
+        AIGuide g = guidance;
         Action work = () => {
+            using (AIGuide.Use(g))
             using (v.Enter()) {
                 AIMap m = new AIMap(player, Profile, carry, true);
                 m.objective = objective;
@@ -928,6 +1050,7 @@ public class AIPlayer : MonoBehaviour, IAIController {
             AIStrategic.Exclude = null;
             try { releasedFronts = AIStrategic.BuildFronts(map, Profile, releasedMemory, assaultMemory); } finally { AIStrategic.Exclude = was; }
         }
+        ApplyCommitments();
         AIPerf.End("prepare: fronts", __p); }
         if (Trace != null) foreach (Front f in fronts)
             Trace("   front " + f + (f.objectiveTile != null ? " objective (" + f.objectiveTile.x + "," + f.objectiveTile.y + ") value " + f.objectiveValue.ToString("0") : "")
@@ -957,6 +1080,7 @@ public class AIPlayer : MonoBehaviour, IAIController {
         // A unit on a campaign task force is its front's: the ordinary objectives do not take it.
         HashSet<Unit> onTaskForce = new HashSet<Unit>();
         if (campaign != null) foreach (CampaignObjective o in campaign.objectives) foreach (Unit u in o.units) if (u != null && !Released(u)) onTaskForce.Add(u);
+        foreach (Unit u in commitFront.Keys) onTaskForce.Add(u);   // committed by the mission (ApplyCommitments)
         AIObjectives.Exclude = onTaskForce;
         try { assignments = AIObjectives.Assign(objectives, map, Profile); }
         finally { AIObjectives.Exclude = null; }

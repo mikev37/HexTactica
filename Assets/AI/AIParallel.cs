@@ -9,7 +9,7 @@ namespace HexTactica.AI {
     ///
     /// Each worker thinks on its own copy of the board the caller is thinking on (BoardView.Clone): a forecast moves
     /// pieces on the board for a moment, and copies keep those moves apart. The caller's per-thread settings
-    /// (ThreadStatic: the turn's role worths, supply protections, transport links, exclusions) are copied to every
+    /// (ThreadStatic: the turn's role worths, supply protections, transport links, exclusions, the mission's guidance) are copied to every
     /// worker first. The caller takes a share of the pieces too. Results go where the piece's index says, so the
     /// outcome is the same as running them in order. Errors are rethrown on the caller.
     ///
@@ -29,6 +29,7 @@ namespace HexTactica.AI {
             public Dictionary<SupplyPoint, Unit> previousChainTrucks, plannedAboard;
             public bool frontLine, recordLinked;
             public SupplyPoint assumeLinked; public Unit assumeLinkedVia;
+            public AIGuide guide;
 
             public static Context Capture() {
                 return new Context {
@@ -37,6 +38,7 @@ namespace HexTactica.AI {
                     previousChainTrucks = AILogistics.PreviousChainTrucks, plannedAboard = SupplyNetwork.PlannedAboard,
                     frontLine = AISupplyPlanner.FrontLine, recordLinked = SupplyNetwork.RecordLinked,
                     assumeLinked = SupplyNetwork.AssumeLinked, assumeLinkedVia = SupplyNetwork.AssumeLinkedVia,
+                    guide = AIGuide.Current,
                 };
             }
             public void Apply() {
@@ -45,6 +47,7 @@ namespace HexTactica.AI {
                 AILogistics.PreviousChainTrucks = previousChainTrucks; SupplyNetwork.PlannedAboard = plannedAboard;
                 AISupplyPlanner.FrontLine = frontLine; SupplyNetwork.RecordLinked = recordLinked;
                 SupplyNetwork.AssumeLinked = assumeLinked; SupplyNetwork.AssumeLinkedVia = assumeLinkedVia;
+                AIGuide.SetCurrent(guide);
             }
         }
 
