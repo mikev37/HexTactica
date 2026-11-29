@@ -39,6 +39,11 @@ namespace HexTactica.AI {
         /// than they could walk), they get off on their own and walk.</summary>
         internal static bool RidersLeave = true;
 
+        /// <summary>13. Supply: a supply unit on foot with a transport it can get into this turn gets in (supply goes in transports),
+        /// unless that would leave someone it keeps supplied out of supply; the transport then places it over its drive the same
+        /// turn. A transport held for a supply unit on foot (AIAssault.SupplyTransports) is the supply's: no rider takes it.</summary>
+        internal static bool SupplyBoards = true;
+
         /// <summary>Sets a switch by name (the headless runner). False: no such switch.</summary>
         internal static bool Set(string name, bool on) {
             System.Reflection.FieldInfo f = typeof(AIFixes).GetField(name.Trim(), System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);

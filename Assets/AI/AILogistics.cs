@@ -239,13 +239,23 @@ namespace HexTactica.AI {
 
             // The logistics chains first, largest front first. Choosing them, the chain connects no one
             // (it is choosing who its links are).
+            // A link one front's chain released for crowding is not another front's link this turn, and the links the fronts
+            // before it kept are kept for spacing (AIFixes.NoRetake: released beside the HQ by one front, the same supply unit
+            // was the next front's only link, and held there).
+            HashSet<SupplyPoint> released = new HashSet<SupplyPoint>();
+            List<HexTile> wasKept = AISupplyChain.KeptElsewhere;
+            try {
             foreach (Task t in l.tasks) {
                 if (pool.Count == 0) { t.gap = t.short_ = t.unsupplied > 0f; continue; }
-                AISupplyChain.Plan p = Chain(map, t, pool, null, reservedTrucks, new HashSet<SupplyPoint>());
+                List<SupplyPoint> offer = pool;
+                if (AIFixes.NoRetake) { offer = new List<SupplyPoint>(); foreach (SupplyPoint h in pool) if (!released.Contains(h)) offer.Add(h); AISupplyChain.KeptElsewhere = new List<HexTile>(l.linkTiles.Values); }
+                AISupplyChain.Plan p = Chain(map, t, offer, null, reservedTrucks, new HashSet<SupplyPoint>());
                 foreach (KeyValuePair<SupplyPoint, HexTile> lk in p.links) { if (!pool.Contains(lk.Key)) continue; t.chain.Add(lk.Key); l.chainOf[lk.Key] = t; l.linkTiles[lk.Key] = lk.Value; }
                 foreach (SupplyPoint h in t.chain) pool.Remove(h);
+                foreach (SupplyPoint h in p.released) released.Add(h);
                 t.gap = p.reachSteps > 0 && t.unsupplied > 0f;
             }
+            } finally { AISupplyChain.KeptElsewhere = wasKept; }
 
             // A supply unit aboard a ship is a link at sea, never a front's own to be put ashore: the chain of
             // the front across water nearest it keeps it (aboard, linked where the ship can be: AISupplyChain).

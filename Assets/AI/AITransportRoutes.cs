@@ -41,11 +41,12 @@ namespace HexTactica.AI {
         /// <summary>Diagnostic: each route as it is published.</summary>
         public static System.Action<string> DebugLog;
 
-        /// <summary>Can <paramref name="t"/> take a route of its own (a land transport, or an aircraft that can hold where it stops)? Ships cross by the sea lift.</summary>
+        /// <summary>Can <paramref name="t"/> take a route of its own: a ground transport (not a ship, not an aircraft)?</summary>
         public static bool Plans(Unit t) {
             if (t == null || t.tile == null || t.trasnporter != null || !Transporting.IsTransport(t)) return false;
-            if (LocomotionRules.IsNaval(t.locomotion)) return false;
-            if (LocomotionRules.IsAirborne(t.locomotion) && LocomotionRules.NeedsBase(t.locomotion) && !LocomotionRules.ResuppliedInSupply(t.locomotion)) return false;
+            // Ground transports only: ships cross by the sea lift, and aircraft by their fuel (AIAir) — routed by the riders
+            // alone, two transport VTOLs flew their supply west and ditched out of fuel two turns later.
+            if (LocomotionRules.IsNaval(t.locomotion) || LocomotionRules.IsAirborne(t.locomotion)) return false;
             return true;
         }
 
@@ -103,12 +104,18 @@ namespace HexTactica.AI {
             if (ground.Count == 0) return null;
             MoveField drive = map.ReachThisTurn(t);
             bool spent = !t.active;
+            float caution = Mathf.Max(1f, map.profile.loadedTransportRisk);
             Route best = null;
             List<KeyValuePair<Unit, float>> gains = new List<KeyValuePair<Unit, float>>();
             foreach (HexTile x in drive.Tiles) {
                 if (x != t.tile && (spent || !drive.ReachableThisTurn(x) || !AIPath.CanFinishTurnOn(t, x) || (x.occupier != null && x.occupier != t))) continue;
                 if (x != t.tile && (AIAir.BlocksBuildSlot(t, x, map) || !AIAir.MayEndOn(t, x, map))) continue;
-                if (map.KnownLoss(t, x) > 0.01f) continue;   // riders aboard go down with it: safe tonight
+                // Riders aboard go down with it: as safe tonight as a loaded transport moves (SafeStepToward: what it could
+                // lose, unseen ground counted, times loadedTransportRisk, short of its strength), and what it could lose is
+                // a cost below. (Judged on the enemy we know of only, a recon took a rider deep into the fog and both were
+                // destroyed by recons it had not seen.)
+                float loss = map.ExpectedLoss(t, x);
+                if (loss * caution >= t.Strength) continue;
                 gains.Clear();
                 foreach (KeyValuePair<Unit, HexTile> kv in ground) {
                     Unit c = kv.Key;
@@ -130,6 +137,11 @@ namespace HexTactica.AI {
                     if (w > room) continue;
                     room -= w; value += kv.Value; took.Add(kv.Key);
                 }
+                if (loss > 0f) {
+                    float aboard = 0f; foreach (Unit c in took) aboard += AIScore.Worth(c) * c.Strength;
+                    value -= loss * AIScore.Worth(t) + loss / Mathf.Max(1f, t.Strength) * aboard;
+                }
+                if (value <= 0f) continue;
                 if (best == null || value > best.value + 0.01f || (Mathf.Abs(value - best.value) <= 0.01f && CombatMath.Precedes(x, best.end))) {
                     best = new Route { transport = t, end = x, value = value };
                     best.riders.Clear(); best.riders.AddRange(took);

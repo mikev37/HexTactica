@@ -159,19 +159,31 @@ namespace HexTactica.AI {
         /// <summary>Set (per thread) while placing a front-line supply unit: it counts as linked wherever it goes (SupplyNetwork.AssumeLinked).</summary>
         [System.ThreadStatic] public static bool FrontLine;
 
-        public static float ExactValue(SupplyPoint hub, HexTile at, AIMap map, AIProfile profile) {
+        public static float ExactValue(SupplyPoint hub, HexTile at, AIMap map, AIProfile profile) { return ExactValue(hub, at, map, profile, null, null); }
+
+        /// <param name="without">The network without the hub (SupplyNetwork.SolveWithout), and <paramref name="here"/> the
+        /// network as it stands (under AssumeLinked for a front-line hub, as here is solved): the same for every tile a hub
+        /// weighs, so PlanHub solves them once for its shortlist. Null: solved here.</param>
+        public static float ExactValue(SupplyPoint hub, HexTile at, AIMap map, AIProfile profile, SupplyNetwork.Result without, SupplyNetwork.Result here) {
             if (hub == null || hub.myUnit == null || at == null) return 0;
             SupplyPoint assumedWas = SupplyNetwork.AssumeLinked;
             if (FrontLine) SupplyNetwork.AssumeLinked = hub;
-            try { return ExactValueOf(hub, at, map, profile); } finally { SupplyNetwork.AssumeLinked = assumedWas; }
+            try { return ExactValueOf(hub, at, map, profile, without, here); } finally { SupplyNetwork.AssumeLinked = assumedWas; }
         }
 
-        static float ExactValueOf(SupplyPoint hub, HexTile at, AIMap map, AIProfile profile) {
+        /// <summary>The network as it stands, solved as ExactValue solves it for <paramref name="hub"/> (a front-line hub assumed linked).</summary>
+        public static SupplyNetwork.Result Here(SupplyPoint hub, AIMap map) {
+            SupplyPoint assumedWas = SupplyNetwork.AssumeLinked;
+            if (FrontLine) SupplyNetwork.AssumeLinked = hub;
+            try { return SupplyNetwork.Solve(map.player, false); } finally { SupplyNetwork.AssumeLinked = assumedWas; }
+        }
+
+        static float ExactValueOf(SupplyPoint hub, HexTile at, AIMap map, AIProfile profile, SupplyNetwork.Result without, SupplyNetwork.Result here) {
             SupplyNetwork.Result hypothetical =
                 SupplyNetwork.Solve(map.player, false, hub, at);
             // Gold per turn, so gains and costs are comparable: supplying a unit is worth about one strength per
             // turn (what attrition takes once its own supplies run out, and what resupply heals).
-            return ValueAdded(hub, at, map, profile, hypothetical);
+            return ValueAdded(hub, at, map, profile, hypothetical, without, here);
         }
 
         /// <summary>
@@ -185,8 +197,8 @@ namespace HexTactica.AI {
         /// would be stranded (that is what a stranded hub pays), and minus its own loss in the
         /// simulated enemy reply, in full.
         /// </summary>
-        static float ValueAdded(SupplyPoint hub, HexTile at, AIMap map, AIProfile profile, SupplyNetwork.Result hypothetical) {
-            SupplyNetwork.Result without = SupplyNetwork.SolveWithout(map.player, hub);
+        static float ValueAdded(SupplyPoint hub, HexTile at, AIMap map, AIProfile profile, SupplyNetwork.Result hypothetical, SupplyNetwork.Result without, SupplyNetwork.Result hereNet) {
+            if (without == null) without = SupplyNetwork.SolveWithout(map.player, hub);
             float resupply = 0f, heal = 0f, spared = 0f, relays = 0f, forward = 0f, intent = 0f, stranded = 0f;
             int supplied = 0;
             for (int i = 0; i < map.ownUnits.Count; i++) {
@@ -215,7 +227,7 @@ namespace HexTactica.AI {
             // supply unit gained little from reconnecting the ones beyond it.
             float cutLinks = 0f;
             if (profile.hubLinkPenalty > 0f && hub.myUnit.tile != null && at != hub.myUnit.tile) {
-                SupplyNetwork.Result here = SupplyNetwork.Solve(map.player, false);
+                SupplyNetwork.Result here = hereNet ?? SupplyNetwork.Solve(map.player, false);
                 foreach (SupplyPoint other in map.ownHubs) {
                     if (other == null || other == hub || other.producer || other.myUnit == null) continue;
                     bool now = here.connectedHubs.Contains(other), then = hypothetical.connectedHubs.Contains(other);
@@ -272,8 +284,7 @@ namespace HexTactica.AI {
             // (Placed over its own walk, a supply unit in an APC chose among tiles two steps from it.)
             Unit carrier = unit.trasnporter;
             bool carried = AIFixes.CarriedCandidates && carrier != null && carrier.tile != null && carrier.trasnporter == null && Transporting.IsTransport(carrier)
-                && carrier.Firepower <= 1 && !LocomotionRules.IsNaval(carrier.locomotion)
-                && !(LocomotionRules.IsAirborne(carrier.locomotion) && LocomotionRules.NeedsBase(carrier.locomotion) && !LocomotionRules.ResuppliedInSupply(carrier.locomotion));
+                && carrier.Firepower <= 1 && !LocomotionRules.IsNaval(carrier.locomotion) && !LocomotionRules.IsAirborne(carrier.locomotion);   // (aircraft: by their fuel, AIAir)
             MoveField drive = carried ? map.ReachThisTurn(carrier) : null;
 
             // Shortlist by proxy.
@@ -317,7 +328,9 @@ namespace HexTactica.AI {
             Dictionary<HexTile, float> exact = new Dictionary<HexTile, float>();
             __s = AIPerf.Begin();
             float[] ev = new float[shortlist.Count];
-            AIParallel.For(shortlist.Count, i => ev[i] = ExactValue(hub, shortlist[i], map, profile));
+            // (The network without it, and as it stands, are the same for every tile: solved once.)
+            SupplyNetwork.Result hereNet = profile.hubLinkPenalty > 0f ? Here(hub, map) : null;
+            AIParallel.For(shortlist.Count, i => ev[i] = ExactValue(hub, shortlist[i], map, profile, without, hereNet));
             for (int i = 0; i < shortlist.Count; i++) exact[shortlist[i]] = ev[i];
             AIPerf.End("supply plan: exact value of the shortlist", __s);
 
@@ -359,7 +372,7 @@ namespace HexTactica.AI {
                 }
             }
 
-            // Carried: what the transport could lose there tonight, with the supply aboard (it goes down with it).
+            // Carried: what the transport itself could lose there tonight (the supply unit's own loss is in the exact value).
             if (carried)
                 foreach (HexTile t in shortlist) {
                     if (!exact.ContainsKey(t)) continue;
@@ -368,8 +381,7 @@ namespace HexTactica.AI {
                     reply.lost.TryGetValue(carrier, out lost);
                     lost = Mathf.Max(lost, map.KnownLoss(carrier, t));
                     if (lost <= 0f) continue;
-                    float share = Mathf.Clamp01(lost / Mathf.Max(1f, carrier.Strength));
-                    exact[t] -= (lost * AIScore.Worth(carrier) + share * unit.Strength * AIScore.Worth(unit)) * Mathf.Max(1f, profile.loadedTransportRisk);
+                    exact[t] -= lost * AIScore.Worth(carrier);
                 }
 
             // Standing still has to beat moving by a margin, or hubs jitter.

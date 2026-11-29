@@ -442,7 +442,7 @@ namespace HexTactica.AI {
                     if (plan.dropoff == null || transport.tile == plan.dropoff) {
                         // Holding: it keeps its riders unless it would be destroyed here (AIFixes.HoldKeepsRiders); they get off
                         // themselves if they would rather walk (AIFixes.RidersLeave). (Not a ship: it holds off the shore to land them.)
-                        bool keep = AIFixes.HoldKeepsRiders && !LocomotionRules.IsNaval(transport.locomotion) && map.ExpectedLoss(transport, transport.tile) < transport.Strength - 0.01f;
+                        bool keep = AIFixes.HoldKeepsRiders && AITransportRoutes.Plans(transport) && map.ExpectedLoss(transport, transport.tile) < transport.Strength - 0.01f;
                         HexTile off = rider != null && !keep ? DropTile(transport, rider, transport.tile, null) : null;
                         if (off != null) return AIAction.Disembark(transport, rider, off, "supply link: lets its rider out");
                         return AIAction.Wait(transport, "supply leap: holds, carrying supply");

@@ -626,6 +626,8 @@ public class AIPlayer : MonoBehaviour, IAIController {
     readonly HashSet<Unit> boardedThisTurn = new HashSet<Unit>(), transportMoved = new HashSet<Unit>(), moraleNoted = new HashSet<Unit>();
     /// <summary>Where each supply transport was to go when a rider got into its spare seat this turn.</summary>
     readonly Dictionary<Unit, HexTile> riderRide = new Dictionary<Unit, HexTile>();
+    /// <summary>Where a supply unit that got into a transport instead of walking was walking to (SupplyBoards): its transport takes it that way.</summary>
+    readonly Dictionary<Unit, HexTile> boardIntent = new Dictionary<Unit, HexTile>();
     /// <summary>The routes the transports published this turn (AITransportRoutes, AIFixes.Routes); empty: none.</summary>
     readonly Dictionary<Unit, AITransportRoutes.Route> routes = new Dictionary<Unit, AITransportRoutes.Route>();
     /// <summary>The ghost plan of each supply unit that planned a ride this turn (PlanGhosts): where, and what it is worth to the supply.</summary>
@@ -786,6 +788,8 @@ public class AIPlayer : MonoBehaviour, IAIController {
                 }
             }
         }
+        // Held for a supply unit on foot (AIAssault.SupplyTransports): the supply's — it waits for it (AIFixes.SupplyBoards).
+        if (HexTactica.AI.AIFixes.SupplyBoards) foreach (Unit t in supplyTransports) if (t != null && t.tile != null && !claims.ContainsKey(t) && !ghostPlans.Values.Any(gp => gp.transport == t)) claims[t] = t.tile;
         System.Func<Unit, bool> riding = u => !AIAssault.Capturing(u) && !AIAssault.Wounded(u, Profile, map) && map.TurnsToContact(u) > Profile.assaultBoardTurns && !(u.Strength < 6 && Building.ServicingUnder(u) != null);
         // A spare supply unit's ride against the riders': the one worth more takes the transport.
         foreach (KeyValuePair<Unit, TransportPlan> kv in ghostPlans) {
@@ -805,6 +809,54 @@ public class AIPlayer : MonoBehaviour, IAIController {
         try {
             foreach (KeyValuePair<Unit, AITransportRoutes.Route> kv in AITransportRoutes.Plan(map, claims, GroundOf, riding)) routes[kv.Key] = kv.Value;
         } finally { AITransportRoutes.DebugLog = null; }
+    }
+
+    /// <summary>
+    /// A supply unit on foot that would hold or walk gets into a transport it can board this turn instead (AIFixes.SupplyBoards):
+    /// the one held for it, else the nearest free one (no other supply unit aboard or coming, room for it) — as long as aboard
+    /// there it is linked and nobody it keeps supplied loses supply. Its transport places it over its drive the same turn
+    /// (CarriesSupply). Otherwise its own move stands.
+    /// </summary>
+    AIAction SupplyBoards(Unit unit, AIAction a) {
+        SupplyPoint hub = unit.Hub;
+        if (hub == null || hub.producer || unit.trasnporter != null || unit.tile == null || map == null) return a;
+        if (a.kind != AIActionKind.Wait && a.kind != AIActionKind.Move) return a;
+        if (LocomotionRules.IsNaval(unit.locomotion) || LocomotionRules.IsAirborne(unit.locomotion)) return a;
+        if (logistics != null && logistics.alongs.ContainsKey(hub)) return a;   // riding along with troops: its ship
+        MoveField walk = map.ReachThisTurn(unit);
+        Unit best = null; HexTile bestAt = null; int bestD = int.MaxValue; bool bestHeld = false;
+        foreach (Unit t in map.ownUnits) {
+            if (!AITransportRoutes.Plans(t) || !t.active || t.Firepower > 1 || !Transporting.CanCarry(t, unit)) continue;
+            if (t.transported.Exists(c => c != null && c.Hub != null)) continue;
+            TransportPlan other;
+            if (transportAssignments.TryGetValue(t, out other) && other != null && other.cargo != null && other.cargo != unit && other.cargo.Hub != null) continue;   // another supply unit's
+            if (Transporting.FreeWeight(t) < Mathf.Max(1, unit.weight)) continue;
+            HexTile at = null;
+            if (Transporting.CanBoardFrom(t, unit)) at = unit.tile;
+            else foreach (HexTile n in t.tile.neighbors) {
+                if (n == null || !AIPath.BoardsFrom(walk, unit, t, n)) continue;
+                if (at == null || CombatMath.Precedes(n, at)) at = n;
+            }
+            if (at == null) continue;
+            bool held = supplyTransports.Contains(t);
+            int d = unit.tile.Distance(t.tile);
+            if (best == null || (held && !bestHeld) || (held == bestHeld && (d < bestD || (d == bestD && AIMap.CompareUnits(t, best) < 0)))) { best = t; bestAt = at; bestD = d; bestHeld = held; }
+        }
+        if (best == null) return a;
+        // Aboard there: linked, and nobody it keeps supplied cut off.
+        SupplyNetwork.Result without = SupplyNetwork.SolveWithout(player, hub);
+        if (!SupplyNetwork.WithinMoveOfSupply(best, best.tile, without)) return a;
+        Dictionary<SupplyPoint, Unit> was = SupplyNetwork.PlannedAboard;
+        int harm, harmHere;
+        SupplyNetwork.PlannedAboard = new Dictionary<SupplyPoint, Unit> { { hub, best } };
+        try { harm = AISupplyChain.Harm(new Dictionary<SupplyPoint, HexTile> { { hub, best.tile } }, map); }
+        finally { SupplyNetwork.PlannedAboard = was; }
+        harmHere = AISupplyChain.Harm(new Dictionary<SupplyPoint, HexTile> { { hub, a.kind == AIActionKind.Move && a.destination != null ? a.destination : unit.tile } }, map);
+        if (harm > harmHere) return a;
+        transportAssignments[best] = new TransportPlan { cargo = unit, transport = best, rendezvous = best.tile, dropoff = best.tile, destination = best.tile, stayAboard = true };
+        reservedTransports.Add(best); supplyTransports.Add(best);
+        if (a.kind == AIActionKind.Move && a.destination != null) boardIntent[unit] = a.destination; else boardIntent.Remove(unit);
+        return AIAction.Board(unit, best, bestAt, "supply goes in a transport: gets into the " + best.name.Replace("(Clone)", "") + " at " + D(best.tile) + " (was: " + a.reason + ")");
     }
 
     /// <summary>Where each transport means to end this turn, for riders deciding whether to get in: the supply's rides, and (AIFixes.Routes) every published route.</summary>
@@ -1035,7 +1087,7 @@ public class AIPlayer : MonoBehaviour, IAIController {
         reservedTransports.Clear();
         soughtRiders.Clear();
         putDownThisTurn.Clear();
-        boardedThisTurn.Clear(); transportMoved.Clear(); turnStart.Clear(); riderRide.Clear(); riderGoal.Clear(); moraleNoted.Clear();
+        boardedThisTurn.Clear(); boardIntent.Clear(); transportMoved.Clear(); turnStart.Clear(); riderRide.Clear(); riderGoal.Clear(); moraleNoted.Clear();
         foreach (Unit u in player.units) if (u != null && u.tile != null) turnStart[u] = u.tile;
         waitedOnce.Clear(); waitLater.Clear();
         foreach (Unit t in new List<Unit>(crossing.Keys)) if (t == null || t.tile == null || AIAssault.Riders(t).Count == 0) crossing.Remove(t);
@@ -1253,6 +1305,7 @@ public class AIPlayer : MonoBehaviour, IAIController {
         // Put down this turn to strike: it makes the strike its transport planned for it.
         AIAction? done = AIAssault.CarryOut(unit, map); if (done.HasValue) return done.Value;
         AIAction a = DecideForUnit(unit);
+        if (HexTactica.AI.AIFixes.SupplyBoards && unit.Hub != null) a = SupplyBoards(unit, a);
         // A unit spent by its strike is never spent on an ordinary attack the tactical choice made (AIStrike weighs its strikes).
         if (unit.StrikesArea && unit.selfDestructs && (a.kind == AIActionKind.Attack || a.kind == AIActionKind.MoveAndAttack))
             a = a.kind == AIActionKind.MoveAndAttack && a.destination != null && a.destination != unit.tile
@@ -1484,6 +1537,27 @@ public class AIPlayer : MonoBehaviour, IAIController {
             if (cargo.active && LogisticsAction(hub, out ignored)) transportAssignments.TryGetValue(truck, out plan);
             if (plan != null && plan.cargo != cargo) plan = null;
         }
+        // Got in this turn to be carried (AIFixes.SupplyBoards): placed now over the transport's drive (AISupplyPlanner, aboard).
+        // Where it was walking to (a link's post, its front): as far that way as its transport takes it tonight, linked and
+        // safe; else wherever the supply planner, aboard, puts it.
+        HexTile intent;
+        if (HexTactica.AI.AIFixes.SupplyBoards && boardedThisTurn.Contains(cargo) && (plan == null || (plan.dropoff == truck.tile && plan.rendezvous == truck.tile))) {
+            TransportPlan placed = null;
+            if (boardIntent.TryGetValue(cargo, out intent) && intent != null) {
+                SupplyNetwork.Result without = SupplyNetwork.SolveWithout(player, hub);
+                MoveField drive = map.ReachThisTurn(truck);
+                HexTile go = null; int gd = map.Travel(cargo, truck.tile, intent);
+                foreach (HexTile x in drive.Tiles) {
+                    if (x == truck.tile || !drive.ReachableThisTurn(x) || !AIPath.CanFinishTurnOn(truck, x) || x.occupier != null || !AIAir.MayEndOn(truck, x, map) || AIAir.BlocksBuildSlot(truck, x, map)) continue;
+                    int d = map.Travel(cargo, x, intent);
+                    if (d > gd || (d == gd && go != null && !CombatMath.Precedes(x, go))) continue;
+                    if (map.KnownLoss(truck, x) > Mathf.Max(0f, Profile.chainRiskTolerance) || !SupplyNetwork.WithinMoveOfSupply(truck, x, without)) continue;
+                    go = x; gd = d;
+                }
+                if (go != null) placed = new TransportPlan { cargo = cargo, transport = truck, rendezvous = truck.tile, dropoff = go, destination = go, stayAboard = true };
+            } else placed = AISupplyPlanner.PlanHub(hub, map, Profile, reservedTransports);
+            if (placed != null && placed.transport == truck && placed.dropoff != null) { plan = placed; transportAssignments[truck] = plan; }
+        }
         // Holding off a shore (no ride elsewhere this turn): a supply unit goes ashore when that supplies more and leaves
         // none of ours out (SupplyAshore).
         if (plan == null || plan.dropoff == null || plan.dropoff == truck.tile) {
@@ -1524,7 +1598,7 @@ public class AIPlayer : MonoBehaviour, IAIController {
         // Riders who would not get nearer their goal get out here — before it moves. One that holds keeps them (AIFixes.HoldKeepsRiders):
         // they get off themselves if they would rather walk (AIFixes.RidersLeave).
         HexTile end = plan.dropoff ?? truck.tile;
-        if (!(HexTactica.AI.AIFixes.HoldKeepsRiders && end == truck.tile && !LocomotionRules.IsNaval(truck.locomotion)))
+        if (!(HexTactica.AI.AIFixes.HoldKeepsRiders && end == truck.tile && AITransportRoutes.Plans(truck)))
         foreach (Unit r in truck.transported) {
             if (r == null || r == cargo || r.Hub != null) continue;
             // It got in this turn for this ride (judged then, from where it stood): not judged again from the truck's tile.
@@ -1600,7 +1674,7 @@ public class AIPlayer : MonoBehaviour, IAIController {
         // A rider whose transport has acted and held where it stood (AIFixes.RidersLeave): it would rather walk — it gets off on
         // its own, onto the tile beside nearest its ground, and decides from there. (Not the wounded riding to mend.)
         if (HexTactica.AI.AIFixes.RidersLeave && unit.Hub == null && unit.Firepower > 0 && unit.trasnporter != null && unit.trasnporter.trasnporter == null
-            && !unit.trasnporter.active && unit.trasnporter.tile != null && !LocomotionRules.IsNaval(unit.trasnporter.locomotion)
+            && !unit.trasnporter.active && unit.trasnporter.tile != null && AITransportRoutes.Plans(unit.trasnporter)
             && turnStart.ContainsKey(unit.trasnporter) && turnStart[unit.trasnporter] == unit.trasnporter.tile && !AIAssault.Wounded(unit, Profile, map)) {
             HexTile g = GroundOf(unit);
             if (g != null && !map.AcrossWater(unit.trasnporter.tile, g)) {
@@ -1690,8 +1764,11 @@ public class AIPlayer : MonoBehaviour, IAIController {
                 }
             }
 
+            // (Aboard, the supply planner places it over its transport's drive — AIFixes.CarriedCandidates — by what it
+            // supplies and what it risks, not by the leap's reach alone: two trucks leapt to the edge of supply and were
+            // destroyed there the next turn.)
             AIAction leap;
-            if (SupplyLeap(hub, out leap)) return leap;
+            if (!(HexTactica.AI.AIFixes.CarriedCandidates && unit.trasnporter != null && AITransportRoutes.Plans(unit.trasnporter)) && SupplyLeap(hub, out leap)) return leap;
 
             TransportPlan plan = KeepAboard(AISupplyPlanner.PlanHub(hub, map, Profile, reservedTransports), unit);
             if (plan == null && unit.trasnporter != null) plan = UnloadHere(unit);
@@ -1758,7 +1835,9 @@ public class AIPlayer : MonoBehaviour, IAIController {
         // transport chooses with what is actually aboard (riders, or nobody).
         TransportPlan stale;
         if (HexTactica.AI.AIFixes.Replan && Transporting.IsTransport(unit) && transportAssignments.TryGetValue(unit, out stale) && stale != null && stale.stayAboard
-            && stale.cargo != null && stale.cargo.Hub != null && stale.cargo.trasnporter != unit && !stale.cargo.active) {
+            && stale.cargo != null && stale.cargo.Hub != null && stale.cargo.trasnporter != unit && !stale.cargo.active
+            && !(stale.rendezvous != null && stale.cargo.tile != null && stale.cargo.tile.Distance(stale.rendezvous) <= Mathf.Max(1, stale.cargo.moveRange) + 1 && stale.rendezvous != unit.tile)) {
+            // (One walking to meet it, to board next turn, keeps it: the transport closes on the meeting.)
             if (Trace != null) Trace("   " + unit.name.Replace("(Clone)", "") + D(unit.tile) + ": planned for the supply unit " + D(stale.cargo.tile) + ", which did not get in: chooses again");
             transportAssignments.Remove(unit);
             supplyTransports.Remove(unit);
@@ -2343,7 +2422,17 @@ public class AIPlayer : MonoBehaviour, IAIController {
             // rather than getting in and holding at the yard a turn.)
             Unit ownShip;
             if (unit.trasnporter == null && logistics.chainTrucks.TryGetValue(hub, out ownShip) && ownShip != null && LocomotionRules.IsNaval(ownShip.locomotion) && !transportAssignments.ContainsKey(ownShip)) busy.Remove(ownShip);
-            AISupplyChain.Plan now = HexTactica.AI.AILogistics.Chain(map, t, t.chain, moved, busy, new HashSet<SupplyPoint>(t.chain));
+            // Other fronts' links where they are planned, and other supply units' posts this turn (AIFixes.NoRetake).
+            List<HexTile> keptWas = AISupplyChain.KeptElsewhere;
+            if (HexTactica.AI.AIFixes.NoRetake) {
+                List<HexTile> elsewhere = new List<HexTile>();
+                foreach (KeyValuePair<SupplyPoint, HexTile> lk in logistics.linkTiles) if (!t.chain.Contains(lk.Key) && lk.Value != null) elsewhere.Add(lk.Key.myUnit != null && !lk.Key.myUnit.active ? (lk.Key.myUnit.trasnporter != null ? lk.Key.myUnit.trasnporter.tile : lk.Key.myUnit.tile) : lk.Value);
+                foreach (KeyValuePair<Unit, TransportPlan> ta in transportAssignments) if (ta.Value != null && ta.Value.cargo != null && ta.Value.cargo != unit && ta.Value.cargo.Hub != null && ta.Value.stayAboard && ta.Value.dropoff != null && !t.chain.Contains(ta.Value.cargo.Hub)) elsewhere.Add(ta.Value.dropoff);
+                AISupplyChain.KeptElsewhere = elsewhere;
+            }
+            AISupplyChain.Plan now;
+            try { now = HexTactica.AI.AILogistics.Chain(map, t, t.chain, moved, busy, new HashSet<SupplyPoint>(t.chain)); }
+            finally { AISupplyChain.KeptElsewhere = keptWas; }
             AISupplyChain.Leap ride;
             // A rider took this transport's spare seat this turn: it is not used to hold where it stands
             // (the rider was let out again having gone nowhere).

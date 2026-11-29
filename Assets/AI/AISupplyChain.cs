@@ -189,7 +189,9 @@ namespace HexTactica.AI {
         /// </summary>
         public static Plan Make(AIMap map, ICollection<Unit> fixedHubs, HexTile objective, ICollection<SupplyPoint> only, ICollection<Unit> army) {
             // (Every placement it tries is solved on the board as it stands: the carriers' reaches are the same throughout.)
-            using (SupplyNetwork.KeepReach()) return MakeOnBoard(map, fixedHubs, objective, only, army);
+            DutyAll = null;
+            try { using (SupplyNetwork.KeepReach()) return MakeOnBoard(map, fixedHubs, objective, only, army); }
+            finally { DutyAll = null; }
         }
         static Plan MakeOnBoard(AIMap map, ICollection<Unit> fixedHubs, HexTile objective, ICollection<SupplyPoint> only, ICollection<Unit> army) {
             Unified = true;
@@ -290,6 +292,9 @@ namespace HexTactica.AI {
             SupplyNetwork.PlannedAboard = aboard;
             try {
             foreach (SupplyPoint h in hubs) if (fixedHubs != null && fixedHubs.Contains(h.myUnit)) { placed[h] = h.myUnit.tile; taken.Add(h.myUnit.tile); }
+            // Another front's link is planned there this turn (AIFixes.NoRetake): not this chain's. (Two links of two fronts
+            // chose the same tile; the second found it taken and lost its move.)
+            if (AIFixes.NoRetake && KeptElsewhere != null) foreach (HexTile k in KeptElsewhere) if (k != null) taken.Add(k);
             SupplyNetwork.Result net = SupplyNetwork.SolvePlanned(map.player, placed);
             int reach = Reach(net, toObj);
             bool anyAdvance = false, anyCapped = false;
@@ -314,23 +319,29 @@ namespace HexTactica.AI {
                         int holdR = Reach(holdNet, toObj), bestR = holdR;
                         HexTile go = null;
                         every.Sort((a, b) => { int c = steps(a).CompareTo(steps(b)); return c != 0 ? c : CombatMath.CompareTiles(a, b); });
-                        // (Not at sea: a ship's supply links over water to a yard, and its crossing is planned by the logistics.)
-                        if (AIFixes.SideStep && !LocomotionRules.IsNaval(tr.locomotion)) {
+                        // (Not at sea, nor in the air: a ship's supply links over water to a yard and its crossing is planned by the logistics;
+                        // an aircraft goes by its fuel.)
+                        if (AIFixes.SideStep && !LocomotionRules.IsNaval(tr.locomotion) && !LocomotionRules.IsAirborne(tr.locomotion)) {
                             // The side-step: of the posts its transport reaches (linked, safe, not ahead of the army) that keep its
                             // duty — the chain no shorter than holding, nobody cut off — the one that brings the most of our units
                             // into supply; then the one that reaches nearest the objective. Tried: the furthest few forward and the
                             // few nearest our units out of supply.
-                            float holdV = SuppliedValue(holdNet, map), bestV = holdV;
+                            // (Its front's units, when it has one: a link of one front side-stepping to another front's units
+                            // drew every link back to the HQ. And by a margin worth the move, or links jitter.)
+                            float holdV = SuppliedValue(holdNet, map, army), bestV = holdV, margin = Mathf.Max(1f, 0.05f * holdV);
                             List<HexTile> tries = new List<HexTile>();
-                            foreach (HexTile x in every) { if (x == tr.tile) continue; if (tries.Count >= 6) break; tries.Add(x); }
-                            foreach (HexTile x in NearestStarving(every, holdNet, map, 6)) if (x != tr.tile && !tries.Contains(x)) tries.Add(x);
+                            int spacingNear = Mathf.Max(0, map.profile.chainLinkSpacing);
+                            System.Func<HexTile, bool> crowds = x => { if (!AIFixes.NoRetake || KeptElsewhere == null) return false; foreach (HexTile k in KeptElsewhere) if (k != null && k.Distance(x) <= spacingNear) return true; return false; };
+                            foreach (HexTile x in every) { if (x == tr.tile || crowds(x)) continue; if (tries.Count >= 6) break; tries.Add(x); }
+                            foreach (HexTile x in NearestStarving(every, holdNet, map, 6, army)) if (x != tr.tile && !tries.Contains(x) && !crowds(x)) tries.Add(x);
                             foreach (HexTile x in tries) {
                                 Dictionary<SupplyPoint, HexTile> trial = new Dictionary<SupplyPoint, HexTile>(placed); trial[h] = x;
                                 SupplyNetwork.Result tn = SupplyNetwork.SolvePlanned(map.player, trial);
                                 int r = Reach(tn, toObj);
                                 if (r > holdR) continue;   // its duty: the chain no shorter
-                                float v = SuppliedValue(tn, map);
-                                if (v > bestV + 0.01f || (Mathf.Abs(v - bestV) <= 0.01f && r < bestR)) { bestV = v; bestR = r; go = x; }
+                                float v = SuppliedValue(tn, map, army);
+                                bool more = v > bestV + (go == null ? margin : 0.01f);
+                                if (more || (v >= bestV - 0.01f && r < bestR)) { bestV = Mathf.Max(v, bestV); bestR = r; go = x; }
                             }
                             if (go != null) {
                                 Dictionary<SupplyPoint, HexTile> trial = new Dictionary<SupplyPoint, HexTile>(placed); trial[h] = go;
@@ -354,7 +365,7 @@ namespace HexTactica.AI {
                     // Nothing to add and no duty (nobody would lose supply without it): spare, as one on foot is — the supply
                     // planner places it (AIFixes.IdleCarriedSpare). (Held as a link where its truck stood, five laden
                     // transports sat beside Jori's HQ for nine turns while his army starved.)
-                    if (ride == null && AIFixes.IdleCarriedSpare && !LocomotionRules.IsNaval(u.trasnporter.locomotion) && !HasDuty(h, map)) {
+                    if (ride == null && AIFixes.IdleCarriedSpare && !LocomotionRules.IsNaval(u.trasnporter.locomotion) && !LocomotionRules.IsAirborne(u.trasnporter.locomotion) && !HasDuty(h, map)) {
                         if (DebugLog != null) DebugLog("   chain: supply unit aboard at (" + u.trasnporter.tile.x + "," + u.trasnporter.tile.y + "): nothing to add, no duty: spare");
                         plan.spare.Add(h); continue;
                     }
@@ -568,7 +579,8 @@ namespace HexTactica.AI {
         /// or a fighting unit (of ProtectUnits, else any) that would be cut off without it?
         /// </summary>
         static bool HasDuty(SupplyPoint h, AIMap map) {
-            SupplyNetwork.Result all = SupplyNetwork.SolveAll(map.player, new Dictionary<SupplyPoint, HexTile>());
+            // (The network as it stands is the same for every supply unit asked about while a chain is made: solved once.)
+            SupplyNetwork.Result all = DutyAll ?? (DutyAll = SupplyNetwork.SolveAll(map.player, new Dictionary<SupplyPoint, HexTile>()));
             if (!all.connectedHubs.Contains(h)) return false;
             SupplyNetwork.Result w = SupplyNetwork.SolveWithout(map.player, h);
             foreach (SupplyPoint x in all.connectedHubs)
@@ -581,10 +593,13 @@ namespace HexTactica.AI {
             return false;
         }
 
+        /// <summary>HasDuty's network as it stands, for the chain being made (cleared as each chain starts).</summary>
+        [System.ThreadStatic] static SupplyNetwork.Result DutyAll;
+
         /// <summary>Our fighting units on the ground that <paramref name="net"/> supplies, each by its worth and need (AISupplyPlanner.ProxyValue's weights).</summary>
-        static float SuppliedValue(SupplyNetwork.Result net, AIMap map) {
+        static float SuppliedValue(SupplyNetwork.Result net, AIMap map, ICollection<Unit> army = null) {
             float v = 0f;
-            foreach (Unit u in map.ownUnits) {
+            foreach (Unit u in (IEnumerable<Unit>)army ?? map.ownUnits) {
                 if (u == null || u.tile == null || u.Firepower <= 0 || u.Hub != null || u.trasnporter != null || net.DepthAt(u.tile) <= 0) continue;
                 v += AIScore.Worth(u) * (1f + (u.OutOfSupplies ? 2f : 0f) + (u.OutOfAmmo ? 1f : 0f) + (u.OutOfFuel ? 1f : 0f) + (6 - Mathf.Clamp(u.Strength, 0, 6)) / 6f);
             }
@@ -592,9 +607,9 @@ namespace HexTactica.AI {
         }
 
         /// <summary>Of <paramref name="tiles"/>, the <paramref name="n"/> nearest one of our fighting units <paramref name="net"/> leaves out of supply (none: none).</summary>
-        static List<HexTile> NearestStarving(List<HexTile> tiles, SupplyNetwork.Result net, AIMap map, int n) {
+        static List<HexTile> NearestStarving(List<HexTile> tiles, SupplyNetwork.Result net, AIMap map, int n, ICollection<Unit> army = null) {
             List<HexTile> starving = new List<HexTile>();
-            foreach (Unit u in map.ownUnits) if (u != null && u.tile != null && u.Firepower > 0 && u.Hub == null && u.trasnporter == null && net.DepthAt(u.tile) <= 0) starving.Add(u.tile);
+            foreach (Unit u in (IEnumerable<Unit>)army ?? map.ownUnits) if (u != null && u.tile != null && u.Firepower > 0 && u.Hub == null && u.trasnporter == null && net.DepthAt(u.tile) <= 0) starving.Add(u.tile);
             List<HexTile> r = new List<HexTile>();
             if (starving.Count == 0) return r;
             Dictionary<HexTile, int> near = new Dictionary<HexTile, int>();
