@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cba62ac924d47ceb92491950c94ac84, type: 3}
   m_Name: Funji_1
   m_EditorClassIdentifier: 
-  displayName: 'Finja Muki '
+  displayName: Mysterious Woman
   portrait: {fileID: 21300000, guid: ce1eef25bea6381468f8722eebefc1c5, type: 3}
   nameColour: {r: 0.6784314, g: 0.12941176, b: 0.21734396, a: 1}
   drawnFacing: 1
