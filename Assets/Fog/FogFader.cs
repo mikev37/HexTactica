@@ -32,6 +32,10 @@ public class FogFader : MonoBehaviour {
     bool hiddenIdle;
     /// <summary>The unit's hierarchy size when last scanned while hidden: a new child (smoke, a chute, cargo) changes it.</summary>
     int hierarchySeen;
+    /// <summary>This fader's share of the half second between rescans (0 to 0.47 s), so a whole army spawned together does not rescan in one frame.</summary>
+    float stagger;
+    /// <summary>Faders made so far: hands out the staggers in turn (not an engine ID; GetInstanceID is obsolete in Unity 6.6).</summary>
+    static int faders;
 
     class Tint { public Color baseColor, applied; public bool ui; }
     /// <summary>A line's own colours, kept with a gradient and key buffer reused every frame (no garbage).</summary>
@@ -60,7 +64,7 @@ public class FogFader : MonoBehaviour {
     /// <summary>The opacity the unit is drawn at now (1: as it is).</summary>
     public float Alpha { get { return alpha; } }
 
-    void Awake() { unit = GetComponent<Unit>(); }
+    void Awake() { unit = GetComponent<Unit>(); stagger = (faders++ & 15) / 32f; }
 
     /// <summary>
     /// The opacity of the unit's own UI (strength pips, veterancy chevrons, status icons): as the unit, except that the
@@ -120,7 +124,7 @@ public class FogFader : MonoBehaviour {
         if (idle || Time.time >= rescanAt) {
             Scan();
             // Spread over the half second by the unit, so a whole army spawned together does not rescan in one frame.
-            rescanAt = Time.time + 0.5f + (GetInstanceID() & 15) / 32f;
+            rescanAt = Time.time + 0.5f + stagger;
             idle = false;
         }
         Apply(alpha);
