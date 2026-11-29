@@ -8,7 +8,7 @@ import sys, json, copy
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from patch import *
 import unity_dat
-UnitOutOfAmmo, UnitAttacked = 14, 46
+UnitOutOfAmmo, UnitAttacked, NearEnemy, GiveBuilding = 14, 46, 47, 10
 
 ROOT = sys.argv[1]
 SCEN = ROOT + "/Assets/Resources/Campaign/Scenarios/"
@@ -18,8 +18,14 @@ US, JORI, UNION, BLAKIA = 0, 112, 113, 114
 HUMAN = US
 OUR_HQ, OUR_FOB, JORI_FOB, AIRPORT = (0, -9), (-11, 5), (8, 3), (2, 6)
 JORI_AT = (8, 3)                   # Jori's central squad: Jori himself
+BLAKIA_HQ = (0, 14)
+JORIS_BUNKER, SOUTH_BUNKER, SOUTH_BRIDGE = (7, -5), (-4, 10), (-8, 8)   # the three pushes that bring us more (owner, 2026-11-29)
 def dist(a, b): return max(abs(a[0] - b[0]), abs(a[1] - b[1]), abs((a[0] + a[1]) - (b[0] + b[1])))
 terrain = {(t["x"], t["y"]): t["terrain"] for t in d["tiles"]}
+def _nb(x, y): return [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1), (x + 1, y - 1), (x - 1, y + 1)]
+EDGE = [xy for xy in terrain if any(n not in terrain for n in _nb(*xy)) and terrain[xy] not in ("Water", "Shallows", "Mountains")]
+SOUTH_EDGE = sorted(EDGE, key=lambda xy: -(2 * xy[1] + xy[0]))      # (the bottom of the screen first)
+def south_tiles(n, avoid=()): return [xy for xy in SOUTH_EDGE if xy not in avoid][:n]
 buildings = {(b["x"], b["y"]): b for b in d["buildings"]}
 assert buildings[OUR_HQ]["gameobject_name"] == "HQ(Clone)" and buildings[OUR_HQ]["owner_id"] == US
 assert buildings[AIRPORT]["gameobject_name"] == "Airport(Clone)"
@@ -70,7 +76,10 @@ for s in units:
     if not near: continue
     j = near[0]; used.add(j)
     s.update({"x": units[j]["x"], "y": units[j]["y"], "z": units[j]["z"], "transporterIndexPlusOne": j + 1})
-print("Blakian supplies aboard trucks:", len(used), "; the cordon:", sum(1 for u in units if u.get("personalName") == "Jori's Cordon"))
+# Six of the ring (the nearest Jori) go at his men in the first turns (owner, 2026-11-29), then hold with the rest.
+ring = sorted([u for u in units if u.get("personalName") == "Jori's Cordon"], key=lambda u: dist((u["x"], u["y"]), JORI_AT))
+for u in ring[:6]: u["personalName"] = "Jori's Cordon (attacking)"
+print("Blakian supplies aboard trucks:", len(used), "; the cordon:", sum(1 for u in units if u.get("personalName", "").startswith("Jori's Cordon")))
 assert sum(1 for u in units if u.get("personalName") == "Jori") == 1
 d["units"] = units
 
@@ -82,7 +91,11 @@ SOLDIER = "Federation Soldier"
 
 # ---------------------------------------------------------------- named conditions
 add(near("Ours at Jori", HUMAN, JORI_AT, 3))
-add(part("Jori home", UnitsInArea, Side=HUMAN, UnitTag="Jori", **area(OUR_HQ, 3)))
+add(part("Jori joined", AfterTrigger, AfterTrigger="7.22 Jori reached"))
+add(part("Jori near the enemy", NearEnemy, Side=HUMAN, UnitTag="Jori", Value=6))
+add(part("Jori not near the enemy", NoneOf, Parts=["Jori near the enemy"]))
+# The win: Jori ours and more than 6 tiles from any enemy (owner, 2026-11-29: no dragging him all the way home).
+add(part("Jori home", AllOf, Parts=["Jori joined", "Jori not near the enemy"]))
 add(part("A turn since the HQ", TurnStarted, Side=HUMAN, Count=1))
 add(part("Union here", AfterTrigger, AfterTrigger="7.4 The Union is called in"))
 add(part("Airport theirs", BuildingOwned, Side=UNION, BuildingKind="Airport", **area(AIRPORT)))
@@ -92,6 +105,7 @@ add(part("Union withdrew", AfterTrigger, AfterTrigger="7.21 The Union withdraws"
 add(part("Runway out", AnyOf, Parts=["Airport taken", "Airport destroyed"]))
 add(part("Union beaten", AnyOf, Parts=["Union withdrew", "Runway out"]))
 add(part("Union not beaten", NoneOf, Parts=["Union beaten"]))
+add(part("Union not withdrawn", NoneOf, Parts=["Union withdrew"]))
 for who, k in ((HUMAN, "Gunner Anti Air"), (HUMAN, "Anti Air Missile Truck")):   # (anti-air and a gunship trading fire, either way round)
     add(part("AA fires on a gunship (%s)" % k, UnitAttacked, Side=UNION, UnitKind="Gunship", KilledBy=HUMAN, KillerKind=k))
     add(part("A gunship fires on AA (%s)" % k, UnitAttacked, Side=HUMAN, UnitKind=k, KillerKind="Gunship"))
@@ -114,6 +128,12 @@ add(trigger("Who they leave alone", LevelStart, [
 add(trigger("Jori holds", TurnStarted, [hold(JORI, "")], Side=JORI, Repeat=True))
 add(trigger("The cordon holds", TurnStarted, [hold(BLAKIA, "Jori's Cordon")], Side=BLAKIA, Repeat=True))
 add(trigger("Bunker guard holds", TurnStarted, [hold(BLAKIA, "Airport Bunker Guard")], Side=BLAKIA, Repeat=True))
+add(part("Blakia's turn", DayReached, Side=BLAKIA))
+add(part("Day 4", DayReached, Value=4))
+add(part("Before day 4", NoneOf, Parts=["Day 4"]))
+add(trigger("The cordon attacks", AllOf, [order_at(BLAKIA, "Jori's Cordon (attacking)", JORI)],
+    Parts=["Blakia's turn", "Before day 4"], Repeat=True, RepeatEvery=1, TurnsOf=BLAKIA))
+add(trigger("The cordon attackers hold", AllOf, [hold(BLAKIA, "Jori's Cordon (attacking)")], Parts=["Blakia's turn", "Day 4"], Repeat=True, RepeatEvery=1, TurnsOf=BLAKIA))
 # (No feeding for the Union: it is Blakia's ally, so it lives on Blakia's supply. Owner, 2026-11-29.)
 
 # ---------------------------------------------------------------- Jori, holed up
@@ -174,17 +194,27 @@ add(trigger("7.19 A gunship down", UnitKilled, [say(("Fatou", "A skilled foe. Yo
     Side=UNION, UnitKind="Gunship"))
 
 # ---------------------------------------------------------------- the runway; the Union pulls back
-FIXED_WING = [{"Type": DestroyUnits, "UnitSide": UNION, "UnitKind": k, "Withdraw": True} for k in ("Bomber", "Fighter")]   # (gunships stay)
+def pull_back(kinds):
+    """They head south (forced: the whole way) and leave the board there (a withdrawal: no deaths, no kills)."""
+    acts = []
+    for i, k in enumerate(kinds):
+        acts.append({"Type": Order, "UnitSide": UNION, "UnitKind": k, "UnitTag": "", "TileX": SOUTH_EDGE[i][0], "TileY": SOUTH_EDGE[i][1], "Force": True})
+    acts.append({"Type": Wait, "Seconds": 0.5, "UntilStill": True})
+    acts += [{"Type": DestroyUnits, "UnitSide": UNION, "UnitKind": k, "UnitTag": "", "Withdraw": True} for k in kinds]
+    return acts
+FIXED_WING = pull_back(["Bomber"])   # (gunships stay)
 add(trigger("7.20 Runway captured", AllOf, [cam_tile(AIRPORT), say(
     ("Anna", "Runway captured! Now their air superiority is crumbling!"),
     ("Fatou", "They've taken a runway! All air units, return to base immediately! We cannot afford to lose any more aircraft. We are pulling back to union lands.")),
-    *FIXED_WING, *disable("7.20b Runway destroyed")], Parts=["Union here", "Airport taken"]))
+    *FIXED_WING, *disable("7.20b Runway destroyed")], Parts=["Union here", "Airport taken", "Union not withdrawn"]))
 add(trigger("7.20b Runway destroyed", AllOf, [cam_tile(AIRPORT), say(
     ("Anna", "Captured would be better, but destroying the runway works too. This will ground their air force for weeks.")),
-    *FIXED_WING, *disable("7.20 Runway captured")], Parts=["Union here", "Airport destroyed"]))
+    *FIXED_WING, *disable("7.20 Runway captured")], Parts=["Union here", "Airport destroyed", "Union not withdrawn"]))
 add(trigger("7.21 The Union withdraws", UnitKilled, [say(
     ("Amara", "This is a disaster! Fatou, you were authorized for a LIMITED engagement. You have jeopardized the entire peace process! Pull your forces back, now!")),
-    {"Type": DestroyUnits, "UnitSide": UNION, "UnitTag": "", "Withdraw": True}], Side=UNION, Count=4))
+    *pull_back(sorted({k for k, _ in union_force})), *disable("7.20 Runway captured", "7.20b Runway destroyed")], Side=UNION, Count=4))
+add(trigger("7.21a The first Union loss", UnitKilled, [say(
+    ("Amara", "Fatou! We can't sustain casualties like this, we'll be made fools of in the press!"))], Side=UNION, Count=1))
 # The bonus star: the Union's air power broken (its runway taken or wrecked), or the Union sent home.
 add(trigger("Star: the runway", AllOf, [stars(1, "For destroying the Union's air capabilities by capturing their runways."), *disable("Star: the withdrawal")],
     Parts=["Runway out"]))
@@ -196,8 +226,13 @@ add(trigger("7.22 Jori reached", UnitsInArea, [cam_unit("Jori"), say(
     (SOLDIER, "We've reached Jori's position!"),
     ("Jori", "About damn time! Get me out of this hellhole!")),
     {"Type": GiveUnits, "UnitSide": JORI, "UnitTag": "", "Side": HUMAN},   # (all his units join us)
-    *disable("Jori holds", "The cordon holds"),
-    say_obj("Escort Jori's unit back to base.")], Side=HUMAN, **area(JORI_AT, 3)))
+    {"Type": GiveBuilding, "Side": HUMAN, "BuildingKind": "FOB", **area(JORI_FOB)},   # (and his FOB)
+    *disable("Jori holds", "The cordon holds", "The cordon attacks", "The cordon attackers hold"),
+    say_obj("Get Jori's unit clear: more than 6 tiles from any enemy.")], Side=HUMAN, **area(JORI_AT, 3)))   # (Claude's objective text)
+# Once he is ours, the Blakians send a chase from the south edge every 3rd day: 2 recons, 2 grunts, 2 artillery (owner).
+CHASE = ["Recon Union Variant", "Recon Union Variant", "Grunt Union Variant", "Grunt Union Variant", "Artillery", "Artillery"]
+add(trigger("7.23 The chase", AfterTrigger, [spawn(BLAKIA, k, xy, "Blakian Chase", out_of_sight=True) for k, xy in zip(CHASE, south_tiles(6))],
+    AfterTrigger="7.22 Jori reached", Delay=3, TurnsOf=BLAKIA, Repeat=True, RepeatEvery=3))
 KRISTOFF = ("Kristoff", "I have been briefed on the situation, and will take it from here. There will be no more incursions across the border.")
 add(trigger("7.30 Jori home", AllOf, [*disable("7.31 Jori home, the Union beaten"), cam_unit("Jori"), say(
     KRISTOFF,
@@ -214,6 +249,21 @@ add(trigger("7.31 Jori home, the Union beaten", AllOf, [*disable("7.30 Jori home
     ("Gena", "We showed the Union they can't push us around. That's a victory in my book."),
     ("Anna", "Hmph. A show of force indeed.")),
     {"Type": Win, "Side": HUMAN}], Parts=["Jori home", "Union beaten"]))
+
+# ---------------------------------------------------------------- our reinforcements; Blakia defends its capital
+# (Owner, 2026-11-29: more when we lose 4, and for each push with extra supplies. The units and these lines are Claude's.)
+def ours(kinds, tag): return [spawn(HUMAN, k, OUR_FOB, tag) for k in kinds]
+add(trigger("7.24 Four of ours lost", UnitKilled, [cam_tile(OUR_FOB), *ours(["Grunt Federation Variant", "Grunt Federation Variant", "APC", "Supplies"], "Reinforcements"), say(
+    ("Gena", "Four units down. Command is sending what it can spare: two squads and an APC, with supplies. Make them count."))], Side=HUMAN, Count=4))
+for name, at, who, line in (
+        ("7.25 Jori's old bunker", JORIS_BUNKER, "Anna", "Good, you've reached Jori's old bunker. I've got a tank and supplies coming up behind you."),
+        ("7.26 The southern bunker", SOUTH_BUNKER, "Gena", "That bunker anchors the southern road. Reinforcements and supplies are on their way."),
+        ("7.27 The southern bridge", SOUTH_BRIDGE, "Anna", "The bridge is ours. A tank and fresh supplies are crossing now.")):
+    add(trigger(name, UnitsInArea, [cam_tile(OUR_FOB), *ours(["Tank Federation Variant", "Grunt Federation Variant", "Supplies", "Supplies"], "Reinforcements"),
+        say((who, line))], Side=HUMAN, **area(at, 1)))
+add(trigger("7.28 On their capital", UnitsInArea, [
+    *[spawn(BLAKIA, k, BLAKIA_HQ, "Capital Guard", out_of_sight=True) for k in ("Grunt Union Variant", "Grunt Union Variant", "Bandit", "Bandit", "Tank Rebel Variant", "Artillery")],
+    say(("Blakian Elder", "They dare march on our capital? Every Blakian who can hold a rifle, to me!"))], Side=HUMAN, **area(BLAKIA_HQ, 3)))
 
 # ---------------------------------------------------------------- defeat
 add(trigger("7.40 Jori starves", UnitKilled, [say(

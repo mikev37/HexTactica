@@ -146,6 +146,8 @@ public class Building : MonoBehaviour {
     public bool refuel = true;
     [Tooltip("A serviced unit's supplies (rations: what it starves without) are filled each turn.")]
     public bool resupply = true;
+    /// <summary>It hands out rations to a unit standing on it now: it resupplies, and a store (an FOB's) is not empty.</summary>
+    public bool GivesRations { get { return resupply && (suppliesMax <= 0 || supplies > 0); } }
     [Tooltip("The heal is on top of the supply network's (a unit in supply on it heals 1 + healPerTurn); off: whichever is more.")]
     public bool healStacksWithSupply = false;
 
