@@ -169,7 +169,7 @@ defaults, as before 29 Nov — earlier duel results on campaign maps were with c
 Results (29 Nov, traced, 8 rounds, new AI v old AI from both sides, judged against the old AI's mirror game on the
 same map and side; games are deterministic, so one game per map and side): 11 maps fog on (Korea, Benelux, RiverCrossing,
 ChanceMeeting, Islands, 1.6, BigMapLakes, BushWar, ForestClearing, MountainPass, MekongDelta): the new side's material
-lead +38,587 in all, its land unit-turns out of supply 902 -> 625 (-31%), its think time 722 -> 656 s; the same boards
+lead +38,587 in all, its land unit-turns out of supply 1,033 -> 756 (-27%), its think time 656 -> 591 s; the same boards
 timed one turn at a time (PROBE=perf) differ by +0.5%. RiverCrossing fog off (the owner's setting): +16,250 as Red,
 +31,500 as Blue, out of supply 140 -> 66. Worse: RiverCrossing fog on (-44,250 as Red, -18,833 as Blue; with SideStep off
 it was +28,167 / +47,417 there, but on the other ten maps SideStep off was 77,700 worse in all); ChanceMeeting as Blue
