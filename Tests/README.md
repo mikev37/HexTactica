@@ -11,6 +11,21 @@ that several things I told you worked did not.
 
 ---
 
+## AI testing rule (the owner's, repeated many times): read the game, not the score
+
+- **One traced game, read, beats a dozen games compared by their end results.** Run a duel with `DUELTRACE=1`, open
+  its log, and read the decisions turn by turn. Material, out-of-supply counts and win/loss are where to look, never
+  an answer.
+- **A result is not reported until it is explained from a log.** "Worse by 44k, don't know why" is not a finding.
+  Find the first divergence from the old AI's game on the same map and side (diff the two `game.log`s, then the traced
+  decisions of that turn), and follow the decision that differs to what it caused.
+- **Never answer an unexplained result by running more games** (more maps, flag ablations, reruns). Read the games you
+  already have first. Run another game only to check a specific fix against the specific decision it changes, and read
+  that game too.
+- Batches are for a final check after the logs are understood, and a batch result goes back to the logs: every game that
+  went worse gets read.
+
+
 ## What the review found
 
 ### Broken in your actual game

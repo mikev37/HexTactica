@@ -8,6 +8,11 @@ my understanding rather than something I verified, it says so.
 
 ## 1. The owner's standing rules (follow them; they were given repeatedly)
 
+- **Read the game, not the score** (Tests/README.md, "AI testing rule"): one traced game read turn by turn beats a dozen
+  compared by end results; never report a result you have not explained from its log; never answer an unexplained result
+  by running more games — read the ones you have. (29 Nov: broken again — an ablation batch was run instead of reading
+  the RiverCrossing games; the logs showed the cause in minutes.)
+
 - Answer questions before building. Don't plan stories or parcel work out: do it.
 - Never delete anything yourself; never automate destructive processes. Never push to `main`; work on `claude/ai-speed`.
 - **Every game you run is traced** (`DUELTRACE=1`). A result you cannot explain from its log is worthless. Read the

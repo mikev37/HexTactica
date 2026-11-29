@@ -6,6 +6,10 @@
 #   PROBE=export bash run.sh <Assets>                    regenerate the scenario files
 #   PROBE=game FILE=<name> bash run.sh <Assets>          narrate one scenario turn by turn
 #
+# AI TESTING RULE (the owner's): read the game, not the score. Run a duel with DUELTRACE=1 and read its log turn by
+# turn; never report a result you have not explained from a log; never answer an unexplained result by running more
+# games (maps, ablations, reruns) — read the ones you have, from the first divergence with the old AI's game. Tests/README.md.
+#
 # Requires Mono's C# compiler:  sudo apt install mono-mcs   (macOS: brew install mono)
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"

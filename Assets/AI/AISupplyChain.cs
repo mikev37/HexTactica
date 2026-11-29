@@ -322,32 +322,53 @@ namespace HexTactica.AI {
                         // (Not at sea, nor in the air: a ship's supply links over water to a yard and its crossing is planned by the logistics;
                         // an aircraft goes by its fuel.)
                         if (AIFixes.SideStep && !LocomotionRules.IsNaval(tr.locomotion) && !LocomotionRules.IsAirborne(tr.locomotion)) {
-                            // The side-step: of the posts its transport reaches (linked, safe, not ahead of the army) that keep its
-                            // duty — the chain no shorter than holding, nobody cut off — the one that brings the most of our units
-                            // into supply; then the one that reaches nearest the objective. Tried: the furthest few forward and the
-                            // few nearest our units out of supply.
-                            // (Its front's units, when it has one: a link of one front side-stepping to another front's units
-                            // drew every link back to the HQ. And by a margin worth the move, or links jitter.)
-                            float holdV = SuppliedValue(holdNet, map, army), bestV = holdV, margin = Mathf.Max(1f, 0.05f * holdV);
-                            List<HexTile> tries = new List<HexTile>();
+                            // The duty first, as before: of the furthest 12 forward, the post that brings supply nearest the
+                            // objective (none nearer: holding). Then the side-step: of those posts and the few nearest its
+                            // front's units out of supply (linked, safe, not ahead of the army, not another front's post),
+                            // one no further from the objective than the duty's post that supplies more of its front's units —
+                            // by a margin worth the move — and nobody cut off. Nothing supplied more: the duty's post.
+                            // (Tried in place of the duty — 6 forward, ties broken by reach alone — a link took a post one step
+                            // short of where the duty's own search reached, and links with nothing to supply drove sideways to
+                            // the rear toward a small front's gathering point: RiverCrossing fog on, Blue turn 2.)
+                            Dictionary<HexTile, SupplyNetwork.Result> solved = new Dictionary<HexTile, SupplyNetwork.Result>();
+                            System.Func<HexTile, SupplyNetwork.Result> solve = x => {
+                                SupplyNetwork.Result rn;
+                                if (!solved.TryGetValue(x, out rn)) { Dictionary<SupplyPoint, HexTile> trial = new Dictionary<SupplyPoint, HexTile>(placed); trial[h] = x; rn = SupplyNetwork.SolvePlanned(map.player, trial); solved[x] = rn; }
+                                return rn;
+                            };
+                            int tried = 0;
+                            List<HexTile> forward = new List<HexTile>();
+                            foreach (HexTile x in every) {
+                                if (x == tr.tile) continue;
+                                if (++tried > 12) break;
+                                forward.Add(x);
+                                int r = Reach(solve(x), toObj);
+                                if (r < bestR) { bestR = r; go = x; }
+                            }
+                            int dutyR = bestR;
+                            SupplyNetwork.Result dutyNet = go != null ? solve(go) : holdNet;
+                            float holdV = SuppliedValue(holdNet, map, army), dutyV = SuppliedValue(dutyNet, map, army), margin = Mathf.Max(1f, 0.05f * dutyV);
                             int spacingNear = Mathf.Max(0, map.profile.chainLinkSpacing);
                             System.Func<HexTile, bool> crowds = x => { if (!AIFixes.NoRetake || KeptElsewhere == null) return false; foreach (HexTile k in KeptElsewhere) if (k != null && k.Distance(x) <= spacingNear) return true; return false; };
-                            foreach (HexTile x in every) { if (x == tr.tile || crowds(x)) continue; if (tries.Count >= 6) break; tries.Add(x); }
+                            List<HexTile> tries = new List<HexTile>();
+                            foreach (HexTile x in forward) if (!crowds(x)) tries.Add(x);
                             foreach (HexTile x in NearestStarving(every, holdNet, map, 6, army)) if (x != tr.tile && !tries.Contains(x) && !crowds(x)) tries.Add(x);
+                            HexTile step = null; float stepV = dutyV + margin; int stepR = int.MaxValue;
                             foreach (HexTile x in tries) {
-                                Dictionary<SupplyPoint, HexTile> trial = new Dictionary<SupplyPoint, HexTile>(placed); trial[h] = x;
-                                SupplyNetwork.Result tn = SupplyNetwork.SolvePlanned(map.player, trial);
+                                SupplyNetwork.Result tn = solve(x);
                                 int r = Reach(tn, toObj);
-                                if (r > holdR) continue;   // its duty: the chain no shorter
+                                if (r > dutyR) continue;   // its duty: the chain reaches as far as the duty's post takes it
                                 float v = SuppliedValue(tn, map, army);
-                                bool more = v > bestV + (go == null ? margin : 0.01f);
-                                if (more || (v >= bestV - 0.01f && r < bestR)) { bestV = Mathf.Max(v, bestV); bestR = r; go = x; }
+                                if (v > stepV + 0.01f || (step != null && Mathf.Abs(v - stepV) <= 0.01f && r < stepR)) { step = x; stepV = v; stepR = r; }
                             }
-                            if (go != null) {
-                                Dictionary<SupplyPoint, HexTile> trial = new Dictionary<SupplyPoint, HexTile>(placed); trial[h] = go;
-                                if (Harm(trial, map) > Harm(hold, map)) go = null;   // nobody cut off
+                            if (step != null) {
+                                Dictionary<SupplyPoint, HexTile> trial = new Dictionary<SupplyPoint, HexTile>(placed); trial[h] = step;
+                                if (Harm(trial, map) > Harm(hold, map)) step = null;   // nobody cut off
                             }
-                            if (DebugLog != null) DebugLog("   chain: supply unit aboard at (" + tr.tile.x + "," + tr.tile.y + "): " + every.Count + " tiles its transport reaches linked, " + tries.Count + " tried; " + (go != null ? "to (" + go.x + "," + go.y + "), reach " + bestR + " (holding " + holdR + "), supplies " + bestV.ToString("0") + " (holding " + holdV.ToString("0") + ")" : "holds: none supplies more or reaches nearer"));
+                            string dutyWas = go != null ? "(" + go.x + "," + go.y + ")" : "holding";
+                            if (step != null) { go = step; bestR = stepR; }
+                            if (DebugLog != null) DebugLog("   chain: supply unit aboard at (" + tr.tile.x + "," + tr.tile.y + "): " + every.Count + " tiles its transport reaches linked, " + tries.Count + " tried; duty: " + dutyWas + ", reach " + dutyR + " (holding " + holdR + "), supplies " + dutyV.ToString("0") + "; "
+                                + (step != null ? "side-steps to (" + step.x + "," + step.y + "), reach " + stepR + ", supplies " + stepV.ToString("0") : go != null ? "to (" + go.x + "," + go.y + ")" : "holds: none brings supply nearer or supplies more") + " (holding supplies " + holdV.ToString("0") + ")");
                         } else {
                             int tried = 0;
                             foreach (HexTile x in every) {
