@@ -1541,7 +1541,7 @@ public class AIPlayer : MonoBehaviour, IAIController {
         // Where it was walking to (a link's post, its front): as far that way as its transport takes it tonight, linked and
         // safe; else wherever the supply planner, aboard, puts it.
         HexTile intent;
-        if (HexTactica.AI.AIFixes.SupplyBoards && boardedThisTurn.Contains(cargo) && (plan == null || (plan.dropoff == truck.tile && plan.rendezvous == truck.tile))) {
+        if (HexTactica.AI.AIFixes.SupplyBoards && boardedThisTurn.Contains(cargo) && AITransportRoutes.Plans(truck) && (plan == null || (plan.dropoff == truck.tile && plan.rendezvous == truck.tile))) {
             TransportPlan placed = null;
             if (boardIntent.TryGetValue(cargo, out intent) && intent != null) {
                 SupplyNetwork.Result without = SupplyNetwork.SolveWithout(player, hub);

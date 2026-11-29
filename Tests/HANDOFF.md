@@ -150,6 +150,33 @@ No existing default was changed. Tested but not adopted: massing (`objectiveForc
 sticky / flexible replanning (`objectiveReplanLoss` 0.25 / 0.75): mixed results.
 
 ## 5. Results and findings (latest first)
+**Supply and transports (29 Nov, branch `claude/ai-supply-transports`; design and traces in the project doc
+`AI_SUPPLY_FOLLOW.md`).** Owner's rules for this work: most supply units are in transports all the time — what does not
+work in a transport does not work for supply; never optimise supply units on foot; a chain link side-steps to supply more
+units once its duty is met, as far as its transport reaches; a transport the supply network has claimed goes where the
+supply goes, any other competes on value; flags are internal (`Assets/AI/AIFixes.cs`, not in the editor), one per fix,
+all on; `AIFIX_OFF=name,name` (or `all`) in the runner turns them off. With `AIFIX_OFF=all` a duel is the old AI's game
+move for move (checked on RiverCrossing and MekongDelta).
+Switches: `CarriedLinkTest`, `CarriedCandidates`, `GapCoverage` (value planner); `IdleCarriedSpare`, `SoleLinkSpacing`,
+`NoRetake`, `SideStep` (chain); `FrontsBySize` (logistics: a front across water with none of our supply first, then the
+most out of supply, then size); `Routes`, `Replan`, `HoldKeepsRiders`, `RidersLeave` (transports, `AITransportRoutes`);
+`SupplyBoards` (a supply unit on foot gets into a transport it can board). Ground transports only for the transport and
+carried-supply fixes: ships keep the sea lift, aircraft their fuel logic (a transport VTOL routed by value flew its
+supply out and ditched).
+New probe and duel options: `SCORE=x,y SCORESIDE=<side> TILES="x,y;..."` (supplydump: a supply unit's rough and exact
+value per tile, with the breakdown); the duel now plays each side with the profile its file names (`PROFILES=off`: code
+defaults, as before 29 Nov — earlier duel results on campaign maps were with code defaults).
+Results (29 Nov, traced, 8 rounds, new AI v old AI from both sides, judged against the old AI's mirror game on the
+same map and side; games are deterministic, so one game per map and side): 11 maps fog on (Korea, Benelux, RiverCrossing,
+ChanceMeeting, Islands, 1.6, BigMapLakes, BushWar, ForestClearing, MountainPass, MekongDelta): the new side's material
+lead +38,587 in all, its land unit-turns out of supply 902 -> 625 (-31%), its think time 722 -> 656 s; the same boards
+timed one turn at a time (PROBE=perf) differ by +0.5%. RiverCrossing fog off (the owner's setting): +16,250 as Red,
++31,500 as Blue, out of supply 140 -> 66. Worse: RiverCrossing fog on (-44,250 as Red, -18,833 as Blue; with SideStep off
+it was +28,167 / +47,417 there, but on the other ten maps SideStep off was 77,700 worse in all); ChanceMeeting as Blue
+(-19,417: a recon took a different rider deep into the fog and both were lost; the old AI's own safe step chose the same
+tile); Benelux as Blue (-16,500); 1.6 as OPFOR (-7,417). Behaviour checks: 201 pass; three failed on the way (sea convoy,
+landing carries supply, second supply ashore), all from the fixes reaching ships — the fixes are now ground transports only.
+
 
 - **Old v new, current code** (traced, 25 rounds):
   ForestClearing (fog on, before the last fixes): new wins from both sides (new Blue 173k v 6k; new Red 138k v 45k),
