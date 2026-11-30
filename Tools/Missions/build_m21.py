@@ -29,7 +29,7 @@ side(WARLORDS, True, False, "Mado Warlords", "Grunt,Marine")
 # the Rebels' ambush comes straight after the turn we find Patrol 7, and the Warlords' before our next.
 order = [US, WARLORDS, AN, REBELS]
 d["players"] = [next(x for x in d["players"] if x["id"] == i) for i in order]
-d.update({"active": US, "purchases": "on", "allowedUnits": "Grunt,Supplies", "fog": "on", "factionSpecialUnits": "off",
+d.update({"active": US, "purchases": "on", "allowedUnits": "Grunt,Supplies", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = "Welcome to Mado, Commander. Or should I say ex-Commander? Don't worry, the FCI takes care of their own."
 d["winText"], d["lossText"] = "The mines are ours!", "You disappoint me."   # (Asiri's and Serge's lines)
@@ -37,7 +37,9 @@ d["winText"], d["lossText"] = "The mines are ours!", "You disappoint me."   # (A
 # ---------------------------------------------------------------- buildings
 for b in d["buildings"]:
     xy = (b["x"], b["y"])
-    if xy == PALACE: assert S.bkind(b) == "HQ" and b["owner_id"] == -1
+    # (Owner, 2026-11-30: the palace is neutral, then ours. An HQ supplies only its home side while that side holds it, so
+    # its home is us from the start and it is given to us at the arrival: neutral until then, our natural HQ after.)
+    if xy == PALACE: assert S.bkind(b) == "HQ" and b["owner_id"] == -1; b.update({"hasHome": True, "home_id": US})
     if xy == REBEL_VILLAGE: assert S.bkind(b) == "Village" and b["owner_id"] == REBELS
     if xy == WARLORD_VILLAGE: assert S.bkind(b) == "Village" and b["owner_id"] == WARLORDS
 
@@ -58,5 +60,7 @@ print("units:", tags)
 # ---------------------------------------------------------------- the story
 d["script"] = {"Triggers": S.from_yaml(open(os.path.join(HERE, "m21_story.yaml"), encoding="utf-8").read(), d)}
 for p in S.check(d): print("  check:", p)
+for b in d["buildings"]:   # (a warning, not an error: a home other than the owner can be meant, as the palace's is)
+    if b.get("hasHome") and b["home_id"] != b["owner_id"]: print("  note: %s (%d,%d) is owned by %d, home %d" % (S.bkind(b), b["x"], b["y"], b["owner_id"], b["home_id"]))
 S.save(OUT, d)
 print("%s: %d triggers, %d units on the board" % (os.path.basename(OUT), len(d["script"]["Triggers"]), len(d["units"])))

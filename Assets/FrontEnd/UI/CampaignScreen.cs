@@ -70,8 +70,8 @@ public class CampaignScreen : MonoBehaviour {
     [TextArea(2, 5)] public string parsFormat = "Speed: win within {0} turns\nAggression: destroy at least {1} enemy units\nDefense: lose no more than {2} units";
     [Tooltip("The pars of a mission with no speed star (Par Turns 0): {1} and {2} as above.")]
     [TextArea(2, 5)] public string parsFormatNoSpeed = "Aggression: destroy at least {1} enemy units\nDefense: lose no more than {2} units";
-    [Tooltip("Added under the pars of a mission already won: {0} the stars earned, {1} its best turns.")]
-    public string completedFormat = "\nCompleted: {0} of 5 stars, best {1} turns";
+    [Tooltip("Added under the pars of a mission already won: {0} the stars earned, {1} its best turns, {2} the most it can give (pars' and bonus stars).")]
+    public string completedFormat = "\nCompleted: {0} of {2} stars, best {1} turns";
     [Tooltip("Added when the mission's scenario file is not in the campaign's folders: {0} the file's name.")]
     public string missingScenario = "\nThe scenario file \"{0}\" is missing from the campaign folder.";
 
@@ -390,7 +390,7 @@ public class CampaignScreen : MonoBehaviour {
         if (missionBriefing != null) missionBriefing.text = m.briefing;
         if (missionPars != null) {
             string pars = string.Format(m.parTurns > 0 ? parsFormat : parsFormatNoSpeed, m.parTurns, m.parKills, m.parLosses);
-            if (e.completed) pars += string.Format(completedFormat, MissionRating.Count(e.stars), e.bestTurns);
+            if (e.completed) pars += string.Format(completedFormat, MissionRating.Count(e.stars), e.bestTurns, MissionRating.MostStars(info, GameFiles.CampaignScenarioPath(info.ScenarioName)));
             if (!file) pars += string.Format(missingScenario, info.ScenarioName);
             missionPars.text = pars;
         }

@@ -187,6 +187,7 @@
   - CameraFocus: {AtUnit: Patrol 7, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "AN Peacekeeper: We're cut off! Command, this is Patrol 7, we are under attack by unknown hostiles!"
+    - "Serge Vasiliev: Just keep driving. Our client is expecting us."
 # (Owner, 2026-11-29: the ambushers' marks are only where they go. They come out of the fog and walk there, then attack.)
 - name: 2.1 Ambush
   when: AllOf
@@ -206,13 +207,27 @@
   - SpawnUnit: {Side: Warlords, UnitKind: Conscript Union Variant, TileX: 0, TileY: 1, Count: 1, Value: 6, UnitTag: Warlord Ambusher, ReadyToAct: true, OutOfSight: true}
   - OrderUnits: {UnitSide: Warlords, UnitTag: Warlord Ambusher, Target: Patrol 7, FromTile: true, TileX: 0, TileY: 1, Force: true}
   - Wait: {Seconds: 0.5, UntilStill: true}
-- name: 2.1 Keep driving
+- name: 2.1 Ambush seen
   when: AllOf
   Parts: [Ambushed, Our turn]
   do:
   - RevealArea: {MarkerId: Patrol 7, On: false}
-  - Dialogue:
-    - "Serge Vasiliev: Just keep driving. Our client is expecting us."
+  - ResetTrigger: {Trigger: Two of our turns since the ambush}
+# (Owner, 2026-11-30: a couple of turns on, the ambush's units leave rather than stand there.)
+- name: Two of our turns since the ambush   # (reset by 2.1 Ambush seen)
+  when: TurnStarted
+  Enabled: false
+  Side: PMC Vyking
+  Count: 2
+- {name: Ambush seen, when: AfterTrigger, Enabled: false, AfterTrigger: 2.1 Ambush seen}
+- name: 2.1 The ambush moves on
+  when: AllOf
+  Parts: [Ambush seen, Two of our turns since the ambush]
+  do:
+  - DisableTrigger: {Trigger: Patrol 7 holds}
+  - DestroyUnits: {UnitSide: Rebels, UnitTag: Rebel Ambusher, Withdraw: true}
+  - DestroyUnits: {UnitSide: Warlords, UnitTag: Warlord Ambusher, Withdraw: true}
+  - DestroyUnits: {UnitSide: Peacekeepers, UnitTag: Patrol 7, Withdraw: true}
 
 # ---------------------------------------------------------------- the palace and the HQ lessons
 # (Owner, 2026-11-29: a unit that arrives on the palace HQ itself is moved one tile over, so the HQ can build. Listed before
@@ -239,7 +254,7 @@
   Radius: 1
   do:
   - ResetTrigger: {Trigger: A turn of ours since the palace}
-  - GiveBuilding: {Side: PMC Vyking, BuildingKind: HQ, InArea: true, TileX: 3, TileY: 4}
+  - GiveBuilding: {Side: PMC Vyking, BuildingKind: HQ, InArea: true, TileX: 3, TileY: 4}   # (its home is already us: it supplies from now)
   - CameraFocus: {TileX: 3, TileY: 4, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Asiri 1: Welcome, friend! Welcome to my humble home! It is good to have the legendary butcher of Blakia on our side."
@@ -260,25 +275,26 @@
   BuildingKind: HQ
   do:
   - HideMarker: {MarkerId: hq}
-  - HighlightUI: {Text: ProductionPanel, On: true}
+  - HighlightUI: {Text: ProductionPanel/Panel, On: true}
 - name: 2.1 Grunt hired
   when: UnitBuilt
   Side: PMC Vyking
   UnitKind: Grunt
   do:
   - HideMarker: {MarkerId: hq}
-  - HighlightUI: {Text: ProductionPanel, On: false}
+  - HighlightUI: {Text: ProductionPanel/Panel, On: false}
+  - ShowMarker: {Marker: Highlight, MarkerId: city, TileX: 4, TileY: 3, Text: City}
+  - CameraFocus: {TileX: 4, TileY: 3, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Serge Vasiliev: More guns are always useful. There's a city nearby he could capture."
-  - CameraFocus: {TileX: 4, TileY: 3, Zoom: 17, Seconds: 0.8}
-  - ShowMarker: {MarkerId: city, TileX: 4, TileY: 3, Text: Capture}
+  - HideMarker: {MarkerId: city}
 - name: 2.1 Supplies hired
   when: UnitBuilt
   Side: PMC Vyking
   UnitKind: Supplies
   do:
   - HideMarker: {MarkerId: hq}
-  - HighlightUI: {Text: ProductionPanel, On: false}
+  - HighlightUI: {Text: ProductionPanel/Panel, On: false}
   - Dialogue:
     - "Serge Vasiliev: Smart. Out here, a man without supplies is a dead man. We'll need grunts too though. Build one next turn."
 - name: 2.1 First unit built
@@ -288,11 +304,6 @@
   - Dialogue:
     - "Asiri 1: See? With you by my side, we shall bring peace and prosperity to my new country in no time."
     - "Serge Vasiliev: Good job. Each building can only make 1 unit at a time, so that HQ is done for now. Try not to park units on top of it."
-- name: 2.1 Marked city reached
-  when: AnyOf
-  Parts: [Grunt on city 1]
-  do:
-  - HideMarker: {MarkerId: city}
 # (Turn reset, owner 2026-11-29: the turn is given back. Keep Turn first, so it is kept before the line.)
 - name: 2.1 Are you confused?
   when: AllOf
@@ -324,9 +335,9 @@
   - Dialogue:
     - "Serge Vasiliev: A village is smaller than a city. Less money, less cover, but still good for cash flow."
     - "Serge Vasiliev: It only takes 5 strength to capture, so you can usually take it in 1 turn with a grunt."
-- name: 2.1 Capturing a city
+- name: 2.1 Capturing a city   # (owner, 2026-11-30: Fandala's city is the one above the palace, (2,3))
   when: AnyOf
-  Parts: [Grunt on city 1, Grunt on city 2, Grunt on city 3, Grunt on city 4]
+  Parts: [Grunt on city 2]
   do:
   - Dialogue:
     - "Fandala: My son, he was taken to fight for the warlords. Now he fights for this new government. What is the difference?"
@@ -335,7 +346,6 @@
   Side: PMC Vyking
   BuildingKind: City
   do:
-  - HideMarker: {MarkerId: city}
   - Dialogue:
     - "Asiri 1: More Voters for me!"
 - name: 2.1 Rebel guard sighted

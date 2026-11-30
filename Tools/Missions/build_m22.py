@@ -15,8 +15,11 @@ d = S.load(os.path.join(HERE, "maps", "2.2-proposed.dat"))
 US, AN, WARLORDS, REBELS = 0, 112, 113, 114
 
 # ---------------------------------------------------------------- the Rebels and the Warlords swap places (owner, 2026-11-30)
+swap = {WARLORDS: REBELS, REBELS: WARLORDS}
 for b in d["buildings"]:
-    if b["owner_id"] in (WARLORDS, REBELS): b["owner_id"] = REBELS if b["owner_id"] == WARLORDS else WARLORDS
+    # (Owner and home both: an HQ supplies only its home side, so a swapped owner alone left both HQs supplying nobody.)
+    if b["owner_id"] in swap: b["owner_id"] = swap[b["owner_id"]]
+    if b.get("hasHome") and b.get("home_id") in swap: b["home_id"] = swap[b["home_id"]]
 spots = {sd: sorted([u for u in d["units"] if u["owner_id"] == sd], key=lambda u: (u["x"], u["y"])) for sd in (WARLORDS, REBELS)}
 assert len(spots[WARLORDS]) == len(spots[REBELS])
 for w, r in zip(spots[WARLORDS], spots[REBELS]):
@@ -31,7 +34,7 @@ side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript")
 side(AN, "Peacekeepers", True, False, "Mado Peacekeepers", "Conscript")
 side(WARLORDS, "Warlords", True, False, "Mado Warlords", "Grunt,Marine")
 side(REBELS, "Rebels", True, False, "Mado Rebels", "")
-d.update({"active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "off",
+d.update({"active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = "Secure a former Colonial army base. This will be our new forward operating base, and will be key to securing the region."
 d["winText"], d["lossText"] = "Looks like our work here is done.", "There goes our bonus."   # (Serge's lines)
@@ -42,6 +45,8 @@ assert any(S.bkind(b) == "Runway" and (b["x"], b["y"]) == (-10, 1) and b["owner_
 assert any(S.bkind(b) == "ArmyBase" and (b["x"], b["y"]) == (-6, 9) and b["owner_id"] == -1 for b in d["buildings"])
 for u in d["units"]:
     if u["owner_id"] == AN: assert S.dist((u["x"], u["y"]), (-4, -3)) <= 4   # (inside their ground)
+for b in d["buildings"]:   # (a warning, not an error: a home other than the owner can be meant, as 2.1's palace's is)
+    if b.get("hasHome") and b["home_id"] != b["owner_id"]: print("  note: %s (%d,%d) is owned by %d, home %d" % (S.bkind(b), b["x"], b["y"], b["owner_id"], b["home_id"]))
 
 d["script"] = {"Triggers": S.from_yaml(open(os.path.join(HERE, "m22_story.yaml"), encoding="utf-8").read(), d)}
 for p in S.check(d): print("  check:", p)

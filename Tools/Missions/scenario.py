@@ -198,6 +198,7 @@ def _line_out(l, d):
 def _action_out(a, d):
     kind = ENUM_NAMES["TriggerActionType"].get(a.get("Type", 0), a.get("Type"))
     s = _short("TriggerAction", a, d, skip=("Type",))
+    if kind in SWITCHES_ALL: s["On"] = bool(a.get("On", True))   # (always written: no default to forget)
     if "Lines" in s: s["Lines"] = [_line_out(l, d) for l in a["Lines"]]
     if kind == "Dialogue" and set(s) == {"Lines"}: return {kind: s["Lines"]}
     return {kind: s} if s else kind
@@ -254,6 +255,9 @@ def _action_in(a, d):
     if isinstance(s, list): s = {"Lines": s}
     s = dict(s or {})
     lines = s.pop("Lines", None)
+    # A switch says which way it goes: On left out is refused, not taken as true (owner, 2026-11-30).
+    if kind in SWITCHES_ALL and "On" not in s:
+        raise SystemExit("%s: write On: true or On: false (a switch action has no default here)" % kind)
     o = _long("TriggerAction", s, d)
     o["Type"] = _enum_value("TriggerActionType", kind)
     if lines is not None: o["Lines"] = [_line_in(l, d) for l in lines]
@@ -366,6 +370,7 @@ def _assets(folder):
 
 # Actions with an On switch whose "off" names only what to switch off (a marker, a side).
 SWITCHES = {"AINoGoZone", "AIAvoidZone", "AIIgnore", "AICommit", "AIBias", "RevealArea", "HighlightUI", "ProtectGround", "SetAIObjective"}
+SWITCHES_ALL = SWITCHES | {"SetFog", "SetPurchases"}
 LINE_MAX = 150   # (owner, 2026-11-29: long lines get split; the check flags them, it does not split them itself)
 def check(d, path=""):
     problems = []
