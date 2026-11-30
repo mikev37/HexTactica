@@ -29,7 +29,9 @@ side(WARLORDS, True, False, "Mado Warlords", "Grunt,Marine")
 # the Rebels' ambush comes straight after the turn we find Patrol 7, and the Warlords' before our next.
 order = [US, WARLORDS, AN, REBELS]
 d["players"] = [next(x for x in d["players"] if x["id"] == i) for i in order]
-d.update({"active": US, "purchases": "on", "allowedUnits": "Grunt,Supplies", "fog": "on", "factionSpecialUnits": "on",
+# (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
+# "day N" trigger a round early.)
+d.update({"day": 0, "active": US, "purchases": "on", "allowedUnits": "Grunt,Supplies", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = "Welcome to Mado, Commander. Or should I say ex-Commander? Don't worry, the FCI takes care of their own."
 d["winText"], d["lossText"] = "The mines are ours!", "You disappoint me."   # (Asiri's and Serge's lines)

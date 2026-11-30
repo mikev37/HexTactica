@@ -24,7 +24,9 @@ def side(pid, name, ai, eliminable, profile, banned):
 side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript")
 side(REBELS, "Rebels", True, False, "Mado Rebels", "")
 side(WARLORDS, "Warlords", True, False, "Mado Warlords", "Grunt,Marine")
-d.update({"active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
+# (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
+# "day N" trigger a round early.)
+d.update({"day": 0, "active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = "The desert holds many secrets, and many resources. We need the oil fields to fund our operations."
 d["winText"], d["lossText"] = "Midhat's command is gone, and the oil is ours.", "The desert has reclaimed its own."   # (Serge's and Midhat's lines)

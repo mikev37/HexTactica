@@ -36,8 +36,9 @@
 - {name: Near the Peacekeepers' yard, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: 6, TileY: -8, Radius: 4}
 # The Rebels' HQ
 - {name: Warlord HQ taken, when: AfterTrigger, Enabled: false, AfterTrigger: 2.4 Warlord HQ captured}
-- {name: Rebel HQ revealed, when: BuildingOwned, Enabled: false, Side: Any, BuildingKind: HQ, InArea: true, TileX: -13, TileY: 14}
-- {name: Rebel HQ hidden, when: NoneOf, Enabled: false, Parts: [Rebel HQ revealed]}
+# (Hidden: the Hideout still on its tile. By its prefab's name: a building kind also matches its type, and the Hideout is of
+# the HQ type, so "HQ" there held from the start and the reveal never came.)
+- {name: Rebel HQ hidden, when: BuildingOwned, Enabled: false, Side: Any, BuildingKind: Hideout, InArea: true, TileX: -13, TileY: 14}
 - {name: Ours near the Rebel HQ, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -13, TileY: 14, Radius: 3}
 - {name: None of ours near the Rebel HQ, when: NoneOf, Enabled: false, Parts: [Ours near the Rebel HQ]}
 - {name: Ours next to the Rebel HQ, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -13, TileY: 14, Radius: 1}

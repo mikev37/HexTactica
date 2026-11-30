@@ -22,7 +22,9 @@ side(US, "PMC Vyking", False, "", "Heavy Artillery,Conscript")
 side(AN, "Peacekeepers", True, "Mado Peacekeepers", "Conscript")   # (owner: low aggression)
 side(REBELS, "Rebels", True, "Mado Rebels", "")
 # Turns run down the list from the active side: us, Rebels, Peacekeepers.
-d.update({"active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
+# (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
+# "day N" trigger a round early.)
+d.update({"day": 0, "active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = ("With the warlords defeated and Mado united, the remnants of the Allied Nations peacekeeping force are finally "
                     "withdrawing. We have a mandate from the president to secure the interior of the country and replace them before "

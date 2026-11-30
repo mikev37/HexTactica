@@ -26,7 +26,9 @@ side(REBELS, "Rebels", True, "Mado Rebels", "")
 side(COALITION, "Coalition", True, "Mado Coalition", "")
 side(WARLORDS, "Warlords", True, "Mado Warlords", "Grunt,Marine")
 side(AN, "Peacekeepers", True, "Mado Peacekeepers", "Conscript")
-d.update({"active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
+# (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
+# "day N" trigger a round early.)
+d.update({"day": 0, "active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = ("With the oil fields secured, the last remaining obstacle to total control are the old colonial Warlords who "
                     "still cling to their fiefdoms. We can push them away from the coast and force them into the desert.")

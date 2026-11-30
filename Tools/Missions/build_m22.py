@@ -34,7 +34,9 @@ side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript")
 side(AN, "Peacekeepers", True, False, "Mado Peacekeepers", "Conscript")
 side(WARLORDS, "Warlords", True, False, "Mado Warlords", "Grunt,Marine")
 side(REBELS, "Rebels", True, False, "Mado Rebels", "")
-d.update({"active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
+# (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
+# "day N" trigger a round early.)
+d.update({"day": 0, "active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = "Secure a former Colonial army base. This will be our new forward operating base, and will be key to securing the region."
 d["winText"], d["lossText"] = "Looks like our work here is done.", "There goes our bonus."   # (Serge's lines)
