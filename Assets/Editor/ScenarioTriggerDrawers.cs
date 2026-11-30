@@ -113,7 +113,7 @@ static class TriggerFields {
         switch (a) {
             case TriggerActionType.Dialogue: return new[] { "Lines" };
             case TriggerActionType.CameraFocus: return new[] { "AtUnit", "TileX", "TileY", "Zoom", "Seconds" };
-            case TriggerActionType.OrderUnits: return Join(units, "Target", "TargetSide", "TargetFresh", "TargetExposed", "TargetOnTile", "FromTile", "Force", "Value", "TileX", "TileY");
+            case TriggerActionType.OrderUnits: return Join(units, "Target", "TargetSide", "TargetFresh", "TargetExposed", "TargetOnTile", "FromTile", "InPlace", "Force", "Value", "TileX", "TileY", "Seconds");
             case TriggerActionType.StrikeTile: return new[] { "UnitSide", "UnitKind", "UnitTag", "TileX", "TileY" };
             case TriggerActionType.CameraFrameBoard: return new string[0];
             case TriggerActionType.ShowMarker: return new[] { "Marker", "MarkerId", "Text", "AtUnit", "HideInFog", "TileX", "TileY" };
@@ -207,7 +207,7 @@ static class TriggerFields {
             case "MarkerId": if (a == TriggerActionType.RevealArea || a == TriggerActionType.HighlightUI) return "Name (To Stop It Later)";
                 return a == TriggerActionType.ShowMarker ? "Name (To Hide It Later)" : a == TriggerActionType.MarkReach ? "Names Start (Hide With Name*)" : "Marker To Hide (Name* For All So Named)";
             case "Marker": return "Looks Like";
-            case "Seconds": return a == TriggerActionType.Wait ? "Wait Seconds" : "Glide Seconds";
+            case "Seconds": return a == TriggerActionType.Wait ? "Wait Seconds" : a == TriggerActionType.OrderUnits ? "Seconds Between Units" : "Glide Seconds";
         }
         return null;
     }

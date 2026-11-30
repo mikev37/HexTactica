@@ -19,7 +19,11 @@
   InArea: true
   TileX: 2
   TileY: -1
-  Radius: 5
+  Radius: 3   # (owner, 2026-11-29: tightened from 5)
+- name: Anna's case made   # (the arrest waits for her to suggest it)
+  when: AfterTrigger
+  Enabled: false
+  AfterTrigger: 8.3 A case against Jori
 - name: Jori hostile
   when: AfterTrigger
   Enabled: false
@@ -155,7 +159,7 @@
   - Dialogue:
     - "Gena: We don't want to provoke any more escalation; we've already made our point clear. Keep your forces at the ready."
   # (Jori fights the loyalists half-heartedly: he keeps within 4 of his decoy HQ until he turns hostile.)
-  - AINoGoZone: {Side: Army Group Blue, On: true, MarkerId: Jori's ground, TileX: 2, TileY: -1, Radius: 4, Outside: true}
+  - AINoGoZone: {Side: Army Group Blue, On: true, MarkerId: Jori's ground, TileX: 2, TileY: -1, Radius: 3, Outside: true}
   # (Owner, 2026-11-29: the loyalists ignore Jori's HQ, or we'd need an ending for it lost to them. The operations room is
   # neutral; neither AI goes for it.)
   - AIIgnore: {Side: Blakian Loyalists, BuildingSide: Army Group Blue, BuildingKind: HQ, On: true, MarkerId: Jori's HQs}
@@ -186,7 +190,7 @@
 # ---------------------------------------------------------------- the arrest
 - name: 8.13 Under arrest
   when: AllOf
-  Parts: [Ours near the decoy, Jori's turn]
+  Parts: [Anna's case made, Ours near the decoy, Jori's turn]
   do:
   - ResetTrigger: {Trigger: Two of our turns since the mutiny}
   - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
@@ -245,7 +249,9 @@
   - SetAIProfile: {Side: Army Group Blue, Text: Jori All In}
   - GiveBuilding: {Side: Army Group Central, BuildingKind: Int. Ops, InArea: true, TileX: 8, TileY: -12}
   - DestroyUnits: {UnitSide: Army Group Central, UnitTag: Anna, Withdraw: true}
-  - DisableTrigger: {Trigger: 8.9 Anna hit}
+  - DisableTrigger: {Trigger: 8.9 Anna hit by Jori}
+  - DisableTrigger: {Trigger: 8.9b Anna hit by the loyalists}
+  - DisableTrigger: {Trigger: 8.9c Anna hit}
   - Dialogue:
     - "Federation Soldier: We can't see them! I can't target the enemy!"
     - "Jori: What?!"
@@ -256,7 +262,9 @@
   do:
   - DisableTrigger: {Trigger: 8.8 The cheat switched off}
   - DisableTrigger: {Trigger: 8.4 He's cheating}
-  - DisableTrigger: {Trigger: 8.9 Anna hit}
+  - DisableTrigger: {Trigger: 8.9 Anna hit by Jori}
+  - DisableTrigger: {Trigger: 8.9b Anna hit by the loyalists}
+  - DisableTrigger: {Trigger: 8.9c Anna hit}
   - SetAIProfile: {Side: Army Group Blue, Text: Jori All In}
   - DestroyUnits: {UnitSide: Army Group Central, UnitTag: Anna, Withdraw: true}
   - HideMarker: {MarkerId: ops}
@@ -265,14 +273,61 @@
     - "Gena: We've taken his operations room. Jori's command-level intel is cut off; the fog of war is now on."
     - "Federation Soldier: We can't see them! I can't target the enemy!"
     - "Jori: What?!"
-- name: 8.9 Anna hit
+# Anna killed: whoever killed her wins (owner, 2026-11-29: the loyalists killed her and it said Jori won).
+- name: 8.9 Anna hit by Jori
   when: UnitKilled
   Side: Army Group Central
   UnitTag: Anna
+  KilledBy: Army Group Blue
+  do:
+  - DisableTrigger: {Trigger: 8.9b Anna hit by the loyalists}
+  - DisableTrigger: {Trigger: 8.9c Anna hit}
+  - Dialogue:
+    - "Anna: I'm hit! Commander, I'm..."
+  - Win: {Side: Army Group Blue}
+- name: 8.9b Anna hit by the loyalists
+  when: UnitKilled
+  Side: Army Group Central
+  UnitTag: Anna
+  KilledBy: Blakian Loyalists
+  do:
+  - DisableTrigger: {Trigger: 8.9 Anna hit by Jori}
+  - DisableTrigger: {Trigger: 8.9c Anna hit}
+  - Dialogue:
+    - "Anna: I'm hit! Commander, I'm..."
+  - Win: {Side: Blakian Loyalists}
+- name: Anna killed
+  when: UnitKilled
+  Enabled: false
+  Side: Army Group Central
+  UnitTag: Anna
+- name: Anna killed by Jori
+  when: UnitKilled
+  Enabled: false
+  Side: Army Group Central
+  UnitTag: Anna
+  KilledBy: Army Group Blue
+- name: Anna killed by the loyalists
+  when: UnitKilled
+  Enabled: false
+  Side: Army Group Central
+  UnitTag: Anna
+  KilledBy: Blakian Loyalists
+- name: 8.9c Anna hit   # (by anything else: we lose)
+  when: AllOf
+  Parts: [Anna killed, Not by Jori, Not by the loyalists]
   do:
   - Dialogue:
     - "Anna: I'm hit! Commander, I'm..."
   - Lose: {Side: Human}
+- name: Not by Jori
+  when: NoneOf
+  Enabled: false
+  Parts: [Anna killed by Jori]
+- name: Not by the loyalists
+  when: NoneOf
+  Enabled: false
+  Parts: [Anna killed by the loyalists]
 
 # ---------------------------------------------------------------- the loyalists (the waves themselves: build_m8.py)
 - name: 8.10 The treeline
@@ -300,7 +355,7 @@
     - "Gena: Hold the line, Commander! They're trying to break our perimeter."
 - name: 8.12 The president's hideout
   when: AnyOf
-  Parts: [First wave beaten, Ours near the hideout, An FOB taken]
+  Parts: [An FOB taken]   # (owner, 2026-11-29: found once we take an FOB, not before)
   do:
   - Dialogue:
     - "Gena: That was their opening gambit. More will come."

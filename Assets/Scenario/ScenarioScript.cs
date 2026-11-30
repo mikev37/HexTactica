@@ -841,11 +841,19 @@ public class ScenarioScript : MonoBehaviour {
             changed = true;
             if (a == null) continue;
             Do(t, a, r);
+            // Units appearing one after another, a beat apart (owner, 2026-11-29), not all in the same instant.
+            if (a.Type == TriggerActionType.SpawnUnit && r.Next < t.Actions.Count && t.Actions[r.Next] != null && t.Actions[r.Next].Type == TriggerActionType.SpawnUnit
+                && GameController.gc != null && !GameController.gc.headless && r.WaitUntil <= 0f) r.WaitUntil = clock + SpawnGap;
             if (GameController.gc != null && GameController.gc.gameOver) return true;
         }
     }
 
     int markerSerial;
+
+    /// <summary>Order Units: seconds between the units it orders (an action's Seconds overrides it), as the AI paces its own moves.</summary>
+    public const float OrderGap = 0.3f;
+    /// <summary>Spawn Unit actions one after another: seconds between them.</summary>
+    public const float SpawnGap = 0.1f;
 
     /// <summary>Stars the script gave (Bonus Stars), and the ground it shows a side (Reveal Area): kept in a save.</summary>
     List<StarBonus> bonuses = new List<StarBonus>();
@@ -1030,12 +1038,27 @@ public class ScenarioScript : MonoBehaviour {
                 return;
             }
             case TriggerActionType.OrderUnits: {
-                List<Unit> movers = UnitsFor(t, a, r);
-                ScenarioGame.Claimed.Clear();   // (each unit ordered goes to a tile of its own)
-                foreach (Unit u in movers) {
+                // One unit at a time, as the AI plays its moves (owner, 2026-11-29: not all at once, their sounds over
+                // each other): Seconds apart (default 0.3); in a headless game, all at once.
+                bool first = r.OrderLeft == null;
+                List<Unit> movers = first ? UnitsFor(t, a, r) : r.OrderLeft;
+                if (first) ScenarioGame.Claimed.Clear();   // (each unit ordered goes to a tile of its own)
+                float gap = GameController.gc != null && GameController.gc.headless ? 0f : a.Seconds > 0f ? a.Seconds : OrderGap;
+                int take = gap > 0f ? 0 : movers.Count;
+                for (int k = 0; k < movers.Count; k++) {
+                    Unit u = movers[k];
+                    if (u == null || u.RealStrength <= 0) continue;
+                    if (take == 0 && gap > 0f) {
+                        // This one now; the rest after the gap (the action runs again).
+                        List<Unit> rest = movers.GetRange(k + 1, movers.Count - k - 1);
+                        rest.RemoveAll(x => x == null || x.RealStrength <= 0);
+                        r.OrderLeft = rest.Count > 0 ? rest : null;
+                        if (r.OrderLeft != null) { r.Next--; r.WaitUntil = clock + gap; }
+                        take = -1;
+                    } else if (take == -1) break;
                     Unit target = null;
                     if (!string.IsNullOrEmpty(a.Target)) target = NamedFor(a.Target, r);
-                    HexTile from = a.FromTile ? ScenarioGame.Tile(a.TileX, a.TileY) : null;
+                    HexTile from = a.FromTile ? ScenarioGame.Tile(a.TileX, a.TileY) : a.InPlace ? u.RealTile : null;
                     // From a set tile: whoever of Target Side it could fire on from there (the nearest to it).
                     if (target == null && from != null && a.TargetSide != TriggerSide.Any) {
                         int best = int.MaxValue;
@@ -1043,7 +1066,7 @@ public class ScenarioScript : MonoBehaviour {
                             if (x != null && x.RealStrength > 0 && x.tile != null && ScenarioGame.SideIs(x.owner, a.TargetSide) && Player.Hostile(x.owner, u.owner)
                                 && u.CanAttack(x) && u.CanAttackFrom(from, x) && from.Distance(x.tile) < best) { best = from.Distance(x.tile); target = x; }
                     }
-                    if (target == null && a.TargetSide != TriggerSide.Any && !a.FromTile) {
+                    if (target == null && a.TargetSide != TriggerSide.Any && !a.FromTile && !a.InPlace) {
                         // The strongest it can reach (a fresh squad), or the nearest of Target Side (in Value cover or more, if any is: the squad in the trees).
                         if (a.TargetOnTile) {
                             HexTile on = ScenarioGame.Tile(a.TileX, a.TileY);
@@ -1056,9 +1079,11 @@ public class ScenarioScript : MonoBehaviour {
                         if (target == null && !a.TargetOnTile) target = ScenarioGame.NearestOf(u, a.TargetSide);
                     }
                     if (target == null && !string.IsNullOrEmpty(a.Target)) { Warn(t, "Order Units: no unit named '" + a.Target + "' to attack."); continue; }
+                    if (a.InPlace && target == null) { ScenarioGame.ReadyUnits(new List<Unit> { u }, false); continue; }   // (nobody beside it: it holds)
                     if (!ScenarioGame.Order(u, target, ScenarioGame.Tile(a.TileX, a.TileY), from, a.Force))
                         Warn(t, "Order Units: " + u.name + " could not move or attack (it has used its turn, or nothing is in reach).");
                 }
+                if (take != -1) r.OrderLeft = null;
                 BoardChanged();
                 return;
             }

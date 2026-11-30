@@ -94,8 +94,12 @@ add(part("Jori joined", AfterTrigger, AfterTrigger="7.22 Jori reached"))
 add(part("Jori near the enemy", NearEnemy, Side=HUMAN, UnitTag="Jori", Value=6))
 add(part("Jori not near the enemy", NoneOf, Parts=["Jori near the enemy"]))
 # The win: Jori ours and more than 6 tiles from any enemy (owner, 2026-11-29: no dragging him all the way home).
-add(part("Jori is ours", UnitsInArea, Side=HUMAN, UnitTag="Jori"))
-add(part("Jori home", AllOf, Parts=["Jori joined", "Jori is ours", "Jori not near the enemy"]))
+# (Units In Area always looks in its area: the whole board here.)
+add(part("Jori is ours", UnitsInArea, Side=HUMAN, UnitTag="Jori", **area((0, 0), 99)))
+add(part("Jori clear", AllOf, Parts=["Jori joined", "Jori is ours", "Jori not near the enemy"]))
+add(near("Jori at our HQ", HUMAN, OUR_HQ, 3, UnitTag="Jori"))   # (a win too, near enemies or not: owner, 2026-11-29)
+add(part("Jori at our HQ, ours", AllOf, Parts=["Jori joined", "Jori at our HQ"]))
+add(part("Jori home", AnyOf, Parts=["Jori clear", "Jori at our HQ, ours"]))
 add(part("A turn since the HQ", TurnStarted, Side=HUMAN, Count=1))
 add(part("Union here", AfterTrigger, AfterTrigger="7.4 The Union is called in"))
 add(part("Airport theirs", BuildingOwned, Side=UNION, BuildingKind="Airport", **area(AIRPORT)))
@@ -106,9 +110,6 @@ add(part("Runway out", AnyOf, Parts=["Airport taken", "Airport destroyed"]))
 add(part("Union beaten", AnyOf, Parts=["Union withdrew", "Runway out"]))
 add(part("Union not beaten", NoneOf, Parts=["Union beaten"]))
 add(part("Union not withdrawn", NoneOf, Parts=["Union withdrew"]))
-for who, k in ((HUMAN, "Gunner Anti Air"), (HUMAN, "Anti Air Missile Truck")):   # (anti-air and a gunship trading fire, either way round)
-    add(part("AA fires on a gunship (%s)" % k, UnitAttacked, Side=UNION, UnitKind="Gunship", KilledBy=HUMAN, KillerKind=k))
-    add(part("A gunship fires on AA (%s)" % k, UnitAttacked, Side=HUMAN, UnitKind=k, KillerKind="Gunship"))
 
 # ---------------------------------------------------------------- the start
 add(trigger("Briefing: Jori", Briefing, [mark_tile("jori", JORI_AT, "Jori"), cam_tile(JORI_AT, 0.6)]))
@@ -131,10 +132,11 @@ add(trigger("The cordon holds", TurnStarted, [hold(BLAKIA, "Jori's Cordon")], Si
 add(trigger("Bunker guard holds", TurnStarted, [hold(BLAKIA, "Airport Bunker Guard")], Side=BLAKIA, Repeat=True))
 add(part("Day 4", DayReached, Value=4))
 add(part("Before day 4", NoneOf, Parts=["Day 4"]))
+# (In place: each of his units fires at a Blakian beside it and none moves; Jori, in the middle, fires at no one.)
 # Jori fights the cordon for his first 3 turns and takes its return fire; the cordon itself does not act until he joins us
 # (owner, 2026-11-29). He is held from day 4 on.
 add(part("Jori's turn", DayReached, Side=JORI))
-add(trigger("Jori attacks the cordon", AllOf, [order_at(JORI, "", BLAKIA)], Parts=["Jori's turn", "Before day 4"], Repeat=True, RepeatEvery=1, TurnsOf=JORI))
+add(trigger("Jori attacks the cordon", AllOf, [order_at(JORI, "", BLAKIA, InPlace=True)], Parts=["Jori's turn", "Before day 4"], Repeat=True, RepeatEvery=1, TurnsOf=JORI))
 # (No feeding for the Union: it is Blakia's ally, so it lives on Blakia's supply. Owner, 2026-11-29.)
 
 # ---------------------------------------------------------------- Jori, holed up
@@ -195,8 +197,9 @@ add(trigger("7.17 Anti-air", AllOf, [cam_tile(OUR_HQ),
     ("Gena", "Good news. Command has authorized some AA assets to help you. The missile truck can't move and shoot, but the gunners can."),
         ("Gena", "They will make the Union think twice before sending their toys over our heads."))],
     enabled=False, Parts=["A turn since the HQ"]))
-add(trigger("7.18 Anti-air!", AnyOf, [say(("Fatou", "What is this?! Where did they get anti-air?!"))],
-    Parts=[n for n in [t["Name"] for t in T] if n.startswith("AA fires on") or n.startswith("A gunship fires on")]))
+# (Owner, 2026-11-29: on a kill by the missile truck only; gunners we have had since 1.6.)
+add(trigger("7.18 Anti-air!", UnitKilled, [say(("Fatou", "What is this?! Where did they get anti-air?!"))],
+    Side=UNION, KilledBy=HUMAN, KillerKind="Anti Air Missile Truck"))
 add(trigger("7.19 A gunship down", UnitKilled, [say(("Fatou", "A skilled foe. You win this round, Commander. But this is not over."))],
     Side=UNION, UnitKind="Gunship"))
 

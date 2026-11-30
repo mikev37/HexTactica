@@ -319,6 +319,8 @@ public class TriggerAction {
     public bool TargetOnTile;
     /// <summary>Order Units with a target: attack it from the tile (TileX, TileY) if it can get there and fire from it (a scripted ambush from that exact spot); else as usual.</summary>
     public bool FromTile;
+    /// <summary>Order Units with Target Side: each attacks from where it stands (the nearest of Target Side it can hit from there), without moving; one with nobody in reach holds (has used its turn). A unit in the middle of a formation fires at no one.</summary>
+    public bool InPlace;
     /// <summary>Order Units: the whole way, however far, this turn (no movement or fuel limit: the script says where it goes); not only as far as it could go.</summary>
     public bool Force;
     /// <summary>Destroy Units: they leave the board (fled, gone home): no death, nobody's kill, nobody's loss.</summary>
@@ -512,6 +514,8 @@ public class RunningActions {
     [NonSerialized] public Unit Subject;
     /// <summary>Where it stood (the camera on "{unit}" once it has died). Not saved.</summary>
     [NonSerialized] public HexTile SubjectAt;
+    /// <summary>Order Units, one unit at a time: those still to be ordered (null: the action has not begun). Not saved.</summary>
+    [NonSerialized] internal List<Unit> OrderLeft;
 }
 
 /// <summary>How many turns a side has begun in this game (Delay and Repeat Every count them; kept in a save).</summary>
