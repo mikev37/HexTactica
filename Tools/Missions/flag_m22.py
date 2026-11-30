@@ -16,7 +16,7 @@ if "&%d" % (BASE + 1) not in s:
     head, entries, tail = F.split_mods(b)
     drop = F.MISSION_RE[:-1] + r"|unlocks|blocks|availableAtStart|m_Name|m_AnchorMin|m_AnchorMax|m_AnchoredPosition)"
     kept = [e for e in entries if not re.search(drop, e)]
-    kept.append(F.entry(F.NAME_T, "m_Name", "2.2 Army Base"))
+    kept.append(F.entry(F.NAME_T, "m_Name", "2.2 Desert Quartet"))
     kept.append(F.entry(F.TARGET, "availableAtStart", "0"))
     for k, v in (("m_AnchorMin.x", SPOT[0]), ("m_AnchorMax.x", SPOT[0]), ("m_AnchorMin.y", SPOT[1]), ("m_AnchorMax.y", SPOT[1]),
                  ("m_AnchoredPosition.x", 0), ("m_AnchoredPosition.y", 0)):
@@ -36,10 +36,10 @@ if "&%d" % (BASE + 1) not in s:
         F.entry(F.TARGET, "unlocks.Array.size", "1"), F.entry(F.TARGET, "'unlocks.Array.data[0]'", "", "{fileID: %d}" % (BASE + 3))])
 
 s = F.set_overrides(s, BASE + 1, F.MISSION_RE, F.mission_entries(
-    "Army Base",   # (placeholder: the script gives 2.2 no title)
+    "Desert Quartet",   # (owner, 2026-11-30)
     "Secure a former Colonial army base. This will be our new forward operating base, and will be key to securing the region.",
     "Capture the Army Base and the 3 cities around it.",
-    "2.2 Army Base", (20, 15, 4),   # (Claude's first pars)
+    "2.2 Desert Quartet", (20, 15, 4),   # (Claude's first pars)
     [("Serge Vasiliev", "Hey kid, get ready to roll out. We got Intel on an old Colonial Cog Union base."),
      ("Serge Vasiliev", "The Union left in a hurry, so if we can get there before the warlords and tribals tear it apart, it's ours."),
      ("Asiri 1", "My friend, we cannot let these lawless Vandals get their hands on such a valuable strategic asset."),
@@ -50,5 +50,7 @@ s = F.set_overrides(s, BASE + 1, F.MISSION_RE, F.mission_entries(
     [("Rebel", "We have driven the foreign devils from our lands!"),
      ("Warlord", "This territory is ours now!"),
      ("Serge Vasiliev", "Well, kid... you blew it. There goes our bonus. And probably our client's goodwill.")]))
+# (the flag's object name: written once at the copy, kept current here)
+s = F.set_overrides(s, BASE + 1, r"propertyPath: m_Name\n      value: 2\.2", [F.entry(F.NAME_T, "m_Name", "2.2 Desert Quartet")])
 open(P, "w").write(s)
 print("ok")
