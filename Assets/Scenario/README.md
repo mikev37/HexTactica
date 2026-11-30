@@ -354,3 +354,6 @@ that can't be knocked out never loses on its own, so end such a game with a Win 
 - *Wait* with *Until Still*: also until nothing on the board moves or fights (a scripted move or attack has played out), at most 8 s.
 - *Units At Most / At Least* with *Armed Only*: only units that can attack (supply units and trucks left out).
 - *Highlight UI* names: an object (`TransportPanel`), a path inside one (`TransportPanel/Panel`), or a component's field (`Hud.detailsButton`: the More button).
+  The HUD's panels keep their visible box in a child called `Panel`: name that (`ProductionPanel/Panel` for the build list,
+  `TransportPanel/Panel` for a transport's cargo), not the panel's root, which spans the screen and lights up nothing
+  useful. (Both were missed once: the transport panel in Act 1, the build list in 2.1.)

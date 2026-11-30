@@ -108,6 +108,18 @@
   - HideMarker: {MarkerId: base}
 
 # ---------------------------------------------------------------- the Peacekeepers
+# (Owner, 2026-11-30: a warning when one of ours enters their ground. The line is Claude's.)
+- name: 2.2 AN zone warning
+  when: UnitsInArea
+  Side: PMC Vyking
+  InArea: true
+  TileX: -4
+  TileY: -3
+  Radius: 4
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Marek Kovac: This is Colonel Kovacs of the Allied Nations. You are entering a peacekeeping zone. Turn back now."
 - name: 2.2 AN engaged
   when: UnitAttacked
   Side: Peacekeepers
@@ -115,7 +127,7 @@
   - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "AN Peacekeeper: Allied Nations Peacekeeper! We're under attack! Requesting immediate support!"
-    - "Marek Kovac: Negative, our rules of engagement do not permit us to secure the base. Maintain position and hold the line."
+    - "Marek Kovac: Negative, our rules of engagement do not permit us to chase after hostiles. Maintain position and hold the line."
     - "Marek Kovac: This is a peacekeeping mission, not a war."
 # (The defensive line: their ground drawn in round the HQ.)
 - name: 2.2 AN overrun
@@ -245,9 +257,10 @@
   do:
   - Dialogue:
     - "Serge Vasiliev: One less warlord to worry about. Keep it up."
-- name: 2.2 Enemy tank
+- name: 2.2 Enemy tank   # (owner, 2026-11-30: the Peacekeepers' armour)
   when: UnitSpotted
   SeenBy: PMC Vyking
+  Side: Peacekeepers
   UnitKind: Tank
   do:
   - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
