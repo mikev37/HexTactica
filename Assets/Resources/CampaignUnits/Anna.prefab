@@ -9,10 +9,30 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2273671077130080472, guid: 0c52d4d97b843ce4a9f97a014413d509, type: 3}
+      propertyPath: supplies
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273671077130080472, guid: 0c52d4d97b843ce4a9f97a014413d509, type: 3}
+      propertyPath: Veterancy
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273671077130080472, guid: 0c52d4d97b843ce4a9f97a014413d509, type: 3}
+      propertyPath: orderSound
+      value: 
+      objectReference: {fileID: 8300000, guid: d43fba6fde51aa444aa166e4d44b39d1, type: 3}
+    - target: {fileID: 2273671077130080472, guid: 0c52d4d97b843ce4a9f97a014413d509, type: 3}
       propertyPath: description
       value: 'This is Anna
 
 '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273671077130080472, guid: 0c52d4d97b843ce4a9f97a014413d509, type: 3}
+      propertyPath: detectRange
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273671077130080472, guid: 0c52d4d97b843ce4a9f97a014413d509, type: 3}
+      propertyPath: suppliesMax
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2273671077130080472, guid: 0c52d4d97b843ce4a9f97a014413d509, type: 3}
       propertyPath: visionRange
