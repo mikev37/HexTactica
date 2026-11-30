@@ -33,6 +33,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ab8a183dcded4a4f81e2c4e7860ac8d1, type: 2}
   - {fileID: 11400000, guid: 9d1ee45ccda149b988c73c63332b7778, type: 2}
   - {fileID: 11400000, guid: 239320f1774446f29e6acaf9e782b0d9, type: 2}
+  - {fileID: 11400000, guid: 550120cf5e40408f86c03957257d05ff, type: 2}
+  - {fileID: 11400000, guid: ab019cdeb4874cb493b9ea75dc06600d, type: 2}
+  - {fileID: 11400000, guid: 00c81ed5bb264b9c86f2197780431d93, type: 2}
   menuKey: 27
   insights:
     stallRounds: 6

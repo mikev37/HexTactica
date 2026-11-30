@@ -17,13 +17,14 @@ PALACE, REBEL_VILLAGE, WARLORD_VILLAGE = (3, 4), (-3, -3), (4, -7)
 PATROL, REBEL_MARK, WARLORD_MARK = (-1, 2), (-2, 2), (0, 1)   # (the ambushers' marks: m21_story.yaml spawns them there)
 
 # ---------------------------------------------------------------- sides and rules
-def side(pid, ai, eliminable):
+def side(pid, ai, eliminable, profile, banned):
     p = next(x for x in d["players"] if x["id"] == pid)
-    p.update({"AI": ai, "aiProfile": "", "eliminable": eliminable, "team": 0, "money": 0})   # (team 0: a free-for-all)
-side(US, False, True)
-side(REBELS, True, False)
-side(AN, True, False)
-side(WARLORDS, True, False)
+    p.update({"AI": ai, "aiProfile": profile, "eliminable": eliminable, "team": 0, "money": 0, "bannedUnits": banned})   # (team 0: a free-for-all)
+# Act 2's kits (owner, 2026-11-29; ACT_2_PLANNING.md): each side's profile and the units it may never buy.
+side(US, False, True, "", "Heavy Artillery,Conscript")
+side(REBELS, True, False, "Mado Rebels", "")
+side(AN, True, False, "Mado Peacekeepers", "Conscript")
+side(WARLORDS, True, False, "Mado Warlords", "Grunt,Marine")
 # Turns run down the list from the active side, so this order plays us, then the Rebels, the Peacekeepers, the Warlords:
 # the Rebels' ambush comes straight after the turn we find Patrol 7, and the Warlords' before our next.
 order = [US, WARLORDS, AN, REBELS]

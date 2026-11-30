@@ -425,6 +425,12 @@ public static partial class Scenarios {
              },
              "End Turn Asked and Keep Turn (Act 2, mission 1: \"you ended your turn without building\": the turn given back): Blue asks to end its turn, the trigger fires there and then and keeps it (still Blue's turn, same day); asked again, with the trigger spent, the turn ends; Red's trigger counts only Red's asks.");
         n++;
+        make("script-banned-units", "scriptBannedUnits", (a, o) => {
+                 o.bannedUnits = "Grunt, Marine";
+                 Put("Grunt", a, 0, 0);
+             },
+             "A side's banned units (Player.bannedUnits, Act 2: the warlords buy no grunts, the peacekeepers no conscripts): saved in the scenario file and read back; Red's HQ no longer offers a grunt (by its base name too) but still offers supplies; Blue's HQ, with nothing banned, offers the grunt.");
+        n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
@@ -1452,6 +1458,17 @@ public static partial class Scenarios {
                 bool seenShot = Fired(s, "Any shot") == 1 && s.Find("Unseen shot").Events == 1;
                 detail = "Near Enemy within 3 not 2 " + near + ", Ready Only waits for a ready squad " + ready + "; Set AI Profile " + profile + " ('" + named + "'); Unseen shot counted " + unseen + " (target hidden " + hidden + "), a shot at a squad in sight not counted " + seenShot + " (any shot fired " + Fired(s, "Any shot") + ")";
                 return near && ready && profile && unseen && seenShot;
+            }
+            case "scriptBannedUnits": {
+                Building redHQ = null, blueHQ = null;
+                foreach (Building b in Building.all) if (b != null && b.tile != null && b.name.StartsWith("HQ")) { if (b.owner == o) redHQ = b; else if (b.owner == a) blueHQ = b; }
+                bool read = o.bannedUnits != null && o.bannedUnits.Replace(" ", "") == "Grunt,Marine" && new PlayerData(o).bannedUnits == o.bannedUnits;
+                List<string> red = redHQ != null ? redHQ.Purchasable().ConvertAll(u => GameController.UnitName(u)) : new List<string>();
+                List<string> blue = blueHQ != null ? blueHQ.Purchasable().ConvertAll(u => GameController.UnitName(u)) : new List<string>();
+                bool noGrunt = redHQ != null && !red.Exists(n => n.StartsWith("Grunt")) && red.Contains("Supplies");
+                bool blueGrunt = blue.Exists(n => n.StartsWith("Grunt"));
+                detail = "read back from the file " + read + " ('" + o.bannedUnits + "'); Red's HQ offers " + string.Join(",", red.ToArray()) + ": no grunt, supplies still " + noGrunt + "; Blue's offers " + string.Join(",", blue.ToArray()) + ": a grunt " + blueGrunt;
+                return read && noGrunt && blueGrunt;
             }
             case "scriptNewFunctions8": {
                 int guard = 0;

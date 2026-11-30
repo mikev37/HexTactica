@@ -124,15 +124,16 @@ public static class ScenarioFile {
         // writes its players (PlayerData), only when there is more than Blue and Red to say, so older files stay as they were.
         List<Player> sides = new List<Player> { ai, other };
         foreach (Player p in Rig.gc.players) if (p != null && !sides.Contains(p)) sides.Add(p);
-        bool teams = sides.Exists(p => p.team != 0);
+        bool teams = sides.Exists(p => p.team != 0) || sides.Exists(p => !string.IsNullOrEmpty(p.bannedUnits));
         if (sides.Count > 2 || teams) {
             sb.Append(",\n\"players\":[");
             for (int i = 0; i < sides.Count; i++) {
                 Player p = sides[i];
                 Color c = p.id == AI_ID ? new Color(0.2f, 0.4f, 1f, 1f) : p.id == OTHER_ID ? new Color(1f, 0.25f, 0.2f, 1f) : SideColour(i);
                 sb.Append(i > 0 ? "," : "").Append(string.Format(CultureInfo.InvariantCulture,
-                    "\n{{\"personal_name\":\"{0}\",\"id\":{1},\"displayColor\":{{\"r\":{2},\"g\":{3},\"b\":{4},\"a\":1.0}},\"factionName\":\"\",\"AI\":{5},\"aiProfile\":\"\",\"factionLocked\":false,\"money\":{6},\"eliminated\":false,\"eliminable\":{7},\"team\":{8}}}",
-                    p.personal_name, p.id, c.r, c.g, c.b, p.id == AI_ID ? "true" : "false", p.money, p.eliminable ? "true" : "false", p.team));
+                    "\n{{\"personal_name\":\"{0}\",\"id\":{1},\"displayColor\":{{\"r\":{2},\"g\":{3},\"b\":{4},\"a\":1.0}},\"factionName\":\"\",\"AI\":{5},\"aiProfile\":\"\",\"factionLocked\":false,\"money\":{6},\"eliminated\":false,\"eliminable\":{7},\"team\":{8}{9}}}",
+                    p.personal_name, p.id, c.r, c.g, c.b, p.id == AI_ID ? "true" : "false", p.money, p.eliminable ? "true" : "false", p.team,
+                    string.IsNullOrEmpty(p.bannedUnits) ? "" : ",\"bannedUnits\":\"" + p.bannedUnits + "\""));
             }
             sb.Append("\n]");
             if (teams) sb.Append(",\n\"allies\":\"").Append(Rig.gc.AlliesSetting).Append("\"");
@@ -268,6 +269,7 @@ public static class ScenarioFile {
             if (pd.ContainsKey("eliminated") && pd["eliminated"] == "true") side.eliminated = true;
             if (pd.ContainsKey("eliminable") && pd["eliminable"] == "false") side.eliminable = false;
             if (pd.ContainsKey("bystander") && pd["bystander"] == "true") side.bystander = true;
+            if (pd.ContainsKey("bannedUnits")) side.bannedUnits = pd["bannedUnits"];
             // A side's faction (its versions of units: what a spawn makes, what a filter's kind names), as the game's loader sets it.
             if (pd.ContainsKey("factionName") && !string.IsNullOrEmpty(pd["factionName"])) side.faction = GameAssets.Faction(pd["factionName"]);
         }
