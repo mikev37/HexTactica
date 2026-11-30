@@ -424,6 +424,13 @@ public static partial class Scenarios {
              },
              "Building Owned's Only Seen (Act 2, mission 1: \"a city in sight\"): with fog on, a neutral city 2 tiles from Blue's grunt is in Blue's sight and one 5 away is not (though it is there, held by nobody); the grunt moved next to it, the far one is seen too.");
         n++;
+        make("script-new-functions-8", "scriptNewFunctions8", (a, o) => {
+                 Put("Grunt", a, 0, 0); Put("Grunt", o, 4, 0);
+                 Script(Trig("Not yet", TriggerCondition.EndTurnAsked, t => { t.Side = Blue; }, Act(TriggerActionType.KeepTurn, null), Money(Blue, 5)),
+                        Trig("Red asks", TriggerCondition.EndTurnAsked, t => { t.Side = Red; }, Money(Red, 3)));
+             },
+             "End Turn Asked and Keep Turn (Act 2, mission 1: \"you ended your turn without building\": the turn given back): Blue asks to end its turn, the trigger fires there and then and keeps it (still Blue's turn, same day); asked again, with the trigger spent, the turn ends; Red's trigger counts only Red's asks.");
+        n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
@@ -1459,6 +1466,19 @@ public static partial class Scenarios {
                 gc.fogOfWar = false; FogOfWar.Reset(); FogOfWar.Refresh();
                 detail = "the city 2 away seen " + near + ", the one 5 away not " + notFar + " (though there " + there + "); seen once the grunt stands by it " + far;
                 return near && notFar && there && far;
+            }
+            case "scriptNewFunctions8": {
+                int guard = 0;
+                while (gc.activePlayer != a && guard++ < 10) { gc.EndTurn(); s.Tick(0.1f); }
+                s.Tick(0.1f);
+                int day = gc.days;
+                gc.AskEndTurn(); s.Tick(0.1f);
+                bool kept = gc.activePlayer == a && gc.days == day && Fired(s, "Not yet") == 1 && a.money >= 5;
+                bool redNot = Fired(s, "Red asks") == 0;
+                gc.AskEndTurn(); s.Tick(0.1f);
+                bool ended = gc.activePlayer != a && Fired(s, "Not yet") == 1;
+                detail = "the first ask kept (still Blue's turn, same day, fired once) " + kept + "; Red's trigger untouched by Blue's ask " + redNot + "; the second ask ended the turn " + ended;
+                return kept && redNot && ended;
             }
             case "scriptNewFunctions6": {
                 Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };
