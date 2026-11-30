@@ -3,7 +3,7 @@
 # Places: our HQ (-12,12); the Warlords' HQ (4,-5) and their green zone round (1,-3); neutral airports (0,7), (7,-12),
 # (11,-6), army bases (-10,4), (9,2). The Rebels hold nothing; their waves come out of the deep desert: north (-1,-10),
 # south (1,11), east (12,-12) (Claude's places, owner 2026-11-30: "you can improvise").
-# Win (owner, 2026-11-30): every building on the barren and green ground ours, the Warlords' HQ among them. Oil is flavour.
+# Win (owner, 2026-11-30, second answer): every desert village and the Warlords' HQ ours, as the objective now says. Oil is flavour.
 
 # ---------------------------------------------------------------- named conditions
 - {name: Our turn, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 1}
@@ -16,9 +16,19 @@
   TileX: -12
   TileY: 12
 - {name: Our HQ lost, when: NoneOf, Enabled: false, Parts: [Our HQ ours]}
-- {name: A building no one holds, when: BuildingOwned, Enabled: false, Side: Neutral}
-- {name: A building the Warlords hold, when: BuildingOwned, Enabled: false, Side: Warlords}
-- {name: A building the Rebels hold, when: BuildingOwned, Enabled: false, Side: Rebels}
+- {name: A village no one holds, when: BuildingOwned, Enabled: false, Side: Neutral, BuildingKind: Village}
+- {name: A village the Warlords hold, when: BuildingOwned, Enabled: false, Side: Warlords, BuildingKind: Village}
+- {name: A village the Rebels hold, when: BuildingOwned, Enabled: false, Side: Rebels, BuildingKind: Village}
+- {name: A village not ours, when: AnyOf, Enabled: false, Parts: [A village no one holds, A village the Warlords hold, A village the Rebels hold]}
+- name: Warlord HQ ours
+  when: BuildingOwned
+  Enabled: false
+  Side: PMC Vyking
+  BuildingKind: HQ
+  InArea: true
+  TileX: 4
+  TileY: -5
+- {name: Every village ours, when: NoneOf, Enabled: false, Parts: [A village not ours]}
 # Aircraft (fixed wing: the Federation's fighters, bombers and transport planes)
 - {name: Fighter built, when: UnitBuilt, Enabled: false, Side: PMC Vyking, UnitKind: Fighter}
 - {name: Bomber built, when: UnitBuilt, Enabled: false, Side: PMC Vyking, UnitKind: Bomber}
@@ -151,9 +161,11 @@
   do:
   - Dialogue:
     - "Midhat: For the glory of God!"
+# (Owner, 2026-11-30: only when they fire on us.)
 - name: 2.3 From the dark
   when: FiredFromFog
   Side: Rebels
+  SeenBy: PMC Vyking
   do:
   - Dialogue:
     - "Rebel: From the dark, we strike! You cannot see us coming!"
@@ -180,8 +192,8 @@
 
 # ---------------------------------------------------------------- the end
 - name: 2.3 Victory
-  when: NoneOf
-  Parts: [A building no one holds, A building the Warlords hold, A building the Rebels hold]
+  when: AllOf
+  Parts: [Every village ours, Warlord HQ ours]
   do:
   - Dialogue:
     - "Serge Vasiliev: That's the last of them. Midhat's command is gone, and the oil is ours. Nice work."

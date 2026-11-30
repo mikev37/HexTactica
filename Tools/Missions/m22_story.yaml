@@ -49,8 +49,9 @@
 - {name: We hit a Rebel, when: UnitAttacked, Enabled: false, Side: Rebels, KilledBy: PMC Vyking}
 - {name: A Rebel hit us, when: UnitAttacked, Enabled: false, Side: PMC Vyking, KilledBy: Rebels}
 - {name: Rebels fighting us, when: AnyOf, Enabled: false, Parts: [We hit a Rebel, A Rebel hit us]}
-- {name: Rebel killed by Warlords, when: UnitKilled, Enabled: false, Side: Rebels, KilledBy: Warlords}
-- {name: Warlord killed by Rebels, when: UnitKilled, Enabled: false, Side: Warlords, KilledBy: Rebels}
+# (Owner, 2026-11-30: lines about fights between the other sides only for a fight the player saw: Only Seen.)
+- {name: Rebel killed by Warlords, when: UnitKilled, Enabled: false, Side: Rebels, KilledBy: Warlords, OnlySeen: true, SeenBy: PMC Vyking}
+- {name: Warlord killed by Rebels, when: UnitKilled, Enabled: false, Side: Warlords, KilledBy: Rebels, OnlySeen: true, SeenBy: PMC Vyking}
 # Cities
 - {name: A city damaged, when: BuildingDamaged, Enabled: false, BuildingKind: City, Value: 30}
 - {name: A settlement damaged, when: BuildingDamaged, Enabled: false, BuildingKind: Settlement, Value: 30}
@@ -123,6 +124,8 @@
 - name: 2.2 AN engaged
   when: UnitAttacked
   Side: Peacekeepers
+  OnlySeen: true
+  SeenBy: PMC Vyking
   do:
   - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
   - Dialogue:
@@ -159,6 +162,8 @@
   when: UnitKilled
   Side: Peacekeepers
   KilledBy: Rebels
+  OnlySeen: true
+  SeenBy: PMC Vyking
   do:
   - Dialogue:
     - "Rebel: God is Great!"
@@ -166,6 +171,8 @@
   when: UnitAttacked
   Side: Rebels
   KilledBy: Peacekeepers
+  OnlySeen: true
+  SeenBy: PMC Vyking
   do:
   - Dialogue:
     - "AN Peacekeeper: Contact with hostiles!"
@@ -178,6 +185,18 @@
   BuildingKind: ArmyBase
   do:
   - ResetTrigger: {Trigger: Two of our turns since the base}
+# (Owner, 2026-11-30: the base first clicked, once ours: the other factions hold bases too, and the real objective.)
+- name: 2.2 Base clicked
+  when: BuildingSelected
+  Side: PMC Vyking
+  BuildingKind: ArmyBase
+  InArea: true
+  TileX: -6
+  TileY: 9
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: We got here fast, but it looks like the other factions have all also grabbed some bases. We'll need to push them out of this region to keep our edge."
+    - ": New objective: Capture at least 2 enemy HQs."
 - name: 2.2 The airbase
   when: AllOf
   Parts: [Base taken, Two of our turns since the base]
@@ -202,6 +221,14 @@
   - CameraFocus: {TileX: -10, TileY: 1, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Serge Vasiliev: The runway is ours. We're in business now, kid."
+# (Owner, 2026-11-30: clicking our runway. The owner's line.)
+- name: 2.2 Runway clicked
+  when: BuildingSelected
+  Side: PMC Vyking
+  BuildingKind: Runway
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: There are no tools here to assemble any more helicopters."
 - name: 2.2 Battle Copter
   when: UnitSelected
   Side: PMC Vyking

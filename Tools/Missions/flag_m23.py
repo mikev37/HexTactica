@@ -11,7 +11,7 @@ s = A2.flag(s, 1712042200, 1712042300, "2.3 The Deep Desert", (0.6, 0.35))   # (
 s = F.set_overrides(s, 1712042301, F.MISSION_RE, F.mission_entries(
     "The Deep Desert",
     "The desert holds many secrets, and many resources. We need the oil fields to fund our operations.",
-    "Find and destroy the rebel command post in the desert.",
+    "Take every desert village and the Warlord HQ.",   # (owner, 2026-11-30)
     "2.3 The Deep Desert", (25, 20, 6),   # (Claude's first pars)
     [("Serge Vasiliev", "Alright, kid. Time to leave the green behind. Our Intel says Midhat, the prophet these tribals are so fond of,"),
      ("Serge Vasiliev", "is hiding out in a command post somewhere in the deep desert. Find him, and the rest will scatter like rats."),

@@ -17,9 +17,9 @@ static class TriggerFields {
             case TriggerCondition.LevelStart: return new string[0];
             case TriggerCondition.UnitEnters:
             case TriggerCondition.UnitsInArea: return new[] { "Side", "UnitKind", "UnitTag", "Area", "OnTerrain", "CoverBelow", "Count", "ReadyOnly" };
-            case TriggerCondition.UnitKilled: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "KilledBy", "KillerKind", "Count" };
+            case TriggerCondition.UnitKilled: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "KilledBy", "KillerKind", "OnlySeen", "SeenBy", "Count" };
             case TriggerCondition.AttackRepulsed: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "KilledBy", "Count" };
-            case TriggerCondition.UnitAttacked: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "KilledBy", "KillerKind", "LostAtLeast", "Unseen", "Count" };
+            case TriggerCondition.UnitAttacked: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "KilledBy", "KillerKind", "LostAtLeast", "Unseen", "OnlySeen", "SeenBy", "Count" };
             case TriggerCondition.NearEnemy: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Value", "ReadyOnly", "Count" };
             case TriggerCondition.TurnLosses: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "KilledBy", "Value", "Count" };
             case TriggerCondition.EndTurnAsked: return new[] { "Side", "Count" };
@@ -44,7 +44,7 @@ static class TriggerFields {
             case TriggerCondition.UnitLowOnFuel: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "Count" };
             case TriggerCondition.UnitsAtMost:
             case TriggerCondition.UnitsAtLeast: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "OnlySeen", "SeenBy", "ArmedOnly", "ReadyOnly" };
-            case TriggerCondition.FiredFromFog: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Count" };
+            case TriggerCondition.FiredFromFog: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "SeenBy", "Count" };
             case TriggerCondition.SupplyContact: return new[] { "Side" };
             case TriggerCondition.BuildingDamaged: return new[] { "BuildingKind", "InArea", "Value", "Count" };
             case TriggerCondition.Briefing: return new string[0];
@@ -239,14 +239,14 @@ static class TriggerFields {
         switch (t.Condition) {
             case TriggerCondition.LevelStart: return "the level starts";
             case TriggerCondition.UnitEnters: return Units(Side(t.Side) + "'s", t.UnitKind, t.UnitTag, false, 0, 0, 0) + " enters " + area + times;
-            case TriggerCondition.UnitKilled: return (t.Count > 1 ? t.Count + " of " : "") + units + (t.Value == 1 ? " killed in action" : t.Value == 2 ? " starved or ditched" : " killed");
+            case TriggerCondition.UnitKilled: return (t.Count > 1 ? t.Count + " of " : "") + units + (t.Value == 1 ? " killed in action" : t.Value == 2 ? " starved or ditched" : " killed") + (t.OnlySeen ? " in " + Side(t.SeenBy) + "'s sight" : "");
             case TriggerCondition.UnloadProposed: return "the player picks " + units + " in its transport's panel to put it down" + times;
             case TriggerCondition.SupplyContact: return Side(t.Side) + "'s supply line shows an unseen enemy (?)";
             case TriggerCondition.BuildingDamaged: return building + " " + t.Value + "%+ wrecked";
             case TriggerCondition.Briefing: return "the mission's briefing shows the board";
-            case TriggerCondition.FiredFromFog: return units + " fires from the fog (gives itself away)" + times;
+            case TriggerCondition.FiredFromFog: return units + " fires from the fog at " + Side(t.SeenBy) + " (gives itself away)" + times;
             case TriggerCondition.AttackRepulsed: return units + " holds off an attack (the attacker loses more than it deals)" + times;
-            case TriggerCondition.UnitAttacked: return units + " is fired on" + (string.IsNullOrEmpty(t.KillerKind) ? "" : " by a " + t.KillerKind) + (t.Unseen ? " it was not seen by" : "") + (t.LostAtLeast > 0 ? " (a shot taking " + t.LostAtLeast + " or more)" : "") + times;
+            case TriggerCondition.UnitAttacked: return units + " is fired on" + (string.IsNullOrEmpty(t.KillerKind) ? "" : " by a " + t.KillerKind) + (t.Unseen ? " it was not seen by" : "") + (t.LostAtLeast > 0 ? " (a shot taking " + t.LostAtLeast + " or more)" : "") + (t.OnlySeen ? " in " + Side(t.SeenBy) + "'s sight" : "") + times;
             case TriggerCondition.NearEnemy: return units + " within " + t.Value + " of an enemy";
             case TriggerCondition.EndTurnAsked: return Side(t.Side) + " asks to end the turn" + times;
             case TriggerCondition.TurnLosses: return Mathf.Max(1, t.Value) + " of " + units + " destroyed or cut off in one turn of the Killed By side" + times;

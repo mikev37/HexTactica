@@ -305,6 +305,19 @@ public class ScenarioScript : MonoBehaviour {
         };
     }
 
+    /// <summary>
+    /// Only Seen, on Unit Killed and Unit Attacked: the Seen By side saw it happen, the unit's tile (<paramref name="at"/>)
+    /// or the shooter's (<paramref name="from"/>) in its sight, or the unit its own or an ally's ("a fight in the player's
+    /// sight", not one across the map in the fog). Off: always.
+    /// </summary>
+    static bool Witnessed(ScenarioTrigger t, Unit u, HexTile at, HexTile from) {
+        if (!t.OnlySeen) return true;
+        foreach (Player p in ScenarioGame.Players)
+            if (p != null && !p.eliminated && ScenarioGame.SideIs(p, t.SeenBy)
+                && (Player.Friendly(p, u.owner) || FogOfWar.TileVisible(p, at) || (from != null && FogOfWar.TileVisible(p, from)))) return true;
+        return false;
+    }
+
     // Supply Contact: worked out once per change of sight and turn (it solves the network), per side asked.
     readonly Dictionary<long, int> contacts = new Dictionary<long, int>();
     int contactsVersion = -1, contactsDay = -1;
@@ -602,6 +615,7 @@ public class ScenarioScript : MonoBehaviour {
         Unit killer = Unit.KilledByUnit;
         Count(TriggerCondition.UnitKilled, t => (t.Value == 0 || t.Value == how) && (t.KilledBy == TriggerSide.Any || (by != null && ScenarioGame.SideIs(by, t.KilledBy)))
                                                && (string.IsNullOrEmpty(t.KillerKind) || (killer != null && ScenarioGame.IsKind(killer, t.KillerKind)))
+                                               && Witnessed(t, u, at, killer != null ? killer.RealTile : null)
                                                && ScenarioGame.MatchesAt(u, at, UnitFilter.Of(t)), u);
         // Dying is being damaged down to nothing (unless the frame already saw it at 0).
         Seen was;
@@ -660,7 +674,7 @@ public class ScenarioScript : MonoBehaviour {
             int i = GameController.gc.players.IndexOf(defender.owner);
             Seen was;
             if (i >= 0 && i < 63 && seen.TryGetValue(attacker, out was) && (was.seenBy & (1L << i)) == 0 && Player.Hostile(attacker.owner, defender.owner))
-                Count(TriggerCondition.FiredFromFog, t => ScenarioGame.MatchesAt(attacker, from ?? attacker.RealTile, UnitFilter.Of(t)), attacker);
+                Count(TriggerCondition.FiredFromFog, t => ScenarioGame.SideIs(defender.owner, t.SeenBy) && ScenarioGame.MatchesAt(attacker, from ?? attacker.RealTile, UnitFilter.Of(t)), attacker);
         }
         // Fired on (counted where the defender stood, by the attacker's side and kind, and the strength the shot took;
         // Unseen: none of the attacker's side had the defender in sight as of the last frame).
@@ -673,7 +687,8 @@ public class ScenarioScript : MonoBehaviour {
         if (attacker != null)
             Count(TriggerCondition.UnitAttacked, t => (!t.Unseen || unseen) && (t.KilledBy == TriggerSide.Any || ScenarioGame.SideIs(attacker.owner, t.KilledBy))
                                                      && (string.IsNullOrEmpty(t.KillerKind) || ScenarioGame.IsKind(attacker, t.KillerKind))
-                                                     && o.damageToDefender >= t.LostAtLeast && ScenarioGame.MatchesAt(defender, fought, UnitFilter.Of(t)), defender);
+                                                     && o.damageToDefender >= t.LostAtLeast && Witnessed(t, defender, fought, from ?? attacker.RealTile)
+                                                     && ScenarioGame.MatchesAt(defender, fought, UnitFilter.Of(t)), defender);
         // Held: the attacker came off worse than the defender (counted where the defender stood).
         if (attacker != null && o.damageToAttacker > o.damageToDefender)
             Count(TriggerCondition.AttackRepulsed, t => (t.KilledBy == TriggerSide.Any || ScenarioGame.SideIs(attacker.owner, t.KilledBy)) && ScenarioGame.MatchesAt(defender, fought, UnitFilter.Of(t)), defender);

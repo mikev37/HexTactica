@@ -99,7 +99,7 @@ public enum TriggerCondition {
     BuildingDamaged = 42,
     /// <summary>The board is shown under a campaign mission's briefing, before it starts: the trigger's markers, camera and revealed ground are shown there (nothing else is done; it never fires in play).</summary>
     Briefing = 43,
-    /// <summary>A unit matching the unit filter fired at a side that did not see it before the shot (it gave itself away: artillery firing from the fog): Count times.</summary>
+    /// <summary>A unit matching the unit filter fired at a side that did not see it before the shot (it gave itself away: artillery firing from the fog): Count times. Seen By: the side fired on (the player, by default; Any: anyone).</summary>
     FiredFromFog = 44,
     /// <summary>A unit matching the unit filter was attacked and held: the attacker lost more strength than it dealt ("you can't beat a dug-in defense head-on"). Killed By: the attacker's side (Any: anyone). Count times.</summary>
     AttackRepulsed = 45,
@@ -414,9 +414,9 @@ public class ScenarioTrigger {
     [SideChoice(true)] public long Side = TriggerSide.Any;
     [Tooltip("Unit conditions: only units of this kind (the unit prefab's name: Grunt, Tank ...; a faction's version counts as its base unit). Empty: any kind.")]
     [ResourceName("Units", typeof(Unit), ResourceKind.Unit)] public string UnitKind = "";
-    [Tooltip("Unit Spotted: who spots the unit (the player, by default).")]
+    [Tooltip("Unit Spotted: who spots the unit (the player, by default). Fired From Fog: the side fired on. Only Seen: whose sight.")]
     [SideChoice(false)] public long SeenBy = TriggerSide.Human;
-    /// <summary>Units At Most / At Least: only units the Seen By side sees now ("none of them in sight").</summary>
+    /// <summary>Units At Most / At Least: only units the Seen By side sees now ("none of them in sight"). Unit Killed, Unit Attacked: only what the Seen By side saw happen (the unit's or the shooter's tile in its sight).</summary>
     public bool OnlySeen;
     /// <summary>Units At Most / At Least: only units that can attack (no supply units, trucks, empty transports' kind).</summary>
     public bool ArmedOnly;
