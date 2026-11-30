@@ -227,6 +227,7 @@ MonoBehaviour:
   attackBonus: 0
   defenseBonus: 0
   income: 500
+  becomesOnCapture: 
   producesSupply: 0
   supplyRange: 0
   supplyScramble: 0
@@ -238,6 +239,7 @@ MonoBehaviour:
   refuel: 0
   resupply: 0
   healStacksWithSupply: 0
+  captureThreshold: 5
   _capturePoints: 0
   _capturingPlayer: {fileID: 0}
   health: 10
