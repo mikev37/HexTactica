@@ -1,0 +1,414 @@
+# 2.1 Savannah Sunrise: the story triggers (the owner's script, project doc ACT_2_SCRIPT.md, Mission 2.1). build_m21.py sets
+# the sides, tags the guards, takes the two ambushers off the board and imports this file with scenario.py.
+# Places: start (-8,6)..(-7,7); Patrol 7 (-1,2), its ambushers' marks (-2,2) Rebel and (0,1) Warlord conscript; the palace
+# HQ (3,4), cities (4,3) (2,3) (0,6) and the Warlords' (3,-1); the Rebel village (-3,-3), the Warlord village (4,-7).
+# Turn order: PMC Vyking, then Rebels, Peacekeepers, Warlords (build_m21.py orders the players so).
+
+# ---------------------------------------------------------------- named conditions
+- name: Our turn
+  when: DayReached
+  Enabled: false
+  Side: PMC Vyking
+  Value: 1
+- name: Rebels' turn
+  when: DayReached
+  Enabled: false
+  Side: Rebels
+  Value: 1
+- name: Warlords' turn
+  when: DayReached
+  Enabled: false
+  Side: Warlords
+  Value: 1
+- name: Patrol 7 found
+  when: AfterTrigger
+  Enabled: false
+  AfterTrigger: 2.1 Patrol 7
+- name: Ambushed
+  when: AfterTrigger
+  Enabled: false
+  AfterTrigger: 2.1 Ambush
+- name: At the palace
+  when: AfterTrigger
+  Enabled: false
+  AfterTrigger: 2.1 The palace
+- name: Not at the palace
+  when: NoneOf
+  Enabled: false
+  Parts: [At the palace]
+- name: A turn of ours since the palace   # (reset by 2.1 The palace)
+  when: TurnStarted
+  Enabled: false
+  Side: PMC Vyking
+- name: A turn gone since the palace
+  when: AllOf
+  Enabled: false
+  Parts: [At the palace, A turn of ours since the palace]
+- name: First unit said
+  when: AfterTrigger
+  Enabled: false
+  AfterTrigger: 2.1 First unit built
+- name: Lessons done   # (the HQ lessons over, or a turn gone by since the palace: then the city and village lines may come)
+  when: AnyOf
+  Enabled: false
+  Parts: [First unit said, A turn gone since the palace]
+- name: Built anything
+  when: UnitBuilt
+  Enabled: false
+  Side: PMC Vyking
+- name: Nothing built
+  when: NoneOf
+  Enabled: false
+  Parts: [Built anything]
+- name: Grunt built
+  when: UnitBuilt
+  Enabled: false
+  Side: PMC Vyking
+  UnitKind: Grunt
+- name: No grunt built
+  when: NoneOf
+  Enabled: false
+  Parts: [Grunt built]
+- name: HQ empty
+  when: UnitsAtMost
+  Enabled: false
+  Side: Any
+  InArea: true
+  TileX: 3
+  TileY: 4
+  Value: 0
+- name: Asked to end our turn   # (reset as each of our turns ends)
+  when: EndTurnAsked
+  Enabled: false
+  Side: PMC Vyking
+- name: Our turn began   # (reset as each of our turns ends)
+  when: TurnStarted
+  Enabled: false
+  Side: PMC Vyking
+- name: Under 2500 G
+  when: MoneyAtMost
+  Enabled: false
+  Side: PMC Vyking
+  Value: 2499
+- name: Our HQ ours
+  when: BuildingOwned
+  Enabled: false
+  Side: PMC Vyking
+  BuildingKind: HQ
+  InArea: true
+  TileX: 3
+  TileY: 4
+- name: Our HQ lost
+  when: NoneOf
+  Enabled: false
+  Parts: [Our HQ ours]
+- name: A city in sight
+  when: BuildingOwned
+  Enabled: false
+  Side: Any
+  BuildingKind: City
+  OnlySeen: true
+  SeenBy: PMC Vyking
+- name: A village in sight
+  when: BuildingOwned
+  Enabled: false
+  Side: Any
+  BuildingKind: Village
+  OnlySeen: true
+  SeenBy: PMC Vyking
+- {name: Grunt on city 1, when: UnitsInArea, Enabled: false, Side: PMC Vyking, UnitKind: Grunt, InArea: true, TileX: 4, TileY: 3}
+- {name: Grunt on city 2, when: UnitsInArea, Enabled: false, Side: PMC Vyking, UnitKind: Grunt, InArea: true, TileX: 2, TileY: 3}
+- {name: Grunt on city 3, when: UnitsInArea, Enabled: false, Side: PMC Vyking, UnitKind: Grunt, InArea: true, TileX: 0, TileY: 6}
+- {name: Grunt on city 4, when: UnitsInArea, Enabled: false, Side: PMC Vyking, UnitKind: Grunt, InArea: true, TileX: 3, TileY: -1}
+- {name: Grunt on the Rebel village, when: UnitsInArea, Enabled: false, Side: PMC Vyking, UnitKind: Grunt, InArea: true, TileX: -3, TileY: -3}
+- {name: Grunt on the Warlord village, when: UnitsInArea, Enabled: false, Side: PMC Vyking, UnitKind: Grunt, InArea: true, TileX: 4, TileY: -7}
+- name: Recon lost
+  when: UnitKilled
+  Enabled: false
+  Side: PMC Vyking
+  UnitKind: Recon
+- name: None of ours left
+  when: UnitsAtMost
+  Enabled: false
+  Side: PMC Vyking
+  Value: 0
+
+# ---------------------------------------------------------------- held until seen (owner, 2026-11-29: idle, no turn, no supplies used)
+# (The Tutorial's "Raider holds": each of their turns, filled up and marked as having acted.)
+- name: Patrol 7 holds
+  when: TurnStarted
+  Side: Peacekeepers
+  Repeat: true
+  do:
+  - SetStat: {UnitSide: Peacekeepers, UnitTag: Patrol 7, Value: 99, Stat: Supplies}
+  - SetStat: {UnitSide: Peacekeepers, UnitTag: Patrol 7, Value: 99, Stat: Ammo}
+  - ReadyUnits: {UnitSide: Peacekeepers, UnitTag: Patrol 7, Value: 0}
+- name: Rebel guard holds
+  when: TurnStarted
+  Side: Rebels
+  Repeat: true
+  do:
+  - SetStat: {UnitSide: Rebels, UnitTag: Rebel Guard, Value: 99, Stat: Supplies}
+  - SetStat: {UnitSide: Rebels, UnitTag: Rebel Guard, Value: 99, Stat: Ammo}
+  - ReadyUnits: {UnitSide: Rebels, UnitTag: Rebel Guard, Value: 0}
+- name: Warlord guard holds
+  when: TurnStarted
+  Side: Warlords
+  Repeat: true
+  do:
+  - SetStat: {UnitSide: Warlords, UnitTag: Warlord Guard, Value: 99, Stat: Supplies}
+  - SetStat: {UnitSide: Warlords, UnitTag: Warlord Guard, Value: 99, Stat: Ammo}
+  - SetStat: {UnitSide: Warlords, UnitTag: Warlord Guard, Value: 99, Stat: Fuel}
+  - ReadyUnits: {UnitSide: Warlords, UnitTag: Warlord Guard, Value: 0}
+- name: Our turn ends
+  when: TurnOver
+  Side: PMC Vyking
+  Repeat: true
+  do:
+  - ResetTrigger: {Trigger: Asked to end our turn}
+  - ResetTrigger: {Trigger: Our turn began}
+
+# ---------------------------------------------------------------- the drive to the palace
+- name: 2.1 Mission start
+  when: LevelStart
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: If you're used to fancy parade grounds, prepared barrages and reinforcements, you've come to the wrong place."
+    - "Serge Vasiliev: Out here, we're on our own; we have to make our own fortune."
+  # (Claude's: where the palace is, shown inside the line.)
+  - ShowMarker: {Marker: Highlight, MarkerId: palace, TileX: 3, TileY: 4, Text: The palace}
+  - CameraFocus: {TileX: 3, TileY: 4, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - ": Objective: Drive to the palace."
+  - HideMarker: {MarkerId: palace}
+  - CameraFocus: {TileX: -7, TileY: 6, Zoom: 17, Seconds: 0.8}
+- name: 2.1 Patrol 7
+  when: UnitSpotted
+  SeenBy: PMC Vyking
+  Side: Peacekeepers
+  UnitTag: Patrol 7
+  do:
+  - RevealArea: {Side: PMC Vyking, TileX: -1, TileY: 2, Radius: 2, MarkerId: Patrol 7, On: true}
+  - CameraFocus: {AtUnit: Patrol 7, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "AN Peacekeeper: We're cut off! Command, this is Patrol 7, we are under attack by unknown hostiles!"
+# (Owner, 2026-11-29: the ambushers' marks are only where they go. They come out of the fog and walk there, then attack.)
+- name: 2.1 Ambush
+  when: AllOf
+  Parts: [Patrol 7 found, Rebels' turn]
+  do:
+  - SpawnUnit: {Side: Rebels, UnitKind: Rebel, TileX: -2, TileY: 2, Count: 1, Value: 6, UnitTag: Rebel Ambusher, ReadyToAct: true, OutOfSight: true}
+  - OrderUnits: {UnitSide: Rebels, UnitTag: Rebel Ambusher, Target: Patrol 7, FromTile: true, TileX: -2, TileY: 2, Force: true}
+  - Wait: {Seconds: 0.5, UntilStill: true}
+  - CameraFocus: {TileX: -1, TileY: 2, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Rebel: The Union is gone! Colonial scum! This land is ours now!"
+    - "Serge Vasiliev: Where one tyrant falls, ten more spring up to take his place. These rebels have an uncanny ability to fade away. Keep your eyes peeled."
+- name: 2.1 Ambush, the Warlords
+  when: AllOf
+  Parts: [Ambushed, Warlords' turn]
+  do:
+  - SpawnUnit: {Side: Warlords, UnitKind: Conscript Union Variant, TileX: 0, TileY: 1, Count: 1, Value: 6, UnitTag: Warlord Ambusher, ReadyToAct: true, OutOfSight: true}
+  - OrderUnits: {UnitSide: Warlords, UnitTag: Warlord Ambusher, Target: Patrol 7, FromTile: true, TileX: 0, TileY: 1, Force: true}
+  - Wait: {Seconds: 0.5, UntilStill: true}
+- name: 2.1 Keep driving
+  when: AllOf
+  Parts: [Ambushed, Our turn]
+  do:
+  - RevealArea: {MarkerId: Patrol 7}
+  - Dialogue:
+    - "Serge Vasiliev: Just keep driving. Our client is expecting us."
+
+# ---------------------------------------------------------------- the palace and the HQ lessons
+# (Script: "A recon arrives at the palace". Any of ours next to it or on it, so a lost recon can't stall the mission.)
+- name: 2.1 The palace
+  when: UnitEnters
+  Side: PMC Vyking
+  InArea: true
+  TileX: 3
+  TileY: 4
+  Radius: 1
+  do:
+  - ResetTrigger: {Trigger: A turn of ours since the palace}
+  - GiveBuilding: {Side: PMC Vyking, BuildingKind: HQ, InArea: true, TileX: 3, TileY: 4}
+  - CameraFocus: {TileX: 3, TileY: 4, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Asiri 1: Welcome, friend! Welcome to my humble home! It is good to have the legendary butcher of Blakia on our side."
+    - "Serge Vasiliev: Don't let the flattery go to your head."
+    - "Asiri 1: These rebels, these... bandits, they threaten to plunge our new democracy into chaos. They have no vision for the future, only greed in their hearts."
+    - "Serge Vasiliev: The cash, Mr. President."
+    - "Asiri 1: Of course! You must provide security for my nation. I trust you can handle some flea-bitten tribals? I pay very well."
+    - "Asiri 1: Secure the gold mines at Bani and Jal, and the wealth of Mado will flow to you."
+  - GiveMoney: {Side: PMC Vyking, Value: 10000, Mode: Add}
+  - Dialogue:
+    - "Serge Vasiliev: Alright, we got paid. Time to spend some cash. Click on the HQ, it can't build heavy gear, but it can make supplies and infantry."
+  - ShowMarker: {MarkerId: hq, TileX: 3, TileY: 4, Text: HQ}
+  - EnableTrigger: {Trigger: 2.1 HQ clicked}
+- name: 2.1 HQ clicked
+  when: BuildingSelected
+  Enabled: false
+  Side: PMC Vyking
+  BuildingKind: HQ
+  do:
+  - HideMarker: {MarkerId: hq}
+  - HighlightUI: {Text: ProductionPanel, On: true}
+- name: 2.1 Grunt hired
+  when: UnitBuilt
+  Side: PMC Vyking
+  UnitKind: Grunt
+  do:
+  - HideMarker: {MarkerId: hq}
+  - HighlightUI: {Text: ProductionPanel}
+  - Dialogue:
+    - "Serge Vasiliev: More guns are always useful. There's a city nearby he could capture."
+  - CameraFocus: {TileX: 4, TileY: 3, Zoom: 17, Seconds: 0.8}
+  - ShowMarker: {MarkerId: city, TileX: 4, TileY: 3, Text: Capture}
+- name: 2.1 Supplies hired
+  when: UnitBuilt
+  Side: PMC Vyking
+  UnitKind: Supplies
+  do:
+  - HideMarker: {MarkerId: hq}
+  - HighlightUI: {Text: ProductionPanel}
+  - Dialogue:
+    - "Serge Vasiliev: Smart. Out here, a man without supplies is a dead man. We'll need grunts too though. Build one next turn."
+- name: 2.1 First unit built
+  when: UnitBuilt
+  Side: PMC Vyking
+  do:
+  - Dialogue:
+    - "Asiri 1: See? With you by my side, we shall bring peace and prosperity to my new country in no time."
+    - "Serge Vasiliev: Good job. Each building can only make 1 unit at a time, so that HQ is done for now. Try not to park units on top of it."
+- name: 2.1 Marked city reached
+  when: AnyOf
+  Parts: [Grunt on city 1]
+  do:
+  - HideMarker: {MarkerId: city}
+# (Turn reset, owner 2026-11-29: the turn is given back. Keep Turn first, so it is kept before the line.)
+- name: 2.1 Are you confused?
+  when: AllOf
+  Parts: [Asked to end our turn, At the palace, Nothing built, HQ empty]
+  WaitForAnimations: false
+  do:
+  - KeepTurn: {}
+  - Dialogue:
+    - "Serge Vasiliev: Are you confused? Anna really sent me a dud. It's the menu in the top right corner."
+- name: 2.1 Embezzling
+  when: AllOf
+  Parts: [Our turn began, A turn gone since the palace, No grunt built, Under 2500 G]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Are you embezzling my client's money? Buy some grunts. You're not getting paid to sit there."
+  - GiveMoney: {Side: PMC Vyking, Value: 2000, Mode: Add}
+
+# ---------------------------------------------------------------- cities and villages
+- name: 2.1 City in sight
+  when: AllOf
+  Parts: [Lessons done, A city in sight]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: In addition to healing units, a city also gives you 1000 G every turn. A village gives 500. That's why the client wants those mines."
+- name: 2.1 Village in sight
+  when: AllOf
+  Parts: [Lessons done, A village in sight]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: A village is smaller than a city. Less money, less cover, but still good for cash flow."
+    - "Serge Vasiliev: It only takes 5 strength to capture, so you can usually take it in 1 turn with a grunt."
+- name: 2.1 Capturing a city
+  when: AnyOf
+  Parts: [Grunt on city 1, Grunt on city 2, Grunt on city 3, Grunt on city 4]
+  do:
+  - Dialogue:
+    - "Fandala: My son, he was taken to fight for the warlords. Now he fights for this new government. What is the difference?"
+- name: 2.1 City captured
+  when: BuildingCaptured
+  Side: PMC Vyking
+  BuildingKind: City
+  do:
+  - HideMarker: {MarkerId: city}
+  - Dialogue:
+    - "Asiri 1: More Voters for me!"
+- name: 2.1 Rebel guard sighted
+  when: UnitSpotted
+  SeenBy: PMC Vyking
+  Side: Rebels
+  UnitTag: Rebel Guard
+  do:
+  - DisableTrigger: {Trigger: Rebel guard holds}
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Asiri 1: Religious fanatics. They preach a return to the old ways, but all they do is murder and plunder. Show them the error of their ways."
+- name: 2.1 Warlord guard sighted
+  when: UnitSpotted
+  SeenBy: PMC Vyking
+  Side: Warlords
+  UnitTag: Warlord Guard
+  do:
+  - DisableTrigger: {Trigger: Warlord guard holds}
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Asiri 1: The warlords' private armies. More disciplined than the tribals, but still just hired guns. They believe might makes right. Let's show them otherwise."
+- name: 2.1 Capturing a village
+  when: AnyOf
+  Parts: [Grunt on the Rebel village, Grunt on the Warlord village]
+  do:
+  - Dialogue:
+    - "Fandala: Please, can we have some food? My children are starving."
+    - "Asiri 1: Shut up wench!"
+
+# ---------------------------------------------------------------- losses
+- name: 2.1 Rebels kill one of ours
+  when: UnitKilled
+  Side: PMC Vyking
+  KilledBy: Rebels
+  do:
+  - Dialogue:
+    - "Rebel: Your bullets are weak!"
+- name: 2.1 Warlords kill one of ours
+  when: UnitKilled
+  Side: PMC Vyking
+  KilledBy: Warlords
+  do:
+  - Dialogue:
+    - "Warlord: Hah! You die like a dog!"
+# (The reinforcement comes by the palace once it is ours, else where we started. Once.)
+- name: 2.1 Recon lost
+  when: AllOf
+  Parts: [Recon lost, At the palace]
+  do:
+  - DisableTrigger: {Trigger: 2.1 Recon lost on the way}
+  - Dialogue:
+    - "Serge Vasiliev: Hey, watch it! We only have a couple of these left."
+  - SpawnUnit: {Side: PMC Vyking, UnitKind: Recon Federation Variant, TileX: 3, TileY: 4, Count: 1, Value: 6, UnitTag: Recon Reinforcement}
+- name: 2.1 Recon lost on the way
+  when: AllOf
+  Parts: [Recon lost, Not at the palace]
+  do:
+  - DisableTrigger: {Trigger: 2.1 Recon lost}
+  - Dialogue:
+    - "Serge Vasiliev: Hey, watch it! We only have a couple of these left."
+  - SpawnUnit: {Side: PMC Vyking, UnitKind: Recon Federation Variant, TileX: -8, TileY: 6, Count: 1, Value: 6, UnitTag: Recon Reinforcement}
+
+# ---------------------------------------------------------------- the end
+- name: 2.1 Victory
+  when: BuildingOwned
+  Side: PMC Vyking
+  BuildingKind: Village
+  Count: 2
+  do:
+  - Dialogue:
+    - "Asiri 1: Excellent! A stunning victory! The mines are ours!"
+    - "Serge Vasiliev: Nice and clean. Keep this up and we'll all be rich."
+  - Win: {Side: PMC Vyking}
+- name: 2.1 Defeat, the HQ
+  when: AllOf
+  Parts: [At the palace, Our HQ lost]
+  do:
+  - Lose: {Side: PMC Vyking}
+# (Claude's fallback: everything lost before the palace, with no HQ to buy from.)
+- name: 2.1 Defeat, all lost on the way
+  when: AllOf
+  Parts: [None of ours left, Not at the palace]
+  do:
+  - Lose: {Side: PMC Vyking}
