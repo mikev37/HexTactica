@@ -210,7 +210,7 @@
   when: AllOf
   Parts: [Ambushed, Our turn]
   do:
-  - RevealArea: {MarkerId: Patrol 7}
+  - RevealArea: {MarkerId: Patrol 7, On: false}
   - Dialogue:
     - "Serge Vasiliev: Just keep driving. Our client is expecting us."
 
@@ -267,7 +267,7 @@
   UnitKind: Grunt
   do:
   - HideMarker: {MarkerId: hq}
-  - HighlightUI: {Text: ProductionPanel}
+  - HighlightUI: {Text: ProductionPanel, On: false}
   - Dialogue:
     - "Serge Vasiliev: More guns are always useful. There's a city nearby he could capture."
   - CameraFocus: {TileX: 4, TileY: 3, Zoom: 17, Seconds: 0.8}
@@ -278,7 +278,7 @@
   UnitKind: Supplies
   do:
   - HideMarker: {MarkerId: hq}
-  - HighlightUI: {Text: ProductionPanel}
+  - HighlightUI: {Text: ProductionPanel, On: false}
   - Dialogue:
     - "Serge Vasiliev: Smart. Out here, a man without supplies is a dead man. We'll need grunts too though. Build one next turn."
 - name: 2.1 First unit built
