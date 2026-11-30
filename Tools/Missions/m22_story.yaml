@@ -257,11 +257,12 @@
   do:
   - Dialogue:
     - "Serge Vasiliev: One less warlord to worry about. Keep it up."
-- name: 2.2 Enemy tank   # (owner, 2026-11-30: the Peacekeepers' armour)
-  when: UnitSpotted
-  SeenBy: PMC Vyking
-  Side: Peacekeepers
-  UnitKind: Tank
+# (Owner, 2026-11-30: the Peacekeepers having Union armour is no surprise; the Rebels or Warlords having it is.)
+- {name: A Rebel tank seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Tank}
+- {name: A Warlord tank seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Warlords, UnitKind: Tank}
+- name: 2.2 Enemy tank
+  when: AnyOf
+  Parts: [A Rebel tank seen, A Warlord tank seen]
   do:
   - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
   - Dialogue:

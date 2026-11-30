@@ -45,8 +45,8 @@ assert any(S.bkind(b) == "Runway" and (b["x"], b["y"]) == (-10, 1) and b["owner_
 assert any(S.bkind(b) == "ArmyBase" and (b["x"], b["y"]) == (-6, 9) and b["owner_id"] == -1 for b in d["buildings"])
 for u in d["units"]:
     if u["owner_id"] == AN: assert S.dist((u["x"], u["y"]), (-4, -3)) <= 4   # (inside their ground)
-for b in d["buildings"]:   # (every building with a home is at home: owned by it, so HQs supply)
-    if b.get("hasHome"): assert b["home_id"] == b["owner_id"], (S.bkind(b), b["x"], b["y"], b["owner_id"], b["home_id"])
+for b in d["buildings"]:   # (a warning, not an error: a home other than the owner can be meant, as 2.1's palace's is)
+    if b.get("hasHome") and b["home_id"] != b["owner_id"]: print("  note: %s (%d,%d) is owned by %d, home %d" % (S.bkind(b), b["x"], b["y"], b["owner_id"], b["home_id"]))
 
 d["script"] = {"Triggers": S.from_yaml(open(os.path.join(HERE, "m22_story.yaml"), encoding="utf-8").read(), d)}
 for p in S.check(d): print("  check:", p)

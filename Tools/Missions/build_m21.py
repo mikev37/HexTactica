@@ -37,9 +37,9 @@ d["winText"], d["lossText"] = "The mines are ours!", "You disappoint me."   # (A
 # ---------------------------------------------------------------- buildings
 for b in d["buildings"]:
     xy = (b["x"], b["y"])
-    # (Owner, 2026-11-30: the palace is our own HQ from the start, so it supplies us: an HQ supplies only its home side,
-    # and one handed over later supplies nobody.)
-    if xy == PALACE: assert S.bkind(b) == "HQ"; b.update({"owner_id": US, "hasHome": True, "home_id": US})
+    # (Owner, 2026-11-30: the palace is neutral, then ours. An HQ supplies only its home side while that side holds it, so
+    # its home is us from the start and it is given to us at the arrival: neutral until then, our natural HQ after.)
+    if xy == PALACE: assert S.bkind(b) == "HQ" and b["owner_id"] == -1; b.update({"hasHome": True, "home_id": US})
     if xy == REBEL_VILLAGE: assert S.bkind(b) == "Village" and b["owner_id"] == REBELS
     if xy == WARLORD_VILLAGE: assert S.bkind(b) == "Village" and b["owner_id"] == WARLORDS
 
@@ -60,5 +60,7 @@ print("units:", tags)
 # ---------------------------------------------------------------- the story
 d["script"] = {"Triggers": S.from_yaml(open(os.path.join(HERE, "m21_story.yaml"), encoding="utf-8").read(), d)}
 for p in S.check(d): print("  check:", p)
+for b in d["buildings"]:   # (a warning, not an error: a home other than the owner can be meant, as the palace's is)
+    if b.get("hasHome") and b["home_id"] != b["owner_id"]: print("  note: %s (%d,%d) is owned by %d, home %d" % (S.bkind(b), b["x"], b["y"], b["owner_id"], b["home_id"]))
 S.save(OUT, d)
 print("%s: %d triggers, %d units on the board" % (os.path.basename(OUT), len(d["script"]["Triggers"]), len(d["units"])))

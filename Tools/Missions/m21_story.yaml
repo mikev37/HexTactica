@@ -254,6 +254,7 @@
   Radius: 1
   do:
   - ResetTrigger: {Trigger: A turn of ours since the palace}
+  - GiveBuilding: {Side: PMC Vyking, BuildingKind: HQ, InArea: true, TileX: 3, TileY: 4}   # (its home is already us: it supplies from now)
   - CameraFocus: {TileX: 3, TileY: 4, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Asiri 1: Welcome, friend! Welcome to my humble home! It is good to have the legendary butcher of Blakia on our side."
@@ -420,8 +421,8 @@
     - "Serge Vasiliev: Nice and clean. Keep this up and we'll all be rich."
   - Win: {Side: PMC Vyking}
 - name: 2.1 Defeat, the HQ
-  when: AnyOf
-  Parts: [Our HQ lost]
+  when: AllOf
+  Parts: [At the palace, Our HQ lost]
   do:
   - Lose: {Side: PMC Vyking}
 # (Claude's fallback: everything lost before the palace, with no HQ to buy from.)

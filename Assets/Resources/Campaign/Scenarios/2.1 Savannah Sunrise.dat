@@ -16,7 +16,7 @@
 "fixedRules":"fog,purchases,factionSpecialUnits,allies",
 "rules":"sandbox",
 
-"buildings":[{"x":3,"y":-1,"z":-2,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":114,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":114},{"x":4,"y":-7,"z":3,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":114,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":114},{"x":-3,"y":-3,"z":6,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":112,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":3,"y":4,"z":-7,"gameobject_name":"HQ(Clone)","personal_name":"Headquarters","type":0,"owner_id":0,"income":2000,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":4,"y":3,"z":-7,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":0,"y":6,"z":-6,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":2,"y":3,"z":-5,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1}
+"buildings":[{"x":3,"y":-1,"z":-2,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":114,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":114},{"x":4,"y":-7,"z":3,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":114,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":114},{"x":-3,"y":-3,"z":6,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":112,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":3,"y":4,"z":-7,"gameobject_name":"HQ(Clone)","personal_name":"Headquarters","type":0,"owner_id":-1,"income":2000,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":4,"y":3,"z":-7,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":0,"y":6,"z":-6,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":2,"y":3,"z":-5,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1}
 ],
 
 "units":[{"x":-4,"y":-2,"z":6,"Strength":6,"Veterancy":0,"personalName":"Rebel Guard","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-4,"y":-3,"z":7,"Strength":6,"Veterancy":0,"personalName":"Rebel Guard","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-2,"z":8,"Strength":6,"Veterancy":0,"personalName":"Rebel Guard","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Artillery(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":3,"y":-7,"z":4,"Strength":6,"Veterancy":0,"personalName":"Warlord Guard","active":true,"owner_id":114,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":4,"y":-6,"z":2,"Strength":6,"Veterancy":0,"personalName":"Warlord Guard","active":true,"owner_id":114,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":-7,"z":2,"Strength":6,"Veterancy":0,"personalName":"Warlord Guard","active":true,"owner_id":114,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":7,"z":0,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":7,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":6,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":6,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":2,"z":-1,"Strength":6,"Veterancy":0,"personalName":"Patrol 7","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0}
@@ -3848,6 +3848,52 @@
 					"Sound":""
 				},
 				{
+					"Type":10,
+					"Lines":[],
+					"AtUnit":"",
+					"HideInFog":false,
+					"On":true,
+					"TileX":3,
+					"TileY":4,
+					"Radius":0,
+					"Zoom":0,
+					"Seconds":1,
+					"Marker":"Marker",
+					"MarkerId":"",
+					"Text":"",
+					"Track":"",
+					"Loop":false,
+					"Side":0,
+					"UnitSide":-1,
+					"UnitKind":"",
+					"UnitTag":"",
+					"InArea":true,
+					"BuildingSide":-1,
+					"BuildingKind":"HQ",
+					"Target":"",
+					"TargetSide":-1,
+					"TargetFresh":false,
+					"TargetExposed":false,
+					"TargetOnTile":false,
+					"FromTile":false,
+					"InPlace":false,
+					"Force":false,
+					"Withdraw":false,
+					"AsHQ":false,
+					"NoFire":false,
+					"Outside":false,
+					"UntilStill":false,
+					"Count":1,
+					"Value":6,
+					"Veterancy":0,
+					"OutOfSight":false,
+					"ReadyToAct":true,
+					"Mode":0,
+					"Stat":0,
+					"Trigger":"",
+					"Sound":""
+				},
+				{
 					"Type":1,
 					"Lines":[],
 					"AtUnit":"",
@@ -6769,8 +6815,9 @@
 		{
 			"Name":"2.1 Defeat, the HQ",
 			"Enabled":true,
-			"Condition":19,
+			"Condition":18,
 			"Parts":[
+				"At the palace",
 				"Our HQ lost"
 			],
 			"AfterTrigger":"",
