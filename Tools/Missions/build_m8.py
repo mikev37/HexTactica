@@ -53,7 +53,14 @@ for b in d["buildings"]:
     if xy in (DECOY, JORI_HQ): assert S.bkind(b) == "HQ" and b["owner_id"] == JORI
     if xy == INTOPS: assert S.bkind(b) == "Int. Ops" and b["owner_id"] == JORI; b["owner_id"] = -1   # (neutral: owner, 2026-11-29)
 # His real HQ is not on the board (nor in the briefing) until the decoy is found: 8.13b puts it there (owner, 2026-11-29).
-d["buildings"] = [b for b in d["buildings"] if (b["x"], b["y"]) != JORI_HQ]
+# So are his 3 bunkers round it, and its tile is road, not the HQ's urban ground (owner, 2026-11-29: "a dead giveaway").
+hq_bunkers = [(b["x"], b["y"]) for b in d["buildings"] if S.bkind(b) == "Bunker" and b["owner_id"] == JORI and S.dist((b["x"], b["y"]), JORI_HQ) <= 6]
+assert len(hq_bunkers) == 3, hq_bunkers
+d["buildings"] = [b for b in d["buildings"] if (b["x"], b["y"]) != JORI_HQ and (b["x"], b["y"]) not in hq_bunkers]
+for t in d["tiles"]:
+    xy = (t["x"], t["y"])
+    if xy == JORI_HQ: t["terrain"], t["under"] = "Road", ""
+    elif xy in hq_bunkers: t["terrain"], t["under"] = t["under"] or "Grassland", ""
 
 # ---------------------------------------------------------------- units: reinforcement marks and later arrivals off the board
 reinforce = {US: [], JORI: []}
@@ -67,7 +74,7 @@ for u in d["units"]:
         reinforce[US].append((k, xy)); continue
     if k == "Anna": continue
     if u["owner_id"] == JORI and k.startswith("Conscript"): with_anna.append((k, xy)); continue
-    if u["owner_id"] == JORI and S.dist(xy, JORI_HQ) <= 4: hq_guard.append((k, xy)); continue   # (with his HQ, at 8.13b)
+    if u["owner_id"] == JORI and S.dist(xy, JORI_HQ) <= 4: hq_guard.append((k, xy)); continue   # (with his reinforcements, 8.17)
     if u["owner_id"] == LOYAL and k in BLAKIAN: u["gameobject_name"] = BLAKIAN[k] + "(Clone)"
     u["transporterIndexPlusOne"] = 0
     units.append(u)
@@ -129,10 +136,11 @@ for t in story:
     if t["Name"] == "8.13b The decoy":
         i = next(n for n, a in enumerate(t["Actions"]) if a["Type"] == A["PlaceBuilding"]) + 1
         t["Actions"][i:i] = [{"Type": A["PlaceBuilding"], "Side": JORI, "BuildingKind": "HQ", "TileX": JORI_HQ[0], "TileY": JORI_HQ[1]},
-                             *[spawn(JORI, k, xy, "Jori's HQ Guard") for k, xy in hq_guard]]
+                             *[{"Type": A["PlaceBuilding"], "Side": JORI, "BuildingKind": "Bunker", "TileX": x, "TileY": y} for x, y in hq_bunkers]]
 # 8.17 / 8.18: the turn after the decoy is found, Jori's reinforcements by his real HQ, then ours by ours.
 gen.append(trig("8.17 Jori's reinforcements", "AllOf", [
     *[spawn(JORI, k, xy, "Jori's Reinforcements") for k, xy in reinforce[JORI]],
+    *[spawn(JORI, k, xy, "Jori's HQ Guard") for k, xy in hq_guard],   # (not before: owner, 2026-11-29)
     say(("Jori", "I have reinforcements on the way; you'll never take me!"))], Enabled=False, Parts=["A turn of Jori's since the decoy"]))
 gen.append(trig("8.18 Our reinforcements", "AllOf", [
     *[spawn(US, k, xy, "Reinforcements") for k, xy in reinforce[US]],
@@ -142,6 +150,8 @@ gen.append(trig("8.18 Our reinforcements", "AllOf", [
     say(("Anna", "We always knew this would be a possibility. I'm sending you extra troops to end this mutiny and bring him in."))],
     Enabled=False, Parts=["A turn of ours since the decoy"]))
 
+# 8.4 after 8.18: when both are met at the same turn start, Anna's cheating line comes after the reinforcements (owner, 2026-11-29).
+gen.append(gen.pop(next(i for i, t in enumerate(gen) if t["Name"] == "8.4 He's cheating")))
 d["script"] = {"Triggers": story + gen}
 problems = S.check(d)
 for p in problems: print("  check:", p)

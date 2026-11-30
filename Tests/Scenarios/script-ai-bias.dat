@@ -247,6 +247,7 @@
 					"TargetExposed":false,
 					"TargetOnTile":false,
 					"FromTile":false,
+					"InPlace":false,
 					"Force":false,
 					"Withdraw":false,
 					"AsHQ":false,

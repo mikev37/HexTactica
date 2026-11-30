@@ -415,6 +415,15 @@ public static partial class Scenarios {
              },
              "Turn Losses (Act 1, mission 8: the Blakians cutting off Jori's front): over one Blue turn, a Red squad shot dead by Blue and another cut off (its FOB taken) count 2: met for 2, not 3; Red's own turn after it costs Red nothing new (the squad already cut off when it began is not counted again).");
         n++;
+        make("script-new-functions-7", "scriptNewFunctions7", (a, o) => {
+                 o.eliminable = false; a.eliminable = false;
+                 Put("Grunt", a, 0, 0).personal_name = "Beside"; Put("Grunt", o, 1, 0).personal_name = "Target";
+                 Put("Grunt", a, -3, 0).personal_name = "Middle";
+                 Script(Trig("Fire in place", TriggerCondition.LevelStart, t => { t.Enabled = false; },
+                     Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.TargetSide = Red; x.InPlace = true; })));
+             },
+             "Order Units In Place (Act 1, mission 7: Jori's formation fights the ring round it): the Blue squad beside a Red one fires at it without moving; the Blue squad with no one beside it, though a Red squad is in its reach, stays put and has used its turn.");
+        n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
@@ -1438,6 +1447,19 @@ public static partial class Scenarios {
                 bool seenShot = Fired(s, "Any shot") == 1 && s.Find("Unseen shot").Events == 1;
                 detail = "Near Enemy within 3 not 2 " + near + ", Ready Only waits for a ready squad " + ready + "; Set AI Profile " + profile + " ('" + named + "'); Unseen shot counted " + unseen + " (target hidden " + hidden + "), a shot at a squad in sight not counted " + seenShot + " (any shot fired " + Fired(s, "Any shot") + ")";
                 return near && ready && profile && unseen && seenShot;
+            }
+            case "scriptNewFunctions7": {
+                Unit beside = Rig.At(0, 0).occupier, middle = Rig.At(-3, 0).occupier, target = Rig.At(1, 0).occupier;
+                if (beside == null || middle == null || target == null) { detail = "units not where placed"; return false; }
+                int before = target.RealStrength;
+                beside.active = true; middle.active = true;
+                s.Find("Fire in place").Enabled = true;
+                for (int i = 0; i < 10; i++) s.Tick(0.2f);
+                bool fired = target == null || target.RealStrength < before;
+                bool besideStayed = beside.RealTile == Rig.At(0, 0);
+                bool middleStayed = middle.RealTile == Rig.At(-3, 0) && !middle.active;
+                detail = "the squad beside it fired " + fired + " (target " + before + " -> " + (target != null ? target.RealStrength : 0) + ") and stayed " + besideStayed + "; the one in the middle stayed and has used its turn " + middleStayed;
+                return fired && besideStayed && middleStayed;
             }
             case "scriptNewFunctions6": {
                 Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };
