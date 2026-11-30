@@ -238,7 +238,7 @@ add(trigger("7.22 Jori reached", UnitsInArea, [cam_unit("Jori"), say(
     {"Type": GiveUnits, "UnitSide": JORI, "UnitTag": "", "Side": HUMAN},   # (all his units join us)
     {"Type": GiveBuilding, "Side": HUMAN, "BuildingKind": "FOB", **area(JORI_FOB)},   # (and his FOB)
     *disable("Jori holds", "Jori attacks the cordon", "The cordon holds"),
-    say_obj("Get Jori's unit clear: more than 6 tiles from any enemy.")], Side=HUMAN, **area(JORI_AT, 3)))   # (Claude's objective text)
+    say_obj("Get Jori's unit clear: more than 6 tiles from any enemy, or back to our HQ.")], Side=HUMAN, **area(JORI_AT, 3)))   # (Claude's objective text)
 # Once he is ours, the Blakians send a chase from the south edge every 3rd day: 2 recons, 2 grunts, 2 artillery (owner).
 # Once Blakia's reinforcements come in, it fights without regard for its losses (owner, 2026-11-29).
 FANATICS = {"Type": 46, "Side": BLAKIA, "Text": "Blakian Fanatics"}   # SetAIProfile
