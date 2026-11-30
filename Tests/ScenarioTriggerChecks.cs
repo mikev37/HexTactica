@@ -743,6 +743,14 @@ public static partial class Scenarios {
                    + ", the view reaches the second map " + reachSecond + ", stops at the outer edges " + stopsAtEdges + ", one map pinned " + oneMapPinned
                    + "; map pan and zoom: pinned unzoomed " + pinned + ", room at 2x " + panRoom + ", zooms about the cursor " + aboutCursor + ", centres a mission " + centres;
             detail += "; Act 1 linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6 " + chain + ", won down the chain, each read back from the file " + down + ", only 1.8 opens Campaign 2 " + noCampaign2;
+            // The most each can give (owner, 2026-11-30: "3 of 3", "3 of 4"): 1.7's two endings' stars count once, 1.8's two ways
+            // of taking the hideout once, 1.2's penalty none.
+            string dir = "Assets/Resources/Campaign/Scenarios/";
+            int b2 = MissionRating.MostBonus(dir + "1.2 Combat Trials.dat"), b5 = MissionRating.MostBonus(dir + "1.5 Border Brawl.dat"),
+                b7 = MissionRating.MostBonus(dir + "1.7 No Fly Zone.dat"), b8 = MissionRating.MostBonus(dir + "1.8 Trial by Combat.dat");
+            bool most = b2 == 0 && b5 == 1 && b7 == 1 && b8 == 1;
+            detail += "; the most bonus stars: 1.2 " + b2 + ", 1.5 " + b5 + ", 1.7 " + b7 + ", 1.8 " + b8 + " " + most;
+            bonusOwn = bonusOwn && most;
             detail += "; a bonus star is its own (slow win +1: " + slowBonus + "), at most 5 in all (" + MissionRating.Count(five) + "), a penalty takes the last earned (" + docked + ") " + bonusOwn;
             return bonusOwn && files && linked && placed && stamped && campaignsOk && atFirst && lostNothing && unlocked && kept && notLost && rated && fork && saved && reset && mapView && chain && down && noCampaign2;
         } finally {

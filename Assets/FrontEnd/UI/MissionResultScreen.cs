@@ -41,10 +41,10 @@ public class MissionResultScreen : MonoBehaviour {
     public string bonusRowFormat = "Bonus: {0}";
     [Tooltip("Defense: {0} of the player's units lost, {1} the par.")]
     public string defenseFormat = "Defense: {0} units lost (par {1})";
-    [Tooltip("How many stars the attempt earned, and what that changed: {0} earned now, {1} the mission's stars in all.")]
+    [Tooltip("How many stars the attempt earned, and what that changed: {0} earned now, {1} the mission's stars in all, {2} the most it can give (pars' and bonus stars).")]
     public TMP_Text summary;
-    public string summaryWon = "{0} of 5 stars this time; {1} of 5 earned in all.";
-    public string summaryLost = "No stars for a mission lost. Its stars so far: {1} of 5.";
+    public string summaryWon = "{0} of {2} stars this time; {1} of {2} earned in all.";
+    public string summaryLost = "No stars for a mission lost. Its stars so far: {1} of {2}.";
     [Tooltip("Before the summary when the mission's script gave stars: {0} how many, {1} \"s\" for more than one, {2} why.")]
     public string bonusFormat = "Mission bonus: +{0} star{1}. {2}";
     [Tooltip("Before the summary when the mission's script took stars away: {0} how many, {1} \"s\" for more than one, {2} why.")]
@@ -99,7 +99,7 @@ public class MissionResultScreen : MonoBehaviour {
         }
         if (summary != null) {
             summary.text = !tally.recorded ? notRecorded
-                : string.Format(won ? summaryWon : summaryLost, MissionRating.Count(o.earned), MissionRating.Count(CampaignProgress.Get(m).stars));
+                : string.Format(won ? summaryWon : summaryLost, MissionRating.Count(o.earned), MissionRating.Count(CampaignProgress.Get(m).stars), MissionRating.MostStars(m, m != null ? GameFiles.CampaignScenarioPath(m.ScenarioName) : null));
             if (won && tally.recorded && tally.bonus < 0)
                 summary.text = string.Format(penaltyFormat, Mathf.Abs(tally.bonus), tally.bonus == 1 || tally.bonus == -1 ? "" : "s", tally.bonusNotes ?? "") + "\n" + summary.text;
         }
