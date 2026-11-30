@@ -1,0 +1,193 @@
+# 2.3 The Deep Desert (the owner's script, ACT_2_SCRIPT.md, Mission 2.3). build_m23.py sets the sides and rules and imports
+# this file with scenario.py. Decisions: MISSION_2_3.md.
+# Places: our HQ (-12,12); the Warlords' HQ (4,-5) and their green zone round (1,-3); neutral airports (0,7), (7,-12),
+# (11,-6), army bases (-10,4), (9,2). The Rebels hold nothing; their waves come out of the deep desert: north (-1,-10),
+# south (1,11), east (12,-12) (Claude's places, owner 2026-11-30: "you can improvise").
+# Win (owner, 2026-11-30): every building on the barren and green ground ours, the Warlords' HQ among them. Oil is flavour.
+
+# ---------------------------------------------------------------- named conditions
+- {name: Our turn, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 1}
+- name: Our HQ ours
+  when: BuildingOwned
+  Enabled: false
+  Side: PMC Vyking
+  BuildingKind: HQ
+  InArea: true
+  TileX: -12
+  TileY: 12
+- {name: Our HQ lost, when: NoneOf, Enabled: false, Parts: [Our HQ ours]}
+- {name: A building no one holds, when: BuildingOwned, Enabled: false, Side: Neutral}
+- {name: A building the Warlords hold, when: BuildingOwned, Enabled: false, Side: Warlords}
+- {name: A building the Rebels hold, when: BuildingOwned, Enabled: false, Side: Rebels}
+# Aircraft (fixed wing: the Federation's fighters, bombers and transport planes)
+- {name: Fighter built, when: UnitBuilt, Enabled: false, Side: PMC Vyking, UnitKind: Fighter}
+- {name: Bomber built, when: UnitBuilt, Enabled: false, Side: PMC Vyking, UnitKind: Bomber}
+- {name: Transport plane built, when: UnitBuilt, Enabled: false, Side: PMC Vyking, UnitKind: Transport Plane}
+- {name: Fighter low, when: UnitLowOnFuel, Enabled: false, Side: PMC Vyking, UnitKind: Fighter, Value: 25}
+- {name: Bomber low, when: UnitLowOnFuel, Enabled: false, Side: PMC Vyking, UnitKind: Bomber, Value: 25}
+- {name: Transport plane low, when: UnitLowOnFuel, Enabled: false, Side: PMC Vyking, UnitKind: Transport Plane, Value: 25}
+- {name: Fighter crashed, when: UnitKilled, Enabled: false, Side: PMC Vyking, UnitKind: Fighter, Value: 2}
+- {name: Bomber crashed, when: UnitKilled, Enabled: false, Side: PMC Vyking, UnitKind: Bomber, Value: 2}
+- {name: Transport plane crashed, when: UnitKilled, Enabled: false, Side: PMC Vyking, UnitKind: Transport Plane, Value: 2}
+- {name: Fighter dry, when: UnitOutOfAmmo, Enabled: false, Side: PMC Vyking, UnitKind: Fighter}
+- {name: Bomber dry, when: UnitOutOfAmmo, Enabled: false, Side: PMC Vyking, UnitKind: Bomber}
+- {name: Fighter cut off, when: UnitCutOff, Enabled: false, Side: PMC Vyking, UnitKind: Fighter}
+- {name: Bomber cut off, when: UnitCutOff, Enabled: false, Side: PMC Vyking, UnitKind: Bomber}
+- {name: Transport plane cut off, when: UnitCutOff, Enabled: false, Side: PMC Vyking, UnitKind: Transport Plane}
+# Rebels
+- {name: Rebels' day 3, when: DayReached, Enabled: false, Side: Rebels, Value: 3}
+- {name: Rebels' day 6, when: DayReached, Enabled: false, Side: Rebels, Value: 6}
+- {name: Rebels' day 9, when: DayReached, Enabled: false, Side: Rebels, Value: 9}
+- {name: A Rebel revealed, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels}
+- {name: No Rebel revealed yet, when: NoneOf, Enabled: false, Parts: [A Rebel revealed]}
+- {name: Our second turn, when: TurnStarted, Enabled: false, Side: PMC Vyking, Count: 2}
+
+# ---------------------------------------------------------------- the start
+- name: 2.3 Mission start
+  when: LevelStart
+  do:
+  - Dialogue:
+    - "Midhat: Do not trust the devils who promise you gold, for they will bury you in the sand."
+# (Owner, 2026-11-30: 2.2's stealth lesson again, in other words, in case it was missed. Claude's lines. Our second turn,
+# if no Rebel has shown itself by then.)
+- name: 2.3 Stealth reminder
+  when: AllOf
+  Parts: [Our second turn, No Rebel revealed yet]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Remember, kid: these tribals hide in plain sight."
+    - "Serge Vasiliev: Unless a ground unit of ours gets within 2 tiles, you won't see them, and you can't shoot what you can't see."
+    - "Serge Vasiliev: Send the infantry ahead through the towns and rough ground, and keep the expensive gear behind them."
+- name: 2.3 Dunes
+  when: UnitMoved
+  Side: PMC Vyking
+  OnTerrain: Dune
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Those are dunes. The sand here changes the terrain depending on the wind. Sometimes it's easy going, sometimes it's not."
+
+# ---------------------------------------------------------------- aircraft
+- name: 2.3 Airport
+  when: BuildingSelected
+  Side: PMC Vyking
+  BuildingKind: Airport
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: That's an airport. You can guess what those are for. Build some air cover. We might need it."
+- name: 2.3 First plane
+  when: AnyOf
+  Parts: [Fighter built, Bomber built, Transport plane built]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Aviation is great for breaking through enemy lines; they have unparalleled movement, range, sight and are not targetable by most enemy units."
+    - "Serge Vasiliev: There's some drawbacks though: unlike normal units, they do not re-fuel, re-arm or re-supply in supplied ground."
+    - "Serge Vasiliev: You need to return them to the airport to resupply."
+- name: 2.3 Transport plane
+  when: AnyOf
+  Parts: [Transport plane built]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Good choice for rapid redeployment of assets. The transport plane can paradrop infantry and supplies to units a far distance away."
+    - "Serge Vasiliev: There's a catch though: units can be dropped off anywhere but they can only load in the airport."
+    - "Serge Vasiliev: Also like every other plane, it can only resupply in airports and runways, so it's not reliable for holding a frontline."
+- name: 2.3 Bomber
+  when: AnyOf
+  Parts: [Bomber built]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Heh. Bombers. My favorite. These things hit hard, can't be countered from the ground, and can level cities from a distance."
+    - "Serge Vasiliev: The only thing that can reliably touch them are fighters and AA guns and missiles. They are even ranged, able to strike beyond the horizon."
+- name: 2.3 Low on fuel
+  when: AnyOf
+  Parts: [Fighter low, Bomber low, Transport plane low]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Your bird is running low on fuel. Get it back to base, or it's scrap."
+- name: 2.3 Crashed
+  when: AnyOf
+  Parts: [Fighter crashed, Bomber crashed, Transport plane crashed]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Dammit, your plane crashed. I'm docking that from your pay."
+- name: 2.3 Out of ammo
+  when: AnyOf
+  Parts: [Fighter dry, Bomber dry]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Your bird's dry on ammo. Get it back to an airport or it's just a very expensive spotter."
+- name: 2.3 Out of supply
+  when: AnyOf
+  Parts: [Fighter cut off, Bomber cut off, Transport plane cut off]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Watch that plane. Aircraft can only be resupplied at an airport."
+    - "Serge Vasiliev: If you're out of supply, your aircraft will start losing strength like every other unit."
+
+# ---------------------------------------------------------------- the oil (flavour, owner 2026-11-30): the first building we take out there
+- name: 2.3 Oil
+  when: BuildingCaptured
+  Side: PMC Vyking
+  do:
+  - Dialogue:
+    - "Asiri 2: Excellent! The lifeblood of our new nation is secure! I knew you were the best of friends for me."
+
+# ---------------------------------------------------------------- the Rebels: free waves every 3 turns, out of the deep desert
+# (Owner, 2026-11-30: turns 3, 6, 9 and so on; lines for the first three only. The waves themselves: build_m23.py.)
+- name: 2.3 Wave line, day 3
+  when: AllOf
+  Parts: [Rebels' day 3]
+  do:
+  - Dialogue:
+    - "Midhat: The desert provides!"
+- name: 2.3 Wave line, day 6
+  when: AllOf
+  Parts: [Rebels' day 6]
+  do:
+  - Dialogue:
+    - "Midhat: A new generation of warriors rises to fight the invaders!"
+- name: 2.3 Wave line, day 9
+  when: AllOf
+  Parts: [Rebels' day 9]
+  do:
+  - Dialogue:
+    - "Midhat: For the glory of God!"
+- name: 2.3 From the dark
+  when: FiredFromFog
+  Side: Rebels
+  do:
+  - Dialogue:
+    - "Rebel: From the dark, we strike! You cannot see us coming!"
+
+# ---------------------------------------------------------------- the Warlords
+- name: 2.3 The green zone
+  when: UnitsInArea
+  Side: PMC Vyking
+  InArea: true
+  TileX: 1
+  TileY: -3
+  Radius: 3
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Looks like the desert warlords are here too. And they've got some Union armor."
+- name: 2.3 Warlords bleeding
+  when: UnitKilled
+  Side: Warlords
+  KilledBy: PMC Vyking
+  Count: 2
+  do:
+  - Dialogue:
+    - "Warlord: This is my territory! You dare bring your war here?"
+
+# ---------------------------------------------------------------- the end
+- name: 2.3 Victory
+  when: NoneOf
+  Parts: [A building no one holds, A building the Warlords hold, A building the Rebels hold]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: That's the last of them. Midhat's command is gone, and the oil is ours. Nice work."
+  - Win: {Side: PMC Vyking}
+- name: 2.3 Defeat
+  when: AnyOf
+  Parts: [Our HQ lost]
+  do:
+  - Lose: {Side: PMC Vyking}
