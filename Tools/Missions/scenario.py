@@ -198,6 +198,7 @@ def _line_out(l, d):
 def _action_out(a, d):
     kind = ENUM_NAMES["TriggerActionType"].get(a.get("Type", 0), a.get("Type"))
     s = _short("TriggerAction", a, d, skip=("Type",))
+    if kind in SWITCHES_ALL: s["On"] = bool(a.get("On", True))   # (always written: no default to forget)
     if "Lines" in s: s["Lines"] = [_line_out(l, d) for l in a["Lines"]]
     if kind == "Dialogue" and set(s) == {"Lines"}: return {kind: s["Lines"]}
     return {kind: s} if s else kind
@@ -254,6 +255,9 @@ def _action_in(a, d):
     if isinstance(s, list): s = {"Lines": s}
     s = dict(s or {})
     lines = s.pop("Lines", None)
+    # A switch says which way it goes: On left out is refused, not taken as true (owner, 2026-11-30).
+    if kind in SWITCHES_ALL and "On" not in s:
+        raise SystemExit("%s: write On: true or On: false (a switch action has no default here)" % kind)
     o = _long("TriggerAction", s, d)
     o["Type"] = _enum_value("TriggerActionType", kind)
     if lines is not None: o["Lines"] = [_line_in(l, d) for l in lines]
@@ -364,6 +368,9 @@ def _assets(folder):
             if f.endswith((".prefab", ".asset")): out.add(os.path.splitext(f)[0])
     return out
 
+# Actions with an On switch whose "off" names only what to switch off (a marker, a side).
+SWITCHES = {"AINoGoZone", "AIAvoidZone", "AIIgnore", "AICommit", "AIBias", "RevealArea", "HighlightUI", "ProtectGround", "SetAIObjective"}
+SWITCHES_ALL = SWITCHES | {"SetFog", "SetPurchases"}
 LINE_MAX = 150   # (owner, 2026-11-29: long lines get split; the check flags them, it does not split them itself)
 def check(d, path=""):
     problems = []
@@ -388,6 +395,7 @@ def check(d, path=""):
     known_keys = {c: {f["name"] for f in CLASSES[c]} for c in CLASSES}
     for k in d.get("script", {}):
         if k not in known_keys["ScenarioScriptData"]: bad("script field %r is not in schema.json (stale schema? run `scenario.py schema`)" % k)
+    switched_on = set()   # (switches with a marker switched on so far, in script order)
     for t in ts:
         w = "trigger %r" % t.get("Name")
         for k in t:
@@ -410,6 +418,14 @@ def check(d, path=""):
             if cls == "TriggerAction":
                 for k in obj:
                     if k not in known_keys["TriggerAction"]: bad("%s: field %r is not in schema.json (stale schema?)" % (where, k))
+                # On defaults to true: a switch with nothing to switch on (no place, units, buildings or text) was meant to
+                # switch something off, and doesn't (owner, 2026-11-29: 1.8's arrest left Jori's zone on).
+                tn = ENUM_NAMES["TriggerActionType"].get(obj.get("Type"), "")
+                # (Only for a marker already switched on: tile (0,0) is a real place, and an objective names none.)
+                if tn in SWITCHES and obj.get("On", True) and obj.get("MarkerId") and (tn, obj.get("MarkerId")) in switched_on and not any(obj.get(k) for k in ("TileX", "TileY", "Radius", "UnitTag", "UnitKind", "BuildingKind", "Text")) \
+                        and obj.get("UnitSide", -1) == -1 and obj.get("BuildingSide", -1) == -1:
+                    bad("%s: switched on with nothing to switch on: set On: false to switch it off (On defaults to true)" % where)
+                if tn in SWITCHES and obj.get("On", True) and obj.get("MarkerId"): switched_on.add((tn, obj.get("MarkerId")))
                 for l in obj.get("Lines", []):
                     if l.get("Character") and l["Character"] not in chars: bad("%s: character %r has no asset" % (where, l["Character"]))
                     if len(l.get("Text") or "") > LINE_MAX: bad("warning: %s: a line of %d characters (at most %d: split it at a sentence into two lines)" % (where, len(l["Text"]), LINE_MAX))

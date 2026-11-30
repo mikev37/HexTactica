@@ -200,7 +200,7 @@
     - "Anna: On the grounds that you hired mercenaries, provoked an international incident, and nearly got the entire task force killed. It's all right here."
     - "Jori: Proof? You think that matters? I'd like to see you try."
   - SetTeam: {Side: Army Group Blue, Value: 3}
-  - AINoGoZone: {Side: Army Group Blue, MarkerId: Jori's ground}
+  - AINoGoZone: {Side: Army Group Blue, MarkerId: Jori's ground, On: false}   # (off: On defaults to true)
   # (His rockets go for the unit that came for him.)
   - OrderUnits: {UnitSide: Army Group Blue, UnitKind: Rocket Artillery, Target: "{unit}"}
 

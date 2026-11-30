@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Defective.JSON;
+using UnityEngine;
 
 /// <summary>A mission's three stars. Saved by number (campaign progress): append only.</summary>
 [Flags]
@@ -48,6 +50,60 @@ public static class MissionRating {
     /// <summary>Every star a mission can have: the pars', then the bonus ones (5).</summary>
     public static readonly MissionStars[] All = { MissionStars.Speed, MissionStars.Aggression, MissionStars.Defense, MissionStars.Bonus1, MissionStars.Bonus2 };
     public const int MaxStars = 5;
+
+    /// <summary>
+    /// The most stars mission <paramref name="m"/> can give: its pars' (speed only with a speed par) and the most bonus
+    /// stars its scenario's script can give (MostBonus). "3 of 3", "3 of 4" (owner, 2026-11-30).
+    /// </summary>
+    public static int MostStars(MissionInfo m, string scenarioPath) {
+        if (m == null) return Each.Length;
+        return (m.parTurns > 0 ? 3 : 2) + MostBonus(scenarioPath);
+    }
+
+    static readonly Dictionary<string, int> mostBonus = new Dictionary<string, int>();
+
+    /// <summary>
+    /// The most bonus stars the scenario at <paramref name="path"/> can give (at most 2): each trigger's Bonus Stars given
+    /// (a penalty gives none), where triggers that switch each other off (Disable Trigger: one ending or the other) count
+    /// as one, their best.
+    /// </summary>
+    public static int MostBonus(string path) {
+        if (string.IsNullOrEmpty(path)) return 0;
+        int n;
+        if (mostBonus.TryGetValue(path, out n)) return n;
+        n = 0;
+        try {
+            JSONObject root = new JSONObject(System.IO.File.ReadAllText(path));
+            JSONObject script = root.GetField("script"), list = script != null ? script.GetField("Triggers") : null;
+            Dictionary<string, int> gives = new Dictionary<string, int>();
+            Dictionary<string, string> group = new Dictionary<string, string>();
+            List<KeyValuePair<string, string>> offs = new List<KeyValuePair<string, string>>();
+            if (list != null && list.list != null)
+                foreach (JSONObject t in list.list) {
+                    JSONObject nm = t.GetField("Name"), acts = t.GetField("Actions");
+                    string name = nm != null ? nm.stringValue ?? "" : "";
+                    int g = 0;
+                    if (acts != null && acts.list != null)
+                        foreach (JSONObject a in acts.list) {
+                            JSONObject ty = a.GetField("Type"), v = a.GetField("Value"), tr = a.GetField("Trigger");
+                            int type = ty != null ? ty.intValue : -1;
+                            if (type == (int)TriggerActionType.BonusStars && v != null && v.intValue > 0) g += v.intValue;
+                            if (type == (int)TriggerActionType.DisableTrigger && tr != null) offs.Add(new KeyValuePair<string, string>(name, tr.stringValue ?? ""));
+                        }
+                    if (g > 0) { gives[name] = Mathf.Max(g, gives.ContainsKey(name) ? gives[name] : 0); group[name] = name; }
+                }
+            System.Func<string, string> root_ = null;
+            root_ = x => group[x] == x ? x : (group[x] = root_(group[x]));
+            foreach (KeyValuePair<string, string> o in offs)
+                if (group.ContainsKey(o.Key) && group.ContainsKey(o.Value)) group[root_(o.Key)] = root_(o.Value);
+            Dictionary<string, int> best = new Dictionary<string, int>();
+            foreach (KeyValuePair<string, int> g in gives) { string r = root_(g.Key); best[r] = Mathf.Max(g.Value, best.ContainsKey(r) ? best[r] : 0); }
+            foreach (int b in best.Values) n += b;
+        } catch (System.Exception) { n = 0; }
+        n = Mathf.Clamp(n, 0, Bonuses.Length);
+        mostBonus[path] = n;
+        return n;
+    }
 
     /// <summary>The stars this result earns: none unless the mission was won and its numbers are known.</summary>
     public static MissionStars Stars(MissionInfo m, MissionTally t) {
