@@ -299,6 +299,11 @@ The units a scenario lets the sides buy are the GameController's **Allowed Units
 means every unit). The map editor's "All units" list is what you can place on the map, not what can be bought. With
 purchases off, the HUD doesn't show gold.
 
+A side can also be barred from units of its own: the player's **Banned Units** (`"bannedUnits"` in its `players` entry:
+comma-separated unit names, a base name covering its faction's versions: "Grunt, Marine"). Its buildings never offer them,
+to the player or the AI (Building.CanBuild). Act 2's warlords buy no grunts or marines and its peacekeepers no
+conscripts, though both field the Union's kit.
+
 ## Sides that can't be knocked out
 
 Each Player has **Eliminable**, on by default. Switch it off in the Player's inspector for a side the scenario keeps in
