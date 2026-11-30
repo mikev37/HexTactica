@@ -70,7 +70,7 @@ public class MissionResultScreen : MonoBehaviour {
         bool won = gc != null && gc.Won(me);   // the winner, or one of its allies
         MissionTally tally = MissionRating.Tally(record, me != null ? me.id : GameInsights.ViewerId(record), won);
         ScenarioScript script = ScenarioScript.Instance;
-        if (script != null) { tally.bonus = script.BonusStars; tally.bonusNotes = script.BonusNotes; }
+        if (script != null) { tally.bonus = script.BonusStars; tally.bonusNotes = script.BonusNotes; tally.ending = script.Ending; }
         System.Collections.Generic.List<string> given = script != null ? script.BonusGiven : new System.Collections.Generic.List<string>();
         // Opened again over the same game (View Board, then Results): its result was kept the first time; finishing it
         // again would read as a repeat win (no first win, nothing newly unlocked) and lose the campaign screen's news.

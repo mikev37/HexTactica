@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 653e2e3545f23d94daa55381dd6b2717, type: 3}
+  m_Name: MadoRebelsProfile
+  m_EditorClassIdentifier: Assembly-CSharp::HexTactica.AI.AIProfile
+  profileName: Mado Rebels
+  aggression: 0.55
+  attackThreshold: 0.8
+  riskWeight: 0.9
+  deathPremium: 1
+  killBonus: 1.5
+  replyDiscount: 0.5
+  loadedTransportRisk: 2.5
+  withdrawStrength: 2
+  fogAggression: 1
+  objectiveSpread: 0.5
+  objectiveForceRatio: 1
+  campaignMaxTurns: 3
+  campaignReserveShare: 0.25
+  hqDefenseWeight: 0.6
+  capturePull: 0.35
+  scoutTileValue: 15
+  buyInfantry: 1.5
+  buyVehicles: 0.8
+  buyArtillery: 1
+  buyAir: 0.8
+  buyNaval: 1
+  productionSupplyWeight: 1
+  productionTierCosts: {x: 5000, y: 11000}
+  assaultBoardTurns: 2
+  fogFair: 1

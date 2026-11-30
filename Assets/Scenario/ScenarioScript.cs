@@ -82,6 +82,7 @@ public class ScenarioScript : MonoBehaviour {
         BuildingController.Produced += OnProduced;
         GameController.TurnEnding += OnTurnEnding;
         GameController.TurnStarted += OnTurnStarted;
+        GameController.EndTurnAsked += OnEndTurnAsked;
         HexTile.UnitSelected += OnUnitSelected;
         HexTile.BuildingOpened += OnBuildingOpened;
         HexTile.MoveProposed += OnMoveProposed;
@@ -102,6 +103,7 @@ public class ScenarioScript : MonoBehaviour {
             Building.BuildingDestroyed -= OnBuildingDestroyed;
             BuildingController.Produced -= OnProduced;
             GameController.TurnEnding -= OnTurnEnding;
+            GameController.EndTurnAsked -= OnEndTurnAsked;
             GameController.TurnStarted -= OnTurnStarted;
             HexTile.UnitSelected -= OnUnitSelected;
             HexTile.BuildingOpened -= OnBuildingOpened;
@@ -271,6 +273,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerCondition.EnemyInspected:
             case TriggerCondition.StrikeLaunched:
             case TriggerCondition.Briefing:
+            case TriggerCondition.EndTurnAsked:
                 return false;
             case TriggerCondition.AllOf:
             case TriggerCondition.AnyOf:
@@ -358,6 +361,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerCondition.TurnOver:
             case TriggerCondition.TurnStarted:
             case TriggerCondition.TurnLosses:
+            case TriggerCondition.EndTurnAsked:
                 return t.Events >= count;
             case TriggerCondition.DayReached:
                 return ScenarioGame.Day >= t.Value && (t.Side == TriggerSide.Any || (GameController.gc != null && ScenarioGame.SideIs(GameController.gc.activePlayer, t.Side)));
@@ -713,6 +717,14 @@ public class ScenarioScript : MonoBehaviour {
             t.TurnSupplied = null;
             if (n >= Mathf.Max(1, t.Value)) { t.Events++; changed = true; }
         }
+    }
+
+    /// <summary>The player asked to end their turn: counted, and the triggers looked at at once, so a Keep Turn among them calls it off before it ends.</summary>
+    void OnEndTurnAsked(Player p) {
+        if (!Counting) return;
+        Count(TriggerCondition.EndTurnAsked, t => ScenarioGame.SideIs(p, t.Side));
+        changed = false;
+        Evaluate();
     }
 
     void OnTurnStarted(Player p) {
@@ -1155,12 +1167,14 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerActionType.Win: {
                 Player p = ScenarioGame.Resolve(a.Side);
                 if (p == null) Warn(t, "Win: no side is " + ScenarioGame.SideName(a.Side) + ": the game ends in a draw.");
+                ending = a.Text ?? "";
                 ScenarioGame.Win(p);
                 return;
             }
             case TriggerActionType.Lose: {
                 Player p = ScenarioGame.Resolve(a.Side);
                 if (p == null) Warn(t, "Lose: no side is " + ScenarioGame.SideName(a.Side) + ".");
+                ending = a.Text ?? "";
                 ScenarioGame.Lose(p);
                 return;
             }
@@ -1225,7 +1239,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerActionType.PlaceUnits: {
                 // (The tile is where they go, not an area they must be in.)
                 UnitFilter who = UnitFilter.Of(a); who.inArea = false;
-                List<Unit> placed = ScenarioGame.Units(who);
+                List<Unit> placed = IsSubject(a.UnitTag) ? UnitsFor(t, a, r) : ScenarioGame.Units(who);   // ({unit}: the unit the trigger fired about)
                 if (placed.Count == 0) { Warn(t, "Place Units: no unit matches."); return; }
                 if (ScenarioGame.Tile(a.TileX, a.TileY) == null) { Warn(t, "Place Units: no tile (" + a.TileX + "," + a.TileY + ")."); return; }
                 int n = ScenarioGame.Place(placed, a.TileX, a.TileY, a.ReadyToAct);
@@ -1262,6 +1276,7 @@ public class ScenarioScript : MonoBehaviour {
                 ScenarioGame.HighlightUI(a.Text ?? "", id, a.On);
                 return;
             }
+            case TriggerActionType.KeepTurn: if (GameController.gc != null) GameController.gc.KeepTurn(); return;
             case TriggerActionType.SetAIProfile:
                 foreach (Player p in ScenarioGame.Players) if (p != null && ScenarioGame.SideIs(p, a.Side)) ScenarioGame.SetAIProfile(p, a.Text);
                 return;
@@ -1396,6 +1411,10 @@ public class ScenarioScript : MonoBehaviour {
     }
 
     /// <summary>The text the post-game screen shows above the findings for <paramref name="viewerWon"/>: the win or the loss text ("" if none).</summary>
+    /// <summary>The ending the game ended on: the Win or Lose action's Text ("" for none, or a game not ended by the script).</summary>
+    public string Ending { get { return ending; } }
+    string ending = "";
+
     public static string EndText(bool viewerWon) {
         ScenarioScript s = Instance;
         return s == null ? "" : viewerWon ? s.winText ?? "" : s.lossText ?? "";
@@ -1447,6 +1466,7 @@ public class ScenarioScript : MonoBehaviour {
         s.Load(obj != null ? obj.GetField(FileKey) : null, path);
         s.description = Text(obj, "description");
         s.winText = Text(obj, "winText");
+        s.ending = "";
         s.lossText = Text(obj, "lossText");
     }
 

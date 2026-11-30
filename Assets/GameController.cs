@@ -340,8 +340,28 @@ public class GameController : MonoBehaviour
     /// </summary>
     public void HumanEndTurn() {
         if (headless || gameOver || endTurnPending || Paused || HexTactica.Harness.Replay.Active || !FogOfWar.IsHuman(activePlayer)) return;
+        AskEndTurn();
+    }
+
+    /// <summary>The player asks to end the turn (HumanEndTurn, past its checks): a scenario may keep it (EndTurnAsked, then KeepTurn); otherwise it ends when the board is still.</summary>
+    public void AskEndTurn() {
+        if (gameOver || endTurnPending) return;
+        asking = true; keepAsked = false;
+        try { if (EndTurnAsked != null) EndTurnAsked(activePlayer); } finally { asking = false; }
+        if (keepAsked) { keepAsked = false; return; }
         EndTurnWhenStill();
     }
+
+    /// <summary>A scenario calls off the end of turn just asked for (or still waiting for the board): the side plays on.</summary>
+    public void KeepTurn() {
+        if (asking) keepAsked = true;
+        endTurnPending = false;
+    }
+
+    bool asking, keepAsked;
+
+    /// <summary>The player has asked to end the turn of the side given (AskEndTurn): before it ends, so a scenario can keep it.</summary>
+    public static event System.Action<Player> EndTurnAsked;
 
     Unit lastIdle;
 

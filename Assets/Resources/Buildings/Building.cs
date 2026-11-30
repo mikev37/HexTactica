@@ -284,6 +284,7 @@ public class Building : MonoBehaviour {
     /// </summary>
     public bool CanBuild(Unit u) {
         if (u == null || !CanProduce || !Offered(owner).Contains(u)) return false;
+        if (owner != null && owner.Bans(u)) return false;   // (the side's own banned units: Player.bannedUnits)
         Faction f = owner != null ? owner.faction : null;
         return GameController.MayPurchase(u) || (f != null && f.BaseOf(u) != u && GameController.MayPurchase(f.BaseOf(u)));
     }

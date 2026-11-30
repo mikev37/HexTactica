@@ -3852,6 +3852,90 @@ PrefabInstance:
       propertyPath: unlocksCampaigns.Array.data[0]
       value: Campaign 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].ending
+      value: Anna killed
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[0].Character
+      value: Kristoff
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[0].Text
+      value: 'Mutiny. To fire upon fellow Federation officers is treason.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[0].Portrait
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[1].Character
+      value: Kristoff
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[1].Text
+      value: 'You attacked a commander, turned our own soldiers against each other, and broadcast our internal failures for all to see.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[1].Portrait
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[2].Character
+      value: Jori
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[2].Text
+      value: 'Shame your spook bitch isn''t here to help you out.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[2].Portrait
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[3].Character
+      value: Kristoff
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[3].Text
+      value: 'In addition, I''m seeing in this report that you are to blame for the war crimes in Blakia,'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[3].Portrait
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[4].Character
+      value: Kristoff
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[4].Text
+      value: 'including the hiring of mercenaries and the destruction of civilian infrastructure.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[4].Portrait
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[5].Character
+      value: Kristoff
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[5].Text
+      value: 'The sentence is death. But it would be too messy. You''ll be sent to the Vorkuta maximum security facility for the rest of your natural life.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
+      propertyPath: endingOutros.Array.data[0].lines.Array.data[5].Portrait
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

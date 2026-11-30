@@ -1,4 +1,4 @@
-# Mission build scripts (Act 1)
+# Mission build scripts (Acts 1 and 2)
 
 ## scenario.py: read, check and edit a scenario without Unity
 ```
@@ -29,7 +29,9 @@ Run from the repo root: `python3 Tools/Missions/<script>.py "$PWD"`.
 | 1.6 | `build_m6.py` | `maps/1.6-proposed.dat` (includes the owner's eastern road) |
 | 1.7 | `build_m7.py` | `maps/1.7-proposed.dat` |
 | 1.8 | `build_m8.py` + `m8_story.yaml` (the story triggers, in scenario.py's YAML) | `maps/1.8-proposed.dat` |
+| 2.1 | `build_m21.py` + `m21_story.yaml` | `maps/2.1-proposed.dat` |
 | Campaign flags | `flag_m2.py`, `flag_m5.py`–`flag_m8.py` | `Assets/Scenes/Campaign.unity`. They write the flag's title, briefing, pars and dialogue. |
+| Act 2 flags | `flag_m21.py` | `Assets/Scenes/Campaign 2.unity` (2.1's flag copied from Act 1's 1.2 flag, under Campaign 2's Flags) |
 
 The `build_*` scripts rebuild the whole mission from the proposed map. If the owner edits a built mission's map in Unity, copy that map into `maps/` first, or the rebuild drops the edit.
 

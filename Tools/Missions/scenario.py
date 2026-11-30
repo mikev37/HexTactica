@@ -101,8 +101,8 @@ def canon_script(script):
 
 def _c(o): return json.dumps(o, separators=(",", ":"), ensure_ascii=False)
 
-PLAYER = ["personal_name", "id", "displayColor", "factionName", "AI", "aiProfile", "factionLocked", "money", "eliminated", "eliminable", "team", "bystander"]
-PLAYER_DEFAULT = {"aiProfile": "", "factionLocked": False, "money": 0, "eliminated": False, "eliminable": True, "team": 0, "bystander": False}
+PLAYER = ["personal_name", "id", "displayColor", "factionName", "AI", "aiProfile", "factionLocked", "money", "eliminated", "eliminable", "team", "bystander", "bannedUnits"]
+PLAYER_DEFAULT = {"aiProfile": "", "factionLocked": False, "money": 0, "eliminated": False, "eliminable": True, "team": 0, "bystander": False, "bannedUnits": ""}
 def _player(p):
     r = {k: p[k] if k in p else PLAYER_DEFAULT.get(k) for k in PLAYER}
     for k in p:
