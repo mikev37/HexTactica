@@ -357,6 +357,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerCondition.UnitHealed:
             case TriggerCondition.TurnOver:
             case TriggerCondition.TurnStarted:
+            case TriggerCondition.TurnLosses:
                 return t.Events >= count;
             case TriggerCondition.DayReached:
                 return ScenarioGame.Day >= t.Value && (t.Side == TriggerSide.Any || (GameController.gc != null && ScenarioGame.SideIs(GameController.gc.activePlayer, t.Side)));
@@ -602,6 +603,9 @@ public class ScenarioScript : MonoBehaviour {
         Seen was;
         bool known = seen.TryGetValue(u, out was);
         if (!known || was.strength > 0) Damaged(u, 0, known ? was.strength : 6, at);
+        foreach (ScenarioTrigger t in triggers)
+            if (t != null && t.Condition == TriggerCondition.TurnLosses && t.TurnSupplied != null && by != null && ScenarioGame.SideIs(by, t.KilledBy)
+                && ScenarioGame.MatchesAt(u, at, UnitFilter.Of(t))) { t.TurnKills++; t.TurnSupplied.Remove(u); }
         seen[u] = new Seen { strength = 0, tile = at, pass = pass };
     }
 
@@ -701,6 +705,14 @@ public class ScenarioScript : MonoBehaviour {
     void OnTurnEnding(Player p) {
         if (!Counting) return;
         Count(TriggerCondition.TurnOver, t => ScenarioGame.SideIs(p, t.Side));
+        // Turn Losses: what the side's turn cost the units watched (destroyed by it, or cut off since it began).
+        foreach (ScenarioTrigger t in triggers) {
+            if (t == null || t.Condition != TriggerCondition.TurnLosses || t.TurnSupplied == null || !ScenarioGame.SideIs(p, t.KilledBy)) continue;
+            int n = t.TurnKills;
+            foreach (Unit u in t.TurnSupplied) if (u != null && u.RealStrength > 0 && ScenarioGame.CutOff(u)) n++;
+            t.TurnSupplied = null;
+            if (n >= Mathf.Max(1, t.Value)) { t.Events++; changed = true; }
+        }
     }
 
     void OnTurnStarted(Player p) {
@@ -713,6 +725,12 @@ public class ScenarioScript : MonoBehaviour {
             st.Count++;
         }
         Count(TriggerCondition.TurnStarted, t => ScenarioGame.SideIs(p, t.Side));
+        foreach (ScenarioTrigger t in triggers) {
+            if (t == null || t.Condition != TriggerCondition.TurnLosses || p == null || !ScenarioGame.SideIs(p, t.KilledBy)) { if (t != null && t.Condition == TriggerCondition.TurnLosses) t.TurnSupplied = null; continue; }
+            t.TurnKills = 0;
+            t.TurnSupplied = new HashSet<Unit>();
+            foreach (Unit u in ScenarioGame.Units(UnitFilter.Of(t))) if (u.RealStrength > 0 && !ScenarioGame.CutOff(u)) t.TurnSupplied.Add(u);
+        }
     }
 
     /// <summary>Markers on units: moved with them; hidden while the player cannot see the unit (it would give it away), and gone with it.</summary>
@@ -897,6 +915,15 @@ public class ScenarioScript : MonoBehaviour {
 
     /// <summary>The mission's bonus stars (negative: a penalty), all Bonus Stars actions fired added up.</summary>
     public int BonusStars { get { int n = 0; foreach (StarBonus b in bonuses) n += b.Value; return n; } }
+
+    /// <summary>The reasons for the stars given (not those taken), in the order they were given.</summary>
+    public List<string> BonusGiven {
+        get {
+            List<string> r = new List<string>();
+            foreach (StarBonus b in bonuses) if (b.Value > 0) for (int i = 0; i < b.Value; i++) r.Add((b.Text ?? "").Trim());
+            return r;
+        }
+    }
 
     /// <summary>Why: their texts, one after the other.</summary>
     public string BonusNotes {

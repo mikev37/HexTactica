@@ -51,11 +51,13 @@ for b in d["buildings"]:
     if xy in FOBS: b["supplies"] = 6
     if xy == OUR_HQ: assert S.bkind(b) == "HQ" and b["owner_id"] == US
     if xy in (DECOY, JORI_HQ): assert S.bkind(b) == "HQ" and b["owner_id"] == JORI
-    if xy == INTOPS: assert S.bkind(b) == "Int. Ops" and b["owner_id"] == JORI
+    if xy == INTOPS: assert S.bkind(b) == "Int. Ops" and b["owner_id"] == JORI; b["owner_id"] = -1   # (neutral: owner, 2026-11-29)
+# His real HQ is not on the board (nor in the briefing) until the decoy is found: 8.13b puts it there (owner, 2026-11-29).
+d["buildings"] = [b for b in d["buildings"] if (b["x"], b["y"]) != JORI_HQ]
 
 # ---------------------------------------------------------------- units: reinforcement marks and later arrivals off the board
 reinforce = {US: [], JORI: []}
-with_anna = []
+with_anna, hq_guard = [], []
 units = []
 for u in d["units"]:
     u = copy.deepcopy(u); k = S.kind(u); xy = (u["x"], u["y"])
@@ -65,11 +67,12 @@ for u in d["units"]:
         reinforce[US].append((k, xy)); continue
     if k == "Anna": continue
     if u["owner_id"] == JORI and k.startswith("Conscript"): with_anna.append((k, xy)); continue
+    if u["owner_id"] == JORI and S.dist(xy, JORI_HQ) <= 4: hq_guard.append((k, xy)); continue   # (with his HQ, at 8.13b)
     if u["owner_id"] == LOYAL and k in BLAKIAN: u["gameobject_name"] = BLAKIAN[k] + "(Clone)"
     u["transporterIndexPlusOne"] = 0
     units.append(u)
 d["units"] = units
-print("reinforcements: ours %d, Jori's %d; with Anna: %d conscripts" % (len(reinforce[US]), len(reinforce[JORI]), len(with_anna)))
+print("reinforcements: ours %d, Jori's %d; with Anna: %d conscripts; with his HQ: %s" % (len(reinforce[US]), len(reinforce[JORI]), len(with_anna), hq_guard))
 
 # ---------------------------------------------------------------- the story (YAML) and the generated triggers
 story = S.from_yaml(open(os.path.join(HERE, "m8_story.yaml"), encoding="utf-8").read(), d)
@@ -83,16 +86,18 @@ def say(*lines): return {"Type": A["Dialogue"], "Lines": [{"Character": c, "Text
 gen = []
 
 # 8.4: his rockets hit one of ours his side couldn't see: Anna comes in behind his lines, with his conscripts in the north.
-gen.append(trig("8.4 He's cheating", "UnitAttacked", [
+gen.append(trig("Rockets hit us unseen", "UnitAttacked", [], Enabled=False, Side=US, KilledBy=JORI, KillerKind="Rocket Artillery", Unseen=True))
+gen.append(trig("8.4 He's cheating", "AnyOf", [
     say(("Anna", "Commander, it looks like Jori has a friend on the comms monitoring your transmissions; he can see the whole map. To put it simply, he's cheating.")),
     spawn(US, "Anna", ANNA_AT, "Anna"), *[spawn(JORI, k, xy, "Jori's Guard") for k, xy in with_anna],
     {"Type": A["CameraFocus"], "AtUnit": "Anna", "Zoom": 17, "Seconds": 0.8},
-    say(("Anna", "Commander, I'm behind enemy lines. You'll have to guide me to the Operations room. Just... try to remember who's in charge here. And don't get any funny ideas.")),
+    say(("Anna", "Commander, I'm behind enemy lines. You'll have to guide me to the Operations room."),
+        ("Anna", "Just... try to remember who's in charge here. And don't get any funny ideas.")),
     {"Type": A["ShowMarker"], "Marker": "Highlight", "MarkerId": "ops", "TileX": INTOPS[0], "TileY": INTOPS[1], "Text": "Operations room"},
     {"Type": A["CameraFocus"], "TileX": INTOPS[0], "TileY": INTOPS[1], "Zoom": 17, "Seconds": 0.8},
     say(("", "Objective: Guide Anna to the Operations room.")),
     {"Type": A["HideMarker"], "MarkerId": "ops"}],
-    Side=US, KilledBy=JORI, KillerKind="Rocket Artillery", Unseen=True))
+    Parts=["Rockets hit us unseen", "Two turns of mutiny"]))   # (the timer: owner, 2026-11-29)
 
 # The waves: every 3 turns from day 3 (the loyalists' turn), each place still the loyalists' sends its share, and an FOB is
 # restocked as its share comes; none once the hideout falls.
@@ -117,15 +122,22 @@ for t in story:
 for src in SOURCES:
     gen.append(trig("First wave out from %s" % src[0], "AfterTrigger", [], Enabled=False, AfterTrigger="First wave from %s" % src[0]))
 for t in story:
-    if t["Name"] == "8.14 Gurgen brought to justice":
+    if t["Name"] in ("8.14 Gurgen brought to justice", "8.14a Gurgen found and brought to justice"):
         t["Actions"] += [{"Type": A["DisableTrigger"], "Trigger": w} for w in waves]
 
+for t in story:
+    if t["Name"] == "8.13b The decoy":
+        i = next(n for n, a in enumerate(t["Actions"]) if a["Type"] == A["PlaceBuilding"]) + 1
+        t["Actions"][i:i] = [{"Type": A["PlaceBuilding"], "Side": JORI, "BuildingKind": "HQ", "TileX": JORI_HQ[0], "TileY": JORI_HQ[1]},
+                             *[spawn(JORI, k, xy, "Jori's HQ Guard") for k, xy in hq_guard]]
 # 8.17 / 8.18: the turn after the decoy is found, Jori's reinforcements by his real HQ, then ours by ours.
 gen.append(trig("8.17 Jori's reinforcements", "AllOf", [
     *[spawn(JORI, k, xy, "Jori's Reinforcements") for k, xy in reinforce[JORI]],
     say(("Jori", "I have reinforcements on the way; you'll never take me!"))], Enabled=False, Parts=["A turn of Jori's since the decoy"]))
 gen.append(trig("8.18 Our reinforcements", "AllOf", [
     *[spawn(US, k, xy, "Reinforcements") for k, xy in reinforce[US]],
+    {"Type": A["RevealArea"], "MarkerId": "Jori's HQ", "On": False},   # (his HQ shown through his turn only)
+    say(("Jori", "Kill them all. Leave no witnesses.")),   # (owner, 2026-11-29)
     {"Type": A["CameraFocus"], "TileX": OUR_HQ[0], "TileY": OUR_HQ[1], "Zoom": 17, "Seconds": 0.8},
     say(("Anna", "We always knew this would be a possibility. I'm sending you extra troops to end this mutiny and bring him in."))],
     Enabled=False, Parts=["A turn of ours since the decoy"]))

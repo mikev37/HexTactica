@@ -11,6 +11,9 @@ public enum MissionStars {
     Aggression = 2,
     /// <summary>At most the mission's par of the player's own units lost.</summary>
     Defense = 4,
+    /// <summary>Bonus stars: given by the mission's script (Bonus Stars), apart from the pars. A mission has at most 5 stars: 3 for the pars, 2 bonus.</summary>
+    Bonus1 = 8,
+    Bonus2 = 16,
 }
 
 /// <summary>How a mission went, in the numbers its stars are judged by.</summary>
@@ -24,7 +27,7 @@ public struct MissionTally {
     public int kills;
     /// <summary>The player's units lost, to anything.</summary>
     public int losses;
-    /// <summary>Stars the scenario's script gave or took (its Bonus Stars actions: a city destroyed, -1): added to, or taken from, those the pars earn.</summary>
+    /// <summary>Stars the scenario's script gave or took (its Bonus Stars actions): given, they are bonus stars of their own (at most 2); taken (a city destroyed, -1), they come off the stars earned, bonus ones first.</summary>
     public int bonus;
     /// <summary>Why (the actions' texts, one per line).</summary>
     public string bonusNotes;
@@ -36,7 +39,13 @@ public struct MissionTally {
 /// </summary>
 public static class MissionRating {
 
+    /// <summary>The par stars, in order.</summary>
     public static readonly MissionStars[] Each = { MissionStars.Speed, MissionStars.Aggression, MissionStars.Defense };
+    /// <summary>The bonus stars, in order.</summary>
+    public static readonly MissionStars[] Bonuses = { MissionStars.Bonus1, MissionStars.Bonus2 };
+    /// <summary>Every star a mission can have: the pars', then the bonus ones (5).</summary>
+    public static readonly MissionStars[] All = { MissionStars.Speed, MissionStars.Aggression, MissionStars.Defense, MissionStars.Bonus1, MissionStars.Bonus2 };
+    public const int MaxStars = 5;
 
     /// <summary>The stars this result earns: none unless the mission was won and its numbers are known.</summary>
     public static MissionStars Stars(MissionInfo m, MissionTally t) {
@@ -45,9 +54,9 @@ public static class MissionRating {
         if (m.parTurns > 0 && t.turns <= m.parTurns) s |= MissionStars.Speed;
         if (t.kills >= m.parKills) s |= MissionStars.Aggression;
         if (t.losses <= m.parLosses) s |= MissionStars.Defense;
-        // The script's bonus: a star more fills the first missing one (speed, aggression, defense); a star less takes the last earned.
-        for (int i = 0; i < t.bonus; i++) foreach (MissionStars one in Each) if (!Has(s, one)) { s |= one; break; }
-        for (int i = 0; i < -t.bonus; i++) for (int k = Each.Length - 1; k >= 0; k--) if (Has(s, Each[k])) { s &= ~Each[k]; break; }
+        // The script's bonus: stars of their own, never a par's (owner, 2026-11-29); a penalty takes the last star earned.
+        for (int i = 0; i < t.bonus && i < Bonuses.Length; i++) s |= Bonuses[i];
+        for (int i = 0; i < -t.bonus; i++) for (int k = All.Length - 1; k >= 0; k--) if (Has(s, All[k])) { s &= ~All[k]; break; }
         return s;
     }
 
@@ -55,7 +64,7 @@ public static class MissionRating {
 
     public static int Count(MissionStars stars) {
         int n = 0;
-        foreach (MissionStars s in Each) if (Has(stars, s)) n++;
+        foreach (MissionStars s in All) if (Has(stars, s)) n++;
         return n;
     }
 

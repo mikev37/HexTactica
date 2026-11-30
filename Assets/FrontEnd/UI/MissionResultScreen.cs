@@ -37,12 +37,14 @@ public class MissionResultScreen : MonoBehaviour {
     public string speedFormat = "Speed: {0} turns (par {1})";
     [Tooltip("Aggression: {0} enemy units destroyed, {1} the par.")]
     public string aggressionFormat = "Aggression: {0} enemy units destroyed (par {1})";
+    [Tooltip("A bonus star's line (a row of its own, made from the Defense row): {0} why.")]
+    public string bonusRowFormat = "Bonus: {0}";
     [Tooltip("Defense: {0} of the player's units lost, {1} the par.")]
     public string defenseFormat = "Defense: {0} units lost (par {1})";
     [Tooltip("How many stars the attempt earned, and what that changed: {0} earned now, {1} the mission's stars in all.")]
     public TMP_Text summary;
-    public string summaryWon = "{0} of 3 stars this time; {1} of 3 earned in all.";
-    public string summaryLost = "No stars for a mission lost. Its stars so far: {1} of 3.";
+    public string summaryWon = "{0} of 5 stars this time; {1} of 5 earned in all.";
+    public string summaryLost = "No stars for a mission lost. Its stars so far: {1} of 5.";
     [Tooltip("Before the summary when the mission's script gave stars: {0} how many, {1} \"s\" for more than one, {2} why.")]
     public string bonusFormat = "Mission bonus: +{0} star{1}. {2}";
     [Tooltip("Before the summary when the mission's script took stars away: {0} how many, {1} \"s\" for more than one, {2} why.")]
@@ -69,6 +71,7 @@ public class MissionResultScreen : MonoBehaviour {
         MissionTally tally = MissionRating.Tally(record, me != null ? me.id : GameInsights.ViewerId(record), won);
         ScenarioScript script = ScenarioScript.Instance;
         if (script != null) { tally.bonus = script.BonusStars; tally.bonusNotes = script.BonusNotes; }
+        System.Collections.Generic.List<string> given = script != null ? script.BonusGiven : new System.Collections.Generic.List<string>();
         // Opened again over the same game (View Board, then Results): its result was kept the first time; finishing it
         // again would read as a repeat win (no first win, nothing newly unlocked) and lose the campaign screen's news.
         string game = HexTactica.Harness.GameLog.Folder ?? "";
@@ -83,11 +86,22 @@ public class MissionResultScreen : MonoBehaviour {
         Fill(speed, tally.recorded && parTurns > 0, string.Format(speedFormat, tally.turns, parTurns));
         Fill(aggression, tally.recorded, string.Format(aggressionFormat, tally.kills, parKills));
         Fill(defense, tally.recorded, string.Format(defenseFormat, tally.losses, parLosses));
+        // The bonus stars earned, each on a row of its own under the pars' (never lighting a par's star).
+        bonusRows.Clear();
+        for (int i = 0; i < MissionRating.Bonuses.Length; i++) {
+            if (!MissionRating.Has(o.earned, MissionRating.Bonuses[i]) || defense.row == null) continue;
+            GameObject g = Instantiate(defense.row, defense.row.transform.parent);
+            g.name = "Bonus " + (i + 1);
+            g.transform.SetSiblingIndex(defense.row.transform.GetSiblingIndex() + 1 + i);
+            ParRow r = new ParRow { row = g, result = g.GetComponentInChildren<TMP_Text>(true), star = g.GetComponentInChildren<StarPip>(true) };
+            Fill(r, true, string.Format(bonusRowFormat, i < given.Count ? given[i] : ""));
+            bonusRows.Add(r);
+        }
         if (summary != null) {
             summary.text = !tally.recorded ? notRecorded
                 : string.Format(won ? summaryWon : summaryLost, MissionRating.Count(o.earned), MissionRating.Count(CampaignProgress.Get(m).stars));
-            if (won && tally.recorded && tally.bonus != 0)
-                summary.text = string.Format(tally.bonus > 0 ? bonusFormat : penaltyFormat, Mathf.Abs(tally.bonus), tally.bonus == 1 || tally.bonus == -1 ? "" : "s", tally.bonusNotes ?? "") + "\n" + summary.text;
+            if (won && tally.recorded && tally.bonus < 0)
+                summary.text = string.Format(penaltyFormat, Mathf.Abs(tally.bonus), tally.bonus == 1 || tally.bonus == -1 ? "" : "s", tally.bonusNotes ?? "") + "\n" + summary.text;
         }
         if (returnButton != null) returnButton.interactable = false;
         StartCoroutine(ShowStars(o.earned));
@@ -99,12 +113,16 @@ public class MissionResultScreen : MonoBehaviour {
         if (r.star != null) r.star.Show(false);
     }
 
-    /// <summary>The stars earned, one after the other; then Return is offered.</summary>
+    readonly System.Collections.Generic.List<ParRow> bonusRows = new System.Collections.Generic.List<ParRow>();
+
+    /// <summary>The stars earned, one after the other (the pars', then the bonus ones); then Return is offered.</summary>
     IEnumerator ShowStars(MissionStars earned) {
-        ParRow[] rows = { speed, aggression, defense };
+        System.Collections.Generic.List<ParRow> rows = new System.Collections.Generic.List<ParRow> { speed, aggression, defense };
+        rows.AddRange(bonusRows);
         if (earned != MissionStars.None && firstStarDelay > 0f) yield return new WaitForSecondsRealtime(firstStarDelay);
-        for (int i = 0; i < rows.Length; i++) {
-            if (rows[i].star == null || !MissionRating.Has(earned, MissionRating.Each[i])) continue;
+        for (int i = 0; i < rows.Count; i++) {
+            bool has = i < MissionRating.Each.Length ? MissionRating.Has(earned, MissionRating.Each[i]) : true;   // (a bonus row is there only when earned)
+            if (rows[i].star == null || !has) continue;
             yield return rows[i].star.Gain();
             if (starInterval > 0f) yield return new WaitForSecondsRealtime(starInterval);
         }

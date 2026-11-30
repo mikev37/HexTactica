@@ -54,8 +54,8 @@ public class MissionFlag : MonoBehaviour {
         if (completeMark != null) completeMark.SetActive(complete);
         if (blockedMark != null) blockedMark.SetActive(blocked);
         if (button != null) button.interactable = !blocked;
-        for (int i = 0; i < stars.Length && i < MissionRating.Each.Length; i++)
-            if (stars[i] != null) stars[i].Show(MissionRating.Has(shown, MissionRating.Each[i]));
+        stars = StarPip.WithBonus(stars);
+        for (int i = 0; i < stars.Length; i++) StarPip.ShowFor(stars, i, shown);
         Picked(false);
     }
 
@@ -63,8 +63,10 @@ public class MissionFlag : MonoBehaviour {
 
     /// <summary>The stars in <paramref name="gained"/> are gained one after the other, <paramref name="between"/> seconds apart.</summary>
     public IEnumerator GainStars(MissionStars gained, float between) {
-        for (int i = 0; i < stars.Length && i < MissionRating.Each.Length; i++) {
-            if (stars[i] == null || !MissionRating.Has(gained, MissionRating.Each[i])) continue;
+        stars = StarPip.WithBonus(stars);
+        for (int i = 0; i < stars.Length && i < MissionRating.All.Length; i++) {
+            if (stars[i] == null || !MissionRating.Has(gained, MissionRating.All[i])) continue;
+            stars[i].gameObject.SetActive(true);
             yield return stars[i].Gain();
             if (between > 0f) yield return new WaitForSecondsRealtime(between);
         }

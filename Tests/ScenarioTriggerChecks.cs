@@ -403,11 +403,23 @@ public static partial class Scenarios {
              },
              "Scenario pieces for Act 1, mission 8: a campaign building (Resources/CampaignBuildings) loads by name but isn't in the map editor's palette; the Hideout is an HQ that looks like a village and, once captured, becomes a Village of the side that took it; Repair Building fills an FOB's store; an AI No-Go Zone with Outside keeps the side inside the circle.");
         n++;
+        make("script-new-functions-6", "scriptNewFunctions6", (a, o) => {
+                 o.eliminable = false;
+                 Rig.PlaceBuilding("FOB", o, -4, 0);
+                 Put("Artillery", a, 0, 0); Put("Grunt", o, 3, 0).Strength = 1; Put("Grunt", o, -4, 1);
+                 Script(Trig("Two lost", TriggerCondition.TurnLosses, t => { t.Side = Red; t.KilledBy = Blue; t.Value = 2; }),
+                        Trig("Three lost", TriggerCondition.TurnLosses, t => { t.Side = Red; t.KilledBy = Blue; t.Value = 3; }),
+                        Trig("On Red's turn", TriggerCondition.TurnLosses, t => { t.Side = Red; t.KilledBy = Red; t.Value = 1; }),
+                        Trig("Take the FOB", TriggerCondition.LevelStart, t => { t.Enabled = false; },
+                            Act(TriggerActionType.GiveBuilding, x => { x.Side = Blue; x.BuildingKind = "FOB"; x.InArea = true; x.TileX = -4; x.TileY = 0; })));
+             },
+             "Turn Losses (Act 1, mission 8: the Blakians cutting off Jori's front): over one Blue turn, a Red squad shot dead by Blue and another cut off (its FOB taken) count 2: met for 2, not 3; Red's own turn after it costs Red nothing new (the squad already cut off when it began is not counted again).");
+        n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
         make("campaign-progress", "scriptCampaignProgress", (a, o) => { Put("Grunt", o, 0, 0); },
-             "The campaign (Campaign scene, campaign.dat): Act 1's flags linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6, each scenario in the campaign folder; only 1.1 on the map at first; a loss unlocks nothing; a win unlocks the next and is kept on file (read back: still won, the next still there), on down the chain; stars by the pars, added on a better win and never taken away; a fork closes the other mission; no Act 1 mission opens Campaign 2; the map's pan and zoom.");
+             "The campaign (Campaign scene, campaign.dat): Act 1's flags linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6, each scenario in the campaign folder; only 1.1 on the map at first; a loss unlocks nothing; a win unlocks the next and is kept on file (read back: still won, the next still there), on down the chain; stars by the pars, added on a better win and never taken away; bonus stars of their own, up to 5 in all; a fork closes the other mission; of Act 1, only 1.8 opens Campaign 2; the map's pan and zoom.");
         n++;
         return n;
     }
@@ -592,7 +604,9 @@ public static partial class Scenarios {
                       && !m3.availableAtStart && !m4.availableAtStart && File.Exists(Path.Combine(scenarios, m3.ScenarioName + ".dat")) && File.Exists(Path.Combine(scenarios, m4.ScenarioName + ".dat"))
                       && m5 != null && m4.unlocks.Count == 1 && m4.unlocks[0] == m5.key && !m5.availableAtStart && File.Exists(Path.Combine(scenarios, m5.ScenarioName + ".dat"))
                       && m6 != null && m5.unlocks.Count == 1 && m5.unlocks[0] == m6.key && !m6.availableAtStart && File.Exists(Path.Combine(scenarios, m6.ScenarioName + ".dat"));
-            bool noCampaign2 = missions.TrueForAll(m => m.unlocksCampaigns.Count == 0);
+            // Only the last mission of Act 1 opens Campaign 2 (owner, 2026-11-29).
+            bool noCampaign2 = missions.Exists(m => m.Name == "1.8 Trial by Combat")
+                            && missions.TrueForAll(m => m.Name == "1.8 Trial by Combat" ? m.unlocksCampaigns.Count == 1 && m.unlocksCampaigns[0] == "Campaign 2" : m.unlocksCampaigns.Count == 0);
             // Each flag pinned to its spot on the picture (its anchors), apart from the other.
             bool placed = anchors.ContainsKey(t1.key) && anchors.ContainsKey(t2.key) && !Near(anchors[t1.key], anchors[t2.key])
                        && anchors[t1.key].x > 0f && anchors[t1.key].x < 1f && anchors[t2.key].y > 0f && anchors[t2.key].y < 1f;
@@ -616,6 +630,14 @@ public static partial class Scenarios {
             // A worse win later takes nothing away; a win that was not recorded earns no stars.
             CampaignProgress.Finish(t1, new MissionTally { recorded = false, won = true });
             bool notLost = MissionRating.Count(CampaignProgress.Get(t1).stars) == 3;
+            // Bonus stars are stars of their own (owner, 2026-11-29): one given on a slow win leaves speed empty; given 3, at
+            // most 2 count, 5 in all; a penalty takes the last star earned.
+            MissionStars slowBonus = MissionRating.Stars(t1, new MissionTally { recorded = true, won = true, turns = t1.parTurns + 1, kills = t1.parKills, losses = t1.parLosses, bonus = 1 });
+            MissionStars five = MissionRating.Stars(t1, new MissionTally { recorded = true, won = true, turns = t1.parTurns, kills = t1.parKills, losses = t1.parLosses, bonus = 3 });
+            MissionStars docked = MissionRating.Stars(t1, new MissionTally { recorded = true, won = true, turns = t1.parTurns, kills = t1.parKills, losses = t1.parLosses, bonus = -1 });
+            bool bonusOwn = slowBonus == (MissionStars.Aggression | MissionStars.Defense | MissionStars.Bonus1)
+                         && MissionRating.Count(five) == 5 && MissionRating.MaxStars == 5
+                         && docked == (MissionStars.Speed | MissionStars.Aggression);
             // Tutorial 2, with the result of the game just played.
             bool closedFirst = !CampaignProgress.CampaignUnlocked("Campaign 2");
             // No Act 1 mission opens Campaign 2 yet (owner: not mission 2): the opening is checked on a copy of Tutorial 2's flag that does.
@@ -693,8 +715,9 @@ public static partial class Scenarios {
                    + "; campaigns: Tutorial 2 opens Campaign 2, listed by the hub, its map closed at first, in the build " + scenesWired + ", closed until won " + closedFirst + ", opened by the win " + opened + ", once " + openedOnce + ", kept by a save " + campaignsKept
                    + ", the view reaches the second map " + reachSecond + ", stops at the outer edges " + stopsAtEdges + ", one map pinned " + oneMapPinned
                    + "; map pan and zoom: pinned unzoomed " + pinned + ", room at 2x " + panRoom + ", zooms about the cursor " + aboutCursor + ", centres a mission " + centres;
-            detail += "; Act 1 linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6 " + chain + ", won down the chain, each read back from the file " + down + ", no Act 1 mission opens Campaign 2 " + noCampaign2;
-            return files && linked && placed && stamped && campaignsOk && atFirst && lostNothing && unlocked && kept && notLost && rated && fork && saved && reset && mapView && chain && down && noCampaign2;
+            detail += "; Act 1 linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6 " + chain + ", won down the chain, each read back from the file " + down + ", only 1.8 opens Campaign 2 " + noCampaign2;
+            detail += "; a bonus star is its own (slow win +1: " + slowBonus + "), at most 5 in all (" + MissionRating.Count(five) + "), a penalty takes the last earned (" + docked + ") " + bonusOwn;
+            return bonusOwn && files && linked && placed && stamped && campaignsOk && atFirst && lostNothing && unlocked && kept && notLost && rated && fork && saved && reset && mapView && chain && down && noCampaign2;
         } finally {
             CampaignProgress.FilePath = fileWas;
             CampaignProgress.Pending = null;
@@ -1415,6 +1438,30 @@ public static partial class Scenarios {
                 bool seenShot = Fired(s, "Any shot") == 1 && s.Find("Unseen shot").Events == 1;
                 detail = "Near Enemy within 3 not 2 " + near + ", Ready Only waits for a ready squad " + ready + "; Set AI Profile " + profile + " ('" + named + "'); Unseen shot counted " + unseen + " (target hidden " + hidden + "), a shot at a squad in sight not counted " + seenShot + " (any shot fired " + Fired(s, "Any shot") + ")";
                 return near && ready && profile && unseen && seenShot;
+            }
+            case "scriptNewFunctions6": {
+                Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };
+                Unit gun = Rig.At(0, 0).occupier, target = Rig.At(3, 0).occupier, cut = Rig.At(-4, 1).occupier;
+                Building fob = Rig.At(-4, 0).building;
+                if (fob != null) fob.supplies = fob.suppliesMax;
+                int guard = 0;
+                do { gc.EndTurn(); s.Tick(0.1f); } while (gc.activePlayer != a && guard++ < 10);   // a Blue turn begun
+                settle();
+                bool suppliedAtStart = cut != null && !ScenarioGame.CutOff(cut);
+                gun.active = true; ScenarioGame.Order(gun, target, null); settle();
+                bool killed = target == null || target.RealStrength <= 0;
+                s.Find("Take the FOB").Enabled = true; settle();
+                bool cutNow = cut != null && ScenarioGame.CutOff(cut);
+                bool beforeEnd = Fired(s, "Two lost") == 0;
+                gc.EndTurn(); s.Tick(0.1f); settle();                                              // Blue's turn ends: judged
+                bool two = Fired(s, "Two lost") == 1 && Fired(s, "Three lost") == 0;
+                guard = 0;
+                do { gc.EndTurn(); s.Tick(0.1f); } while (gc.activePlayer != a && guard++ < 10);   // Red's turn, and back to Blue
+                settle();
+                bool redTurn = Fired(s, "On Red's turn") == 0;
+                detail = "in supply at Blue's turn start " + suppliedAtStart + ", shot dead " + killed + ", cut off once its FOB was taken " + cutNow + "; not judged before the turn ended " + beforeEnd
+                       + "; met for 2 not 3 at the end of Blue's turn " + two + " (two " + Fired(s, "Two lost") + ", three " + Fired(s, "Three lost") + "); Red's own turn counted nothing " + redTurn;
+                return suppliedAtStart && killed && cutNow && beforeEnd && two && redTurn;
             }
             case "scriptNewFunctions5": {
                 Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };

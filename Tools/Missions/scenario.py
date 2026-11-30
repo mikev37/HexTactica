@@ -364,6 +364,7 @@ def _assets(folder):
             if f.endswith((".prefab", ".asset")): out.add(os.path.splitext(f)[0])
     return out
 
+LINE_MAX = 150   # (owner, 2026-11-29: long lines get split; the check flags them, it does not split them itself)
 def check(d, path=""):
     problems = []
     def bad(msg): problems.append(msg)
@@ -411,6 +412,7 @@ def check(d, path=""):
                     if k not in known_keys["TriggerAction"]: bad("%s: field %r is not in schema.json (stale schema?)" % (where, k))
                 for l in obj.get("Lines", []):
                     if l.get("Character") and l["Character"] not in chars: bad("%s: character %r has no asset" % (where, l["Character"]))
+                    if len(l.get("Text") or "") > LINE_MAX: bad("warning: %s: a line of %d characters (at most %d: split it at a sentence into two lines)" % (where, len(l["Text"]), LINE_MAX))
                 tag = obj.get("UnitTag", "")
                 if tag and "{" not in tag and tag not in tags: bad("%s: no unit is named or spawned as %r" % (where, tag))
                 for k in ("Target", "AtUnit"):
@@ -457,8 +459,9 @@ def main(argv):
         bad = 0
         for p in args:
             problems = check(load(p), p)
-            print("%s: %s" % (p, "ok" if not problems else "%d problems" % len(problems)))
-            for m in problems: print("  " + m)
+            warns = [m for m in problems if m.startswith("warning: ")]; problems = [m for m in problems if m not in warns]
+            print("%s: %s" % (p, ("ok" if not problems else "%d problems" % len(problems)) + (", %d warnings" % len(warns) if warns else "")))
+            for m in problems + warns: print("  " + m)
             bad += len(problems)
         return 1 if bad else 0
     elif cmd == "canon": save(path, d); print(path)
