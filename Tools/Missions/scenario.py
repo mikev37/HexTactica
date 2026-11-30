@@ -364,6 +364,8 @@ def _assets(folder):
             if f.endswith((".prefab", ".asset")): out.add(os.path.splitext(f)[0])
     return out
 
+# Actions with an On switch whose "off" names only what to switch off (a marker, a side).
+SWITCHES = {"AINoGoZone", "AIAvoidZone", "AIIgnore", "AICommit", "AIBias", "RevealArea", "HighlightUI", "ProtectGround", "SetAIObjective"}
 LINE_MAX = 150   # (owner, 2026-11-29: long lines get split; the check flags them, it does not split them itself)
 def check(d, path=""):
     problems = []
@@ -410,6 +412,11 @@ def check(d, path=""):
             if cls == "TriggerAction":
                 for k in obj:
                     if k not in known_keys["TriggerAction"]: bad("%s: field %r is not in schema.json (stale schema?)" % (where, k))
+                # On defaults to true: a switch with nothing to switch on (no place, units, buildings or text) was meant to
+                # switch something off, and doesn't (owner, 2026-11-29: 1.8's arrest left Jori's zone on).
+                tn = ENUM_NAMES["TriggerActionType"].get(obj.get("Type"), "")
+                if tn in SWITCHES and obj.get("On", True) and not any(obj.get(k) for k in ("TileX", "TileY", "Radius", "UnitTag", "UnitKind", "BuildingKind", "Text", "UnitSide", "BuildingSide")):
+                    bad("%s: switched on with nothing to switch on: set On: false to switch it off (On defaults to true)" % where)
                 for l in obj.get("Lines", []):
                     if l.get("Character") and l["Character"] not in chars: bad("%s: character %r has no asset" % (where, l["Character"]))
                     if len(l.get("Text") or "") > LINE_MAX: bad("warning: %s: a line of %d characters (at most %d: split it at a sentence into two lines)" % (where, len(l["Text"]), LINE_MAX))
