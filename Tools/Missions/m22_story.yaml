@@ -1,7 +1,8 @@
-# 2.2 (the owner's script, ACT_2_SCRIPT.md, Mission 2.2; the name for the flag is open). build_m22.py sets the sides
+# 2.2 Desert Quartet (the owner's script, ACT_2_SCRIPT.md, Mission 2.2). build_m22.py sets the sides
 # and rules and imports this file with scenario.py. Decisions: MISSION_2_2.md.
 # Places: our HQ (-11,11); the nearest neutral Army Base (-6,9) (the one Serge points at); the runway (-10,1) to the north;
-# the Peacekeepers' HQ (-5,-3) and their ground round (-4,-3); the Warlords' HQ (8,2); the Rebels' HQ (11,-11).
+# the Peacekeepers' HQ (-5,-3) and their ground round (-4,-3); the Rebels' HQ (8,2) and the Warlords' (11,-11) (swapped
+# from the owner's map by build_m22.py).
 
 # ---------------------------------------------------------------- named conditions
 - {name: Our turn, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 1}
@@ -27,8 +28,8 @@
   Enabled: false
   Side: PMC Vyking
   InArea: true
-  TileX: 8
-  TileY: -9
+  TileX: 7
+  TileY: 1
   Radius: 6
 - {name: Hidden Rebel seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Rebel}
 - {name: Hidden guerilla seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Grunt Guerilla Variant}
@@ -273,8 +274,8 @@
   Side: PMC Vyking
   BuildingKind: HQ
   InArea: true
-  TileX: 11
-  TileY: -11
+  TileX: 8
+  TileY: 2
   do:
   - Dialogue:
     - "Serge Vasiliev: One less nest of vipers to worry about."

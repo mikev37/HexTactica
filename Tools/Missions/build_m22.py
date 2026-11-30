@@ -1,5 +1,6 @@
-"""Act 2, mission 2, from the owner's map (2.2Proposal.dat, main e127220; copied to maps/2.2-proposed.dat): writes
-2.2 Army Base.dat (the title is a placeholder: the script gives the mission none).
+"""Act 2, mission 2: Desert Quartet, from the owner's map (2.2Proposal.dat, main e127220; copied to maps/2.2-proposed.dat):
+writes 2.2 Desert Quartet.dat. The Rebels and the Warlords swap places (owner, 2026-11-30: the stealth lessons come
+earlier, the Rebels nearer us): the builder swaps their buildings and puts each side's units where the other's stood.
 
 Run: python3 Tools/Missions/build_m22.py <repo root>. The story triggers are in m22_story.yaml; this script sets the
 sides (Act 2's kits and profiles) and the rules. Decisions: the project doc MISSION_2_2.md."""
@@ -9,9 +10,17 @@ sys.path.insert(0, HERE)
 import scenario as S
 
 ROOT = sys.argv[1]
-OUT = os.path.join(ROOT, "Assets/Resources/Campaign/Scenarios/2.2 Army Base.dat")
+OUT = os.path.join(ROOT, "Assets/Resources/Campaign/Scenarios/2.2 Desert Quartet.dat")
 d = S.load(os.path.join(HERE, "maps", "2.2-proposed.dat"))
 US, AN, WARLORDS, REBELS = 0, 112, 113, 114
+
+# ---------------------------------------------------------------- the Rebels and the Warlords swap places (owner, 2026-11-30)
+for b in d["buildings"]:
+    if b["owner_id"] in (WARLORDS, REBELS): b["owner_id"] = REBELS if b["owner_id"] == WARLORDS else WARLORDS
+spots = {sd: sorted([u for u in d["units"] if u["owner_id"] == sd], key=lambda u: (u["x"], u["y"])) for sd in (WARLORDS, REBELS)}
+assert len(spots[WARLORDS]) == len(spots[REBELS])
+for w, r in zip(spots[WARLORDS], spots[REBELS]):
+    (w["x"], w["y"], w["z"]), (r["x"], r["y"], r["z"]) = (r["x"], r["y"], r.get("z", 0)), (w["x"], w["y"], w.get("z", 0))
 
 def side(pid, name, ai, eliminable, profile, banned):
     p = next(x for x in d["players"] if x["id"] == pid)
@@ -28,7 +37,7 @@ d["description"] = "Secure a former Colonial army base. This will be our new for
 d["winText"], d["lossText"] = "Looks like our work here is done.", "There goes our bonus."   # (Serge's lines)
 
 hqs = {b["owner_id"]: (b["x"], b["y"]) for b in d["buildings"] if S.bkind(b) == "HQ"}
-assert hqs == {US: (-11, 11), AN: (-5, -3), WARLORDS: (8, 2), REBELS: (11, -11)}, hqs
+assert hqs == {US: (-11, 11), AN: (-5, -3), REBELS: (8, 2), WARLORDS: (11, -11)}, hqs
 assert any(S.bkind(b) == "Runway" and (b["x"], b["y"]) == (-10, 1) and b["owner_id"] == -1 for b in d["buildings"])
 assert any(S.bkind(b) == "ArmyBase" and (b["x"], b["y"]) == (-6, 9) and b["owner_id"] == -1 for b in d["buildings"])
 for u in d["units"]:
