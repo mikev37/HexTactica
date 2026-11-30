@@ -29,6 +29,8 @@ public struct MissionTally {
     public int losses;
     /// <summary>Stars the scenario's script gave or took (its Bonus Stars actions): given, they are bonus stars of their own (at most 2); taken (a city destroyed, -1), they come off the stars earned, bonus ones first.</summary>
     public int bonus;
+    /// <summary>The script's name for how it ended (its Win or Lose action's Text): picks the mission's outro made for it.</summary>
+    public string ending;
     /// <summary>Why (the actions' texts, one per line).</summary>
     public string bonusNotes;
 }

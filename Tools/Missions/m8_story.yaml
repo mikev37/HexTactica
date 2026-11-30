@@ -284,7 +284,7 @@
   - DisableTrigger: {Trigger: 8.9c Anna hit}
   - Dialogue:
     - "Anna: I'm hit! Commander, I'm..."
-  - Win: {Side: Army Group Blue}
+  - Win: {Side: Army Group Blue, Text: Anna killed}   # (the ending: its own outro, without her)
 - name: 8.9b Anna hit by the loyalists
   when: UnitKilled
   Side: Army Group Central
@@ -295,7 +295,7 @@
   - DisableTrigger: {Trigger: 8.9c Anna hit}
   - Dialogue:
     - "Anna: I'm hit! Commander, I'm..."
-  - Win: {Side: Blakian Loyalists}
+  - Win: {Side: Blakian Loyalists, Text: Anna killed}
 - name: Anna killed
   when: UnitKilled
   Enabled: false
@@ -319,7 +319,7 @@
   do:
   - Dialogue:
     - "Anna: I'm hit! Commander, I'm..."
-  - Lose: {Side: Human}
+  - Lose: {Side: Human, Text: Anna killed}
 - name: Not by Jori
   when: NoneOf
   Enabled: false

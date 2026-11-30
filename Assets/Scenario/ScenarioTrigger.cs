@@ -127,9 +127,9 @@ public enum TriggerActionType {
     PlayMusic = 4,
     /// <summary>Back from a special track to the game's own music.</summary>
     StopMusic = 5,
-    /// <summary>The game ends: Side wins.</summary>
+    /// <summary>The game ends: Side wins. Text: the ending's name, for a campaign mission's outro made for it (Mission.endingOutros).</summary>
     Win = 6,
-    /// <summary>The game ends: Side loses (the other side wins).</summary>
+    /// <summary>The game ends: Side loses (the other side wins). Text: the ending's name, as for Win.</summary>
     Lose = 7,
     /// <summary>Make Count units of Unit Kind for Side on the tile (beside it if taken), with Value strength and Veterancy.</summary>
     SpawnUnit = 8,

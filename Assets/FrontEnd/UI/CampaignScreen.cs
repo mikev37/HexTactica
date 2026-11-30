@@ -426,7 +426,7 @@ public class CampaignScreen : MonoBehaviour {
             yield return flag.GainStars(o.gained, starInterval);
         }
         // Then what is said about it, before anything new opens.
-        List<DialogueLine> lines = o.tally.won ? played.outro : played.outroLost;
+        List<DialogueLine> lines = played.OutroFor(o.tally.won, o.tally.ending);
         if (lines != null && lines.Count > 0) yield return Say(lines);
         Vector3 viewScale = world.localScale;
         Vector2 viewAt = world.anchoredPosition;

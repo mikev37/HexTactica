@@ -125,7 +125,7 @@ static class TriggerFields {
             case TriggerActionType.PlayMusic: return new[] { "Track", "Loop" };
             case TriggerActionType.StopMusic: return new string[0];
             case TriggerActionType.Win:
-            case TriggerActionType.Lose: return new[] { "Side" };
+            case TriggerActionType.Lose: return new[] { "Side", "Text" };
             case TriggerActionType.SpawnUnit: return new[] { "Side", "UnitKind", "AtUnit", "Target", "TileX", "TileY", "Count", "Value", "Veterancy", "UnitTag", "ReadyToAct", "OutOfSight" };
             case TriggerActionType.MarkReach: return Join(units, "Value", "Marker", "MarkerId");
             case TriggerActionType.Salute: return Join(units, "Value");
@@ -205,7 +205,7 @@ static class TriggerFields {
                 if (a == TriggerActionType.SetTeam) return "Team (0: None)";
                 return null;
             case "UnitTag": return a == TriggerActionType.SpawnUnit ? "Name Them" : "Unit Name";
-            case "Text": return a == TriggerActionType.BonusStars ? "Why (Post-Game Screen)" : a == TriggerActionType.HighlightUI ? "Panel (Object Or Component Name)" : null;
+            case "Text": return a == TriggerActionType.Win || a == TriggerActionType.Lose ? "Ending (Picks The Mission's Outro)" : a == TriggerActionType.BonusStars ? "Why (Post-Game Screen)" : a == TriggerActionType.HighlightUI ? "Panel (Object Or Component Name)" : null;
             case "On": return a == TriggerActionType.RevealArea ? "Reveal (Off: Hide)" : a == TriggerActionType.HighlightUI ? "Highlight (Off: Stop)" : a == TriggerActionType.ProtectGround ? "Protected (Off: Not)" : null;
             case "MarkerId": if (a == TriggerActionType.RevealArea || a == TriggerActionType.HighlightUI) return "Name (To Stop It Later)";
                 return a == TriggerActionType.ShowMarker ? "Name (To Hide It Later)" : a == TriggerActionType.MarkReach ? "Names Start (Hide With Name*)" : "Marker To Hide (Name* For All So Named)";

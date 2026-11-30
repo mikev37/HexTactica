@@ -37,5 +37,19 @@ s = flags.set_overrides(s, 1712040701, flags.MISSION_RE, flags.mission_entries(
      ("Anna", "Sorry, Commander. I truly am. But this is bigger than you or me. Good luck in Vorkuta.")]))
 s = flags.set_overrides(s, 1712040701, r"propertyPath: unlocksCampaigns", [
     flags.entry(flags.TARGET, "unlocksCampaigns.Array.size", "1"), flags.entry(flags.TARGET, "unlocksCampaigns.Array.data[0]", "Campaign 2")])
+# Anna killed: the loss outro without her, and Jori's jab (owner, 2026-11-29; the Win/Lose action's Text names the ending).
+ANNA_DEAD = [("Kristoff", "Mutiny. To fire upon fellow Federation officers is treason."),
+     ("Kristoff", "You attacked a commander, turned our own soldiers against each other, and broadcast our internal failures for all to see."),
+     ("Jori", "Shame your spook bitch isn't here to help you out."),
+     ("Kristoff", "In addition, I'm seeing in this report that you are to blame for the war crimes in Blakia,"),
+     ("Kristoff", "including the hiring of mercenaries and the destruction of civilian infrastructure."),
+     ("Kristoff", "The sentence is death. But it would be too messy. You'll be sent to the Vorkuta maximum security facility for the rest of your natural life.")]
+E = [flags.entry(flags.TARGET, "endingOutros.Array.size", "1"), flags.entry(flags.TARGET, "endingOutros.Array.data[0].ending", "Anna killed"),
+     flags.entry(flags.TARGET, "endingOutros.Array.data[0].lines.Array.size", str(len(ANNA_DEAD)))]
+for i, (who, text) in enumerate(ANNA_DEAD):
+    E += [flags.entry(flags.TARGET, "endingOutros.Array.data[0].lines.Array.data[%d].Character" % i, who),
+          flags.entry(flags.TARGET, "endingOutros.Array.data[0].lines.Array.data[%d].Text" % i, flags.q(text)),
+          flags.entry(flags.TARGET, "endingOutros.Array.data[0].lines.Array.data[%d].Portrait" % i, "0")]
+s = flags.set_overrides(s, 1712040701, r"propertyPath: endingOutros", E)
 open(P, "w").write(s)
 print("ok")

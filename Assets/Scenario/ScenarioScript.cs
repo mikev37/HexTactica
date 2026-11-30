@@ -1167,12 +1167,14 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerActionType.Win: {
                 Player p = ScenarioGame.Resolve(a.Side);
                 if (p == null) Warn(t, "Win: no side is " + ScenarioGame.SideName(a.Side) + ": the game ends in a draw.");
+                ending = a.Text ?? "";
                 ScenarioGame.Win(p);
                 return;
             }
             case TriggerActionType.Lose: {
                 Player p = ScenarioGame.Resolve(a.Side);
                 if (p == null) Warn(t, "Lose: no side is " + ScenarioGame.SideName(a.Side) + ".");
+                ending = a.Text ?? "";
                 ScenarioGame.Lose(p);
                 return;
             }
@@ -1409,6 +1411,10 @@ public class ScenarioScript : MonoBehaviour {
     }
 
     /// <summary>The text the post-game screen shows above the findings for <paramref name="viewerWon"/>: the win or the loss text ("" if none).</summary>
+    /// <summary>The ending the game ended on: the Win or Lose action's Text ("" for none, or a game not ended by the script).</summary>
+    public string Ending { get { return ending; } }
+    string ending = "";
+
     public static string EndText(bool viewerWon) {
         ScenarioScript s = Instance;
         return s == null ? "" : viewerWon ? s.winText ?? "" : s.lossText ?? "";
@@ -1460,6 +1466,7 @@ public class ScenarioScript : MonoBehaviour {
         s.Load(obj != null ? obj.GetField(FileKey) : null, path);
         s.description = Text(obj, "description");
         s.winText = Text(obj, "winText");
+        s.ending = "";
         s.lossText = Text(obj, "lossText");
     }
 

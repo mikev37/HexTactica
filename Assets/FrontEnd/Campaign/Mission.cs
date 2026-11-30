@@ -37,6 +37,22 @@ public class Mission : MonoBehaviour {
     public List<DialogueLine> outro = new List<DialogueLine>();
     [Tooltip("Said when the mission was lost. Empty: nothing.")]
     public List<DialogueLine> outroLost = new List<DialogueLine>();
+    [Tooltip("Outros for particular endings (the script's Win or Lose action names one in its Text), said in place of the outro or outroLost.")]
+    public List<EndingOutro> endingOutros = new List<EndingOutro>();
+
+    /// <summary>One ending's outro: said when the game ended on <see cref="ending"/>.</summary>
+    [System.Serializable]
+    public class EndingOutro {
+        public string ending = "";
+        public List<DialogueLine> lines = new List<DialogueLine>();
+    }
+
+    /// <summary>What is said after it: the outro made for <paramref name="ending"/> if there is one, else the outro (won) or outroLost.</summary>
+    public List<DialogueLine> OutroFor(bool won, string ending) {
+        if (!string.IsNullOrEmpty(ending) && endingOutros != null)
+            foreach (EndingOutro e in endingOutros) if (e != null && string.Equals((e.ending ?? "").Trim(), ending.Trim(), System.StringComparison.OrdinalIgnoreCase)) return e.lines;
+        return won ? outro : outroLost;
+    }
 
     [Header("The campaign")]
     [Tooltip("Missions (flags in this scene) that appear when this one is won.")]

@@ -423,9 +423,11 @@ public static partial class Scenarios {
                  Put("Grunt", a, 0, 0).personal_name = "Beside"; Put("Grunt", o, 1, 0).personal_name = "Target";
                  Put("Grunt", a, -3, 0).personal_name = "Middle";
                  Script(Trig("Fire in place", TriggerCondition.LevelStart, t => { t.Enabled = false; },
-                     Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.TargetSide = Red; x.InPlace = true; })));
+                     Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.TargetSide = Red; x.InPlace = true; })),
+                        Trig("The end", TriggerCondition.LevelStart, t => { t.Enabled = false; },
+                     Act(TriggerActionType.Lose, x => { x.Side = Blue; x.Text = "Anna killed"; })));
              },
-             "Order Units In Place (Act 1, mission 7: Jori's formation fights the ring round it): the Blue squad beside a Red one fires at it without moving; the Blue squad with no one beside it, though a Red squad is in its reach, stays put and has used its turn.");
+             "Order Units In Place (Act 1, mission 7: Jori's formation fights the ring round it): the Blue squad beside a Red one fires at it without moving; the Blue squad with no one beside it, though a Red squad is in its reach, stays put and has used its turn. Then an ending (Act 1, mission 8: Anna killed): Lose with Text names it, and a mission's outro made for that ending is the one said (else the won or lost one).");
         n++;
         make("script-new-functions-8", "scriptNewFunctions8", (a, o) => {
                  Put("Grunt", a, 0, 0); Put("Grunt", o, 4, 0);
@@ -1479,7 +1481,19 @@ public static partial class Scenarios {
                 bool besideStayed = beside.RealTile == Rig.At(0, 0);
                 bool middleStayed = middle.RealTile == Rig.At(-3, 0) && !middle.active;
                 detail = "the squad beside it fired " + fired + " (target " + before + " -> " + (target != null ? target.RealStrength : 0) + ") and stayed " + besideStayed + "; the one in the middle stayed and has used its turn " + middleStayed;
-                return fired && besideStayed && middleStayed;
+                // The ending named, and the mission's outro for it.
+                s.Find("The end").Enabled = true;
+                for (int i = 0; i < 5; i++) s.Tick(0.2f);
+                Mission m = new GameObject("m").AddComponent<Mission>();
+                m.outro.Add(new DialogueLine { Character = "Gena", Text = "won" });
+                m.outroLost.Add(new DialogueLine { Character = "Gena", Text = "lost" });
+                Mission.EndingOutro anna = new Mission.EndingOutro { ending = "Anna killed" };
+                anna.lines.Add(new DialogueLine { Character = "Kristoff", Text = "without her" });
+                m.endingOutros.Add(anna);
+                bool named = s.Ending == "Anna killed";
+                bool picked = m.OutroFor(false, s.Ending)[0].Text == "without her" && m.OutroFor(false, "")[0].Text == "lost" && m.OutroFor(true, "other")[0].Text == "won";
+                detail += "; Lose names its ending " + named + " ('" + s.Ending + "'), the mission's outro for it is said " + picked;
+                return fired && besideStayed && middleStayed && named && picked;
             }
             case "scriptBannedUnits": {
                 Building redHQ = null, blueHQ = null;
