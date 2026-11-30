@@ -100,6 +100,7 @@ units or buildings must match at least.
 | Unit Attacked (46) | a matching unit is fired on. *Killed By*: the attacker's side; *Killer Kind*: the attacker's kind; *Unseen*: only shots at a unit none of the attacker's side had in sight; *Lost At Least*: only a shot that took that much strength or more (6 from full strength: killed in one shot). *Count* times | side, kind, name, in area, terrain, attacker's side, attacker's kind, lost |
 | Near Enemy (47) | now: at least *Count* matching units stand within *Value* tiles of an enemy unit (a side at war with theirs). *Ready Only*: only units still able to act | side, kind, name, in area, ready only |
 | Turn Losses (48) | over one turn of the *Killed By* side: at least *Value* matching units destroyed by it, or in supply when that turn began and cut off when it ends; judged as that turn ends, *Count* times | side, kind, name, in area, killed by |
+| End Turn Asked (49) | the player asks to end *Side*'s turn (End turn, or Space), before it ends: *Count* times. Looked at there and then, so a *Keep Turn* first in the trigger's actions gives the turn back ("you ended your turn without building") | on whose turn |
 | Fired From Fog (44) | a matching unit fired at a side that did not have it in sight before the shot (it gave itself away: artillery firing from the fog): *Count* times | side, kind, name, in area |
 | Briefing (43) | the board is shown under a campaign mission's briefing, before Start: the trigger's markers, camera and revealed ground show there (its other actions are not done, and it never fires in play) | |
 | Building Selected (27) | the player opens (clicks) a matching building's build list, held by *Side* | held by, kind, in area |
@@ -187,9 +188,10 @@ Timing is counted in **turns**:
 | Destroy Units (20) | the matching units die |
 | Play Sound (21) | plays a sound from `Resources/Dialogue` once |
 | Ready Units (23) | the matching units can act again this turn (Value 1), or have used their turn (Value 0) |
-| Place Units (30) | the matching units are lifted onto the tile, or the nearest free tile, at once: nothing walked, nobody dies (unlike Destroy Units then Spawn Unit, which counts a loss against the mission's par); *Ready to act*: they may act again this turn |
+| Place Units (30) | the matching units are lifted onto the tile, or the nearest free tile, at once: nothing walked, nobody dies (unlike Destroy Units then Spawn Unit, which counts a loss against the mission's par); *Ready to act*: they may act again this turn. Unit Name `{unit}`: the unit the trigger fired about ("the car that parked on the HQ moves over") |
 | Order Units (26) | the matching units move and attack as if ordered: toward the unit in *Attack Unit*, or the nearest unit of *Or Nearest Of* (with *Value* above 0: the nearest standing in that much cover or more, if any is; *Target Fresh*: the strongest it can reach and attack this turn, ties going to one in that cover, then the nearest; *Target Exposed*: the nearest on less than *Value* cover; *Target On Tile*: whoever of *Or Nearest Of* stands on the tile, else head for the tile), attacking it if they reach it this turn; with no target, toward the tile. *Force*: the whole way this turn, however far (no movement or fuel limit: "you WILL move here"); boarding a transport (*Attack Unit* a friendly transport), it is put aboard even where the rules give no way in (over water, no room to walk); several units ordered by one action never pick the same tile. *From Tile*: attack from the tile (*Tile X*, *Tile Y*) if it can get there and fire from it (with *Or Nearest Of*: whoever of that side it can fire on from there). *In Place* (with *Or Nearest Of*): each fires from where it stands at the nearest of that side it can hit from there, without moving; one with nobody in reach holds. A target of its own side that can carry it: it gets in. They have then used their turn. They go one at a time, *Seconds* apart (0.3 if not set), as the AI paces its moves; Spawn Unit actions in a row appear 0.1 s apart. (For scripted ambushes: "the raider goes for our grunt".) |
 | Strike Tile (29) | the matching units that strike ground or from afar (a Missile; see *Strikes* in the main README) strike the tile, if it is in their range and they have their turn: at once, or launched to land when their side's next turn starts. They have then used their turn. ("The enemy launches at the bridge.") |
+| Keep Turn (47) | the end of turn the player has just asked for is called off: the side plays on, as if End turn had not been pressed. Put it before the lines (End Turn Asked); later on it still calls off an end waiting for the board to be still |
 | Wait (24) | the trigger's next action waits *Seconds* (for pacing a scene; to wait turns, use a trigger's Delay) |
 
 **On terrain / Cover below** (unit conditions): only units on those terrains (comma-separated names), or on less cover
@@ -296,6 +298,11 @@ They are saved at the top of the scenario file (`"description"`, `"winText"`, `"
 The units a scenario lets the sides buy are the GameController's **Allowed Units** (`"allowedUnits"` in the file; empty
 means every unit). The map editor's "All units" list is what you can place on the map, not what can be bought. With
 purchases off, the HUD doesn't show gold.
+
+A side can also be barred from units of its own: the player's **Banned Units** (`"bannedUnits"` in its `players` entry:
+comma-separated unit names, a base name covering its faction's versions: "Grunt, Marine"). Its buildings never offer them,
+to the player or the AI (Building.CanBuild). Act 2's warlords buy no grunts or marines and its peacekeepers no
+conscripts, though both field the Union's kit.
 
 ## Sides that can't be knocked out
 

@@ -22,6 +22,7 @@ static class TriggerFields {
             case TriggerCondition.UnitAttacked: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "KilledBy", "KillerKind", "LostAtLeast", "Unseen", "Count" };
             case TriggerCondition.NearEnemy: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Value", "ReadyOnly", "Count" };
             case TriggerCondition.TurnLosses: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "KilledBy", "Value", "Count" };
+            case TriggerCondition.EndTurnAsked: return new[] { "Side", "Count" };
             case TriggerCondition.UnloadProposed:
             case TriggerCondition.UnitBuilt:
             case TriggerCondition.UnitSelected:
@@ -91,6 +92,7 @@ static class TriggerFields {
                     case TriggerCondition.UnitsExposed: return "Cover Below";
                     case TriggerCondition.NearEnemy: return "Within Tiles";
                     case TriggerCondition.TurnLosses: return "Units Lost In One Turn";
+                    case TriggerCondition.EndTurnAsked: return "End Turn Asked";
                     case TriggerCondition.UnitKilled: return "How (0 Any, 1 In Action, 2 Starved)";
                     case TriggerCondition.BuildingDamaged: return "Health Lost % At Least";
                 }
@@ -151,6 +153,7 @@ static class TriggerFields {
             case TriggerActionType.HighlightUI: return new[] { "Text", "On", "MarkerId" };
             case TriggerActionType.SetTeam: return new[] { "Side", "Value" };
             case TriggerActionType.SetAIProfile: return new[] { "Side", "Text" };
+            case TriggerActionType.KeepTurn: return new string[0];
             case TriggerActionType.ProtectGround: return new[] { "On", "TileX", "TileY", "Radius" };
             case TriggerActionType.AINoGoZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "Outside", "NoFire" };
             case TriggerActionType.AIAvoidZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "Outside", "Value" };
@@ -245,6 +248,7 @@ static class TriggerFields {
             case TriggerCondition.AttackRepulsed: return units + " holds off an attack (the attacker loses more than it deals)" + times;
             case TriggerCondition.UnitAttacked: return units + " is fired on" + (string.IsNullOrEmpty(t.KillerKind) ? "" : " by a " + t.KillerKind) + (t.Unseen ? " it was not seen by" : "") + (t.LostAtLeast > 0 ? " (a shot taking " + t.LostAtLeast + " or more)" : "") + times;
             case TriggerCondition.NearEnemy: return units + " within " + t.Value + " of an enemy";
+            case TriggerCondition.EndTurnAsked: return Side(t.Side) + " asks to end the turn" + times;
             case TriggerCondition.TurnLosses: return Mathf.Max(1, t.Value) + " of " + units + " destroyed or cut off in one turn of the Killed By side" + times;
             case TriggerCondition.BuildingCaptured: return building + " taken by " + Side(t.Side) + times;
             case TriggerCondition.BuildingDestroyed: return building + " destroyed" + times;
@@ -309,6 +313,7 @@ static class TriggerFields {
             case TriggerActionType.RevealArea: return a.On ? "Reveal within " + a.Radius + " of " + at + " to " + Side(a.Side) : (string.IsNullOrEmpty(a.MarkerId) ? "Hide every revealed area" : "Hide revealed '" + a.MarkerId + "'");
             case TriggerActionType.HighlightUI: return (a.On ? "Highlight " : "Stop highlighting ") + (string.IsNullOrEmpty(a.Text) ? "'" + a.MarkerId + "'" : a.Text);
             case TriggerActionType.SetTeam: return Side(a.Side) + " joins team " + a.Value;
+            case TriggerActionType.KeepTurn: return "the turn just ended is kept: play on";
             case TriggerActionType.SetAIProfile: return Side(a.Side) + "'s AI plays as " + (string.IsNullOrEmpty(a.Text) ? "the default" : a.Text);
             case TriggerActionType.PlaceBuilding: return (a.BuildingKind ?? "").Trim() == ScenarioGame.RemoveKind ? "Take the building off " + at : "Put a " + a.BuildingKind + " on " + at + " for " + Side(a.Side);
             case TriggerActionType.SetAIObjective: return a.On ? Side(a.Side) + "'s AI goes for " + at + (a.AsHQ ? " (worth an HQ to it)" : "") : Side(a.Side) + "'s AI back to its own plans";

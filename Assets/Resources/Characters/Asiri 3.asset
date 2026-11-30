@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Asiri 3
   m_EditorClassIdentifier: 
   displayName: Presidente Asiri
-  portrait: {fileID: 21300000, guid: e62c98eae89b09f44b87ce042ca6744c, type: 3}
+  portrait: {fileID: 21300000, guid: 44d77496664f24347b8867daacda3757, type: 3}
   nameColour: {r: 0.8, g: 0.42826912, b: 0.25490195, a: 1}
   drawnFacing: 0

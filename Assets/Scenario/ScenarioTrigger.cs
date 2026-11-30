@@ -109,6 +109,8 @@ public enum TriggerCondition {
     NearEnemy = 47,
     /// <summary>Over one turn of the *Killed By* side, at least *Value* units matching the unit filter were destroyed by it, or were in supply when that turn began and are cut off when it ends ("the Blakians cut off a chunk of his front"). Judged at the end of each such turn; Count times.</summary>
     TurnLosses = 48,
+    /// <summary>The player asks to end *Side*'s turn (the End turn button, or Space), before it ends: Count times. With a Keep Turn action first in the trigger, the turn is not ended ("you ended your turn without building: have it back").</summary>
+    EndTurnAsked = 49,
 }
 
 /// <summary>What a trigger does. Saved by number: append only (see the top of this file).</summary>
@@ -206,6 +208,8 @@ public enum TriggerActionType {
     AIBias = 45,
     /// <summary>*Side*'s AI plays with the profile named *Text* from now on (FrontEndSettings.aiProfiles; empty: the default). "Jori's cheat is switched off": a fog-fair profile. A save keeps it.</summary>
     SetAIProfile = 46,
+    /// <summary>The end of turn the player has just asked for is called off: the side plays on, as if End turn had not been pressed. Put it before the trigger's lines (End Turn Asked); later, it still calls off an end that is waiting for the board to be still.</summary>
+    KeepTurn = 47,
 }
 
 /// <summary>SetStat: which of a unit's values. Saved by number: append only.</summary>

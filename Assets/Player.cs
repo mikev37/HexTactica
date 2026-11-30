@@ -23,6 +23,21 @@ public class Player : MonoBehaviour
 
     [Tooltip("A bystander: a side on the board that takes no turns, fights nobody and is fought by nobody (a range's guns at an exercise). Its units can be given to a side by a trigger. It never wins or loses. Saved with the scenario.")]
     public bool bystander;
+    [Tooltip("Units this side may never buy, comma-separated (\"Grunt, Marine\"): a unit's name or the unit it stands in for (\"Grunt\" bans \"Grunt Union Variant\"). Empty: none. Saved with the scenario (a campaign's warlords buy no grunts).")]
+    public string bannedUnits = "";
+
+    /// <summary>Is <paramref name="u"/> one this side may not buy (bannedUnits): by its own name or its base unit's.</summary>
+    public bool Bans(Unit u) {
+        if (u == null || string.IsNullOrEmpty(bannedUnits)) return false;
+        string own = GameController.UnitName(u);
+        Unit b = faction != null ? faction.BaseOf(u) : u;
+        string based = b != null ? GameController.UnitName(b) : own;
+        foreach (string n in bannedUnits.Split(',')) {
+            string t = n.Trim();
+            if (t.Length > 0 && (string.Equals(t, own, System.StringComparison.OrdinalIgnoreCase) || string.Equals(t, based, System.StringComparison.OrdinalIgnoreCase))) return true;
+        }
+        return false;
+    }
 
     [Header("Allies")]
     [Tooltip("The side this player fights on: players with the same number (not 0) are allies while the game's Allies rule is on (GameController.alliances). 0: on nobody's side but its own. Saved with the scenario.")]
@@ -385,6 +400,8 @@ public struct PlayerData {
     public int team;
     /// <summary>A bystander (Player.bystander): no turns, never fought. A file without it: false.</summary>
     public bool bystander;
+    /// <summary>Units the side may never buy (Player.bannedUnits). A file without it: none.</summary>
+    public string bannedUnits;
     public PlayerData(Player t) {
         personal_name = t.personal_name;
         id = t.id;
@@ -399,6 +416,7 @@ public struct PlayerData {
         eliminable = t.eliminable;
         team = t.team;
         bystander = t.bystander;
+        bannedUnits = t.bannedUnits;
     }
 
     public Player load() {
@@ -427,6 +445,7 @@ public struct PlayerData {
         output.eliminable = that.eliminable;
         output.team = that.team;
         output.bystander = that.bystander;
+        output.bannedUnits = that.bannedUnits ?? "";
         if (AI && AIControl.Of(output) == null) {
             output.gameObject.AddComponent<AIPlayer>();
         }

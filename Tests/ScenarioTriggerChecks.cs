@@ -175,9 +175,12 @@ public static partial class Scenarios {
                             Act(TriggerActionType.PlaceUnits, x => { x.UnitSide = Blue; x.UnitKind = "Grunt"; x.TileX = -2; x.TileY = 0; x.ReadyToAct = true; })),
                         Trig("Blue inspected", TriggerCondition.EnemyInspected, t => { t.Side = Blue; }),
                         Trig("Crowd", TriggerCondition.EnemyInspected, t => { t.Side = Red; t.Count = 2; },
-                            Act(TriggerActionType.PlaceUnits, x => { x.UnitSide = Blue; x.UnitKind = "Grunt"; x.TileX = 3; x.TileY = 0; x.ReadyToAct = false; })));
+                            Act(TriggerActionType.PlaceUnits, x => { x.UnitSide = Blue; x.UnitKind = "Grunt"; x.TileX = 3; x.TileY = 0; x.ReadyToAct = false; })),
+                        Trig("Onto the mark", TriggerCondition.UnitEnters, t => { t.Side = Blue; t.UnitKind = "Recon"; t.InArea = true; t.TileX = 0; t.TileY = 3; t.Radius = 0; },
+                            Act(TriggerActionType.PlaceUnits, x => { x.UnitTag = ScenarioScript.SubjectName; x.TileX = 0; x.TileY = 4; })));
+                 Put("Recon", a, -3, 3); Put("Recon", a, 3, 3);
              },
-             "Enemy Inspected and Place Units: the player clicking a Red unit to see its reach counts for a Red filter, not a Blue one; Place Units lifts the Blue grunt onto (-2,0) at once, ready to act, its old tile left empty, nobody killed; placed onto a tile taken (the Red grunt's), it stands on the nearest free tile instead, spent as asked.");
+             "Enemy Inspected and Place Units: the player clicking a Red unit to see its reach counts for a Red filter, not a Blue one; Place Units lifts the Blue grunt onto (-2,0) at once, ready to act, its old tile left empty, nobody killed; placed onto a tile taken (the Red grunt's), it stands on the nearest free tile instead, spent as asked; Unit Name {unit} (Act 2, mission 1: off the palace HQ): only the recon that stepped onto (0,3) is lifted onto (0,4), not the other.");
         n++;
         make("script-subject-ambush", "scriptSubjectAmbush", (a, o) => {
                  Put("Grunt", o, -2, 0); Put("Grunt", o, 3, 0); Put("Tank", a, 4, -1);
@@ -423,6 +426,19 @@ public static partial class Scenarios {
                      Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.TargetSide = Red; x.InPlace = true; })));
              },
              "Order Units In Place (Act 1, mission 7: Jori's formation fights the ring round it): the Blue squad beside a Red one fires at it without moving; the Blue squad with no one beside it, though a Red squad is in its reach, stays put and has used its turn.");
+        n++;
+        make("script-new-functions-8", "scriptNewFunctions8", (a, o) => {
+                 Put("Grunt", a, 0, 0); Put("Grunt", o, 4, 0);
+                 Script(Trig("Not yet", TriggerCondition.EndTurnAsked, t => { t.Side = Blue; }, Act(TriggerActionType.KeepTurn, null), Money(Blue, 5)),
+                        Trig("Red asks", TriggerCondition.EndTurnAsked, t => { t.Side = Red; }, Money(Red, 3)));
+             },
+             "End Turn Asked and Keep Turn (Act 2, mission 1: \"you ended your turn without building\": the turn given back): Blue asks to end its turn, the trigger fires there and then and keeps it (still Blue's turn, same day); asked again, with the trigger spent, the turn ends; Red's trigger counts only Red's asks.");
+        n++;
+        make("script-banned-units", "scriptBannedUnits", (a, o) => {
+                 o.bannedUnits = "Grunt, Marine";
+                 Put("Grunt", a, 0, 0);
+             },
+             "A side's banned units (Player.bannedUnits, Act 2: the warlords buy no grunts, the peacekeepers no conscripts): saved in the scenario file and read back; Red's HQ no longer offers a grunt (by its base name too) but still offers supplies; Blue's HQ, with nothing banned, offers the grunt.");
         n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
@@ -974,8 +990,12 @@ public static partial class Scenarios {
                 bool placed = blue.tile == Rig.At(-2, 0) && Rig.At(-2, 0).occupier == blue && Rig.At(0, 0).occupier == null && blue.active && a.units.Count == blueCount && blue.Strength > 0;
                 HexTile.NotifyEnemyInspected(red); s.Tick(0.1f);
                 bool crowded = Fired(s, "Crowd") == 1 && blue.tile != Rig.At(3, 0) && red.tile == Rig.At(3, 0) && blue.tile.Distance(Rig.At(3, 0)) == 1 && blue.tile.occupier == blue && !blue.active;
-                detail = "nothing at start " + quiet + "; Red inspected, not Blue " + inspected + "; placed on (-2,0), ready, old tile empty, nobody lost " + placed + "; placed onto a taken tile: the nearest free one, spent " + crowded;
-                return quiet && inspected && placed && crowded;
+                Unit r1 = Rig.At(-3, 3).occupier, r2 = Rig.At(3, 3).occupier;
+                MoveTo(r1, 0, 3); for (int i = 0; i < 3; i++) s.Tick(0.1f);
+                bool subject = Fired(s, "Onto the mark") == 1 && r1.tile == Rig.At(0, 4) && Rig.At(0, 3).occupier == null && r2.tile == Rig.At(3, 3);
+                detail = "nothing at start " + quiet + "; Red inspected, not Blue " + inspected + "; placed on (-2,0), ready, old tile empty, nobody lost " + placed + "; placed onto a taken tile: the nearest free one, spent " + crowded
+                       + "; {unit}: the recon that stepped onto (0,3) lifted onto (0,4), the other left " + subject;
+                return quiet && inspected && placed && crowded && subject;
             }
             case "scriptSubjectAmbush": {
                 Unit near = Rig.At(-2, 0).occupier, tree = Rig.At(3, 0).occupier, tank = Rig.At(4, -1).occupier;
@@ -1460,6 +1480,30 @@ public static partial class Scenarios {
                 bool middleStayed = middle.RealTile == Rig.At(-3, 0) && !middle.active;
                 detail = "the squad beside it fired " + fired + " (target " + before + " -> " + (target != null ? target.RealStrength : 0) + ") and stayed " + besideStayed + "; the one in the middle stayed and has used its turn " + middleStayed;
                 return fired && besideStayed && middleStayed;
+            }
+            case "scriptBannedUnits": {
+                Building redHQ = null, blueHQ = null;
+                foreach (Building b in Building.all) if (b != null && b.tile != null && b.name.StartsWith("HQ")) { if (b.owner == o) redHQ = b; else if (b.owner == a) blueHQ = b; }
+                bool read = o.bannedUnits != null && o.bannedUnits.Replace(" ", "") == "Grunt,Marine" && new PlayerData(o).bannedUnits == o.bannedUnits;
+                List<string> red = redHQ != null ? redHQ.Purchasable().ConvertAll(u => GameController.UnitName(u)) : new List<string>();
+                List<string> blue = blueHQ != null ? blueHQ.Purchasable().ConvertAll(u => GameController.UnitName(u)) : new List<string>();
+                bool noGrunt = redHQ != null && !red.Exists(n => n.StartsWith("Grunt")) && red.Contains("Supplies");
+                bool blueGrunt = blue.Exists(n => n.StartsWith("Grunt"));
+                detail = "read back from the file " + read + " ('" + o.bannedUnits + "'); Red's HQ offers " + string.Join(",", red.ToArray()) + ": no grunt, supplies still " + noGrunt + "; Blue's offers " + string.Join(",", blue.ToArray()) + ": a grunt " + blueGrunt;
+                return read && noGrunt && blueGrunt;
+            }
+            case "scriptNewFunctions8": {
+                int guard = 0;
+                while (gc.activePlayer != a && guard++ < 10) { gc.EndTurn(); s.Tick(0.1f); }
+                s.Tick(0.1f);
+                int day = gc.days;
+                gc.AskEndTurn(); s.Tick(0.1f);
+                bool kept = gc.activePlayer == a && gc.days == day && Fired(s, "Not yet") == 1 && a.money >= 5;
+                bool redNot = Fired(s, "Red asks") == 0;
+                gc.AskEndTurn(); s.Tick(0.1f);
+                bool ended = gc.activePlayer != a && Fired(s, "Not yet") == 1;
+                detail = "the first ask kept (still Blue's turn, same day, fired once) " + kept + "; Red's trigger untouched by Blue's ask " + redNot + "; the second ask ended the turn " + ended;
+                return kept && redNot && ended;
             }
             case "scriptNewFunctions6": {
                 Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };
