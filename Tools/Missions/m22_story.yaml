@@ -1,0 +1,295 @@
+# 2.2 (the owner's script, ACT_2_SCRIPT.md, Mission 2.2; the name for the flag is open). build_m22.py sets the sides
+# and rules and imports this file with scenario.py. Decisions: MISSION_2_2.md.
+# Places: our HQ (-11,11); the nearest neutral Army Base (-6,9) (the one Serge points at); the runway (-10,1) to the north;
+# the Peacekeepers' HQ (-5,-3) and their ground round (-4,-3); the Warlords' HQ (8,2); the Rebels' HQ (11,-11).
+
+# ---------------------------------------------------------------- named conditions
+- {name: Our turn, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 1}
+- name: Our HQ ours
+  when: BuildingOwned
+  Enabled: false
+  Side: PMC Vyking
+  BuildingKind: HQ
+  InArea: true
+  TileX: -11
+  TileY: 11
+- {name: Our HQ lost, when: NoneOf, Enabled: false, Parts: [Our HQ ours]}
+- name: Two of our turns since the base   # (reset by 2.2 Army Base taken)
+  when: TurnStarted
+  Enabled: false
+  Side: PMC Vyking
+  Count: 2
+- {name: Base taken, when: AfterTrigger, Enabled: false, AfterTrigger: 2.2 Army Base taken}
+# Rebels
+- {name: A Rebel seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels}
+- name: Ours near the Rebels
+  when: UnitsInArea
+  Enabled: false
+  Side: PMC Vyking
+  InArea: true
+  TileX: 8
+  TileY: -9
+  Radius: 6
+- {name: Hidden Rebel seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Rebel}
+- {name: Hidden guerilla seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Grunt Guerilla Variant}
+- {name: A hidden Rebel revealed, when: AnyOf, Enabled: false, Parts: [Hidden Rebel seen, Hidden guerilla seen]}
+- {name: None hidden revealed yet, when: NoneOf, Enabled: false, Parts: [A hidden Rebel revealed]}
+- {name: Rebels close, when: AnyOf, Enabled: false, Parts: [Ours near the Rebels, A Rebel seen]}
+# (Ambush, owner 2026-11-29: we were moving and hit an invisible unit. A Rebel firing from the fog during our turn: it
+# fired because we ran into it. Reset as each of our turns starts.)
+- {name: Rebel fired from the fog, when: FiredFromFog, Enabled: false, Side: Rebels}
+- {name: Ambushed on our turn, when: AllOf, Enabled: false, Parts: [Rebel fired from the fog, Our turn]}
+- {name: Not ambushed, when: NoneOf, Enabled: false, Parts: [Ambushed on our turn]}
+- {name: Rebels told of, when: AnyOf, Enabled: false, Parts: [Stealth said, Revealed said, Ambush said]}
+- {name: Stealth said, when: AfterTrigger, Enabled: false, AfterTrigger: 2.2 Rebel stealth}
+- {name: Revealed said, when: AfterTrigger, Enabled: false, AfterTrigger: 2.2 There they are}
+- {name: Ambush said, when: AfterTrigger, Enabled: false, AfterTrigger: 2.2 It's an ambush}
+- {name: A turn since the Rebels were told of, when: TurnStarted, Enabled: false, Side: PMC Vyking}
+- {name: We hit a Rebel, when: UnitAttacked, Enabled: false, Side: Rebels, KilledBy: PMC Vyking}
+- {name: A Rebel hit us, when: UnitAttacked, Enabled: false, Side: PMC Vyking, KilledBy: Rebels}
+- {name: Rebels fighting us, when: AnyOf, Enabled: false, Parts: [We hit a Rebel, A Rebel hit us]}
+- {name: Rebel killed by Warlords, when: UnitKilled, Enabled: false, Side: Rebels, KilledBy: Warlords}
+- {name: Warlord killed by Rebels, when: UnitKilled, Enabled: false, Side: Warlords, KilledBy: Rebels}
+# Cities
+- {name: A city damaged, when: BuildingDamaged, Enabled: false, BuildingKind: City, Value: 30}
+- {name: A settlement damaged, when: BuildingDamaged, Enabled: false, BuildingKind: Settlement, Value: 30}
+- {name: A village damaged, when: BuildingDamaged, Enabled: false, BuildingKind: Village, Value: 30}
+
+- name: Each of our turns
+  when: TurnStarted
+  Side: PMC Vyking
+  Repeat: true
+  do:
+  - ResetTrigger: {Trigger: Rebel fired from the fog}
+
+# ---------------------------------------------------------------- the Peacekeepers: passive (owner, 2026-11-29)
+# Never away from their HQ and assets (one circle round them all: Outside shapes intersect), never a capture, and no
+# side's units are theirs to fight until that side attacks them.
+- name: 2.2 Peacekeepers hold
+  when: LevelStart
+  do:
+  - AINoGoZone: {Side: Peacekeepers, On: true, MarkerId: AN ground, TileX: -4, TileY: -3, Radius: 4, Outside: true, NoFire: true}
+  - AIIgnore: {Side: Peacekeepers, BuildingSide: Neutral, On: true, MarkerId: AN no captures}
+  - AIIgnore: {Side: Peacekeepers, BuildingSide: PMC Vyking, On: true, MarkerId: AN no captures}
+  - AIIgnore: {Side: Peacekeepers, BuildingSide: Warlords, On: true, MarkerId: AN no captures}
+  - AIIgnore: {Side: Peacekeepers, BuildingSide: Rebels, On: true, MarkerId: AN no captures}
+  - AIIgnore: {Side: Peacekeepers, UnitSide: PMC Vyking, On: true, MarkerId: AN leaves us be}
+  - AIIgnore: {Side: Peacekeepers, UnitSide: Warlords, On: true, MarkerId: AN leaves the Warlords be}
+  - AIIgnore: {Side: Peacekeepers, UnitSide: Rebels, On: true, MarkerId: AN leaves the Rebels be}
+- name: AN attacked by us
+  when: UnitAttacked
+  Side: Peacekeepers
+  KilledBy: PMC Vyking
+  do:
+  - AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves us be, On: false}
+- name: AN attacked by the Warlords
+  when: UnitAttacked
+  Side: Peacekeepers
+  KilledBy: Warlords
+  do:
+  - AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves the Warlords be, On: false}
+- name: AN attacked by the Rebels
+  when: UnitAttacked
+  Side: Peacekeepers
+  KilledBy: Rebels
+  do:
+  - AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves the Rebels be, On: false}
+
+# ---------------------------------------------------------------- the start
+- name: 2.2 Mission start
+  when: LevelStart
+  do:
+  - ShowMarker: {Marker: Highlight, MarkerId: base, TileX: -6, TileY: 9, Text: Army Base}
+  - CameraFocus: {TileX: -6, TileY: 9, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Serge Vasiliev: That there is an Army Base. It can make all sorts of land units;"
+    - "Serge Vasiliev: once we got it we can make tanks, artillery, even rockets and missiles. We can't let anyone else have it."
+  - HideMarker: {MarkerId: base}
+
+# ---------------------------------------------------------------- the Peacekeepers
+- name: 2.2 AN engaged
+  when: UnitAttacked
+  Side: Peacekeepers
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "AN Peacekeeper: Allied Nations Peacekeeper! We're under attack! Requesting immediate support!"
+    - "Marek Kovac: Negative, our rules of engagement do not permit us to secure the base. Maintain position and hold the line."
+    - "Marek Kovac: This is a peacekeeping mission, not a war."
+# (The defensive line: their ground drawn in round the HQ.)
+- name: 2.2 AN overrun
+  when: UnitKilled
+  Side: Peacekeepers
+  Count: 4
+  do:
+  - Dialogue:
+    - "AN Peacekeeper: Sir, we're being overrun!"
+    - "Marek Kovac: All units, fall back to the defensive line. We cannot win this fight."
+    - "AN Peacekeeper: What about the civilians?"
+    - "Fandala: Don't leave us! They'll kill us all!"
+  - AINoGoZone: {Side: Peacekeepers, MarkerId: AN ground, On: false}
+  - AINoGoZone: {Side: Peacekeepers, On: true, MarkerId: AN ground, TileX: -4, TileY: -3, Radius: 2, Outside: true, NoFire: true}
+- name: 2.2 AN HQ captured
+  when: BuildingCaptured
+  Side: Any
+  BuildingKind: HQ
+  InArea: true
+  TileX: -5
+  TileY: -3
+  do:
+  - Dialogue:
+    - "Marek Kovac: We cannot hold this sector. All units, begin tactical withdrawal. We are regrouping at the new defensive line."
+    - "Serge Vasiliev: Probably better not to start an international incident."
+  # (Their withdrawal: they leave the board.)
+  - DestroyUnits: {UnitSide: Peacekeepers, Withdraw: true}
+- name: 2.2 Rebels kill a Peacekeeper
+  when: UnitKilled
+  Side: Peacekeepers
+  KilledBy: Rebels
+  do:
+  - Dialogue:
+    - "Rebel: God is Great!"
+- name: 2.2 Peacekeepers fire on the Rebels
+  when: UnitAttacked
+  Side: Rebels
+  KilledBy: Peacekeepers
+  do:
+  - Dialogue:
+    - "AN Peacekeeper: Contact with hostiles!"
+    - "Rebel: The Cog returns! Die, colonist!"
+
+# ---------------------------------------------------------------- the base and the runway
+- name: 2.2 Army Base taken
+  when: BuildingCaptured
+  Side: PMC Vyking
+  BuildingKind: ArmyBase
+  do:
+  - ResetTrigger: {Trigger: Two of our turns since the base}
+- name: 2.2 The airbase
+  when: AllOf
+  Parts: [Base taken, Two of our turns since the base]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: There's an old stockpile of Blue Sun gear in an airbase north of here, including Battle Copters. That's where the Warlords get their aviation."
+  - CameraFocus: {TileX: -10, TileY: 1, Zoom: 17, Seconds: 0.8}
+  - ShowMarker: {MarkerId: runway, TileX: -10, TileY: 1, Text: Runway}
+  - Dialogue:
+    - "Serge Vasiliev: If you secure it, we'll be able to get a few helicopters of our own. Let's not let the Warlords get all the fun toys."
+# (Owner: the copters on valid tiles nearby; a grunt is on the runway taking it.)
+- name: 2.2 Runway captured
+  when: BuildingCaptured
+  Side: PMC Vyking
+  BuildingKind: Runway
+  InArea: true
+  TileX: -10
+  TileY: 1
+  do:
+  - HideMarker: {MarkerId: runway}
+  - SpawnUnit: {Side: PMC Vyking, UnitKind: Battle Copter, TileX: -10, TileY: 1, Count: 2, Value: 6, UnitTag: Battle Copter}
+  - CameraFocus: {TileX: -10, TileY: 1, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Serge Vasiliev: The runway is ours. We're in business now, kid."
+- name: 2.2 Battle Copter
+  when: UnitSelected
+  Side: PMC Vyking
+  UnitKind: Battle Copter
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: This is a Federation special unit. Unlike a normal gunship or transport helicopter, it can both transport infantry and fight."
+    - "Serge Vasiliev: It's expensive but more versatile. Keep it safe until you need it."
+
+# ---------------------------------------------------------------- the Rebels
+- name: 2.2 It's an ambush
+  when: AnyOf
+  Parts: [Ambushed on our turn]
+  do:
+  - ResetTrigger: {Trigger: A turn since the Rebels were told of}
+  - Dialogue:
+    - "Federation Soldier: It's an ambush! Rebels!"
+    - "Rebel: Infidels! Die for your sins!"
+- name: 2.2 There they are
+  when: AllOf
+  Parts: [A hidden Rebel revealed, Not ambushed]
+  do:
+  - ResetTrigger: {Trigger: A turn since the Rebels were told of}
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Serge Vasiliev: There they are."
+- name: 2.2 Rebel stealth
+  when: AllOf
+  Parts: [Rebels close, None hidden revealed yet]
+  do:
+  - ResetTrigger: {Trigger: A turn since the Rebels were told of}
+  - Dialogue:
+    - "Serge Vasiliev: Watch out. The rebel infantry is a stealth unit - that means you need to have a ground unit within 2 tiles of it to reveal it,"
+    - "Serge Vasiliev: otherwise you won't see it or be able to engage it. Use your infantry to sweep the towns and forests before your more valuable troops."
+- name: 2.2 Glory to God
+  when: AllOf
+  Parts: [Rebels told of, A turn since the Rebels were told of, Rebels fighting us]
+  do:
+  - Dialogue:
+    - "Rebel: Glory to God! Peace be upon the Prophet!"
+- name: 2.2 Rebels and Warlords at each other
+  when: AnyOf
+  Parts: [Rebel killed by Warlords, Warlord killed by Rebels]
+  do:
+  - Dialogue:
+    - "Warlord: You can't stop us! We take what we want!"
+
+# ---------------------------------------------------------------- the Warlords and the rest
+- name: 2.2 A Warlord down
+  when: UnitKilled
+  Side: Warlords
+  KilledBy: PMC Vyking
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: One less warlord to worry about. Keep it up."
+- name: 2.2 Enemy tank
+  when: UnitSpotted
+  SeenBy: PMC Vyking
+  UnitKind: Tank
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Serge Vasiliev: Heads up. Looks like someone got their hands on some Union-grade armor."
+- name: 2.2 Enemy rocket
+  when: UnitSpotted
+  SeenBy: PMC Vyking
+  UnitKind: Rocket Artillery
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Serge Vasiliev: They've got long-range support, too. Watch your step."
+- name: 2.2 City damaged
+  when: AnyOf
+  Parts: [A city damaged, A settlement damaged, A village damaged]
+  do:
+  - Dialogue:
+    - "Fandala: My home! They've destroyed my home!"
+
+# ---------------------------------------------------------------- HQs and the end (owner: 2 of the 3 enemy HQs win)
+- name: 2.2 Rebel HQ captured
+  when: BuildingCaptured
+  Side: PMC Vyking
+  BuildingKind: HQ
+  InArea: true
+  TileX: 11
+  TileY: -11
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: One less nest of vipers to worry about."
+# (Serge's Warlord HQ line, "Looks like our work here is done.", ends the mission whichever two HQs it was.)
+- name: 2.2 Victory
+  when: BuildingOwned
+  Side: PMC Vyking
+  BuildingKind: HQ
+  Count: 3
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Looks like our work here is done."
+  - Win: {Side: PMC Vyking}
+- name: 2.2 Defeat
+  when: AnyOf
+  Parts: [Our HQ lost]
+  do:
+  - Lose: {Side: PMC Vyking}
