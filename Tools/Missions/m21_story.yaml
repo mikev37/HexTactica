@@ -220,6 +220,20 @@
     - "Serge Vasiliev: Just keep driving. Our client is expecting us."
 
 # ---------------------------------------------------------------- the palace and the HQ lessons
+# (Owner, 2026-11-29: a unit that arrives on the palace HQ itself is moved one tile over, so the HQ can build. Listed before
+# the palace, so it is looked at while we are not there yet: only the arrival, never a unit bought onto the HQ later.)
+- name: Ours onto the HQ
+  when: UnitEnters
+  Enabled: false
+  Side: PMC Vyking
+  InArea: true
+  TileX: 3
+  TileY: 4
+- name: 2.1 Off the HQ
+  when: AllOf
+  Parts: [Ours onto the HQ, Not at the palace]
+  do:
+  - PlaceUnits: {UnitTag: "{unit}", TileX: 3, TileY: 5}
 # (Script: "A recon arrives at the palace". Any of ours next to it or on it, so a lost recon can't stall the mission.)
 - name: 2.1 The palace
   when: UnitEnters

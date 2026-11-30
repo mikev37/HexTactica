@@ -175,9 +175,12 @@ public static partial class Scenarios {
                             Act(TriggerActionType.PlaceUnits, x => { x.UnitSide = Blue; x.UnitKind = "Grunt"; x.TileX = -2; x.TileY = 0; x.ReadyToAct = true; })),
                         Trig("Blue inspected", TriggerCondition.EnemyInspected, t => { t.Side = Blue; }),
                         Trig("Crowd", TriggerCondition.EnemyInspected, t => { t.Side = Red; t.Count = 2; },
-                            Act(TriggerActionType.PlaceUnits, x => { x.UnitSide = Blue; x.UnitKind = "Grunt"; x.TileX = 3; x.TileY = 0; x.ReadyToAct = false; })));
+                            Act(TriggerActionType.PlaceUnits, x => { x.UnitSide = Blue; x.UnitKind = "Grunt"; x.TileX = 3; x.TileY = 0; x.ReadyToAct = false; })),
+                        Trig("Onto the mark", TriggerCondition.UnitEnters, t => { t.Side = Blue; t.UnitKind = "Recon"; t.InArea = true; t.TileX = 0; t.TileY = 3; t.Radius = 0; },
+                            Act(TriggerActionType.PlaceUnits, x => { x.UnitTag = ScenarioScript.SubjectName; x.TileX = 0; x.TileY = 4; })));
+                 Put("Recon", a, -3, 3); Put("Recon", a, 3, 3);
              },
-             "Enemy Inspected and Place Units: the player clicking a Red unit to see its reach counts for a Red filter, not a Blue one; Place Units lifts the Blue grunt onto (-2,0) at once, ready to act, its old tile left empty, nobody killed; placed onto a tile taken (the Red grunt's), it stands on the nearest free tile instead, spent as asked.");
+             "Enemy Inspected and Place Units: the player clicking a Red unit to see its reach counts for a Red filter, not a Blue one; Place Units lifts the Blue grunt onto (-2,0) at once, ready to act, its old tile left empty, nobody killed; placed onto a tile taken (the Red grunt's), it stands on the nearest free tile instead, spent as asked; Unit Name {unit} (Act 2, mission 1: off the palace HQ): only the recon that stepped onto (0,3) is lifted onto (0,4), not the other.");
         n++;
         make("script-subject-ambush", "scriptSubjectAmbush", (a, o) => {
                  Put("Grunt", o, -2, 0); Put("Grunt", o, 3, 0); Put("Tank", a, 4, -1);
@@ -981,8 +984,12 @@ public static partial class Scenarios {
                 bool placed = blue.tile == Rig.At(-2, 0) && Rig.At(-2, 0).occupier == blue && Rig.At(0, 0).occupier == null && blue.active && a.units.Count == blueCount && blue.Strength > 0;
                 HexTile.NotifyEnemyInspected(red); s.Tick(0.1f);
                 bool crowded = Fired(s, "Crowd") == 1 && blue.tile != Rig.At(3, 0) && red.tile == Rig.At(3, 0) && blue.tile.Distance(Rig.At(3, 0)) == 1 && blue.tile.occupier == blue && !blue.active;
-                detail = "nothing at start " + quiet + "; Red inspected, not Blue " + inspected + "; placed on (-2,0), ready, old tile empty, nobody lost " + placed + "; placed onto a taken tile: the nearest free one, spent " + crowded;
-                return quiet && inspected && placed && crowded;
+                Unit r1 = Rig.At(-3, 3).occupier, r2 = Rig.At(3, 3).occupier;
+                MoveTo(r1, 0, 3); for (int i = 0; i < 3; i++) s.Tick(0.1f);
+                bool subject = Fired(s, "Onto the mark") == 1 && r1.tile == Rig.At(0, 4) && Rig.At(0, 3).occupier == null && r2.tile == Rig.At(3, 3);
+                detail = "nothing at start " + quiet + "; Red inspected, not Blue " + inspected + "; placed on (-2,0), ready, old tile empty, nobody lost " + placed + "; placed onto a taken tile: the nearest free one, spent " + crowded
+                       + "; {unit}: the recon that stepped onto (0,3) lifted onto (0,4), the other left " + subject;
+                return quiet && inspected && placed && crowded && subject;
             }
             case "scriptSubjectAmbush": {
                 Unit near = Rig.At(-2, 0).occupier, tree = Rig.At(3, 0).occupier, tank = Rig.At(4, -1).occupier;

@@ -1219,7 +1219,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerActionType.PlaceUnits: {
                 // (The tile is where they go, not an area they must be in.)
                 UnitFilter who = UnitFilter.Of(a); who.inArea = false;
-                List<Unit> placed = ScenarioGame.Units(who);
+                List<Unit> placed = IsSubject(a.UnitTag) ? UnitsFor(t, a, r) : ScenarioGame.Units(who);   // ({unit}: the unit the trigger fired about)
                 if (placed.Count == 0) { Warn(t, "Place Units: no unit matches."); return; }
                 if (ScenarioGame.Tile(a.TileX, a.TileY) == null) { Warn(t, "Place Units: no tile (" + a.TileX + "," + a.TileY + ")."); return; }
                 int n = ScenarioGame.Place(placed, a.TileX, a.TileY, a.ReadyToAct);
