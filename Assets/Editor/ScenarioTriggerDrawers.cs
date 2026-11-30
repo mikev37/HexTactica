@@ -149,7 +149,7 @@ static class TriggerFields {
             case TriggerActionType.PlaceBuilding: return new[] { "BuildingKind", "Side", "TileX", "TileY" };
             case TriggerActionType.SetAIObjective: return new[] { "Side", "On", "TileX", "TileY", "Value", "AsHQ" };
             case TriggerActionType.BonusStars: return new[] { "Value", "Text" };
-            case TriggerActionType.RevealArea: return new[] { "Side", "On", "TileX", "TileY", "Radius", "MarkerId" };
+            case TriggerActionType.RevealArea: return new[] { "Side", "On", "TileX", "TileY", "AtUnit", "Radius", "MarkerId" };
             case TriggerActionType.HighlightUI: return new[] { "Text", "On", "MarkerId" };
             case TriggerActionType.SetTeam: return new[] { "Side", "Value" };
             case TriggerActionType.SetAIProfile: return new[] { "Side", "Text" };
@@ -310,7 +310,7 @@ static class TriggerFields {
             case TriggerActionType.StrikeTile: return Units(Side(a.UnitSide) + "'s", a.UnitKind, a.UnitTag, false, 0, 0, 0) + " strike " + at;
             case TriggerActionType.CameraFrameBoard: return "Camera on the whole board";
             case TriggerActionType.BonusStars: return (a.Value >= 0 ? "+" : "") + a.Value + " star" + (a.Value == 1 || a.Value == -1 ? "" : "s") + (string.IsNullOrEmpty(a.Text) ? "" : ": " + Short(a.Text));
-            case TriggerActionType.RevealArea: return a.On ? "Reveal within " + a.Radius + " of " + at + " to " + Side(a.Side) : (string.IsNullOrEmpty(a.MarkerId) ? "Hide every revealed area" : "Hide revealed '" + a.MarkerId + "'");
+            case TriggerActionType.RevealArea: return a.On ? "Reveal within " + a.Radius + " of " + (string.IsNullOrEmpty(a.AtUnit) ? at : a.AtUnit) + " to " + Side(a.Side) : (string.IsNullOrEmpty(a.MarkerId) ? "Hide every revealed area" : "Hide revealed '" + a.MarkerId + "'");
             case TriggerActionType.HighlightUI: return (a.On ? "Highlight " : "Stop highlighting ") + (string.IsNullOrEmpty(a.Text) ? "'" + a.MarkerId + "'" : a.Text);
             case TriggerActionType.SetTeam: return Side(a.Side) + " joins team " + a.Value;
             case TriggerActionType.KeepTurn: return "the turn just ended is kept: play on";

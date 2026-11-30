@@ -442,6 +442,14 @@ public static partial class Scenarios {
              },
              "A side's banned units (Player.bannedUnits, Act 2: the warlords buy no grunts, the peacekeepers no conscripts): saved in the scenario file and read back; Red's HQ no longer offers a grunt (by its base name too) but still offers supplies; Blue's HQ, with nothing banned, offers the grunt.");
         n++;
+        make("script-reveal-at-unit", "scriptRevealAtUnit", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Put("Grunt", o, 4, 0);
+                 Script(Trig("Show the spy", TriggerCondition.TurnStarted, t => { t.Side = Blue; t.Count = 2; },
+                     Act(TriggerActionType.RevealArea, x => { x.Side = Blue; x.AtUnit = "Spy"; x.Radius = 1; x.MarkerId = "spy"; })));
+             },
+             "Reveal Area round a unit (At Unit; Act 2, mission 4: the Coalition meets a pirate): with fog on, Blue sees the tiles round Red's unit named Spy, far out of its own sight; the unit moved off, the reveal stays where it was.");
+        n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
@@ -1513,6 +1521,19 @@ public static partial class Scenarios {
                 bool blueGrunt = blue.Exists(n => n.StartsWith("Grunt"));
                 detail = "read back from the file " + read + " ('" + o.bannedUnits + "'); Red's HQ offers " + string.Join(",", red.ToArray()) + ": no grunt, supplies still " + noGrunt + "; Blue's offers " + string.Join(",", blue.ToArray()) + ": a grunt " + blueGrunt;
                 return read && noGrunt && blueGrunt;
+            }
+            case "scriptRevealAtUnit": {
+                Unit spy = Rig.At(4, 0).occupier; spy.personal_name = "Spy";   // (the file keeps no names: named here)
+                gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh();
+                int g = 0; do { gc.EndTurn(); s.Tick(0.2f); } while ((gc.activePlayer != a || Fired(s, "Show the spy") == 0) && g++ < 6);
+                for (int i = 0; i < 4; i++) s.Tick(0.2f);
+                FogOfWar.Changed(); FogOfWar.Refresh();
+                bool seen = FogOfWar.TileVisible(a, Rig.At(4, 0)) && FogOfWar.TileVisible(a, Rig.At(5, 0)), far = !FogOfWar.TileVisible(a, Rig.At(4, 3));
+                ScenarioGame.Place(new List<Unit> { spy }, 4, 3, true); FogOfWar.Changed(); FogOfWar.Refresh(); s.Tick(0.2f);
+                bool stays = FogOfWar.TileVisible(a, Rig.At(5, 0)) && !FogOfWar.TileVisible(a, Rig.At(4, 4));
+                gc.fogOfWar = false; FogOfWar.Reset(); FogOfWar.Refresh();
+                detail = "round the spy seen " + seen + ", beyond it not " + far + "; the spy moved off, the reveal stays where it was " + stays;
+                return seen && far && stays;
             }
             case "scriptNewFunctions8": {
                 int guard = 0;

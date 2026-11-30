@@ -1258,8 +1258,16 @@ public class ScenarioScript : MonoBehaviour {
                 return;
             case TriggerActionType.RevealArea: {
                 if (a.On) {
-                    string id = string.IsNullOrEmpty(a.MarkerId) ? "reveal:" + a.TileX + "," + a.TileY : a.MarkerId;
-                    ShownReveal rv = new ShownReveal { Id = id, Side = a.Side, TileX = a.TileX, TileY = a.TileY, Radius = Mathf.Max(0, a.Radius) };
+                    int rx = a.TileX, ry = a.TileY;
+                    if (!string.IsNullOrEmpty(a.AtUnit)) {   // (round a unit, where it stands as the action runs: the reveal stays there)
+                        Unit u = NamedFor(a.AtUnit, r);
+                        HexTile at = u != null && u.RealTile != null ? u.RealTile : u != null && u.trasnporter != null ? u.trasnporter.RealTile : null;
+                        if (at == null && IsSubject(a.AtUnit) && r != null) at = r.SubjectAt;
+                        if (at == null) { Warn(t, "Reveal Area: no unit named '" + a.AtUnit + "' on the board."); return; }
+                        rx = at.x; ry = at.y;
+                    }
+                    string id = string.IsNullOrEmpty(a.MarkerId) ? "reveal:" + rx + "," + ry : a.MarkerId;
+                    ShownReveal rv = new ShownReveal { Id = id, Side = a.Side, TileX = rx, TileY = ry, Radius = Mathf.Max(0, a.Radius) };
                     reveals.Add(rv);
                     Reveal(rv);
                 } else {
