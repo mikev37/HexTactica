@@ -294,13 +294,6 @@ public class ScenarioScript : MonoBehaviour {
         return u => (seen == null || seen(u)) && u.AttackRange > 0 && u.Firepower > 0;
     }
 
-    /// <summary>Building Owned's Only Seen: a side matching <paramref name="by"/> has the tile in sight now ("a city in sight").</summary>
-    static bool InSightOf(long by, HexTile at) {
-        foreach (Player p in ScenarioGame.Players)
-            if (p != null && !p.eliminated && ScenarioGame.SideIs(p, by) && FogOfWar.TileVisible(p, at)) return true;
-        return false;
-    }
-
     /// <summary>Only Seen: units the Seen By side has in sight now; else every unit (null).</summary>
     static Func<Unit, bool> SeenFilter(ScenarioTrigger t) {
         if (!t.OnlySeen) return null;
@@ -405,7 +398,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerCondition.BuildingOwned: {
                 BuildingFilter bf = BuildingFilter.Of(t);
                 int n = 0;
-                foreach (Building b in Building.all) if (ScenarioGame.Matches(b, bf, false) && !b.Destroyed && ScenarioGame.SideIs(b.RealOwner, t.Side) && (!t.OnlySeen || InSightOf(t.SeenBy, b.tile))) n++;
+                foreach (Building b in Building.all) if (ScenarioGame.Matches(b, bf, false) && !b.Destroyed && ScenarioGame.SideIs(b.RealOwner, t.Side)) n++;
                 return n >= count;
             }
             case TriggerCondition.AfterTrigger: {

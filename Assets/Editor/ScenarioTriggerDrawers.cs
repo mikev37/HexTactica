@@ -53,7 +53,7 @@ static class TriggerFields {
             case TriggerCondition.StrikeLanded: return new[] { "Side", "UnitKind", "InArea", "Count" };
             case TriggerCondition.BuildingCaptured:
             case TriggerCondition.BuildingSelected:
-            case TriggerCondition.BuildingOwned: return new[] { "Side", "BuildingKind", "InArea", "OnlySeen", "SeenBy", "Count" };
+            case TriggerCondition.BuildingOwned: return new[] { "Side", "BuildingKind", "InArea", "Count" };
             case TriggerCondition.BuildingDestroyed: return new[] { "BuildingKind", "InArea", "Count" };
             case TriggerCondition.DayReached: return new[] { "Value", "Side" };
             case TriggerCondition.MoneyAtLeast:
@@ -282,7 +282,7 @@ static class TriggerFields {
             case TriggerCondition.UnitSpotted: return Side(t.SeenBy) + " spots " + units + times;
             case TriggerCondition.StrikeLaunched: return units + " launches a strike" + times;
             case TriggerCondition.StrikeLanded: return "a strike by " + units + " lands" + times;
-            case TriggerCondition.BuildingOwned: return building + " held by " + Side(t.Side) + (t.OnlySeen ? " in " + Side(t.SeenBy) + "'s sight" : "");
+            case TriggerCondition.BuildingOwned: return building + " held by " + Side(t.Side);
             case TriggerCondition.AfterTrigger: return "after '" + t.AfterTrigger + "'";
             case TriggerCondition.AllOf: return "all of " + Names(t.Parts);
             case TriggerCondition.AnyOf: return "any of " + Names(t.Parts);

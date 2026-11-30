@@ -418,15 +418,6 @@ public static partial class Scenarios {
              },
              "Turn Losses (Act 1, mission 8: the Blakians cutting off Jori's front): over one Blue turn, a Red squad shot dead by Blue and another cut off (its FOB taken) count 2: met for 2, not 3; Red's own turn after it costs Red nothing new (the squad already cut off when it began is not counted again).");
         n++;
-        make("script-new-functions-7", "scriptNewFunctions7", (a, o) => {
-                 Put("Grunt", a, 0, 0);
-                 Rig.PlaceBuilding("City", null, 0, 2); Rig.PlaceBuilding("City", null, 0, -5);
-                 Script(Trig("Near city seen", TriggerCondition.BuildingOwned, t => { t.Side = TriggerSide.Any; t.BuildingKind = "City"; t.InArea = true; t.TileX = 0; t.TileY = 2; t.OnlySeen = true; t.SeenBy = Blue; }),
-                        Trig("Far city seen", TriggerCondition.BuildingOwned, t => { t.Side = TriggerSide.Any; t.BuildingKind = "City"; t.InArea = true; t.TileX = 0; t.TileY = -5; t.OnlySeen = true; t.SeenBy = Blue; }),
-                        Trig("Far city there", TriggerCondition.BuildingOwned, t => { t.Side = TriggerSide.Neutral; t.BuildingKind = "City"; t.InArea = true; t.TileX = 0; t.TileY = -5; }));
-             },
-             "Building Owned's Only Seen (Act 2, mission 1: \"a city in sight\"): with fog on, a neutral city 2 tiles from Blue's grunt is in Blue's sight and one 5 away is not (though it is there, held by nobody); the grunt moved next to it, the far one is seen too.");
-        n++;
         make("script-new-functions-8", "scriptNewFunctions8", (a, o) => {
                  Put("Grunt", a, 0, 0); Put("Grunt", o, 4, 0);
                  Script(Trig("Not yet", TriggerCondition.EndTurnAsked, t => { t.Side = Blue; }, Act(TriggerActionType.KeepTurn, null), Money(Blue, 5)),
@@ -1461,18 +1452,6 @@ public static partial class Scenarios {
                 bool seenShot = Fired(s, "Any shot") == 1 && s.Find("Unseen shot").Events == 1;
                 detail = "Near Enemy within 3 not 2 " + near + ", Ready Only waits for a ready squad " + ready + "; Set AI Profile " + profile + " ('" + named + "'); Unseen shot counted " + unseen + " (target hidden " + hidden + "), a shot at a squad in sight not counted " + seenShot + " (any shot fired " + Fired(s, "Any shot") + ")";
                 return near && ready && profile && unseen && seenShot;
-            }
-            case "scriptNewFunctions7": {
-                Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };
-                Unit grunt = Rig.At(0, 0).occupier;
-                gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh();
-                settle();
-                bool near = Fired(s, "Near city seen") == 1, notFar = Fired(s, "Far city seen") == 0, there = Fired(s, "Far city there") == 1;
-                ScenarioGame.Place(new List<Unit> { grunt }, 0, -4, true); FogOfWar.Changed(); FogOfWar.Refresh(); settle();
-                bool far = Fired(s, "Far city seen") == 1;
-                gc.fogOfWar = false; FogOfWar.Reset(); FogOfWar.Refresh();
-                detail = "the city 2 away seen " + near + ", the one 5 away not " + notFar + " (though there " + there + "); seen once the grunt stands by it " + far;
-                return near && notFar && there && far;
             }
             case "scriptNewFunctions8": {
                 int guard = 0;

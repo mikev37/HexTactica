@@ -102,20 +102,15 @@
   when: NoneOf
   Enabled: false
   Parts: [Our HQ ours]
-- name: A city in sight
-  when: BuildingOwned
-  Enabled: false
-  Side: Any
-  BuildingKind: City
-  OnlySeen: true
-  SeenBy: PMC Vyking
-- name: A village in sight
-  when: BuildingOwned
-  Enabled: false
-  Side: Any
-  BuildingKind: Village
-  OnlySeen: true
-  SeenBy: PMC Vyking
+# ("In sight" read as nearby, as Act 1 did: one of ours within 4 tiles. A recon sees 5.)
+- {name: Near city 1, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: 4, TileY: 3, Radius: 4}
+- {name: Near city 2, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: 2, TileY: 3, Radius: 4}
+- {name: Near city 3, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: 0, TileY: 6, Radius: 4}
+- {name: Near city 4, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: 3, TileY: -1, Radius: 4}
+- {name: Near village 1, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -3, TileY: -3, Radius: 4}
+- {name: Near village 2, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: 4, TileY: -7, Radius: 4}
+- {name: A city in sight, when: AnyOf, Enabled: false, Parts: [Near city 1, Near city 2, Near city 3, Near city 4]}
+- {name: A village in sight, when: AnyOf, Enabled: false, Parts: [Near village 1, Near village 2]}
 - {name: Grunt on city 1, when: UnitsInArea, Enabled: false, Side: PMC Vyking, UnitKind: Grunt, InArea: true, TileX: 4, TileY: 3}
 - {name: Grunt on city 2, when: UnitsInArea, Enabled: false, Side: PMC Vyking, UnitKind: Grunt, InArea: true, TileX: 2, TileY: 3}
 - {name: Grunt on city 3, when: UnitsInArea, Enabled: false, Side: PMC Vyking, UnitKind: Grunt, InArea: true, TileX: 0, TileY: 6}
