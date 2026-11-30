@@ -371,36 +371,19 @@
   - ResetTrigger: {Trigger: A turn since Gena's warning}
   - EnableTrigger: {Trigger: 8.20 Too much blood}
 
-- name: 8.22 Blakian rats   # (3 of his cut off at once, or 3 killed by the loyalists)
-  when: AnyOf
-  Parts: [Jori's cut off before the mutiny, Three of Jori's killed by the loyalists]
+- name: 8.22 Blakian rats   # (owner, 2026-11-29: one loyalist turn costs him 3 or more units, destroyed or cut off)
+  when: TurnLosses
+  Side: Army Group Blue
+  KilledBy: Blakian Loyalists
+  Value: 3
   do:
   - Dialogue:
     - "Jori: Ugh! These damn Blakian rats are a thorn in my side. I'll deal with you later, Commander."
-- name: Jori's cut off
-  when: UnitCutOff
-  Enabled: false
-  Side: Army Group Blue
-  Count: 3
-- name: Jori loyal
-  when: NoneOf
-  Enabled: false
-  Parts: [Jori hostile]
-- name: Jori's cut off before the mutiny   # (after it, we are the likelier cause)
-  when: AllOf
-  Enabled: false
-  Parts: [Jori's cut off, Jori loyal]
-- name: Three of Jori's killed by the loyalists
-  when: UnitKilled
-  Enabled: false
-  Side: Army Group Blue
-  KilledBy: Blakian Loyalists
-  Count: 3
-- name: 8.23 Bled dry   # (6 of his killed by the loyalists)
+- name: 8.23 Bled dry   # (10 of his killed by the loyalists: owner, 2026-11-29)
   when: UnitKilled
   Side: Army Group Blue
   KilledBy: Blakian Loyalists
-  Count: 6
+  Count: 10
   do:
   - Dialogue:
     - "Jori: Half my men lost to these Blakian savages! If you won't help me, Commander, then stay out of my way!"

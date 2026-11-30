@@ -107,6 +107,8 @@ public enum TriggerCondition {
     UnitAttacked = 46,
     /// <summary>Now: at least *Count* matching units stand within *Value* tiles of an enemy unit (a unit of a side at war with theirs). Ready Only: only units still able to act. "Anna is within 4 of an enemy".</summary>
     NearEnemy = 47,
+    /// <summary>Over one turn of the *Killed By* side, at least *Value* units matching the unit filter were destroyed by it, or were in supply when that turn began and are cut off when it ends ("the Blakians cut off a chunk of his front"). Judged at the end of each such turn; Count times.</summary>
+    TurnLosses = 48,
 }
 
 /// <summary>What a trigger does. Saved by number: append only (see the top of this file).</summary>
@@ -475,6 +477,9 @@ public class ScenarioTrigger {
     [NonSerialized] public HexTile SubjectAt;
     /// <summary>Unit Cut Off: the last reading on the real board (kept while a move's preview shows a what-if).</summary>
     [NonSerialized] public bool CutOffMet;
+    /// <summary>Turn Losses, during a turn of its Killed By side: the matching units in supply when it began, and those it destroyed so far.</summary>
+    [NonSerialized] internal HashSet<Unit> TurnSupplied;   // (not public: kept out of the saved script)
+    [NonSerialized] internal int TurnKills;
 }
 
 /// <summary>A marker shown on the board by a Show Marker action (kept in a save).</summary>

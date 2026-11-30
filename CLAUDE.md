@@ -2,7 +2,7 @@
 
 ## Tests
 - **Scenario or campaign content only** (triggers, maps, dialogue, flags): don't run the test suite. If you're unsure how a trigger will play, write one temporary probe, run just that probe, then delete it.
-- **Code changes:** run only the checks that cover the code you touched: `bash Tests/run.sh Assets ONLY=<check name>`. A check that lives in `Tests/ScenarioTriggerChecks.cs` needs `PROBE=export bash Tests/run.sh Assets` first, so its scenario file is exported.
+- **Code changes:** run only the checks that cover the code you touched: `ONLY=rules NAME=<check name> bash Tests/run.sh Assets` (environment variables before the command; written after it, they are ignored and the whole suite runs). A check that lives in `Tests/ScenarioTriggerChecks.cs` needs `PROBE=export bash Tests/run.sh Assets` first, so its scenario file is exported.
 - **Full suite** (`ONLY=rules`): only before merging a large engine change.
 - **After an export**, revert the five files that always drift: `git checkout -- Tests/Scenarios/{ai-strike-fire,script-strike,strike-log-replay,strike-missile,strike-save}.dat`. Delete any `Tests/Scenarios/zz-*.dat`.
 - **No per-mission tests in the repo.** Every new trigger condition or action gets one rule check.
