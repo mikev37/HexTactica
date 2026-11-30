@@ -12,9 +12,10 @@ ROOT = sys.argv[1]
 OUT = os.path.join(ROOT, "Assets/Resources/Campaign/Scenarios/2.3 The Deep Desert.dat")
 d = S.load(os.path.join(HERE, "maps", "2.3-proposed.dat"))
 US, REBELS, WARLORDS = 0, 112, 113
-# The Rebels' waves (owner, 2026-11-30: from the desert, places improvised): open sand at least 5 tiles from any building
-# and 12 from our HQ, one north, one south, one east; at each, out of sight, 2 Rebels and a technical (first values).
-WAVE_FROM = [(-1, -10), (1, 11), (12, -12)]
+# The Rebels' waves (owner, 2026-11-30: from the desert, places improvised; second note: they were fighting the Warlords
+# more than us): open sand on our side of the map, 11 or more from every Warlord building, 9 to 13 from our HQ and 3 or
+# more from any building: west, south, south-east. At each, out of sight, 2 Rebels and a technical (first values).
+WAVE_FROM = [(-12, 1), (-3, 11), (1, 9)]
 WAVE = ["Rebel", "Rebel", "Recon"]
 
 def side(pid, name, ai, eliminable, profile, banned):
@@ -36,6 +37,13 @@ hqs = {b["owner_id"]: (b["x"], b["y"]) for b in d["buildings"] if S.bkind(b) == 
 assert hqs == {US: (-12, 12), WARLORDS: (4, -5)}, hqs
 T = {(t["x"], t["y"]): t for t in d["tiles"]}
 for xy in WAVE_FROM: assert T[xy]["terrain"] in ("Sand", "Dune"), (xy, T[xy]["terrain"])
+# The villages (owner, 2026-11-30: the player gets little cash to try things with; make them grant a bunch). A building's
+# income is its prefab's: the file's "income" isn't read back. So each is a Rich Village (Resources/CampaignBuildings): a
+# Village earning 2000 a turn (first value; a plain one earns 500).
+for b in d["buildings"]:
+    if S.bkind(b) == "Village":
+        b["gameobject_name"], b["income"] = "Rich Village(Clone)", 2000
+assert sum(1 for b in d["buildings"] if b["gameobject_name"] == "Rich Village(Clone)") == 8
 
 story = S.from_yaml(open(os.path.join(HERE, "m23_story.yaml"), encoding="utf-8").read(), d)
 C = S.ENUMS["TriggerCondition"]; A = S.ENUMS["TriggerActionType"]
