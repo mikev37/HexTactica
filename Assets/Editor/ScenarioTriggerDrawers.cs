@@ -17,9 +17,9 @@ static class TriggerFields {
             case TriggerCondition.LevelStart: return new string[0];
             case TriggerCondition.UnitEnters:
             case TriggerCondition.UnitsInArea: return new[] { "Side", "UnitKind", "UnitTag", "Area", "OnTerrain", "CoverBelow", "Count", "ReadyOnly" };
-            case TriggerCondition.UnitKilled: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "KilledBy", "KillerKind", "Count" };
+            case TriggerCondition.UnitKilled: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "KilledBy", "KillerKind", "OnlySeen", "SeenBy", "Count" };
             case TriggerCondition.AttackRepulsed: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "KilledBy", "Count" };
-            case TriggerCondition.UnitAttacked: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "KilledBy", "KillerKind", "LostAtLeast", "Unseen", "Count" };
+            case TriggerCondition.UnitAttacked: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "KilledBy", "KillerKind", "LostAtLeast", "Unseen", "OnlySeen", "SeenBy", "Count" };
             case TriggerCondition.NearEnemy: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Value", "ReadyOnly", "Count" };
             case TriggerCondition.TurnLosses: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "KilledBy", "Value", "Count" };
             case TriggerCondition.EndTurnAsked: return new[] { "Side", "Count" };
@@ -44,7 +44,7 @@ static class TriggerFields {
             case TriggerCondition.UnitLowOnFuel: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "Count" };
             case TriggerCondition.UnitsAtMost:
             case TriggerCondition.UnitsAtLeast: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "OnlySeen", "SeenBy", "ArmedOnly", "ReadyOnly" };
-            case TriggerCondition.FiredFromFog: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Count" };
+            case TriggerCondition.FiredFromFog: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "SeenBy", "Count" };
             case TriggerCondition.SupplyContact: return new[] { "Side" };
             case TriggerCondition.BuildingDamaged: return new[] { "BuildingKind", "InArea", "Value", "Count" };
             case TriggerCondition.Briefing: return new string[0];
@@ -149,7 +149,7 @@ static class TriggerFields {
             case TriggerActionType.PlaceBuilding: return new[] { "BuildingKind", "Side", "TileX", "TileY" };
             case TriggerActionType.SetAIObjective: return new[] { "Side", "On", "TileX", "TileY", "Value", "AsHQ" };
             case TriggerActionType.BonusStars: return new[] { "Value", "Text" };
-            case TriggerActionType.RevealArea: return new[] { "Side", "On", "TileX", "TileY", "Radius", "MarkerId" };
+            case TriggerActionType.RevealArea: return new[] { "Side", "On", "TileX", "TileY", "AtUnit", "Radius", "MarkerId" };
             case TriggerActionType.HighlightUI: return new[] { "Text", "On", "MarkerId" };
             case TriggerActionType.SetTeam: return new[] { "Side", "Value" };
             case TriggerActionType.SetAIProfile: return new[] { "Side", "Text" };
@@ -239,14 +239,14 @@ static class TriggerFields {
         switch (t.Condition) {
             case TriggerCondition.LevelStart: return "the level starts";
             case TriggerCondition.UnitEnters: return Units(Side(t.Side) + "'s", t.UnitKind, t.UnitTag, false, 0, 0, 0) + " enters " + area + times;
-            case TriggerCondition.UnitKilled: return (t.Count > 1 ? t.Count + " of " : "") + units + (t.Value == 1 ? " killed in action" : t.Value == 2 ? " starved or ditched" : " killed");
+            case TriggerCondition.UnitKilled: return (t.Count > 1 ? t.Count + " of " : "") + units + (t.Value == 1 ? " killed in action" : t.Value == 2 ? " starved or ditched" : " killed") + (t.OnlySeen ? " in " + Side(t.SeenBy) + "'s sight" : "");
             case TriggerCondition.UnloadProposed: return "the player picks " + units + " in its transport's panel to put it down" + times;
             case TriggerCondition.SupplyContact: return Side(t.Side) + "'s supply line shows an unseen enemy (?)";
             case TriggerCondition.BuildingDamaged: return building + " " + t.Value + "%+ wrecked";
             case TriggerCondition.Briefing: return "the mission's briefing shows the board";
-            case TriggerCondition.FiredFromFog: return units + " fires from the fog (gives itself away)" + times;
+            case TriggerCondition.FiredFromFog: return units + " fires from the fog at " + Side(t.SeenBy) + " (gives itself away)" + times;
             case TriggerCondition.AttackRepulsed: return units + " holds off an attack (the attacker loses more than it deals)" + times;
-            case TriggerCondition.UnitAttacked: return units + " is fired on" + (string.IsNullOrEmpty(t.KillerKind) ? "" : " by a " + t.KillerKind) + (t.Unseen ? " it was not seen by" : "") + (t.LostAtLeast > 0 ? " (a shot taking " + t.LostAtLeast + " or more)" : "") + times;
+            case TriggerCondition.UnitAttacked: return units + " is fired on" + (string.IsNullOrEmpty(t.KillerKind) ? "" : " by a " + t.KillerKind) + (t.Unseen ? " it was not seen by" : "") + (t.LostAtLeast > 0 ? " (a shot taking " + t.LostAtLeast + " or more)" : "") + (t.OnlySeen ? " in " + Side(t.SeenBy) + "'s sight" : "") + times;
             case TriggerCondition.NearEnemy: return units + " within " + t.Value + " of an enemy";
             case TriggerCondition.EndTurnAsked: return Side(t.Side) + " asks to end the turn" + times;
             case TriggerCondition.TurnLosses: return Mathf.Max(1, t.Value) + " of " + units + " destroyed or cut off in one turn of the Killed By side" + times;
@@ -310,7 +310,7 @@ static class TriggerFields {
             case TriggerActionType.StrikeTile: return Units(Side(a.UnitSide) + "'s", a.UnitKind, a.UnitTag, false, 0, 0, 0) + " strike " + at;
             case TriggerActionType.CameraFrameBoard: return "Camera on the whole board";
             case TriggerActionType.BonusStars: return (a.Value >= 0 ? "+" : "") + a.Value + " star" + (a.Value == 1 || a.Value == -1 ? "" : "s") + (string.IsNullOrEmpty(a.Text) ? "" : ": " + Short(a.Text));
-            case TriggerActionType.RevealArea: return a.On ? "Reveal within " + a.Radius + " of " + at + " to " + Side(a.Side) : (string.IsNullOrEmpty(a.MarkerId) ? "Hide every revealed area" : "Hide revealed '" + a.MarkerId + "'");
+            case TriggerActionType.RevealArea: return a.On ? "Reveal within " + a.Radius + " of " + (string.IsNullOrEmpty(a.AtUnit) ? at : a.AtUnit) + " to " + Side(a.Side) : (string.IsNullOrEmpty(a.MarkerId) ? "Hide every revealed area" : "Hide revealed '" + a.MarkerId + "'");
             case TriggerActionType.HighlightUI: return (a.On ? "Highlight " : "Stop highlighting ") + (string.IsNullOrEmpty(a.Text) ? "'" + a.MarkerId + "'" : a.Text);
             case TriggerActionType.SetTeam: return Side(a.Side) + " joins team " + a.Value;
             case TriggerActionType.KeepTurn: return "the turn just ended is kept: play on";

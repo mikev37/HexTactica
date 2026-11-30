@@ -30,11 +30,14 @@ def side(pid, name, ai, eliminable, profile, banned):
     assert p["personal_name"] == name, (pid, p["personal_name"])
     p.update({"AI": ai, "aiProfile": profile, "eliminable": eliminable, "team": 0, "money": 0, "bannedUnits": banned})   # (team 0: free-for-all)
 # Act 2's kits (owner, 2026-11-29; ACT_2_PLANNING.md).
-side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript")
+# (Owner, 2026-11-30: no air tankers or cargo planes for the player anywhere in Act 2.)
+side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane")
 side(AN, "Peacekeepers", True, False, "Mado Peacekeepers", "Conscript")
 side(WARLORDS, "Warlords", True, False, "Mado Warlords", "Grunt,Marine")
 side(REBELS, "Rebels", True, False, "Mado Rebels", "")
-d.update({"active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
+# (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
+# "day N" trigger a round early.)
+d.update({"day": 0, "active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = "Secure a former Colonial army base. This will be our new forward operating base, and will be key to securing the region."
 d["winText"], d["lossText"] = "Looks like our work here is done.", "There goes our bonus."   # (Serge's lines)

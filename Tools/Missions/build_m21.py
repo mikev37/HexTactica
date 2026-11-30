@@ -21,7 +21,8 @@ def side(pid, ai, eliminable, profile, banned):
     p = next(x for x in d["players"] if x["id"] == pid)
     p.update({"AI": ai, "aiProfile": profile, "eliminable": eliminable, "team": 0, "money": 0, "bannedUnits": banned})   # (team 0: a free-for-all)
 # Act 2's kits (owner, 2026-11-29; ACT_2_PLANNING.md): each side's profile and the units it may never buy.
-side(US, False, True, "", "Heavy Artillery,Conscript")
+# (Owner, 2026-11-30: no air tankers or cargo planes for the player anywhere in Act 2.)
+side(US, False, True, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane")
 side(REBELS, True, False, "Mado Rebels", "")
 side(AN, True, False, "Mado Peacekeepers", "Conscript")
 side(WARLORDS, True, False, "Mado Warlords", "Grunt,Marine")
@@ -29,7 +30,9 @@ side(WARLORDS, True, False, "Mado Warlords", "Grunt,Marine")
 # the Rebels' ambush comes straight after the turn we find Patrol 7, and the Warlords' before our next.
 order = [US, WARLORDS, AN, REBELS]
 d["players"] = [next(x for x in d["players"] if x["id"] == i) for i in order]
-d.update({"active": US, "purchases": "on", "allowedUnits": "Grunt,Supplies", "fog": "on", "factionSpecialUnits": "on",
+# (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
+# "day N" trigger a round early.)
+d.update({"day": 0, "active": US, "purchases": "on", "allowedUnits": "Grunt,Supplies", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = "Welcome to Mado, Commander. Or should I say ex-Commander? Don't worry, the FCI takes care of their own."
 d["winText"], d["lossText"] = "The mines are ours!", "You disappoint me."   # (Asiri's and Serge's lines)

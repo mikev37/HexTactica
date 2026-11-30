@@ -21,10 +21,13 @@ def side(pid, name, ai, eliminable, profile, banned):
     p = next(x for x in d["players"] if x["id"] == pid)
     assert p["personal_name"] == name, (pid, p["personal_name"])
     p.update({"AI": ai, "aiProfile": profile, "eliminable": eliminable, "team": 0, "money": 0, "bannedUnits": banned})   # (team 0: free-for-all)
-side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript")
+# (Owner, 2026-11-30: no air tankers or cargo planes for the player anywhere in Act 2, and no fighters in this mission.)
+side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Fighter")
 side(REBELS, "Rebels", True, False, "Mado Rebels", "")
 side(WARLORDS, "Warlords", True, False, "Mado Warlords", "Grunt,Marine")
-d.update({"active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
+# (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
+# "day N" trigger a round early.)
+d.update({"day": 0, "active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
           "allies": "on", "fixedRules": "fog,purchases,factionSpecialUnits,allies", "rules": "sandbox"})   # (only the triggers end it)
 d["description"] = "The desert holds many secrets, and many resources. We need the oil fields to fund our operations."
 d["winText"], d["lossText"] = "Midhat's command is gone, and the oil is ours.", "The desert has reclaimed its own."   # (Serge's and Midhat's lines)
@@ -52,4 +55,4 @@ for p in S.check(d): print("  check:", p)
 for b in d["buildings"]:   # (a note, not an error: a home other than the owner can be meant)
     if b.get("hasHome") and b["home_id"] != b["owner_id"]: print("  note: %s (%d,%d) is owned by %d, home %d" % (S.bkind(b), b["x"], b["y"], b["owner_id"], b["home_id"]))
 S.save(OUT, d)
-print("%s: %d triggers, %d units, %d buildings to hold" % (os.path.basename(OUT), len(d["script"]["Triggers"]), len(d["units"]), len(d["buildings"])))
+print("%s: %d triggers, %d units, %d buildings" % (os.path.basename(OUT), len(d["script"]["Triggers"]), len(d["units"]), len(d["buildings"])))

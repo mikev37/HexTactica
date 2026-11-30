@@ -269,7 +269,8 @@ public static partial class Scenarios {
                             Act(TriggerActionType.ProtectGround, x => { x.TileX = -2; x.TileY = 0; x.Radius = 0; }),
                             Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.UnitTag = "Rider"; x.Target = "Lorry"; }),
                             Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.UnitTag = "Ambusher"; x.TargetSide = Red; x.FromTile = true; x.TileX = 5; x.TileY = -3; })),
-                        Trig("From the fog", TriggerCondition.FiredFromFog, t => { t.Side = Blue; t.UnitKind = "Artillery"; }),
+                        Trig("From the fog", TriggerCondition.FiredFromFog, t => { t.Side = Blue; t.UnitKind = "Artillery"; t.SeenBy = Red; }),
+                        Trig("From the fog at Blue", TriggerCondition.FiredFromFog, t => { t.Side = Blue; t.UnitKind = "Artillery"; t.SeenBy = Blue; }),
                         Trig("Two armed", TriggerCondition.UnitsAtMost, t => { t.Side = Red; t.Value = 2; t.ArmedOnly = true; }),
                         Trig("Forced", TriggerCondition.AfterTrigger, t => { t.Enabled = false; t.AfterTrigger = "Start"; },
                             Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.UnitTag = "Hiker"; x.TileX = 6; x.TileY = -6; x.Force = true; }),
@@ -281,7 +282,7 @@ public static partial class Scenarios {
                         Trig("Unplaced", TriggerCondition.LevelStart, t => { t.Enabled = false; }, Act(TriggerActionType.PlaceBuilding, x => { x.BuildingKind = "None"; x.TileX = 0; x.TileY = 4; })),
                         Trig("Allies", TriggerCondition.TurnStarted, t => { t.Side = Red; }, Act(TriggerActionType.SetTeam, x => { x.Side = Red; x.Value = 4; }), Act(TriggerActionType.SetTeam, x => { x.Side = Blue; x.Value = 4; })));
              },
-             "More scenario functions (Act 1, mission 5): Unit Killed By (a Red grunt killed by Blue's tank counts for By Blue, not By Red); Protect Ground (a protected tile takes no damage); Order Units boarding a transport named as its target; Order Units attacking from a set tile (From Tile); Set Team (with alliances on, two sides put on one team are allies, no longer hostile); Order Units Force (the whole way, however far; boarding a transport too); two units ordered at one target take different tiles; Place Building, and Place Building None taking it away; Destroy Units Withdraw (gone, nobody's kill); Units At Most Armed Only; Fired From Fog (artillery the target's side did not see).");
+             "More scenario functions (Act 1, mission 5): Unit Killed By (a Red grunt killed by Blue's tank counts for By Blue, not By Red); Protect Ground (a protected tile takes no damage); Order Units boarding a transport named as its target; Order Units attacking from a set tile (From Tile); Set Team (with alliances on, two sides put on one team are allies, no longer hostile); Order Units Force (the whole way, however far; boarding a transport too); two units ordered at one target take different tiles; Place Building, and Place Building None taking it away; Destroy Units Withdraw (gone, nobody's kill); Units At Most Armed Only; Fired From Fog (artillery the target's side did not see; Seen By: the side fired on, Act 2 mission 3: the Rebels' line only when they fire on the player).");
         n++;
         make("script-ai-objective", "scriptAIObjective", (a, o) => {
                  Rig.PlaceBuilding("City", o, -3, 0); Put("Grunt", o, -3, 0);
@@ -441,6 +442,23 @@ public static partial class Scenarios {
                  Put("Grunt", a, 0, 0);
              },
              "A side's banned units (Player.bannedUnits, Act 2: the warlords buy no grunts, the peacekeepers no conscripts): saved in the scenario file and read back; Red's HQ no longer offers a grunt (by its base name too) but still offers supplies; Blue's HQ, with nothing banned, offers the grunt.");
+        n++;
+        make("script-reveal-at-unit", "scriptRevealAtUnit", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Put("Grunt", o, 4, 0);
+                 Script(Trig("Show the spy", TriggerCondition.TurnStarted, t => { t.Side = Blue; t.Count = 2; },
+                     Act(TriggerActionType.RevealArea, x => { x.Side = Blue; x.AtUnit = "Spy"; x.Radius = 1; x.MarkerId = "spy"; })));
+             },
+             "Reveal Area round a unit (At Unit; Act 2, mission 4: the Coalition meets a pirate): with fog on, Blue sees the tiles round Red's unit named Spy, far out of its own sight; the unit moved off, the reveal stays where it was.");
+        n++;
+        make("script-killed-only-seen", "scriptKilledOnlySeen", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Put("Grunt", o, -4, 0);
+                 Put("Grunt", o, 5, 0);
+                 Script(Trig("Seen death", TriggerCondition.UnitKilled, t => { t.Side = Red; t.OnlySeen = true; t.SeenBy = Blue; t.Repeat = true; }),
+                        Trig("Any death", TriggerCondition.UnitKilled, t => { t.Side = Red; t.Repeat = true; }));
+             },
+             "Only Seen on Unit Killed (and Unit Attacked; Act 2, mission 2: the Warlords' battle line only for a fight the player saw): with fog on, a Red unit dying in the fog far from Blue counts for the plain trigger but not the Only Seen one; one dying next to Blue's grunt counts for both.");
         n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
@@ -1199,8 +1217,8 @@ public static partial class Scenarios {
                 gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh(); settle();
                 bool unseenFirst = !FogOfWar.Sees(o, gun);
                 gun.active = true; ScenarioGame.Order(gun, victim, null); settle();
-                bool fog = unseenFirst && Fired(s, "From the fog") == 1;
-                r.Add("artillery firing from the fog counted " + fog);
+                bool fog = unseenFirst && Fired(s, "From the fog") == 1 && Fired(s, "From the fog at Blue") == 0;
+                r.Add("artillery firing from the fog counted, for the side fired on (Seen By Red) and not another (Seen By Blue) " + fog);
                 gc.fogOfWar = false; FogOfWar.Changed(); FogOfWar.Refresh();
                 int guard = 0;
                 while (victim.RealStrength > 0 && guard++ < 10) { tank.active = true; ScenarioGame.Order(tank, victim, null); settle(); }
@@ -1513,6 +1531,30 @@ public static partial class Scenarios {
                 bool blueGrunt = blue.Exists(n => n.StartsWith("Grunt"));
                 detail = "read back from the file " + read + " ('" + o.bannedUnits + "'); Red's HQ offers " + string.Join(",", red.ToArray()) + ": no grunt, supplies still " + noGrunt + "; Blue's offers " + string.Join(",", blue.ToArray()) + ": a grunt " + blueGrunt;
                 return read && noGrunt && blueGrunt;
+            }
+            case "scriptKilledOnlySeen": {
+                gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh();
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                Rig.At(5, 0).occupier.Perish(); for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                bool far = Fired(s, "Any death") == 1 && Fired(s, "Seen death") == 0;
+                Rig.At(-4, 0).occupier.Perish(); for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                bool near = Fired(s, "Any death") == 2 && Fired(s, "Seen death") == 1;
+                gc.fogOfWar = false; FogOfWar.Reset(); FogOfWar.Refresh();
+                detail = "the death in the fog counted only by the plain trigger " + far + "; the one in Blue's sight by both " + near;
+                return far && near;
+            }
+            case "scriptRevealAtUnit": {
+                Unit spy = Rig.At(4, 0).occupier; spy.personal_name = "Spy";   // (the file keeps no names: named here)
+                gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh();
+                int g = 0; do { gc.EndTurn(); s.Tick(0.2f); } while ((gc.activePlayer != a || Fired(s, "Show the spy") == 0) && g++ < 6);
+                for (int i = 0; i < 4; i++) s.Tick(0.2f);
+                FogOfWar.Changed(); FogOfWar.Refresh();
+                bool seen = FogOfWar.TileVisible(a, Rig.At(4, 0)) && FogOfWar.TileVisible(a, Rig.At(5, 0)), far = !FogOfWar.TileVisible(a, Rig.At(4, 3));
+                ScenarioGame.Place(new List<Unit> { spy }, 4, 3, true); FogOfWar.Changed(); FogOfWar.Refresh(); s.Tick(0.2f);
+                bool stays = FogOfWar.TileVisible(a, Rig.At(5, 0)) && !FogOfWar.TileVisible(a, Rig.At(4, 4));
+                gc.fogOfWar = false; FogOfWar.Reset(); FogOfWar.Refresh();
+                detail = "round the spy seen " + seen + ", beyond it not " + far + "; the spy moved off, the reveal stays where it was " + stays;
+                return seen && far && stays;
             }
             case "scriptNewFunctions8": {
                 int guard = 0;

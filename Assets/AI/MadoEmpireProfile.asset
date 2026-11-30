@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 653e2e3545f23d94daa55381dd6b2717, type: 3}
+  m_Name: MadoEmpireProfile
+  m_EditorClassIdentifier: Assembly-CSharp::HexTactica.AI.AIProfile
+  profileName: Mado Empire
+  aggression: 0.55
+  attackThreshold: 0.9
+  riskWeight: 1.1
+  deathPremium: 1
+  killBonus: 1.5
+  replyDiscount: 0.5
+  loadedTransportRisk: 2.5
+  withdrawStrength: 2
+  fogAggression: 1
+  objectiveSpread: 0.6
+  objectiveForceRatio: 0.9
+  campaignMaxTurns: 3
+  campaignReserveShare: 0.35
+  hqDefenseWeight: 1
+  capturePull: 0.3
+  scoutTileValue: 15
+  buyInfantry: 0.8
+  buyVehicles: 1.3
+  buyArtillery: 1.1
+  buyAir: 1.4
+  buyNaval: 0.5
+  productionSupplyWeight: 1
+  productionTierCosts: {x: 3000, y: 8000}
+  assaultBoardTurns: 2
+  fogFair: 1

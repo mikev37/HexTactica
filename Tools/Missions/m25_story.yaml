@@ -1,0 +1,199 @@
+# 2.5 Evacuation (the owner's script, ACT_2_SCRIPT.md, Mission 2.5). build_m25.py sets the sides and rules and imports this
+# file with scenario.py. Decisions: MISSION_2_5.md.
+# Places: our HQ (8,1); the Peacekeepers' outpost round (-11,11) (Airport, 2 Army Bases, Bunkers, FOB, Int Ops, Runway); their
+# road (owner: they follow the road) from (-12,12) through (0,0) and the desert road to the extraction point (10,-13) at the
+# north-east edge; the Rebels' HQ (-6,-7). Turn order: us, Rebels, Peacekeepers.
+
+# ---------------------------------------------------------------- named conditions
+- {name: Our turn, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 1}
+- {name: Our day 2, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 2}
+- {name: AN's day 2, when: DayReached, Enabled: false, Side: Peacekeepers, Value: 2}
+- {name: Rebels' day 2, when: DayReached, Enabled: false, Side: Rebels, Value: 2}
+- {name: Rebels' day 4, when: DayReached, Enabled: false, Side: Rebels, Value: 4}
+- name: Our HQ ours
+  when: BuildingOwned
+  Enabled: false
+  Side: PMC Vyking
+  BuildingKind: HQ
+  InArea: true
+  TileX: 8
+  TileY: 1
+- {name: Our HQ lost, when: NoneOf, Enabled: false, Parts: [Our HQ ours]}
+- {name: Convoy under way, when: AfterTrigger, Enabled: false, AfterTrigger: 2.5 The outpost abandoned}
+- {name: One got out, when: AfterTrigger, Enabled: false, AfterTrigger: 2.5 Extracted}
+- {name: None got out, when: NoneOf, Enabled: false, Parts: [One got out]}
+- {name: No Peacekeepers left, when: UnitsAtMost, Enabled: false, Side: Peacekeepers, Value: 0}
+- {name: A missile seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Missile}
+- {name: An AA missile truck seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Anti Air Missile Truck}
+- {name: Lost to a missile, when: UnitKilled, Enabled: false, Side: PMC Vyking, KillerKind: Missile}
+- {name: Lost to an AA missile truck, when: UnitKilled, Enabled: false, Side: PMC Vyking, KillerKind: Anti Air Missile Truck}
+- {name: A village taken, when: BuildingCaptured, Enabled: false, Side: PMC Vyking, BuildingKind: Village}
+- {name: A settlement taken, when: BuildingCaptured, Enabled: false, Side: PMC Vyking, BuildingKind: Settlement}
+# (Ambush, owner 2026-11-29: we were moving and hit an invisible unit: a Rebel firing from the fog during our turn.)
+- {name: Rebel fired from the fog, when: FiredFromFog, Enabled: false, Side: Rebels}
+- {name: Ambushed on our turn, when: AllOf, Enabled: false, Parts: [Rebel fired from the fog, Our turn]}
+- name: Each of our turns
+  when: TurnStarted
+  Side: PMC Vyking
+  Repeat: true
+  do:
+  - ResetTrigger: {Trigger: Rebel fired from the fog}
+
+# ---------------------------------------------------------------- the Peacekeepers stay put until they leave (their first turn)
+- name: AN waits
+  when: TurnStarted
+  Side: Peacekeepers
+  do:
+  - ReadyUnits: {UnitSide: Peacekeepers, Value: 0}
+
+# ---------------------------------------------------------------- the start
+- name: 2.5 Mission start
+  when: LevelStart
+  do:
+  # (Kovacs: "Our route is marked": the road shown with Highlight rings inside his line.)
+  - ShowMarker: {Marker: Highlight, MarkerId: route 1, TileX: -10, TileY: 10, Text: Route}
+  - ShowMarker: {Marker: Highlight, MarkerId: route 2, TileX: 0, TileY: 0, Text: Route}
+  - ShowMarker: {Marker: Highlight, MarkerId: route 3, TileX: 10, TileY: -13, Text: Extraction}
+  - CameraFocus: {TileX: 0, TileY: 0, Zoom: 22, Seconds: 0.8}
+  - Dialogue:
+    - "Marek Kovac: To all involved, this is Colonel Marek Kovacs. We are beginning a tactical withdrawal from Mado."
+    - "Marek Kovac: We will not engage unless fired upon. Our route is marked. Do not interfere."
+  - HideMarker: {MarkerId: route 1}
+  - HideMarker: {MarkerId: route 2}
+  - HideMarker: {MarkerId: route 3}
+  - CameraFocus: {TileX: 8, TileY: 1, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Asiri 3: My brother, this region is rife with diamonds! The people of Mado have empowered you to liberate these settlements, my greatest of friends!"
+    - "Asiri 3: Think of the children, working for the glory of Mado!"
+- name: 2.5 The outpost
+  when: AllOf
+  Parts: [Our day 2]
+  do:
+  - ShowMarker: {Marker: Highlight, MarkerId: outpost, TileX: -11, TileY: 11, Text: Outpost}
+  - CameraFocus: {TileX: -11, TileY: 11, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Serge Vasiliev: They were airlifting loot from the country until the very last day."
+    - "Serge Vasiliev: Now they're leaving the scraps and evacuating to wash their hands of the whole mess."
+    - "Serge Vasiliev: Still, it could be good to secure this outpost before the tribals get there."
+  - HideMarker: {MarkerId: outpost}
+
+# ---------------------------------------------------------------- the convoy (owner: low aggression, to the extraction point; they may fight what blocks them)
+- name: 2.5 The outpost abandoned
+  when: AllOf
+  Parts: [AN's day 2]
+  do:
+  - Dialogue:
+    - "Marek Kovac: The outpost is being abandoned. All personnel, proceed with the evacuation convoy."
+  - GiveBuilding: {Side: Neutral, BuildingSide: Peacekeepers}
+  # (Owner: told to move to the extraction point. Ordered toward it at their own pace, each of their turns from now; the
+  # game's paths keep wheels on the road. Their AI, low in aggression, still fights what blocks them.)
+  - OrderUnits: {UnitSide: Peacekeepers, TileX: 10, TileY: -13}
+  - EnableTrigger: {Trigger: 2.5 Convoy moves}
+- name: 2.5 Convoy moves
+  when: TurnStarted
+  Enabled: false
+  Side: Peacekeepers
+  Repeat: true
+  do:
+  - OrderUnits: {UnitSide: Peacekeepers, TileX: 10, TileY: -13}
+- name: 2.5 Extracted
+  when: UnitEnters
+  Side: Peacekeepers
+  InArea: true
+  TileX: 10
+  TileY: -13
+  Radius: 1
+  Repeat: true
+  do:
+  - DestroyUnits: {UnitTag: "{unit}", Withdraw: true}
+- name: 2.5 All out
+  when: AllOf
+  Parts: [Convoy under way, One got out, No Peacekeepers left]
+  do:
+  - Dialogue:
+    - "Marek Kovac: This is Colonel Kovacs. All AN personnel have successfully withdrawn from Mado. We are transmitting the security codes to the new Mado government."
+    - "Serge Vasiliev: They're gone."
+- name: 2.5 Wiped out
+  when: AllOf
+  Parts: [No Peacekeepers left, None got out]
+  do:
+  - Dialogue:
+    - "Marek Kovac: This is a disaster. We've lost an entire company."
+    - "Serge Vasiliev: Sucks to be them."
+- name: 2.5 Rebels hit the convoy
+  when: UnitAttacked
+  Side: Peacekeepers
+  KilledBy: Rebels
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Midhat: You did not think we would let you leave so easily, did you? Not after you bled us for decades!"
+    - "Marek Kovac: All units, return fire! We are breaking contact!"
+- name: 2.5 Heavy casualties
+  when: UnitKilled
+  Side: Peacekeepers
+  Value: 1
+  Count: 5
+  do:
+  - Dialogue:
+    - "AN Peacekeeper: Sir, we're taking heavy casualties!"
+    - "Marek Kovac: Maintain withdrawal protocol. Do not get drawn into a protracted engagement."
+
+# ---------------------------------------------------------------- the Rebels
+- name: 2.5 Rebels' day 2
+  when: AllOf
+  Parts: [Rebels' day 2]
+  do:
+  - Dialogue:
+    - "Midhat: You think you have cut off the head of the snake, commander?"
+    - "Midhat: Your infidel puppets left the body behind, and from it, we have grown a thousand more."
+- name: 2.5 Rebels' day 4
+  when: AllOf
+  Parts: [Rebels' day 4]
+  do:
+  - Dialogue:
+    - "Midhat: It doesn't matter how many cities you capture. Our benefactors will provide us with all the tools we need."
+  - GiveMoney: {Side: Rebels, Value: 30000, Mode: Add}
+- name: 2.5 Ambush
+  when: AnyOf
+  Parts: [Ambushed on our turn]
+  do:
+  - Dialogue:
+    - "Midhat: The desert is ours! You are the trespassers here!"
+- name: 2.5 Missiles
+  when: AnyOf
+  Parts: [A missile seen, An AA missile truck seen]
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Serge Vasiliev: Whoa, hold on there. Where the hell are the rebels getting surface to air missiles?"
+- name: 2.5 Lost to a missile
+  when: AnyOf
+  Parts: [Lost to a missile, Lost to an AA missile truck]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Watch yourself with those missile launchers, kid. Getting hit by one of those will ruin your whole day."
+- name: 2.5 A village
+  when: AnyOf
+  Parts: [A village taken, A settlement taken]
+  do:
+  - Dialogue:
+    - "Asiri 3: Exquisite! The crown jewels of our new republic are yours, brother! The markets will sing your name!"
+
+# ---------------------------------------------------------------- the end
+- name: 2.5 Victory
+  when: BuildingCaptured
+  Side: PMC Vyking
+  BuildingKind: HQ
+  InArea: true
+  TileX: -6
+  TileY: -7
+  do:
+  - Dialogue:
+    - "Asiri 3: A final, glorious victory! The rebellion is broken! Our nation is secure, all thanks to you, my brother!"
+  - Win: {Side: PMC Vyking}
+- name: 2.5 Defeat
+  when: AnyOf
+  Parts: [Our HQ lost]
+  do:
+  - Lose: {Side: PMC Vyking}
