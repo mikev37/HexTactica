@@ -2010,7 +2010,13 @@
 					"Lines":[
 						{
 							"Character":"Anna",
-							"Text":"This is a Forward Operating Base, an FOB. It's a portable HQ that will spread supply for 6 turns. That's all the supply it carries. After that, you're on your own.",
+							"Text":"This is a Forward Operating Base, an FOB. It's a portable HQ that will spread supply for 6 turns.",
+							"Sound":"",
+							"Portrait":0
+						},
+						{
+							"Character":"Anna",
+							"Text":"That's all the supply it carries. After that, you're on your own.",
 							"Sound":"",
 							"Portrait":0
 						}
@@ -4540,7 +4546,19 @@
 					"Lines":[
 						{
 							"Character":"Anna",
-							"Text":"Commander, look! A bomber! This is a new kind of threat. These machines can hit targets from far away, and can travel over any terrain. But they do have weaknesses: they require frequent trips to airfields to refuel and re-arm. If we capture the enemy runways, their air force will be forced to withdraw.",
+							"Text":"Commander, look! A bomber! This is a new kind of threat. These machines can hit targets from far away, and can travel over any terrain.",
+							"Sound":"",
+							"Portrait":0
+						},
+						{
+							"Character":"Anna",
+							"Text":"But they do have weaknesses: they require frequent trips to airfields to refuel and re-arm.",
+							"Sound":"",
+							"Portrait":0
+						},
+						{
+							"Character":"Anna",
+							"Text":"If we capture the enemy runways, their air force will be forced to withdraw.",
 							"Sound":"",
 							"Portrait":0
 						}
@@ -5557,7 +5575,13 @@
 					"Lines":[
 						{
 							"Character":"Gena",
-							"Text":"Good news. Command has authorized some AA assets to help you. The missile truck can't move and shoot, but the gunners can. They will make the Union think twice before sending their toys over our heads.",
+							"Text":"Good news. Command has authorized some AA assets to help you. The missile truck can't move and shoot, but the gunners can.",
+							"Sound":"",
+							"Portrait":0
+						},
+						{
+							"Character":"Gena",
+							"Text":"They will make the Union think twice before sending their toys over our heads.",
 							"Sound":"",
 							"Portrait":0
 						}

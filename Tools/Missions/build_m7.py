@@ -115,7 +115,8 @@ add(trigger("Briefing: Jori", Briefing, [mark_tile("jori", JORI_AT, "Jori"), cam
 add(trigger("7.1 Cut off", LevelStart, [
     say(("Anna", "Commander, we're cut off, behind enemy lines. We only have a limited time to restore supplies before our units begin starving.")),
     cam_tile(OUR_FOB, zoom=17), say(
-    ("Anna", "This is a Forward Operating Base, an FOB. It's a portable HQ that will spread supply for 6 turns. That's all the supply it carries. After that, you're on your own.")),
+    ("Anna", "This is a Forward Operating Base, an FOB. It's a portable HQ that will spread supply for 6 turns."),
+        ("Anna", "That's all the supply it carries. After that, you're on your own.")),
     cam_tile(OUR_HQ, zoom=30), say(
     ("Anna", "If you can get it supplied by your main HQ, it will resupply completely. But it's a long way. Make every day count.")),
     cam_tile(OUR_FOB)]))
@@ -167,7 +168,9 @@ add(trigger("7.4b The Union's bombers", AllOf, [spawn(UNION, k, xy, "Union " + k
 
 # ---------------------------------------------------------------- the Union's aircraft
 add(trigger("7.5 A bomber", UnitSpotted, [cam_unit("{unit}"), say(
-    ("Anna", "Commander, look! A bomber! This is a new kind of threat. These machines can hit targets from far away, and can travel over any terrain. But they do have weaknesses: they require frequent trips to airfields to refuel and re-arm. If we capture the enemy runways, their air force will be forced to withdraw."))],
+    ("Anna", "Commander, look! A bomber! This is a new kind of threat. These machines can hit targets from far away, and can travel over any terrain."),
+        ("Anna", "But they do have weaknesses: they require frequent trips to airfields to refuel and re-arm."),
+        ("Anna", "If we capture the enemy runways, their air force will be forced to withdraw."))],
     Side=UNION, UnitKind="Bomber", SeenBy=HUMAN))
 add(trigger("7.6 The bomber on station", UnitAttacked, [say(("Fatou", "The bomber is on station. You can run, but you cannot hide."))],
     Side=HUMAN, KillerKind="Bomber"))
@@ -189,7 +192,8 @@ add(trigger("7.17 Anti-air", AllOf, [cam_tile(OUR_HQ),
     spawn(HUMAN, "Anti Air Missile Truck", OUR_HQ, "AA Missiles"), spawn(HUMAN, "Gunner Anti Air", OUR_HQ, "AA Gunner"),
     spawn(HUMAN, "Gunner Anti Air", OUR_HQ, "AA Gunner"), say(
     # (Claude's adjustment of the owner's line: only the missile truck can't move and shoot.)
-    ("Gena", "Good news. Command has authorized some AA assets to help you. The missile truck can't move and shoot, but the gunners can. They will make the Union think twice before sending their toys over our heads."))],
+    ("Gena", "Good news. Command has authorized some AA assets to help you. The missile truck can't move and shoot, but the gunners can."),
+        ("Gena", "They will make the Union think twice before sending their toys over our heads."))],
     enabled=False, Parts=["A turn since the HQ"]))
 add(trigger("7.18 Anti-air!", AnyOf, [say(("Fatou", "What is this?! Where did they get anti-air?!"))],
     Parts=[n for n in [t["Name"] for t in T] if n.startswith("AA fires on") or n.startswith("A gunship fires on")]))

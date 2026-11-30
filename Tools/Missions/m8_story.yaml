@@ -112,6 +112,33 @@
   when: TurnStarted
   Enabled: false
   Side: Army Group Central
+- name: Two of our turns since the mutiny   # (reset by 8.13)
+  when: TurnStarted
+  Enabled: false
+  Side: Army Group Central
+  Count: 2
+- name: Two turns of mutiny
+  when: AllOf
+  Enabled: false
+  Parts: [Jori hostile, Two of our turns since the mutiny]
+- name: An FOB taken
+  when: BuildingCaptured
+  Enabled: false
+  Side: Army Group Central
+  BuildingKind: FOB
+- name: Hideout taken
+  when: BuildingCaptured
+  Enabled: false
+  Side: Army Group Central
+  BuildingKind: Hideout
+- name: Hideout known
+  when: AfterTrigger
+  Enabled: false
+  AfterTrigger: 8.12 The president's hideout
+- name: Hideout unknown
+  when: NoneOf
+  Enabled: false
+  Parts: [Hideout known]
 - name: Our HQ ours
   when: BuildingOwned
   Enabled: false
@@ -129,6 +156,11 @@
     - "Gena: We don't want to provoke any more escalation; we've already made our point clear. Keep your forces at the ready."
   # (Jori fights the loyalists half-heartedly: he keeps within 4 of his decoy HQ until he turns hostile.)
   - AINoGoZone: {Side: Army Group Blue, On: true, MarkerId: Jori's ground, TileX: 2, TileY: -1, Radius: 4, Outside: true}
+  # (Owner, 2026-11-29: the loyalists ignore Jori's HQ, or we'd need an ending for it lost to them. The operations room is
+  # neutral; neither AI goes for it.)
+  - AIIgnore: {Side: Blakian Loyalists, BuildingSide: Army Group Blue, BuildingKind: HQ, On: true, MarkerId: Jori's HQs}
+  - AIIgnore: {Side: Blakian Loyalists, BuildingKind: Int. Ops, On: true, MarkerId: Operations room}
+  - AIIgnore: {Side: Army Group Blue, BuildingKind: Int. Ops, On: true, MarkerId: Operations room}
 - name: 8.2 No peace
   when: UnitAttacked
   Side: Army Group Central
@@ -143,14 +175,20 @@
   Value: 2
   do:
   - Dialogue:
-    - "Anna: Commander, I've been building a case against Jori. I have the data logs from the incursion, but we need to act quickly, and Jori is laying low. We need to arrest him to get him away from the Ministry of Defense and into FCI custody, but I can't do that while he's surrounded by his troops."
+    - "Anna: Commander, I've been building a case against Jori. I have the data logs from the incursion, but we need to act quickly, and Jori is laying low."
+    - "Anna: We need to arrest him to get him away from the Ministry of Defense and into FCI custody, but I can't do that while he's surrounded by his troops."
+  - ShowMarker: {Marker: Highlight, MarkerId: decoy, TileX: 2, TileY: -1, Text: Jori's HQ}
+  - CameraFocus: {TileX: 2, TileY: -1, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
     - ": Objective: Capture Jori's HQ."
+  - HideMarker: {MarkerId: decoy}
 
 # ---------------------------------------------------------------- the arrest
 - name: 8.13 Under arrest
   when: AllOf
   Parts: [Ours near the decoy, Jori's turn]
   do:
+  - ResetTrigger: {Trigger: Two of our turns since the mutiny}
   - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Federation Soldier: Commander Orlov, you are hereby relieved of command for your actions in Blakia! You are under arrest!"
@@ -199,6 +237,7 @@
   TileY: -12
   Radius: 1
   do:
+  - DisableTrigger: {Trigger: 8.8b Operations room taken}   # (the Give Building below counts as a capture)
   - CameraFocus: {TileX: 8, TileY: -12, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Anna: I'm in. Give me a minute... I've disabled his cheat."
@@ -208,6 +247,22 @@
   - DestroyUnits: {UnitSide: Army Group Central, UnitTag: Anna, Withdraw: true}
   - DisableTrigger: {Trigger: 8.9 Anna hit}
   - Dialogue:
+    - "Federation Soldier: We can't see them! I can't target the enemy!"
+    - "Jori: What?!"
+- name: 8.8b Operations room taken   # (owner, 2026-11-29: another unit takes it first: straight to the end of Anna's part)
+  when: BuildingCaptured
+  Side: Army Group Central
+  BuildingKind: Int. Ops
+  do:
+  - DisableTrigger: {Trigger: 8.8 The cheat switched off}
+  - DisableTrigger: {Trigger: 8.4 He's cheating}
+  - DisableTrigger: {Trigger: 8.9 Anna hit}
+  - SetAIProfile: {Side: Army Group Blue, Text: Jori All In}
+  - DestroyUnits: {UnitSide: Army Group Central, UnitTag: Anna, Withdraw: true}
+  - HideMarker: {MarkerId: ops}
+  - CameraFocus: {TileX: 8, TileY: -12, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Gena: We've taken his operations room. Jori's command-level intel is cut off; the fog of war is now on."
     - "Federation Soldier: We can't see them! I can't target the enemy!"
     - "Jori: What?!"
 - name: 8.9 Anna hit
@@ -245,18 +300,29 @@
     - "Gena: Hold the line, Commander! They're trying to break our perimeter."
 - name: 8.12 The president's hideout
   when: AnyOf
-  Parts: [First wave beaten, Ours near the hideout]
+  Parts: [First wave beaten, Ours near the hideout, An FOB taken]
   do:
   - Dialogue:
     - "Gena: That was their opening gambit. More will come."
     - "Gena: We've discovered the location of the president's hideout. We must take it to end this."
   - CameraFocus: {TileX: 0, TileY: -11, Zoom: 17, Seconds: 0.8}
 - name: 8.14 Gurgen brought to justice
-  when: BuildingCaptured
-  Side: Army Group Central
-  BuildingKind: Hideout
+  when: AllOf
+  Parts: [Hideout taken, Hideout known]
   do:
+  - DisableTrigger: {Trigger: 8.14a Gurgen found and brought to justice}
   - Dialogue:
+    - "Blakian Elder: My army... my country... This is not the end... You will see... We will rise again..."
+    - "Gena: Gurgen has been captured and brought to justice."
+  - BonusStars: {Value: 1, Text: Ended the insurgency.}
+- name: 8.14a Gurgen found and brought to justice   # (taken before 8.12 told us what it was: owner, 2026-11-29)
+  when: AllOf
+  Parts: [Hideout taken, Hideout unknown]
+  do:
+  - DisableTrigger: {Trigger: 8.14 Gurgen brought to justice}
+  - DisableTrigger: {Trigger: 8.12 The president's hideout}
+  - Dialogue:
+    - "Gena: We found the village where the enemy leader was hiding."
     - "Blakian Elder: My army... my country... This is not the end... You will see... We will rise again..."
     - "Gena: Gurgen has been captured and brought to justice."
   - BonusStars: {Value: 1, Text: Ended the insurgency.}
@@ -279,7 +345,8 @@
   TileY: 0
   do:
   - Dialogue:
-    - "Jori: So you've made it this far, have you? You think this is a victory? A medal? The Minister is already drafting the report. You're the one who crossed the Rubicon here, Commander."
+    - "Jori: So you've made it this far, have you? You think this is a victory? A medal?"
+    - "Jori: The Minister is already drafting the report. You're the one who crossed the Rubicon here, Commander."
 - name: 8.13b The decoy
   when: AllOf
   Parts: [Jori hostile, Ours on the decoy]
@@ -303,6 +370,40 @@
     - ": Objective: Capture the HQ. Try not to kill Federation units."
   - ResetTrigger: {Trigger: A turn since Gena's warning}
   - EnableTrigger: {Trigger: 8.20 Too much blood}
+
+- name: 8.22 Blakian rats   # (3 of his cut off at once, or 3 killed by the loyalists)
+  when: AnyOf
+  Parts: [Jori's cut off before the mutiny, Three of Jori's killed by the loyalists]
+  do:
+  - Dialogue:
+    - "Jori: Ugh! These damn Blakian rats are a thorn in my side. I'll deal with you later, Commander."
+- name: Jori's cut off
+  when: UnitCutOff
+  Enabled: false
+  Side: Army Group Blue
+  Count: 3
+- name: Jori loyal
+  when: NoneOf
+  Enabled: false
+  Parts: [Jori hostile]
+- name: Jori's cut off before the mutiny   # (after it, we are the likelier cause)
+  when: AllOf
+  Enabled: false
+  Parts: [Jori's cut off, Jori loyal]
+- name: Three of Jori's killed by the loyalists
+  when: UnitKilled
+  Enabled: false
+  Side: Army Group Blue
+  KilledBy: Blakian Loyalists
+  Count: 3
+- name: 8.23 Bled dry   # (6 of his killed by the loyalists)
+  when: UnitKilled
+  Side: Army Group Blue
+  KilledBy: Blakian Loyalists
+  Count: 6
+  do:
+  - Dialogue:
+    - "Jori: Half my men lost to these Blakian savages! If you won't help me, Commander, then stay out of my way!"
 
 # ---------------------------------------------------------------- the end
 - name: 8.20 Too much blood
@@ -329,7 +430,8 @@
   - DisableTrigger: {Trigger: 8.20 Too much blood}
   - Dialogue:
     - "Anna: Jori is in custody. We got him, Commander."
-    - "Kristoff: What an embarrassment... You think I will let the intelligence spooks take my son? He will answer for this in a military court, not a black site. And as for you..."
+    - "Kristoff: What an embarrassment... You think I will let the intelligence spooks take my son?"
+    - "Kristoff: He will answer for this in a military court, not a black site. And as for you..."
   - Win: {Side: Human}
 - name: Our HQ lost
   when: NoneOf
