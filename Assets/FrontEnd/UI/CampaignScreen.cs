@@ -71,7 +71,7 @@ public class CampaignScreen : MonoBehaviour {
     [Tooltip("The pars of a mission with no speed star (Par Turns 0): {1} and {2} as above.")]
     [TextArea(2, 5)] public string parsFormatNoSpeed = "Aggression: destroy at least {1} enemy units\nDefense: lose no more than {2} units";
     [Tooltip("Added under the pars of a mission already won: {0} the stars earned, {1} its best turns.")]
-    public string completedFormat = "\nCompleted: {0} of 3 stars, best {1} turns";
+    public string completedFormat = "\nCompleted: {0} of 5 stars, best {1} turns";
     [Tooltip("Added when the mission's scenario file is not in the campaign's folders: {0} the file's name.")]
     public string missingScenario = "\nThe scenario file \"{0}\" is missing from the campaign folder.";
 
@@ -394,8 +394,8 @@ public class CampaignScreen : MonoBehaviour {
             if (!file) pars += string.Format(missingScenario, info.ScenarioName);
             missionPars.text = pars;
         }
-        for (int i = 0; i < missionStars.Length && i < MissionRating.Each.Length; i++)
-            if (missionStars[i] != null) missionStars[i].Show(MissionRating.Has(e.stars, MissionRating.Each[i]));
+        missionStars = StarPip.WithBonus(missionStars);
+        for (int i = 0; i < missionStars.Length; i++) StarPip.ShowFor(missionStars, i, e.stars);
         if (startButton != null) startButton.interactable = file;
         if (missionPanel != null) missionPanel.SetActive(true);
     }

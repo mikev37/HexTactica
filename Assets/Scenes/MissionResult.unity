@@ -735,8 +735,8 @@ MonoBehaviour:
   aggressionFormat: 'Aggression: {0} enemy units destroyed (par {1})'
   defenseFormat: 'Defense: {0} units lost (par {1})'
   summary: {fileID: 1130436949}
-  summaryWon: '{0} of 3 stars this time; {1} of 3 earned in all.'
-  summaryLost: 'No stars for a mission lost. Its stars so far: {1} of 3.'
+  summaryWon: '{0} of 5 stars this time; {1} of 5 earned in all.'
+  summaryLost: 'No stars for a mission lost. Its stars so far: {1} of 5.'
   notRecorded: This game was not recorded (no game log), so its stars could not be judged.
   firstStarDelay: 0.8
   starInterval: 0.5

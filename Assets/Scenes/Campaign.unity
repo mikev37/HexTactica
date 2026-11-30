@@ -526,7 +526,7 @@ MonoBehaviour:
     Defense: lose no more than {2} units'
   completedFormat: '
 
-    Completed: {0} of 3 stars, best {1} turns'
+    Completed: {0} of 5 stars, best {1} turns'
   missingScenario: '
 
     The scenario file "{0}" is missing from the campaign folder.'

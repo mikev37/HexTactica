@@ -419,7 +419,7 @@ public static partial class Scenarios {
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
         make("campaign-progress", "scriptCampaignProgress", (a, o) => { Put("Grunt", o, 0, 0); },
-             "The campaign (Campaign scene, campaign.dat): Act 1's flags linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6, each scenario in the campaign folder; only 1.1 on the map at first; a loss unlocks nothing; a win unlocks the next and is kept on file (read back: still won, the next still there), on down the chain; stars by the pars, added on a better win and never taken away; a fork closes the other mission; of Act 1, only 1.8 opens Campaign 2; the map's pan and zoom.");
+             "The campaign (Campaign scene, campaign.dat): Act 1's flags linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6, each scenario in the campaign folder; only 1.1 on the map at first; a loss unlocks nothing; a win unlocks the next and is kept on file (read back: still won, the next still there), on down the chain; stars by the pars, added on a better win and never taken away; bonus stars of their own, up to 5 in all; a fork closes the other mission; of Act 1, only 1.8 opens Campaign 2; the map's pan and zoom.");
         n++;
         return n;
     }
@@ -630,6 +630,14 @@ public static partial class Scenarios {
             // A worse win later takes nothing away; a win that was not recorded earns no stars.
             CampaignProgress.Finish(t1, new MissionTally { recorded = false, won = true });
             bool notLost = MissionRating.Count(CampaignProgress.Get(t1).stars) == 3;
+            // Bonus stars are stars of their own (owner, 2026-11-29): one given on a slow win leaves speed empty; given 3, at
+            // most 2 count, 5 in all; a penalty takes the last star earned.
+            MissionStars slowBonus = MissionRating.Stars(t1, new MissionTally { recorded = true, won = true, turns = t1.parTurns + 1, kills = t1.parKills, losses = t1.parLosses, bonus = 1 });
+            MissionStars five = MissionRating.Stars(t1, new MissionTally { recorded = true, won = true, turns = t1.parTurns, kills = t1.parKills, losses = t1.parLosses, bonus = 3 });
+            MissionStars docked = MissionRating.Stars(t1, new MissionTally { recorded = true, won = true, turns = t1.parTurns, kills = t1.parKills, losses = t1.parLosses, bonus = -1 });
+            bool bonusOwn = slowBonus == (MissionStars.Aggression | MissionStars.Defense | MissionStars.Bonus1)
+                         && MissionRating.Count(five) == 5 && MissionRating.MaxStars == 5
+                         && docked == (MissionStars.Speed | MissionStars.Aggression);
             // Tutorial 2, with the result of the game just played.
             bool closedFirst = !CampaignProgress.CampaignUnlocked("Campaign 2");
             // No Act 1 mission opens Campaign 2 yet (owner: not mission 2): the opening is checked on a copy of Tutorial 2's flag that does.
@@ -708,7 +716,8 @@ public static partial class Scenarios {
                    + ", the view reaches the second map " + reachSecond + ", stops at the outer edges " + stopsAtEdges + ", one map pinned " + oneMapPinned
                    + "; map pan and zoom: pinned unzoomed " + pinned + ", room at 2x " + panRoom + ", zooms about the cursor " + aboutCursor + ", centres a mission " + centres;
             detail += "; Act 1 linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6 " + chain + ", won down the chain, each read back from the file " + down + ", only 1.8 opens Campaign 2 " + noCampaign2;
-            return files && linked && placed && stamped && campaignsOk && atFirst && lostNothing && unlocked && kept && notLost && rated && fork && saved && reset && mapView && chain && down && noCampaign2;
+            detail += "; a bonus star is its own (slow win +1: " + slowBonus + "), at most 5 in all (" + MissionRating.Count(five) + "), a penalty takes the last earned (" + docked + ") " + bonusOwn;
+            return bonusOwn && files && linked && placed && stamped && campaignsOk && atFirst && lostNothing && unlocked && kept && notLost && rated && fork && saved && reset && mapView && chain && down && noCampaign2;
         } finally {
             CampaignProgress.FilePath = fileWas;
             CampaignProgress.Pending = null;

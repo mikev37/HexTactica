@@ -916,6 +916,15 @@ public class ScenarioScript : MonoBehaviour {
     /// <summary>The mission's bonus stars (negative: a penalty), all Bonus Stars actions fired added up.</summary>
     public int BonusStars { get { int n = 0; foreach (StarBonus b in bonuses) n += b.Value; return n; } }
 
+    /// <summary>The reasons for the stars given (not those taken), in the order they were given.</summary>
+    public List<string> BonusGiven {
+        get {
+            List<string> r = new List<string>();
+            foreach (StarBonus b in bonuses) if (b.Value > 0) for (int i = 0; i < b.Value; i++) r.Add((b.Text ?? "").Trim());
+            return r;
+        }
+    }
+
     /// <summary>Why: their texts, one after the other.</summary>
     public string BonusNotes {
         get {
