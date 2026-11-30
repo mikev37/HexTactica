@@ -13,7 +13,7 @@ python3 Tools/Missions/scenario.py schema                    # regenerate schema
 ```
 - **For agents:** read a mission with `show` and `export`, not the raw .dat. For 1.7 the YAML is 17 KB; the file is 222 KB.
 - **Small edits:** export, edit the YAML, import. Triggers you didn't touch come back byte for byte, so the owner's Unity saves diff cleanly.
-- **Switching guidance off:** an action's `On` defaults to true, and the YAML leaves defaults out. A zone, ignore, reveal or highlight meant to come off needs `On: false` written, or the action adds another one instead.
+- **Switching guidance off:** an action's `On` defaults to true, and the YAML leaves defaults out. A zone, ignore, reveal or highlight meant to come off needs `On: false` written, or the action adds another one instead. `check` flags an action that names only a marker already switched on and leaves `On` unset.
 - **How it writes:** a Python copy of the game's writer (ScenarioJson plus Defective JSON's pretty print), driven by `schema.json`. It was checked byte for byte against the game's own output for all 34 scenario scripts in the repo, and takes well under a second.
 - **schema.json:** generated from the code (`Tests/ScenarioSchema.cs`). After adding a field, condition or action, run `scenario.py schema`. `check` warns when a file has a field the schema doesn't know.
 
