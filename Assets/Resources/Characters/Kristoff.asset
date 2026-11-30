@@ -15,4 +15,4 @@ MonoBehaviour:
   displayName: Kristoff
   portrait: {fileID: 21300000, guid: 3f40b5cdc0ea67c4182e6b065d384ed6, type: 3}
   nameColour: {r: 0.2, g: 0.45, b: 0.95, a: 1}
-  drawnFacing: 1
+  drawnFacing: 0
