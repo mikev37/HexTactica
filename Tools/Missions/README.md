@@ -46,3 +46,6 @@ The `build_*` scripts rebuild the whole mission from the proposed map. If the ow
 - `unity_dat.py`: the builders' writer; it calls `scenario.save`.
 - `flags.py`: edits a mission flag's overrides in Campaign.unity.
 - `dump.py`: prints a scenario's triggers, for reading.
+
+## The owner's edits to built missions
+The owner edits the built mission (the `.dat` the game plays) in the map editor, not the proposal map a builder starts from. `scenario.save` keeps a fingerprint of each built mission it writes (`built.json`) and refuses to write over one that has changed since. `scenario.py edits <mission.dat>` lists what changed (tiles, buildings, units, fields, script) against the last build, read back from git. Carry those into the builder's source, then rebuild with `KEEP_EDITS=done`.
