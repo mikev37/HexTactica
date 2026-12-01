@@ -1,6 +1,6 @@
 # 1.8 Trial by Combat: the story triggers (the owner's script, Act 1 script doc, Mission 8). build_m8.py adds the
 # generated ones (the waves, the reinforcements, the spawns with Anna) and imports this file with scenario.py.
-# Places: our HQ (12,0); Jori's decoy HQ (2,-1), his real HQ (-12,0), his Int Ops (8,-12); Gurgen's hideout (0,-11);
+# Places: our HQ (12,0); Jori's decoy HQ (2,-1), his real HQ (-12,0), his Int Ops (-3,-6; moved from the map's (8,-12), where Anna now starts); Gurgen's hideout (0,-11);
 # the loyalists' FOBs (11,-9), (-13,9), (-5,10).
 
 # ---------------------------------------------------------------- named conditions
@@ -237,17 +237,17 @@
   Side: Army Group Central
   UnitTag: Anna
   InArea: true
-  TileX: 8
-  TileY: -12
+  TileX: -3
+  TileY: -6
   Radius: 1
   do:
   - DisableTrigger: {Trigger: 8.8b Operations room taken}   # (the Give Building below counts as a capture)
-  - CameraFocus: {TileX: 8, TileY: -12, Zoom: 17, Seconds: 0.8}
+  - CameraFocus: {TileX: -3, TileY: -6, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Anna: I'm in. Give me a minute... I've disabled his cheat."
     - "Anna: Commander, I've disabled Jori's command-level intel. The fog of war is now on."
   - SetAIProfile: {Side: Army Group Blue, Text: Jori All In}
-  - GiveBuilding: {Side: Army Group Central, BuildingKind: Int. Ops, InArea: true, TileX: 8, TileY: -12}
+  - GiveBuilding: {Side: Army Group Central, BuildingKind: Int. Ops, InArea: true, TileX: -3, TileY: -6}
   - DestroyUnits: {UnitSide: Army Group Central, UnitTag: Anna, Withdraw: true}
   - DisableTrigger: {Trigger: 8.9 Anna hit by Jori}
   - DisableTrigger: {Trigger: 8.9b Anna hit by the loyalists}
@@ -268,7 +268,7 @@
   - SetAIProfile: {Side: Army Group Blue, Text: Jori All In}
   - DestroyUnits: {UnitSide: Army Group Central, UnitTag: Anna, Withdraw: true}
   - HideMarker: {MarkerId: ops}
-  - CameraFocus: {TileX: 8, TileY: -12, Zoom: 17, Seconds: 0.8}
+  - CameraFocus: {TileX: -3, TileY: -6, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Gena: We've taken his operations room. Jori's command-level intel is cut off; the fog of war is now on."
     - "Federation Soldier: We can't see them! I can't target the enemy!"

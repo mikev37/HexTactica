@@ -13,7 +13,9 @@ ROOT = sys.argv[1]
 OUT = os.path.join(ROOT, "Assets/Resources/Campaign/Scenarios/1.8 Trial by Combat.dat")
 d = S.load(os.path.join(HERE, "maps", "1.8-proposed.dat"))
 US, JORI, LOYAL = 0, 112, 113
-OUR_HQ, DECOY, JORI_HQ, INTOPS, HIDEOUT = (12, 0), (2, -1), (-12, 0), (8, -12), (0, -11)
+OUR_HQ, DECOY, JORI_HQ, INTOPS, HIDEOUT = (12, 0), (2, -1), (-12, 0), (-3, -6), (0, -11)
+# (Owner, 2026-11-30: the Int Ops and Anna swap places. On the owner's map the Int Ops is at (8,-12) and Anna's mark at (-3,-6).)
+MAP_INTOPS = (8, -12)
 FOBS = [(11, -9), (-13, 9), (-5, 10)]
 # A wave is 10 units split between the loyalists' four places (owner, 2026-11-29): each place's share comes on at the
 # map edge nearest it (away from both Federation HQs), only while the loyalists still hold it.
@@ -24,7 +26,7 @@ SOURCES = [  # (name, the place, its kind, where its share comes on, its share)
     ("FOB 3", FOBS[2], "FOB", (-6, 13), ["Bandit", "Bandit"]),
 ]
 assert sum(len(s[4]) for s in SOURCES) == 10
-ANNA_AT = (-3, -6)
+ANNA_AT = MAP_INTOPS
 OUR_ROCKETS = (5, 6)                         # the one rocket launcher we start with; the other two come with the reinforcements
 BLAKIAN = {"Conscript": "Bandit", "Grunt": "Grunt Union Variant", "Recon": "Recon Union Variant", "IFV": "IFV Union Variant"}
 
@@ -51,7 +53,14 @@ for b in d["buildings"]:
     if xy in FOBS: b["supplies"] = 6
     if xy == OUR_HQ: assert S.bkind(b) == "HQ" and b["owner_id"] == US
     if xy in (DECOY, JORI_HQ): assert S.bkind(b) == "HQ" and b["owner_id"] == JORI
-    if xy == INTOPS: assert S.bkind(b) == "Int. Ops" and b["owner_id"] == JORI; b["owner_id"] = -1   # (neutral: owner, 2026-11-29)
+    if xy == MAP_INTOPS:
+        assert S.bkind(b) == "Int. Ops" and b["owner_id"] == JORI
+        b["owner_id"] = -1   # (neutral: owner, 2026-11-29)
+        b["x"], b["y"] = INTOPS   # (moved: its tile and the one it leaves are set below)
+tiles = {(t["x"], t["y"]): t for t in d["tiles"]}
+ops_ground = tiles[MAP_INTOPS]["terrain"]
+tiles[MAP_INTOPS]["terrain"], tiles[MAP_INTOPS]["under"] = tiles[MAP_INTOPS]["under"] or "Grassland", ""
+tiles[INTOPS]["under"], tiles[INTOPS]["terrain"] = tiles[INTOPS]["terrain"], ops_ground
 # His real HQ is not on the board (nor in the briefing) until the decoy is found: 8.13b puts it there (owner, 2026-11-29).
 # So are his 3 bunkers round it, and its tile is road, not the HQ's urban ground (owner, 2026-11-29: "a dead giveaway").
 hq_bunkers = [(b["x"], b["y"]) for b in d["buildings"] if S.bkind(b) == "Bunker" and b["owner_id"] == JORI and S.dist((b["x"], b["y"]), JORI_HQ) <= 6]
