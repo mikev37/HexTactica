@@ -964,6 +964,8 @@ public static partial class Scenarios {
                 bool preStates = Fired(s, "Starving") == 0 && Fired(s, "No ammo") == 0 && Fired(s, "Low fuel") == 0 && Fired(s, "No fuel") == 0;
                 blueGrunt.supplies = 0; tank.ammo = 0; tank.fuel = Mathf.Max(1, tank.fuelMax / 5); s.Tick(0.1f);
                 bool low = Fired(s, "Starving") == (blueGrunt.suppliesMax > 0 ? 1 : 0) && Fired(s, "No ammo") == (tank.ammoMax > 0 ? 1 : 0) && Fired(s, "Low fuel") == (tank.fuelMax > 0 ? 1 : 0);
+                // {unit} on a state: the starving grunt, the tank out of ammo.
+                low &= (blueGrunt.suppliesMax <= 0 || s.SubjectFor("Starving") == blueGrunt) && (tank.ammoMax <= 0 || s.SubjectFor("No ammo") == tank);
                 tank.fuel = 0; s.Tick(0.1f);
                 bool empty = Fired(s, "No fuel") == (tank.fuelMax > 0 ? 1 : 0);
                 bool broke = Fired(s, "Broke") == 0;
@@ -1603,7 +1605,12 @@ public static partial class Scenarios {
                 List<string> blue = blueHQ != null ? blueHQ.Purchasable().ConvertAll(u => GameController.UnitName(u)) : new List<string>();
                 bool noGrunt = redHQ != null && !red.Exists(n => n.StartsWith("Grunt")) && red.Contains("Supplies");
                 bool blueGrunt = blue.Exists(n => n.StartsWith("Grunt"));
-                detail = "read back from the file " + read + " ('" + o.bannedUnits + "'); Red's HQ offers " + string.Join(",", red.ToArray()) + ": no grunt, supplies still " + noGrunt + "; Blue's offers " + string.Join(",", blue.ToArray()) + ": a grunt " + blueGrunt;
+                // "*": nothing at all (2.4's Peacekeepers).
+                string keep = a.bannedUnits; a.bannedUnits = "*";
+                bool none = blueHQ != null && blueHQ.Purchasable().Count == 0;
+                a.bannedUnits = keep;
+                blueGrunt &= none;
+                detail = "'*' bans all of Blue's " + none + "; read back from the file " + read + " ('" + o.bannedUnits + "'); Red's HQ offers " + string.Join(",", red.ToArray()) + ": no grunt, supplies still " + noGrunt + "; Blue's offers " + string.Join(",", blue.ToArray()) + ": a grunt " + blueGrunt;
                 return read && noGrunt && blueGrunt;
             }
             case "scriptSetTerrain": {

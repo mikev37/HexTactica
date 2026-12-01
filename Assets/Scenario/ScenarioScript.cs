@@ -488,6 +488,14 @@ public class ScenarioScript : MonoBehaviour {
     Unit SubjectOf(ScenarioTrigger t, int depth) {
         if (t == null || depth > MaxDepth) return null;
         if (t.Subject != null && t.Subject.RealStrength > 0) return t.Subject;
+        // A unit's state (no event to name it): the first matching unit in that state, so {unit} works on these too
+        // (owner, 2026-12-01: 2.4's "Steam off" had no destroyer to send away).
+        System.Func<Unit, bool> state = t.Condition == TriggerCondition.UnitStarving ? (System.Func<Unit, bool>)ScenarioGame.Starving
+            : t.Condition == TriggerCondition.UnitOutOfAmmo ? (u => u.OutOfAmmo)
+            : t.Condition == TriggerCondition.UnitOutOfFuel ? (u => u.OutOfFuel)
+            : t.Condition == TriggerCondition.UnitCutOff ? (System.Func<Unit, bool>)ScenarioGame.CutOff : null;
+        if (state != null)
+            foreach (Unit u in ScenarioGame.Units(UnitFilter.Of(t))) if (u != null && u.RealStrength > 0 && state(u)) return u;
         if ((t.Condition == TriggerCondition.AllOf || t.Condition == TriggerCondition.AnyOf) && t.Parts != null)
             foreach (string name in t.Parts) {
                 ScenarioTrigger part = Find(name);
@@ -497,6 +505,9 @@ public class ScenarioScript : MonoBehaviour {
             }
         return null;
     }
+
+    /// <summary>The unit trigger <paramref name="name"/> is about now (as {unit} would be), for checks.</summary>
+    internal Unit SubjectFor(string name) { return SubjectOf(Find(name), 0); }
 
     /// <summary>Where the unit <paramref name="t"/> is about stood at its last event (as SubjectOf; a unit that has died since too).</summary>
     HexTile SubjectTileOf(ScenarioTrigger t, int depth) {

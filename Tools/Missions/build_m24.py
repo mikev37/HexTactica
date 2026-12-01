@@ -13,7 +13,7 @@ ROOT = sys.argv[1]
 OUT = os.path.join(ROOT, "Assets/Resources/Campaign/Scenarios/2.4 The Great Game.dat")
 d = S.load(os.path.join(HERE, "maps", "2.4-proposed.dat"))
 US, REBELS, COALITION, WARLORDS, AN = 0, 113, 114, 115, 116
-REBEL_HQ = (-13, 14)   # (Claude's place, owner 2026-11-30: a village-disguised HQ somewhere the player won't likely find it)
+REBEL_HQ = (-14, 6)   # (owner, 2026-12-01: further north than Claude's (-13,14), in case the player shores up the flank first)
 FOBS = [(-7, 6), (-3, 13), (-13, 4)]   # (the waves come on by the Rebels' three FOBs)
 
 def side(pid, name, ai, profile, banned):
@@ -25,8 +25,8 @@ def side(pid, name, ai, profile, banned):
 side(US, "PMC Vyking", False, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Marine,Destroyer,Battleship,Carrier,Submarine")
 side(REBELS, "Rebels", True, "Mado Rebels", "")
 side(COALITION, "Coalition", True, "Mado Coalition", "")
-side(WARLORDS, "Warlords", True, "Mado Warlords", "Grunt,Marine")
-side(AN, "Peacekeepers", True, "Mado Peacekeepers", "Conscript")
+side(WARLORDS, "Warlords", True, "Mado Warlords", "Grunt,Marine,Hauler,Destroyer,Battleship,Carrier,Submarine")   # (their navy: gunboats only, owner 2026-12-01)
+side(AN, "Peacekeepers", True, "Mado Peacekeepers", "*")   # (they build nothing: owner, 2026-12-01)
 # (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
 # "day N" trigger a round early.)
 d.update({"day": 0, "active": US, "purchases": "on", "allowedUnits": "", "fog": "on", "factionSpecialUnits": "on",
@@ -38,7 +38,7 @@ d["winText"], d["lossText"] = "That's a wrap. The coast is clear.", "We got our 
 hqs = {b["owner_id"]: (b["x"], b["y"]) for b in d["buildings"] if S.bkind(b) == "HQ"}
 assert hqs == {US: (7, 6), WARLORDS: (-7, -2)}, hqs
 T = {(t["x"], t["y"]): t for t in d["tiles"]}
-assert T[REBEL_HQ]["terrain"] in ("Sand", "Barrens") and not any((b["x"], b["y"]) == REBEL_HQ for b in d["buildings"])
+assert T[REBEL_HQ]["terrain"] in ("Sand", "Barrens", "Grassland") and not any((b["x"], b["y"]) == REBEL_HQ for b in d["buildings"])
 
 # ---------------------------------------------------------------- the Rebels' HQ, a village to look at (1.8's Hideout: it supplies)
 # (Its fields as the Hideout prefab has them, as 1.8's: an HQ's type, the village's income, supply out to 8.)

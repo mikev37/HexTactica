@@ -2,8 +2,7 @@
 # Rebels' HQ as a village and writes the waves and the HQ's reveal into this file's triggers. Decisions: MISSION_2_4.md.
 # Places: our HQ (7,6), airport (3,5), naval yards (6,2) (9,2); the Warlords' HQ (-7,-2), their port round (-7,-3), their
 # naval yards (-4,-4) (-3,-1) (-5,-5); the Peacekeepers round (7,-9), their naval yard (6,-8); the Rebels in the south-west,
-# their FOBs (-7,6) (-3,13) (-13,4), their hidden HQ at (-13,14) (Claude's place, owner 2026-11-30: somewhere the player
-# won't likely find it); the Coalition destroyer from (3,-14), its patrol A (2,-9), B (0,-3), C (4,0) (Claude's).
+# their FOBs (-7,6) (-3,13) (-13,4), their hidden HQ at (-14,6) (owner, 2026-12-01; was Claude's (-13,14)); the Coalition destroyer from (3,-14), its patrol A (2,-9), B (0,-3), C (4,0) (Claude's).
 # Turn order: us, Peacekeepers, Warlords, Coalition, Rebels.
 
 # ---------------------------------------------------------------- named conditions
@@ -38,11 +37,11 @@
 - {name: Warlord HQ taken, when: AfterTrigger, Enabled: false, AfterTrigger: 2.4 Warlord HQ captured}
 # (Hidden: the Hideout still on its tile. By its prefab's name: a building kind also matches its type, and the Hideout is of
 # the HQ type, so "HQ" there held from the start and the reveal never came.)
-- {name: Rebel HQ hidden, when: BuildingOwned, Enabled: false, Side: Any, BuildingKind: Hideout, InArea: true, TileX: -13, TileY: 14}
-- {name: Ours near the Rebel HQ, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -13, TileY: 14, Radius: 3}
+- {name: Rebel HQ hidden, when: BuildingOwned, Enabled: false, Side: Any, BuildingKind: Hideout, InArea: true, TileX: -14, TileY: 6}
+- {name: Ours near the Rebel HQ, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -14, TileY: 6, Radius: 3}
 - {name: None of ours near the Rebel HQ, when: NoneOf, Enabled: false, Parts: [Ours near the Rebel HQ]}
-- {name: Ours next to the Rebel HQ, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -13, TileY: 14, Radius: 1}
-- {name: Rebel HQ ours, when: BuildingOwned, Enabled: false, Side: PMC Vyking, BuildingKind: HQ, InArea: true, TileX: -13, TileY: 14}
+- {name: Ours next to the Rebel HQ, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -14, TileY: 6, Radius: 1}
+- {name: Rebel HQ ours, when: BuildingOwned, Enabled: false, Side: PMC Vyking, BuildingKind: HQ, InArea: true, TileX: -14, TileY: 6}
 # The Coalition
 - {name: Coalition engaged, when: AfterTrigger, Enabled: false, AfterTrigger: 2.4 Don't touch my boats}
 - {name: Coalition at peace, when: NoneOf, Enabled: false, Parts: [Coalition engaged]}
@@ -70,7 +69,7 @@
   - AIIgnore: {Side: Coalition, UnitSide: Rebels, On: true, MarkerId: Coalition leaves the Rebels be}
   - AIIgnore: {Side: Coalition, UnitSide: Peacekeepers, On: true, MarkerId: Coalition leaves the Peacekeepers be}
   # (Owner, 2026-11-30: the Warlords' AI leaves the hidden Rebel HQ's corner alone.)
-  - AIIgnore: {Side: Warlords, InArea: true, TileX: -13, TileY: 14, Radius: 3, On: true, MarkerId: Warlords leave the hidden HQ}
+  - AIIgnore: {Side: Warlords, InArea: true, TileX: -14, TileY: 6, Radius: 3, On: true, MarkerId: Warlords leave the hidden HQ}
 - {name: AN attacked by us, when: UnitAttacked, Side: Peacekeepers, KilledBy: PMC Vyking, do: [{AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves us be, On: false}}]}
 - {name: AN attacked by the Warlords, when: UnitAttacked, Side: Peacekeepers, KilledBy: Warlords, do: [{AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves the Warlords be, On: false}}]}
 - {name: AN attacked by the Rebels, when: UnitAttacked, Side: Peacekeepers, KilledBy: Rebels, do: [{AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves the Rebels be, On: false}}]}
@@ -191,7 +190,7 @@
   - Dialogue:
     - "Anna Casual: Commander, I've located the Rebel HQ."
     - "Federation Soldier: We're under attack! Contacts everywhere! We can't hold them!"
-  - DestroyUnits: {UnitSide: PMC Vyking, InArea: true, TileX: -13, TileY: 14, Radius: 3}
+  - DestroyUnits: {UnitSide: PMC Vyking, InArea: true, TileX: -14, TileY: 6, Radius: 3}
 - name: 2.4 Anna finds the Rebel HQ
   when: AllOf
   Parts: [Warlord HQ taken, Rebel HQ hidden, None of ours near the Rebel HQ]
@@ -292,6 +291,7 @@
   when: UnitStarving
   Side: Coalition
   UnitKind: Destroyer
+  UnitTag: Coalition Patrol   # ({unit}: the starving destroyer; a state names its unit since 2026-12-01)
   do:
   - Dialogue:
     - "Mitch: Mission accomplished. Steam off."
@@ -304,11 +304,18 @@
   when: AllOf
   Parts: [A Warlord ship seen by the Coalition, Coalition's turn, Coalition at peace]
   do:
+  # (Owner, 2026-12-01: the warship is the point of the scene: it is shown, then the pirate.)
+  - RevealArea: {Side: PMC Vyking, AtUnit: Coalition Patrol, Radius: 2, On: true, MarkerId: pirate hunter}
   - RevealArea: {Side: PMC Vyking, AtUnit: "{unit}", Radius: 2, On: true, MarkerId: pirate}
-  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - CameraFocus: {AtUnit: Coalition Patrol, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Coalition Soldier: We're being approached by a surface naval combatant vessel, sir! No national affiliation found!"
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
     - "Mitch: Means he's a pirate. Blast him."
+  # (Off its patrol, and the Warlords no longer ignored, so its AI hunts Warlord ships from here on; ordered at this one now,
+  # if it can reach it this turn.)
+  - AICommit: {Side: Coalition, MarkerId: patrol, On: false}
   - AIIgnore: {Side: Coalition, MarkerId: Coalition leaves the Warlords be, On: false}
   - OrderUnits: {UnitSide: Coalition, UnitTag: Coalition Patrol, Target: "{unit}", Force: true}
 - name: 2.4 Pirate shown
@@ -316,6 +323,7 @@
   Parts: [Pirate met, Our turn]
   do:
   - RevealArea: {MarkerId: pirate, On: false}
+  - RevealArea: {MarkerId: pirate hunter, On: false}
 
 # ---------------------------------------------------------------- the end
 - name: 2.4 Victory

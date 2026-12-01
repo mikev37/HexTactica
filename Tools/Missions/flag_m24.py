@@ -12,7 +12,7 @@ s = F.set_overrides(s, 1712042401, F.MISSION_RE, F.mission_entries(
     "The Great Game",
     "With the oil fields secured, the last remaining obstacle to total control are the old colonial Warlords who still cling to their fiefdoms. We can push them away from the coast and force them into the desert.",
     "Capture the port city of Marakai. Destroy all Warlord forces.",
-    "2.4 The Great Game", (30, 25, 8),   # (Claude's first pars)
+    "2.4 The Great Game", (30, 100, 30),   # (Claude's, from the owner's game of 2026-12-01: 155 kills, 38 lost; turns not yet known)
     [("Anna Casual", "Good to see you again, Commander. I knew you would land on your feet. Out here, a person with your skills is invaluable."),
      ("Serge Vasiliev", "Well, well. Look what the cat dragged in. The spook. You here to tell us who to shoot? We're already doing that."),
      ("Anna Casual", "I'm just here for the sun, Serge. It's good for my skin.")],
