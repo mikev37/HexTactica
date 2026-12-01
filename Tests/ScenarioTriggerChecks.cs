@@ -392,6 +392,8 @@ public static partial class Scenarios {
                         Trig("Near 3", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 3; }),
                         Trig("Near 2", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 2; }),
                         Trig("Ready near", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 3; t.ReadyOnly = true; }),
+                        Trig("Near a Red grunt", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 3; t.KilledBy = Red; t.KillerKind = "Grunt"; }),
+                        Trig("Near a tank", TriggerCondition.NearEnemy, t => { t.Side = Blue; t.UnitKind = "Grunt"; t.Value = 3; t.KillerKind = "Tank"; }),
                         Trig("Profile", TriggerCondition.LevelStart, null, Act(TriggerActionType.SetAIProfile, x => { x.Side = Red; x.Text = "Check Profile"; })));
              },
              "Scenario functions for Act 1, mission 8: Unit Attacked's Unseen (an artillery shot at a squad none of Blue's units can see counts; the same shot with the squad in sight does not); Near Enemy (a squad 3 tiles from an enemy is within 3, not 2; Ready Only waits until it can act); Set AI Profile (Red's AI plays as the profile named).");
@@ -1556,7 +1558,8 @@ public static partial class Scenarios {
                 FrontEndSettings.Get.aiProfiles.Add(prof);
                 scout.active = false;
                 settle();
-                bool near = Fired(s, "Near 3") == 1 && Fired(s, "Near 2") == 0 && Fired(s, "Ready near") == 0;
+                bool near = Fired(s, "Near 3") == 1 && Fired(s, "Near 2") == 0 && Fired(s, "Ready near") == 0
+                         && Fired(s, "Near a Red grunt") == 1 && Fired(s, "Near a tank") == 0;   // (the enemy filtered by side and kind: 2.4)
                 scout.active = true; settle();
                 bool ready = Fired(s, "Ready near") == 1;
                 string named = redAI.profile != null ? redAI.profile.profileName : "";

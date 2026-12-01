@@ -50,7 +50,7 @@ assert S.bkind(hide) == "Hideout", S.bkind(hide)
 
 # ---------------------------------------------------------------- the Coalition's destroyer: its patrol name
 for u in d["units"]:
-    if u["owner_id"] == COALITION: assert S.kind(u) == "Destroyer"; u["personalName"] = "Coalition Patrol"
+    if u["owner_id"] == COALITION: assert S.kind(u) == "Destroyer"; u["personalName"] = "Coalition Patrol"; u["Veterancy"] = 3   # (owner, 2026-12-01)
 
 story = S.from_yaml(open(os.path.join(HERE, "m24_story.yaml"), encoding="utf-8").read(), d)
 C = S.ENUMS["TriggerCondition"]; A = S.ENUMS["TriggerActionType"]

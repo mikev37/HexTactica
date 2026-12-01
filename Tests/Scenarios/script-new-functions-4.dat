@@ -252,6 +252,35 @@
 			]
 		},
 		{
+			"Name":"Near a Red grunt",
+			"Condition":47,
+			"Side":112,
+			"UnitKind":"Grunt",
+			"KillerKind":"Grunt",
+			"KilledBy":0,
+			"Value":3,
+			"Actions":[
+				{
+					"Type":24,
+					"Seconds":0
+				}
+			]
+		},
+		{
+			"Name":"Near a tank",
+			"Condition":47,
+			"Side":112,
+			"UnitKind":"Grunt",
+			"KillerKind":"Tank",
+			"Value":3,
+			"Actions":[
+				{
+					"Type":24,
+					"Seconds":0
+				}
+			]
+		},
+		{
 			"Name":"Profile",
 			"Actions":[
 				{

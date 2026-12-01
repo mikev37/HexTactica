@@ -395,7 +395,7 @@ public class ScenarioScript : MonoBehaviour {
                 if (SupplyNetwork.Previewing) return t.CutOffMet;
                 return t.CutOffMet = ScenarioGame.CountUnits(uf, ScenarioGame.CutOff) >= count;
             }
-            case TriggerCondition.NearEnemy: { int r = t.Value; return ScenarioGame.CountUnits(uf, u => ScenarioGame.NearEnemy(u, r)) >= count; }
+            case TriggerCondition.NearEnemy: { int r = t.Value; return ScenarioGame.CountUnits(uf, u => ScenarioGame.NearEnemy(u, r, t.KilledBy, t.KillerKind)) >= count; }
             case TriggerCondition.UnitsExposed: { int c = t.Value; return ScenarioGame.CountUnits(uf, u => u.RealTile != null && u.RealTile.terrain != null && u.RealTile.terrain.cover < c) >= count; }
             case TriggerCondition.UnitsAtMost: return ScenarioGame.CountUnits(uf, CountFilter(t)) <= t.Value;
             case TriggerCondition.UnitsAtLeast: return ScenarioGame.CountUnits(uf, CountFilter(t)) >= t.Value;
