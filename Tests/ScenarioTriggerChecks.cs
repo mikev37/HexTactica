@@ -464,7 +464,7 @@ public static partial class Scenarios {
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
         make("campaign-progress", "scriptCampaignProgress", (a, o) => { Put("Grunt", o, 0, 0); },
-             "The campaign (Campaign scene, campaign.dat): Act 1's flags linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6, each scenario in the campaign folder; only 1.1 on the map at first; a loss unlocks nothing; a win unlocks the next and is kept on file (read back: still won, the next still there), on down the chain; stars by the pars, added on a better win and never taken away; bonus stars of their own, up to 5 in all; a fork closes the other mission; of Act 1, only 1.8 opens Campaign 2; the map's pan and zoom.");
+             "The campaign (Campaign scene, campaign.dat): Act 1's flags linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6, each scenario in the campaign folder; only 1.1 on the map at first; a loss unlocks nothing; a win unlocks the next and is kept on file (read back: still won, the next still there), on down the chain; stars by the pars, added on a better win and never taken away; bonus stars of their own, up to 5 in all; a fork closes the other mission; of Act 1, only 1.8 opens Campaign 2; Act 2's flags linked 2.1 > ... > 2.6, and a mission won before its next flag existed opening it on the campaign screen (CampaignProgress.CatchUp); the map's pan and zoom.");
         n++;
         return n;
     }
@@ -770,7 +770,36 @@ public static partial class Scenarios {
             detail += "; the most bonus stars: 1.2 " + b2 + ", 1.5 " + b5 + ", 1.7 " + b7 + ", 1.8 " + b8 + " " + most;
             bonusOwn = bonusOwn && most;
             detail += "; a bonus star is its own (slow win +1: " + slowBonus + "), at most 5 in all (" + MissionRating.Count(five) + "), a penalty takes the last earned (" + docked + ") " + bonusOwn;
-            return bonusOwn && files && linked && placed && stamped && campaignsOk && atFirst && lostNothing && unlocked && kept && notLost && rated && fork && saved && reset && mapView && chain && down && noCampaign2;
+            // Act 2 (Campaign 2): 2.1 > 2.2 > ... > 2.6, each with its scenario. A mission won from a game begun before its next
+            // flag existed (a save keeps the mission as it was then: no unlocks) opens nothing; the campaign screen's catch-up
+            // (CampaignProgress.CatchUp, with the missions as the scene has them now) opens it (owner, 2026-11-30: 2.3 won, no 2.4).
+            Dictionary<string, Vector2> anchors2;
+            List<MissionInfo> act2 = SceneMissions("Campaign 2", out anchors2);
+            string[] names2 = { "2.1 Savannah Sunrise", "2.2 Desert Quartet", "2.3 The Deep Desert", "2.4 The Great Game", "2.5 Evacuation", "2.6 Heat Haze" };
+            bool chain2 = true;
+            for (int i = 0; i < names2.Length; i++) {
+                MissionInfo mi = act2.Find(m => m.Name == names2[i]), next = i + 1 < names2.Length ? act2.Find(m => m.Name == names2[i + 1]) : null;
+                chain2 &= mi != null && mi.scenario == names2[i] && File.Exists(Path.Combine(scenarios, mi.ScenarioName + ".dat")) && mi.availableAtStart == (i == 0)
+                       && (next == null ? mi.unlocks.Count == 0 : mi.unlocks.Count == 1 && mi.unlocks[0] == next.key);
+            }
+            bool caughtUp = false;
+            MissionInfo s23 = act2.Find(m => m.Name == "2.3 The Deep Desert"), s24 = act2.Find(m => m.Name == "2.4 The Great Game");
+            if (chain2 && s23 != null && s24 != null) {
+                CampaignProgress.Reset();
+                MissionInfo stale = MissionInfo.FromJson(new Defective.JSON.JSONObject(s23.ToJson().Print()));
+                stale.unlocks.Clear();
+                CampaignProgress.Attempt(stale);
+                CampaignProgress.Finish(stale, new MissionTally { recorded = true, won = true, turns = 1 });
+                bool hidden = !CampaignProgress.Visible(s24);
+                List<string> opened2 = CampaignProgress.CatchUp(act2);
+                List<string> again2 = CampaignProgress.CatchUp(act2);
+                CampaignProgress.Load();
+                caughtUp = hidden && opened2.Count == 1 && opened2[0] == s24.key && again2.Count == 0 && CampaignProgress.Visible(s24) && CampaignProgress.Playable(s24)
+                        && !CampaignProgress.Visible(act2.Find(m => m.Name == "2.5 Evacuation"));
+                CampaignProgress.Reset();
+            }
+            detail += "; Act 2 linked 2.1 > ... > 2.6, each scenario in the campaign folder " + chain2 + " (" + act2.Count + " flags read); 2.3 won from a game begun before 2.4's flag: 2.4 hidden, then opened by the campaign screen's catch-up, once, and kept " + caughtUp;
+            return bonusOwn && files && linked && placed && stamped && campaignsOk && atFirst && lostNothing && unlocked && kept && notLost && rated && fork && saved && reset && mapView && chain && down && noCampaign2 && chain2 && caughtUp;
         } finally {
             CampaignProgress.FilePath = fileWas;
             CampaignProgress.Pending = null;
