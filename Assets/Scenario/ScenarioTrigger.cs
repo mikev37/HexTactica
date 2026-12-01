@@ -111,6 +111,8 @@ public enum TriggerCondition {
     TurnLosses = 48,
     /// <summary>The player asks to end *Side*'s turn (the End turn button, or Space), before it ends: Count times. With a Keep Turn action first in the trigger, the turn is not ended ("you ended your turn without building: have it back").</summary>
     EndTurnAsked = 49,
+    /// <summary>Now: at least Count tiles within Radius of the tile are of a terrain named in On Terrain (comma-separated): "the oil is still there", "this place is sand (no oil on it)".</summary>
+    TerrainIs = 50,
 }
 
 /// <summary>What a trigger does. Saved by number: append only (see the top of this file).</summary>
@@ -210,7 +212,7 @@ public enum TriggerActionType {
     SetAIProfile = 46,
     /// <summary>The end of turn the player has just asked for is called off: the side plays on, as if End turn had not been pressed. Put it before the trigger's lines (End Turn Asked); later, it still calls off an end that is waiting for the board to be still.</summary>
     KeepTurn = 47,
-    /// <summary>The tiles within Radius of the tile become the terrain named Text (as painted: not a destruction, so Repair Tile has nothing to put back): oil welling up in the sand, and drying up again. Not a building's tile; a unit that can't stand on the new ground is lost; supply and sight are worked out again. A save keeps it.</summary>
+    /// <summary>The tiles within Radius of the tile (or of At Unit's: {unit}, the unit that set the trigger off) become the terrain named Text (as painted: not a destruction, so Repair Tile has nothing to put back): oil welling up in the sand, and the oil taken. Not a building's tile; a unit that can't stand on the new ground is lost; supply and sight are worked out again. A save keeps it.</summary>
     SetTerrain = 48,
     /// <summary>Fire one of the parts of the trigger named Trigger (its Parts list), picked at random among those whose condition is met now: "oil wells up at one of these places". Each part is a trigger with actions (switched off, so it fires only this way). None met: nothing (a warning). The pick comes from the board as it stands (units, money, the day), so a replay or another device in the same game picks the same.</summary>
     FireRandom = 49,
@@ -428,6 +430,8 @@ public class ScenarioTrigger {
     public int LostAtLeast;
     /// <summary>Count only units still able to act this turn (not spent): "a unit of ours can still move".</summary>
     public bool ReadyOnly;
+    /// <summary>Unit Moved: only units on the ground, not aircraft (jets, helicopters, missiles): "a plane over the oil doesn't pump it".</summary>
+    public bool GroundOnly;
     /// <summary>Unit Attacked: only shots at a unit that none of the attacker's side's units had in sight before the shot ("his rockets hit something his men could not see").</summary>
     public bool Unseen;
     /// <summary>Unit Killed: only units killed by a unit of this kind (empty: by any). "Their rockets killed one of ours."</summary>

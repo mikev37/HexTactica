@@ -23,6 +23,7 @@ static class TriggerFields {
             case TriggerCondition.NearEnemy: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Value", "ReadyOnly", "Count" };
             case TriggerCondition.TurnLosses: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "KilledBy", "Value", "Count" };
             case TriggerCondition.EndTurnAsked: return new[] { "Side", "Count" };
+            case TriggerCondition.TerrainIs: return new[] { "Area", "OnTerrain", "Count" };
             case TriggerCondition.UnloadProposed:
             case TriggerCondition.UnitBuilt:
             case TriggerCondition.UnitSelected:
@@ -36,7 +37,7 @@ static class TriggerFields {
             case TriggerCondition.UnitOutOfFuel:
             case TriggerCondition.UnitCutOff: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Count" };
             case TriggerCondition.Ambush:
-            case TriggerCondition.UnitMoved: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Count" };
+            case TriggerCondition.UnitMoved: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "GroundOnly", "Count" };
             case TriggerCondition.UnitDamaged: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "LostAtLeast", "Count" };
             case TriggerCondition.AttackProposed:
             case TriggerCondition.UnitHealed:
@@ -154,7 +155,7 @@ static class TriggerFields {
             case TriggerActionType.SetTeam: return new[] { "Side", "Value" };
             case TriggerActionType.SetAIProfile: return new[] { "Side", "Text" };
             case TriggerActionType.KeepTurn: return new string[0];
-            case TriggerActionType.SetTerrain: return new[] { "TileX", "TileY", "Radius", "Text" };
+            case TriggerActionType.SetTerrain: return new[] { "TileX", "TileY", "AtUnit", "Radius", "Text" };
             case TriggerActionType.FireRandom: return new[] { "Trigger" };
             case TriggerActionType.ProtectGround: return new[] { "On", "TileX", "TileY", "Radius" };
             case TriggerActionType.AINoGoZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "Outside", "NoFire" };
@@ -251,6 +252,7 @@ static class TriggerFields {
             case TriggerCondition.UnitAttacked: return units + " is fired on" + (string.IsNullOrEmpty(t.KillerKind) ? "" : " by a " + t.KillerKind) + (t.Unseen ? " it was not seen by" : "") + (t.LostAtLeast > 0 ? " (a shot taking " + t.LostAtLeast + " or more)" : "") + (t.OnlySeen ? " in " + Side(t.SeenBy) + "'s sight" : "") + times;
             case TriggerCondition.NearEnemy: return units + " within " + t.Value + " of an enemy";
             case TriggerCondition.EndTurnAsked: return Side(t.Side) + " asks to end the turn" + times;
+            case TriggerCondition.TerrainIs: return Mathf.Max(1, t.Count) + "+ tiles of " + (string.IsNullOrEmpty(t.OnTerrain) ? "(no terrain named)" : t.OnTerrain) + " in " + area;
             case TriggerCondition.TurnLosses: return Mathf.Max(1, t.Value) + " of " + units + " destroyed or cut off in one turn of the Killed By side" + times;
             case TriggerCondition.BuildingCaptured: return building + " taken by " + Side(t.Side) + times;
             case TriggerCondition.BuildingDestroyed: return building + " destroyed" + times;
@@ -274,7 +276,7 @@ static class TriggerFields {
             case TriggerCondition.EnemyInspected: return "the player clicks " + units + " to see its reach" + times;
             case TriggerCondition.AttackProposed: return "the player shows an attack by " + units + (t.Value == 1 ? " that the defender would answer first" : "") + times;
             case TriggerCondition.Ambush: return units + " fires first when attacked (an ambush)" + times;
-            case TriggerCondition.UnitMoved: return units + " moves" + times;
+            case TriggerCondition.UnitMoved: return units + (t.GroundOnly ? " (not aircraft)" : "") + " moves" + times;
             case TriggerCondition.UnitsExposed: return units + " on cover below " + t.Value;
             case TriggerCondition.MoveProposed: return "the player proposes a move for " + Units(Side(t.Side) + "'s", t.UnitKind, t.UnitTag, false, 0, 0, 0) + (t.InArea ? " to " + area : "") + times;
             case TriggerCondition.BuildingSelected: return "the player opens " + building + " held by " + Side(t.Side) + times;

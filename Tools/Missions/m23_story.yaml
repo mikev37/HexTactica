@@ -1,9 +1,9 @@
 # 2.3 The Deep Desert (the owner's script, ACT_2_SCRIPT.md, Mission 2.3). build_m23.py sets the sides and rules and imports
 # this file with scenario.py. Decisions: MISSION_2_3.md.
 # Places: our HQ (-12,12); the Warlords' HQ (4,-5) and their green zone round (1,-3); neutral airports (0,7), (7,-12),
-# (11,-6), army bases (-10,4), (9,2). The Rebels hold nothing; their waves come out of the desert on our side: west
-# (-12,1), south (-3,11), south-east (1,9) (Claude's places; owner 2026-11-30: improvise, then: they fought the Warlords
-# more than us). Oil blooms at one of 8 places every 3 days (build_m23.py).
+# (11,-6), army bases (-10,4), (9,2). The Rebels hold nothing; their waves come out at
+# 3 of 12 places spread over the map, picked at random each wave (owner, 2026-12-01). Oil blooms at one of 32 places
+# every 3 days (build_m23.py).
 # Win (owner, 2026-11-30, second answer): every desert village and the Warlords' HQ ours, as the objective now says.
 
 # ---------------------------------------------------------------- named conditions
@@ -110,6 +110,15 @@
   - Dialogue:
     - "Serge Vasiliev: Heh. Bombers. My favorite. These things hit hard, can't be countered from the ground, and can level cities from a distance."
     - "Serge Vasiliev: The only thing that can reliably touch them are fighters and AA guns and missiles. They are even ranged, able to strike beyond the horizon."
+# (Owner, 2026-12-01: fighters allowed again; the script has no line for them here, so these are Claude's. A fighter fires
+# only at aircraft: helicopters, jets and missiles in flight.)
+- name: 2.3 Fighter
+  when: AnyOf
+  Parts: [Fighter built]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: A fighter. It can't touch anything on the ground, but anything in the air is fair game: jets, helicopters, even missiles in flight."
+    - "Serge Vasiliev: The Warlords have choppers and an airport out here. Keep a fighter up over our boys and their birds stay grounded."
 - name: 2.3 Low on fuel
   when: AnyOf
   Parts: [Fighter low, Bomber low, Transport plane low]
@@ -136,10 +145,11 @@
     - "Serge Vasiliev: Watch that plane. Aircraft can only be resupplied at an airport."
     - "Serge Vasiliev: If you're out of supply, your aircraft will start losing strength like every other unit."
 
-# ---------------------------------------------------------------- the oil (flavour, owner 2026-11-30): the first building we take out there
+# ---------------------------------------------------------------- the oil: the first bloom we take (owner, 2026-12-01; it was
+# the first building we took). "2.3 Oil: ours" is build_m23.py's.
 - name: 2.3 Oil
-  when: BuildingCaptured
-  Side: PMC Vyking
+  when: AfterTrigger
+  AfterTrigger: "2.3 Oil: ours"
   do:
   - Dialogue:
     - "Asiri 2: Excellent! The lifeblood of our new nation is secure! I knew you were the best of friends for me."

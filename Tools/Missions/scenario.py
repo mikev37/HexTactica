@@ -83,6 +83,14 @@ def _write(t, v, depth):
     if t.startswith("class:"): return _obj(t[6:], v, depth)
     raise ValueError(t)
 
+def _is_default(t, val, default):
+    """As ScenarioJson.IsDefault: a field at its default is not written (the game reads a missing field as its default)."""
+    if t == "string": return (val or "") == (default or "")
+    if t.startswith("list:"): return not val and not default
+    if t.startswith("class:"): return False
+    if t == "float": return float(val) == float(default)
+    return val == default
+
 def _obj(cls, v, depth):
     v = v if isinstance(v, dict) else {}
     out = []
@@ -91,6 +99,7 @@ def _obj(cls, v, depth):
         if t.startswith("class:") and t[6:] not in CLASSES: continue   # (not part of a scenario's script: ScenarioJson skips it)
         if t.startswith("list:") or t.startswith("class:"): val = v.get(f["name"]) if isinstance(v.get(f["name"]), (list, dict)) else None
         else: val = _read(t, v.get(f["name"]), f["default"])
+        if _is_default(t, val, f["default"]): continue
         out.append("\t" * (depth + 1) + '"' + f["name"] + '":' + _write(t, val, depth + 1))
     if not out: return "{}"
     return "{\n" + ",\n".join(out) + "\n" + "\t" * depth + "}"
@@ -126,7 +135,22 @@ def dumps(d):
     if d.get("script"): s += ",\n\"script\":" + canon_script(d["script"]) + "\n"
     return s + "}"
 
-def load(path): return json.load(open(path, encoding="utf-8"))
+def _full(cls, v):
+    """Every field of <cls>, the file's value or (missing: the file leaves defaults out) its default, as the game reads it."""
+    v = v if isinstance(v, dict) else {}
+    r = dict(v)
+    for f in CLASSES[cls]:
+        t, n = f["type"], f["name"]
+        if t.startswith("list:class:") and t[11:] in CLASSES: r[n] = [_full(t[11:], e) for e in (v.get(n) or [])]
+        elif t.startswith("class:"):
+            if t[6:] in CLASSES and isinstance(v.get(n), dict): r[n] = _full(t[6:], v[n])
+        elif n not in v: r[n] = json.loads(json.dumps(f["default"]))
+    return r
+
+def load(path):
+    d = json.load(open(path, encoding="utf-8"))
+    if isinstance(d.get("script"), dict): d["script"] = _full("ScenarioScriptData", d["script"])
+    return d
 def save(path, d): open(path, "w", encoding="utf-8", newline="\n").write(dumps(d))
 
 # ------------------------------------------------------------------ names: sides, enums

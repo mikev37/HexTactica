@@ -15,10 +15,12 @@ public struct UnitFilter {
     public bool outside;
     /// <summary>Only units still able to act this turn (not spent).</summary>
     public bool ready;
+    /// <summary>Only units on the ground: not aircraft (jet, rotor or munition locomotion).</summary>
+    public bool ground;
 
     public static UnitFilter Of(ScenarioTrigger t) {
         bool area = t.InArea || t.Condition == TriggerCondition.UnitEnters || t.Condition == TriggerCondition.UnitsInArea;
-        return new UnitFilter { side = t.Side, kind = t.UnitKind, tag = t.UnitTag, inArea = area, x = t.TileX, y = t.TileY, radius = t.Radius, terrain = t.OnTerrain, coverBelow = t.CoverBelow, outside = t.OutsideArea && area, ready = t.ReadyOnly };
+        return new UnitFilter { side = t.Side, kind = t.UnitKind, tag = t.UnitTag, inArea = area, x = t.TileX, y = t.TileY, radius = t.Radius, terrain = t.OnTerrain, coverBelow = t.CoverBelow, outside = t.OutsideArea && area, ready = t.ReadyOnly, ground = t.GroundOnly };
     }
 
     public static UnitFilter Of(TriggerAction a) {
@@ -190,6 +192,7 @@ public static class ScenarioGame {
         // (Cheapest tests first: this runs for every unit, for every trigger, every frame.)
         if (u == null || !SideIs(u.owner, f.side)) return false;
         if (f.ready && !u.active) return false;
+        if (f.ground && (u.locomotion == Locomotion.Jet || u.locomotion == Locomotion.Rotor || u.locomotion == Locomotion.Munition)) return false;
         if (f.inArea) {
             bool within = at != null && Distance(at.x, at.y, f.x, f.y) <= Mathf.Max(0, f.radius);
             if (within == f.outside) return false;
@@ -638,6 +641,14 @@ public static class ScenarioGame {
     public static int DestroyTiles(int x, int y, int radius) {
         int n = 0;
         foreach (HexTile t in TilesNear(x, y, radius)) if (t.terrain != null && t.terrain.destroyedInto != null) { t.DestroyTerrain(); n++; }
+        return n;
+    }
+
+    /// <summary>Terrain Is: how many tiles within <paramref name="radius"/> of (x, y) are of a terrain named in <paramref name="names"/> (comma-separated).</summary>
+    public static int CountTerrain(int x, int y, int radius, string names) {
+        int n = 0;
+        if (string.IsNullOrEmpty(names)) return 0;
+        foreach (HexTile t in TilesNear(x, y, radius)) if (t.terrain != null && TerrainListed(names, TerrainName(t.terrain))) n++;
         return n;
     }
 
