@@ -1107,8 +1107,8 @@ public static partial class Scenarios {
                 MissionInfo mi = new MissionInfo { parTurns = 5, parKills = 1, parLosses = 0 };
                 MissionStars all = MissionRating.Stars(mi, new MissionTally { recorded = true, won = true, turns = 3, kills = 2, losses = 0, bonus = -1 });
                 MissionStars two = MissionRating.Stars(mi, new MissionTally { recorded = true, won = true, turns = 9, kills = 0, losses = 0, bonus = 1 });
-                bool rating = MissionRating.Count(all) == 2 && !MissionRating.Has(all, MissionStars.Defense) && MissionRating.Count(two) == 2 && MissionRating.Has(two, MissionStars.Speed);
-                r.Add("bonus stars " + s.BonusStars + " (" + s.BonusNotes + ") " + stars + "; -1 from 3 leaves 2, +1 fills the first missing " + rating);
+                bool rating = MissionRating.Count(all) == 2 && !MissionRating.Has(all, MissionStars.Defense) && MissionRating.Count(two) == 2 && !MissionRating.Has(two, MissionStars.Speed) && MissionRating.Has(two, MissionStars.Bonus1);   // (a bonus is a star of its own: owner, 2026-11-29)
+                r.Add("bonus stars " + s.BonusStars + " (" + s.BonusNotes + ") " + stars + "; -1 from 3 leaves 2, +1 is a bonus star of its own, not a par's " + rating);
                 FogOfWar.Changed(); FogOfWar.Refresh();
                 HexTile poi = Rig.At(-6, 6), beside = Rig.At(-5, 6);
                 bool shown = FogOfWar.TileVisible(a, poi) && FogOfWar.TileVisible(a, beside) && FogOfWar.Sees(a, far);
