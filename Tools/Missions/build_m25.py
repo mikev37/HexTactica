@@ -18,8 +18,8 @@ def side(pid, name, ai, profile, banned):
     p = next(x for x in d["players"] if x["id"] == pid)
     assert p["personal_name"] == name, (pid, p["personal_name"])
     p.update({"AI": ai, "aiProfile": profile, "eliminable": pid == US, "team": 0, "money": 0, "bannedUnits": banned})
-# (Owner, 2026-11-30: no air tankers or cargo planes for the player anywhere in Act 2.)
-side(US, "PMC Vyking", False, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane")
+# (Owner, 2026-11-30: no air tankers, cargo planes or marines for the player anywhere in Act 2.)
+side(US, "PMC Vyking", False, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Marine")
 side(AN, "Peacekeepers", True, "Mado Peacekeepers", "Conscript")   # (owner: low aggression)
 side(REBELS, "Rebels", True, "Mado Rebels", "")
 # Turns run down the list from the active side: us, Rebels, Peacekeepers.

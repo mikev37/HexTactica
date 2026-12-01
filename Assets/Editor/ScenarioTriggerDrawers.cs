@@ -154,6 +154,8 @@ static class TriggerFields {
             case TriggerActionType.SetTeam: return new[] { "Side", "Value" };
             case TriggerActionType.SetAIProfile: return new[] { "Side", "Text" };
             case TriggerActionType.KeepTurn: return new string[0];
+            case TriggerActionType.SetTerrain: return new[] { "TileX", "TileY", "Radius", "Text" };
+            case TriggerActionType.FireRandom: return new[] { "Trigger" };
             case TriggerActionType.ProtectGround: return new[] { "On", "TileX", "TileY", "Radius" };
             case TriggerActionType.AINoGoZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "Outside", "NoFire" };
             case TriggerActionType.AIAvoidZone: return new[] { "Side", "On", "MarkerId", "TileX", "TileY", "Radius", "Outside", "Value" };
@@ -314,6 +316,8 @@ static class TriggerFields {
             case TriggerActionType.HighlightUI: return (a.On ? "Highlight " : "Stop highlighting ") + (string.IsNullOrEmpty(a.Text) ? "'" + a.MarkerId + "'" : a.Text);
             case TriggerActionType.SetTeam: return Side(a.Side) + " joins team " + a.Value;
             case TriggerActionType.KeepTurn: return "the turn just ended is kept: play on";
+            case TriggerActionType.SetTerrain: return "Make " + (a.Radius > 0 ? "everything within " + a.Radius + " of " : "") + at + " " + (string.IsNullOrEmpty(a.Text) ? "(no terrain named)" : a.Text);
+            case TriggerActionType.FireRandom: return "Fire one of the parts of '" + a.Trigger + "' that are met, at random";
             case TriggerActionType.SetAIProfile: return Side(a.Side) + "'s AI plays as " + (string.IsNullOrEmpty(a.Text) ? "the default" : a.Text);
             case TriggerActionType.PlaceBuilding: return (a.BuildingKind ?? "").Trim() == ScenarioGame.RemoveKind ? "Take the building off " + at : "Put a " + a.BuildingKind + " on " + at + " for " + Side(a.Side);
             case TriggerActionType.SetAIObjective: return a.On ? Side(a.Side) + "'s AI goes for " + at + (a.AsHQ ? " (worth an HQ to it)" : "") : Side(a.Side) + "'s AI back to its own plans";

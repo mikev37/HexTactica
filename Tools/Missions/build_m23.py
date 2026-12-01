@@ -14,16 +14,21 @@ d = S.load(os.path.join(HERE, "maps", "2.3-proposed.dat"))
 US, REBELS, WARLORDS = 0, 112, 113
 # The Rebels' waves (owner, 2026-11-30: from the desert, places improvised; second note: they were fighting the Warlords
 # more than us): open sand on our side of the map, 11 or more from every Warlord building, 9 to 13 from our HQ and 3 or
-# more from any building: west, south, south-east. At each, out of sight, 2 Rebels and a technical (first values).
+# more from any building: west, south, south-east. Owner, third note: 2 units at each, out of sight: 2 Rebels, or a Rebel
+# and a technical at one place a wave, in turn (west on day 3, south on day 6, south-east on day 9, west again on 12 ...).
 WAVE_FROM = [(-12, 1), (-3, 11), (1, 9)]
-WAVE = ["Rebel", "Rebel", "Recon"]
+# Oil blooms (owner, 2026-11-30): one every 3 days on our turn (days 2, 5, 8 ...: between the waves), at one of these
+# places picked at random among those free (no oil there already, nobody on it); Claude's places, open sand spread over
+# the desert, 2 or more from any building. Ours stepping on one: +10000 G; a Rebel or Warlord: +5000 to them. Either
+# way, or after 6 of our turns, it is sand again.
+OIL_AT = [(0, 0), (-12, 4), (-6, 12), (-4, -8), (10, -12), (5, 7), (11, -3), (-7, 6)]
 
 def side(pid, name, ai, eliminable, profile, banned):
     p = next(x for x in d["players"] if x["id"] == pid)
     assert p["personal_name"] == name, (pid, p["personal_name"])
     p.update({"AI": ai, "aiProfile": profile, "eliminable": eliminable, "team": 0, "money": 0, "bannedUnits": banned})   # (team 0: free-for-all)
-# (Owner, 2026-11-30: no air tankers or cargo planes for the player anywhere in Act 2, and no fighters in this mission.)
-side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Fighter")
+# (Owner, 2026-11-30: no air tankers, cargo planes or marines for the player anywhere in Act 2. Fighters allowed here, second note.)
+side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Marine")
 side(REBELS, "Rebels", True, False, "Mado Rebels", "")
 side(WARLORDS, "Warlords", True, False, "Mado Warlords", "Grunt,Marine")
 # (Day 0: the owner's map was saved on day 1, and a file starts on the day it was saved on, which put every
@@ -37,27 +42,50 @@ hqs = {b["owner_id"]: (b["x"], b["y"]) for b in d["buildings"] if S.bkind(b) == 
 assert hqs == {US: (-12, 12), WARLORDS: (4, -5)}, hqs
 T = {(t["x"], t["y"]): t for t in d["tiles"]}
 for xy in WAVE_FROM: assert T[xy]["terrain"] in ("Sand", "Dune"), (xy, T[xy]["terrain"])
-# The villages (owner, 2026-11-30: the player gets little cash to try things with; make them grant a bunch). A building's
-# income is its prefab's: the file's "income" isn't read back. So each is a Rich Village (Resources/CampaignBuildings): a
-# Village earning 2000 a turn (first value; a plain one earns 500).
-for b in d["buildings"]:
-    if S.bkind(b) == "Village":
-        b["gameobject_name"], b["income"] = "Rich Village(Clone)", 2000
-assert sum(1 for b in d["buildings"] if b["gameobject_name"] == "Rich Village(Clone)") == 8
+for xy in OIL_AT: assert T[xy]["terrain"] == "Sand", (xy, T[xy]["terrain"])
 
 story = S.from_yaml(open(os.path.join(HERE, "m23_story.yaml"), encoding="utf-8").read(), d)
 C = S.ENUMS["TriggerCondition"]; A = S.ENUMS["TriggerActionType"]
 def spawn(kind, xy, tag):
     return {"Type": A["SpawnUnit"], "Side": REBELS, "UnitKind": kind, "TileX": xy[0], "TileY": xy[1], "Count": 1, "Value": 6,
             "UnitTag": tag, "ReadyToAct": True, "OutOfSight": True}
-acts = [spawn(k, xy, "Wave") for xy in WAVE_FROM for k in WAVE]
-gen = [
-    {"Name": "Rebels' day 3 (wave)", "Condition": C["DayReached"], "Enabled": False, "Side": REBELS, "Value": 3, "Actions": []},
-    {"Name": "Rebels' day 6 (wave)", "Condition": C["DayReached"], "Enabled": False, "Side": REBELS, "Value": 6, "Actions": []},
-    {"Name": "2.3 First wave", "Condition": C["AllOf"], "Parts": ["Rebels' day 3 (wave)"], "Actions": acts},
-    {"Name": "2.3 Waves", "Condition": C["AllOf"], "Parts": ["Rebels' day 6 (wave)"], "Actions": acts,
-     "Repeat": True, "RepeatEvery": 3, "TurnsOf": REBELS},   # (days 6, 9, 12 ...)
-]
+gen = []
+for i, day in enumerate((3, 6, 9)):   # (each every 9 days: the technical's place goes round)
+    acts = [spawn(k, xy, "Wave") for j, xy in enumerate(WAVE_FROM) for k in (("Rebel", "Recon") if j == i else ("Rebel", "Rebel"))]
+    gen += [{"Name": "Rebels' day %d (wave)" % day, "Condition": C["DayReached"], "Enabled": False, "Side": REBELS, "Value": day, "Actions": []},
+            {"Name": "2.3 Waves, technical %s" % ("west", "south", "south-east")[i], "Condition": C["AllOf"],
+             "Parts": ["Rebels' day %d (wave)" % day], "Actions": acts, "Repeat": True, "RepeatEvery": 9, "TurnsOf": REBELS}]
+
+def act(kind, **kw):
+    a = {"Type": A[kind]}; a.update(kw); return a
+def cond(name, kind, **kw):
+    c = {"Name": name, "Condition": C[kind], "Enabled": False, "Actions": []}; c.update(kw); return c
+SIDE_NAME = {US: "ours", REBELS: "a Rebel's", WARLORDS: "a Warlord's"}
+gen += [cond("Oil places", "AnyOf", Parts=["Oil %d blooms" % (k + 1) for k in range(len(OIL_AT))])]
+for k, (x, y) in enumerate(OIL_AT):
+    n = k + 1
+    gone = ["2.3 Oil %d: %s" % (n, SIDE_NAME[sd]) for sd in (US, REBELS, WARLORDS)] + ["2.3 Oil %d dries up" % n]
+    def ends(keep):   # (an end of the bloom: the others' switched off, the place free again, the sight of it gone)
+        return [act("SetTerrain", TileX=x, TileY=y, Radius=0, Text="Sand")] + \
+               [act("DisableTrigger", Trigger=g) for g in gone if g != keep] + \
+               [act("ResetTrigger", Trigger="Oil %d blooms" % n), act("RevealArea", Side=US, On=False, MarkerId="oil %d" % n)]
+    gen += [
+        cond("Oil %d up" % n, "AfterTrigger", AfterTrigger="Oil %d blooms" % n),
+        cond("Someone on oil place %d" % n, "UnitsInArea", Side=-1, InArea=True, TileX=x, TileY=y, Radius=0),
+        cond("Oil %d blooms" % n, "NoneOf", Parts=["Oil %d up" % n, "Someone on oil place %d" % n], Actions=
+             [act("SetTerrain", TileX=x, TileY=y, Radius=0, Text="OilFields"),
+              act("RevealArea", Side=US, On=True, TileX=x, TileY=y, Radius=0, MarkerId="oil %d" % n)] +
+             sum([[act("ResetTrigger", Trigger=g), act("EnableTrigger", Trigger=g)] for g in gone], []) +
+             [act("CameraFocus", TileX=x, TileY=y, Zoom=17, Seconds=0.8), act("FireRandom", Trigger="Oil news")]),
+    ]
+    for sd, money in ((US, 10000), (REBELS, 5000), (WARLORDS, 5000)):
+        g = "2.3 Oil %d: %s" % (n, SIDE_NAME[sd])
+        gen += [{"Name": g, "Condition": C["UnitMoved"], "Enabled": False, "Side": sd, "InArea": True, "TileX": x, "TileY": y, "Radius": 0,
+                 "Actions": [act("GiveMoney", Side=sd, Value=money, Mode=S.ENUMS["ValueMode"]["Add"])] + ends(g)}]
+    g = "2.3 Oil %d dries up" % n
+    gen += [{"Name": g, "Condition": C["TurnStarted"], "Enabled": False, "Side": US, "Count": 6, "Actions": ends(g)}]
+gen += [{"Name": "2.3 Oil bloom", "Condition": C["DayReached"], "Side": US, "Value": 2, "Repeat": True, "RepeatEvery": 3, "TurnsOf": US,
+         "Actions": [act("FireRandom", Trigger="Oil places")]}]   # (our days 2, 5, 8 ...)
 d["script"] = {"Triggers": story + gen}
 for p in S.check(d): print("  check:", p)
 for b in d["buildings"]:   # (a note, not an error: a home other than the owner can be meant)

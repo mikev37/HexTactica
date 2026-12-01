@@ -21,8 +21,8 @@ def side(pid, name, ai, profile, banned):
     assert p["personal_name"] == name, (pid, p["personal_name"])
     p.update({"AI": ai, "aiProfile": profile, "eliminable": pid == US, "team": 0, "money": 0, "bannedUnits": banned})
 # Act 2's kits. Our navy: gunboats and haulers only (Serge: "We stick to what works for now").
-# (Owner, 2026-11-30: no air tankers or cargo planes for the player anywhere in Act 2.)
-side(US, "PMC Vyking", False, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Destroyer,Battleship,Carrier,Submarine")
+# (Owner, 2026-11-30: no air tankers, cargo planes or marines for the player anywhere in Act 2.)
+side(US, "PMC Vyking", False, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Marine,Destroyer,Battleship,Carrier,Submarine")
 side(REBELS, "Rebels", True, "Mado Rebels", "")
 side(COALITION, "Coalition", True, "Mado Coalition", "")
 side(WARLORDS, "Warlords", True, "Mado Warlords", "Grunt,Marine")

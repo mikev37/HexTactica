@@ -30,8 +30,8 @@ def side(pid, name, ai, eliminable, profile, banned):
     assert p["personal_name"] == name, (pid, p["personal_name"])
     p.update({"AI": ai, "aiProfile": profile, "eliminable": eliminable, "team": 0, "money": 0, "bannedUnits": banned})   # (team 0: free-for-all)
 # Act 2's kits (owner, 2026-11-29; ACT_2_PLANNING.md).
-# (Owner, 2026-11-30: no air tankers or cargo planes for the player anywhere in Act 2.)
-side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane")
+# (Owner, 2026-11-30: no air tankers, cargo planes or marines for the player anywhere in Act 2.)
+side(US, "PMC Vyking", False, True, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Marine")
 side(AN, "Peacekeepers", True, False, "Mado Peacekeepers", "Conscript")
 side(WARLORDS, "Warlords", True, False, "Mado Warlords", "Grunt,Marine")
 side(REBELS, "Rebels", True, False, "Mado Rebels", "")

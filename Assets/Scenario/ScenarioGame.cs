@@ -641,6 +641,43 @@ public static class ScenarioGame {
         return n;
     }
 
+    /// <summary>Set Terrain: the tiles within <paramref name="radius"/> of (x, y) become <paramref name="td"/> (buildings' tiles left). How many changed.</summary>
+    public static int SetTerrain(int x, int y, int radius, TerrainData td) {
+        int n = 0;
+        foreach (HexTile t in TilesNear(x, y, radius)) if (t.Retexture(td)) n++;
+        return n;
+    }
+
+    /// <summary>
+    /// A number from 0 to <paramref name="n"/> - 1 for a scenario's random pick (Fire Random), from the board as it stands:
+    /// every unit's kind, tile and strength, each side's money, the day and whose turn it is, and <paramref name="salt"/> (the
+    /// picking trigger's name and how often it fired). The same board picks the same, so a replay or another device in the
+    /// same game agrees; different games (moves, losses, money) pick differently.
+    /// </summary>
+    public static int RandomPick(int n, string salt) {
+        if (n <= 1) return 0;
+        unchecked {
+            uint h = 2166136261u;
+            System.Action<int> mix = v => { for (int i = 0; i < 4; i++) { h ^= (uint)(v & 0xff); h *= 16777619u; v >>= 8; } };
+            System.Action<string> mixS = str => { if (str != null) foreach (char c in str) mix(c); mix(0); };
+            if (Game != null) {
+                mix(Game.days);
+                mix(Game.players != null ? Game.players.IndexOf(Game.activePlayer) : -1);
+                if (Game.players != null) foreach (Player p in Game.players) {
+                    if (p == null) continue;
+                    mix((int)p.id); mix(p.money);
+                    if (p.units != null) foreach (Unit u in p.units) {
+                        if (u == null || u.RealTile == null) continue;
+                        mixS(GameController.UnitName(u)); mix(u.RealTile.x); mix(u.RealTile.y); mix(u.Strength);
+                    }
+                }
+            }
+            mixS(salt);
+            h ^= h >> 16; h *= 0x7feb352du; h ^= h >> 15;
+            return (int)(h % (uint)n);
+        }
+    }
+
     public static int RepairTiles(int x, int y, int radius) {
         int n = 0;
         foreach (HexTile t in TilesNear(x, y, radius)) if (t.RepairFully()) n++;

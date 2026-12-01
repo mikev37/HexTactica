@@ -451,6 +451,30 @@ public static partial class Scenarios {
              },
              "Reveal Area round a unit (At Unit; Act 2, mission 4: the Coalition meets a pirate): with fog on, Blue sees the tiles round Red's unit named Spy, far out of its own sight; the unit moved off, the reveal stays where it was.");
         n++;
+        make("script-set-terrain", "scriptSetTerrain", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Rig.PlaceBuilding("City", o, 1, 0);
+                 Script(Trig("Oil", TriggerCondition.LevelStart, t => { },
+                     Act(TriggerActionType.SetTerrain, x => { x.TileX = 0; x.TileY = 0; x.Radius = 1; x.Text = "OilFields"; }),
+                     Act(TriggerActionType.RepairTile, x => { x.TileX = 0; x.TileY = 0; x.Radius = 1; })),
+                        Trig("Dried up", TriggerCondition.TurnStarted, t => { t.Side = Red; },
+                     Act(TriggerActionType.SetTerrain, x => { x.TileX = 0; x.TileY = 0; x.Text = "Sand"; })));
+             },
+             "Set Terrain (Act 2, mission 3: oil blooms in the desert and dries up): the tiles round (0,0) become OilFields, the city's tile keeps its ground, Repair Tile has nothing to put back; on Red's turn (0,0) alone becomes Sand.");
+        n++;
+        make("script-fire-random", "scriptFireRandom", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Script(Trig("Pick", TriggerCondition.LevelStart, t => { }, Act(TriggerActionType.FireRandom, x => { x.Trigger = "Spots"; })),
+                        Trig("Spots", TriggerCondition.AnyOf, t => { t.Enabled = false; t.Parts = new List<string> { "Never", "Here", "There" }; }),
+                        Trig("Never", TriggerCondition.UnitsAtLeast, t => { t.Enabled = false; t.Side = Blue; t.Value = 99; },
+                     Act(TriggerActionType.GiveMoney, x => { x.Side = Blue; x.Value = 1; x.Mode = ValueMode.Add; })),
+                        Trig("Here", TriggerCondition.UnitsAtMost, t => { t.Enabled = false; t.Side = Blue; t.Value = 99; },
+                     Act(TriggerActionType.GiveMoney, x => { x.Side = Blue; x.Value = 10; x.Mode = ValueMode.Add; })),
+                        Trig("There", TriggerCondition.UnitsAtMost, t => { t.Enabled = false; t.Side = Blue; t.Value = 99; },
+                     Act(TriggerActionType.GiveMoney, x => { x.Side = Blue; x.Value = 100; x.Mode = ValueMode.Add; })));
+             },
+             "Fire Random (Act 2, mission 3: oil at one of the places it can be): one of the parts met now fires, once (Blue gets 10 or 100, never the unmet part's 1); the same board and salt pick the same, and different salts pick each of two.");
+        n++;
         make("script-killed-only-seen", "scriptKilledOnlySeen", (a, o) => {
                  Put("Grunt", a, -5, 0);
                  Put("Grunt", o, -4, 0);
@@ -1560,6 +1584,26 @@ public static partial class Scenarios {
                 bool blueGrunt = blue.Exists(n => n.StartsWith("Grunt"));
                 detail = "read back from the file " + read + " ('" + o.bannedUnits + "'); Red's HQ offers " + string.Join(",", red.ToArray()) + ": no grunt, supplies still " + noGrunt + "; Blue's offers " + string.Join(",", blue.ToArray()) + ": a grunt " + blueGrunt;
                 return read && noGrunt && blueGrunt;
+            }
+            case "scriptSetTerrain": {
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                Func<int, int, string> at = (x, y) => Rig.At(x, y).terrain != null ? Rig.At(x, y).terrain.name : "-";
+                bool oil = at(0, 0) == "OilFields" && at(-1, 0) == "OilFields" && at(0, 1) == "OilFields" && at(1, 0) != "OilFields" && Rig.At(1, 0).building != null;
+                gc.EndTurn(); for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                bool dried = at(0, 0) == "Sand" && at(-1, 0) == "OilFields";
+                detail = "oil round (0,0), not on the city, not undone by Repair Tile " + oil + " (" + at(0, 0) + ", city's " + at(1, 0) + "); (0,0) sand on Red's turn, the rest still oil " + dried;
+                return oil && dried;
+            }
+            case "scriptFireRandom": {
+                int was = a.money;
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                int got = a.money - was;
+                bool one = (got == 10 || got == 100) && Fired(s, "Never") == 0 && Fired(s, "Here") + Fired(s, "There") == 1;
+                bool same = ScenarioGame.RandomPick(2, "x") == ScenarioGame.RandomPick(2, "x");
+                bool both = false; int first = ScenarioGame.RandomPick(2, "salt0");
+                for (int i = 1; i < 40 && !both; i++) both = ScenarioGame.RandomPick(2, "salt" + i) != first;
+                detail = "one met part fired, once (Blue +" + got + ") " + one + "; the same board and salt pick the same " + same + "; different salts pick both " + both;
+                return one && same && both;
             }
             case "scriptKilledOnlySeen": {
                 gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh();
