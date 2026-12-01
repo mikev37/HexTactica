@@ -475,6 +475,15 @@ public static partial class Scenarios {
              },
              "Fire Random (Act 2, mission 3: oil at one of the places it can be): one of the parts met now fires, once (Blue gets 10 or 100, never the unmet part's 1); the same board and salt pick the same, and different salts pick each of two.");
         n++;
+        make("script-ground-only", "scriptGroundOnly", (a, o) => {
+                 Put("Grunt", a, -3, 0);
+                 Put("Fighter", a, -3, 2);
+                 Put("Grunt", o, 5, 0);
+                 Script(Trig("On the ground", TriggerCondition.UnitMoved, t => { t.Side = Blue; t.InArea = true; t.TileX = -2; t.TileY = 1; t.Radius = 1; t.GroundOnly = true; t.Repeat = true; }),
+                        Trig("Anything", TriggerCondition.UnitMoved, t => { t.Side = Blue; t.InArea = true; t.TileX = -2; t.TileY = 1; t.Radius = 1; t.Repeat = true; }));
+             },
+             "Ground Only on Unit Moved (Act 2, mission 3: aircraft don't take oil blooms): Blue's fighter flying into the area counts for the plain trigger, not the Ground Only one; its grunt walking in counts for both.");
+        n++;
         make("script-killed-only-seen", "scriptKilledOnlySeen", (a, o) => {
                  Put("Grunt", a, -5, 0);
                  Put("Grunt", o, -4, 0);
@@ -1604,6 +1613,16 @@ public static partial class Scenarios {
                 for (int i = 1; i < 40 && !both; i++) both = ScenarioGame.RandomPick(2, "salt" + i) != first;
                 detail = "one met part fired, once (Blue +" + got + ") " + one + "; the same board and salt pick the same " + same + "; different salts pick both " + both;
                 return one && same && both;
+            }
+            case "scriptGroundOnly": {
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                Unit jet = Rig.At(-3, 2).occupier, man = Rig.At(-3, 0).occupier;
+                bool flew = jet != null && ScenarioGame.Order(jet, null, Rig.At(-2, 2)); for (int i = 0; i < 6; i++) s.Tick(0.2f);
+                bool air = flew && Fired(s, "Anything") == 1 && Fired(s, "On the ground") == 0;
+                bool walked = man != null && ScenarioGame.Order(man, null, Rig.At(-2, 0)); for (int i = 0; i < 6; i++) s.Tick(0.2f);
+                bool ground = walked && Fired(s, "Anything") == 2 && Fired(s, "On the ground") == 1;
+                detail = "the fighter flew in (" + flew + "): counted only by the plain trigger " + air + "; the grunt walked in (" + walked + "): by both " + ground;
+                return air && ground;
             }
             case "scriptKilledOnlySeen": {
                 gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh();

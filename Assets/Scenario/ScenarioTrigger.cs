@@ -428,6 +428,8 @@ public class ScenarioTrigger {
     public int LostAtLeast;
     /// <summary>Count only units still able to act this turn (not spent): "a unit of ours can still move".</summary>
     public bool ReadyOnly;
+    /// <summary>Unit Moved: only units on the ground, not aircraft (jets, helicopters, missiles): "a plane over the oil doesn't pump it".</summary>
+    public bool GroundOnly;
     /// <summary>Unit Attacked: only shots at a unit that none of the attacker's side's units had in sight before the shot ("his rockets hit something his men could not see").</summary>
     public bool Unseen;
     /// <summary>Unit Killed: only units killed by a unit of this kind (empty: by any). "Their rockets killed one of ours."</summary>

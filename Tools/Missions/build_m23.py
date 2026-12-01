@@ -19,8 +19,8 @@ US, REBELS, WARLORDS = 0, 112, 113
 WAVE_FROM = [(-12, 1), (-3, 11), (1, 9)]
 # Oil blooms (owner, 2026-11-30): one every 3 days on our turn (days 2, 5, 8 ...: between the waves), at one of these
 # places picked at random among those free (no oil there already, nobody on it); Claude's places, open sand spread over
-# the desert, 2 or more from any building. Ours stepping on one: +10000 G; a Rebel or Warlord: +5000 to them. Either
-# way, or after 6 of our turns, it is sand again.
+# the desert, 2 or more from any building. Ours stepping on one: +10000 G; a Rebel or Warlord: +5000 to them. Ground
+# units only (owner, 2026-12-01: not aircraft). Either way, or after 6 of our turns, it is sand again.
 OIL_AT = [(0, 0), (-12, 4), (-6, 12), (-4, -8), (10, -12), (5, 7), (11, -3), (-7, 6)]
 
 def side(pid, name, ai, eliminable, profile, banned):
@@ -80,7 +80,7 @@ for k, (x, y) in enumerate(OIL_AT):
     ]
     for sd, money in ((US, 10000), (REBELS, 5000), (WARLORDS, 5000)):
         g = "2.3 Oil %d: %s" % (n, SIDE_NAME[sd])
-        gen += [{"Name": g, "Condition": C["UnitMoved"], "Enabled": False, "Side": sd, "InArea": True, "TileX": x, "TileY": y, "Radius": 0,
+        gen += [{"Name": g, "Condition": C["UnitMoved"], "Enabled": False, "Side": sd, "InArea": True, "TileX": x, "TileY": y, "Radius": 0, "GroundOnly": True,
                  "Actions": [act("GiveMoney", Side=sd, Value=money, Mode=S.ENUMS["ValueMode"]["Add"])] + ends(g)}]
     g = "2.3 Oil %d dries up" % n
     gen += [{"Name": g, "Condition": C["TurnStarted"], "Enabled": False, "Side": US, "Count": 6, "Actions": ends(g)}]

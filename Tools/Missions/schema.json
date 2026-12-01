@@ -32,6 +32,7 @@
   {"name":"ArmedOnly","type":"bool","default":false,"tags":[]},
   {"name":"LostAtLeast","type":"int","default":0,"tags":[]},
   {"name":"ReadyOnly","type":"bool","default":false,"tags":[]},
+  {"name":"GroundOnly","type":"bool","default":false,"tags":[]},
   {"name":"Unseen","type":"bool","default":false,"tags":[]},
   {"name":"KillerKind","type":"string","default":"","tags":["ResourceName:Units"]},
   {"name":"KilledBy","type":"long","default":-1,"tags":["SideChoice"]},
