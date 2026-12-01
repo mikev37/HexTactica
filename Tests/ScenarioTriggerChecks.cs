@@ -452,15 +452,27 @@ public static partial class Scenarios {
              "Reveal Area round a unit (At Unit; Act 2, mission 4: the Coalition meets a pirate): with fog on, Blue sees the tiles round Red's unit named Spy, far out of its own sight; the unit moved off, the reveal stays where it was.");
         n++;
         make("script-set-terrain", "scriptSetTerrain", (a, o) => {
-                 Put("Grunt", a, -5, 0);
+                 Put("Grunt", a, -2, 0);
                  Rig.PlaceBuilding("City", o, 1, 0);
                  Script(Trig("Oil", TriggerCondition.LevelStart, t => { },
                      Act(TriggerActionType.SetTerrain, x => { x.TileX = 0; x.TileY = 0; x.Radius = 1; x.Text = "OilFields"; }),
                      Act(TriggerActionType.RepairTile, x => { x.TileX = 0; x.TileY = 0; x.Radius = 1; })),
                         Trig("Dried up", TriggerCondition.TurnStarted, t => { t.Side = Red; },
-                     Act(TriggerActionType.SetTerrain, x => { x.TileX = 0; x.TileY = 0; x.Text = "Sand"; })));
+                     Act(TriggerActionType.SetTerrain, x => { x.TileX = 0; x.TileY = 0; x.Text = "Sand"; })),
+                        Trig("Taken", TriggerCondition.UnitMoved, t => { t.Side = Blue; t.OnTerrain = "OilFields"; t.Repeat = true; },
+                     Act(TriggerActionType.SetTerrain, x => { x.AtUnit = "{unit}"; x.Text = "Grassland"; })));
              },
-             "Set Terrain (Act 2, mission 3: oil blooms in the desert and dries up): the tiles round (0,0) become OilFields, the city's tile keeps its ground, Repair Tile has nothing to put back; on Red's turn (0,0) alone becomes Sand.");
+             "Set Terrain (Act 2, mission 3: oil blooms in the desert and dries up): the tiles round (0,0) become OilFields, the city's tile keeps its ground, Repair Tile has nothing to put back; on Red's turn (0,0) alone becomes Sand. At Unit {unit}: Blue's grunt moving onto the oil turns its own tile to Grassland (the oil taken), the others stay oil.");
+        n++;
+        make("script-terrain-is", "scriptTerrainIs", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Script(Trig("Oil", TriggerCondition.LevelStart, t => { }, Act(TriggerActionType.SetTerrain, x => { x.TileX = 2; x.TileY = 0; x.Radius = 1; x.Text = "OilFields"; })),
+                        Trig("Oil at (2,0)", TriggerCondition.TerrainIs, t => { t.TileX = 2; t.TileY = 0; t.OnTerrain = "OilFields"; t.Repeat = true; }),
+                        Trig("7 oil round (2,0)", TriggerCondition.TerrainIs, t => { t.TileX = 2; t.TileY = 0; t.Radius = 1; t.OnTerrain = "OilFields, Sand"; t.Count = 7; }),
+                        Trig("8 oil round (2,0)", TriggerCondition.TerrainIs, t => { t.TileX = 2; t.TileY = 0; t.Radius = 1; t.OnTerrain = "OilFields"; t.Count = 8; }),
+                        Trig("Oil at (-4,0)", TriggerCondition.TerrainIs, t => { t.TileX = -4; t.TileY = 0; t.OnTerrain = "OilFields"; }));
+             },
+             "Terrain Is (Act 2, mission 3: is the oil still there?): after (2,0) and round it become OilFields, \"(2,0) is oil\" and \"7 tiles round it are oil or sand\" are met, \"8\" (only 7 tiles) and \"(-4,0) is oil\" are not.");
         n++;
         make("script-fire-random", "scriptFireRandom", (a, o) => {
                  Put("Grunt", a, -5, 0);
@@ -1600,8 +1612,19 @@ public static partial class Scenarios {
                 bool oil = at(0, 0) == "OilFields" && at(-1, 0) == "OilFields" && at(0, 1) == "OilFields" && at(1, 0) != "OilFields" && Rig.At(1, 0).building != null;
                 gc.EndTurn(); for (int i = 0; i < 3; i++) s.Tick(0.2f);
                 bool dried = at(0, 0) == "Sand" && at(-1, 0) == "OilFields";
-                detail = "oil round (0,0), not on the city, not undone by Repair Tile " + oil + " (" + at(0, 0) + ", city's " + at(1, 0) + "); (0,0) sand on Red's turn, the rest still oil " + dried;
-                return oil && dried;
+                gc.EndTurn(); for (int i = 0; i < 3; i++) s.Tick(0.2f);   // (Blue's turn again)
+                Unit g = Rig.At(-2, 0).occupier;
+                bool moved = ScenarioGame.Order(g, null, Rig.At(-1, 0)); for (int i = 0; i < 6; i++) s.Tick(0.2f);
+                bool taken = moved && at(-1, 0) == "Grassland" && at(0, 1) == "OilFields" && Fired(s, "Taken") == 1;
+                detail = "oil round (0,0), not on the city, not undone by Repair Tile " + oil + " (" + at(0, 0) + ", city's " + at(1, 0) + "); (0,0) sand on Red's turn, the rest still oil " + dried
+                        + "; the grunt onto (-1,0)'s oil (" + moved + ") turned that tile alone to grass, at {unit} " + taken + " (" + at(-1, 0) + ")";
+                return oil && dried && taken;
+            }
+            case "scriptTerrainIs": {
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                bool yes = Fired(s, "Oil at (2,0)") >= 1 && Fired(s, "7 oil round (2,0)") == 1, no = Fired(s, "8 oil round (2,0)") == 0 && Fired(s, "Oil at (-4,0)") == 0;
+                detail = "(2,0) oil, 7 round it oil or sand " + yes + "; not 8, not (-4,0) " + no;
+                return yes && no;
             }
             case "scriptFireRandom": {
                 int was = a.money;

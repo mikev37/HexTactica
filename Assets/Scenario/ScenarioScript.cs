@@ -379,6 +379,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerCondition.DayReached:
                 return ScenarioGame.Day >= t.Value && (t.Side == TriggerSide.Any || (GameController.gc != null && ScenarioGame.SideIs(GameController.gc.activePlayer, t.Side)));
             case TriggerCondition.UnitsInArea: return ScenarioGame.CountUnits(uf) >= count;
+            case TriggerCondition.TerrainIs: return ScenarioGame.CountTerrain(t.TileX, t.TileY, t.Radius, t.OnTerrain) >= count;
             case TriggerCondition.MoneyAtLeast:
                 foreach (Player p in ScenarioGame.Players) if (ScenarioGame.SideIs(p, t.Side) && !p.eliminated && p.money >= t.Value) return true;
                 return false;
@@ -1303,7 +1304,17 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerActionType.SetTerrain: {
                 TerrainData td = GameAssets.Terrain(a.Text);
                 if (td == null) { Warn(t, "Set Terrain: no terrain named '" + a.Text + "'."); return; }
-                if (ScenarioGame.SetTerrain(a.TileX, a.TileY, a.Radius, td) == 0) Warn(t, "Set Terrain: nothing within " + a.Radius + " of (" + a.TileX + "," + a.TileY + ") became " + a.Text + " (a building's tile, or it already was).");
+                int sx = a.TileX, sy = a.TileY;
+                if (!string.IsNullOrEmpty(a.AtUnit)) {   // (round a unit: where it stands as this runs; {unit}: the subject's tile if it is gone)
+                    Unit u = NamedFor(a.AtUnit, r);
+                    HexTile at = u != null && u.RealTile != null ? u.RealTile : u != null && u.trasnporter != null ? u.trasnporter.RealTile : null;
+                    if (at == null && IsSubject(a.AtUnit) && r != null) at = r.SubjectAt;
+                    if (at == null) { Warn(t, "Set Terrain: no unit '" + a.AtUnit + "' on the board."); return; }
+                    sx = at.x; sy = at.y;
+                }
+                // (Tiles already of that terrain are left as they are: "dry up" after the oil was taken does nothing.)
+                if (ScenarioGame.SetTerrain(sx, sy, a.Radius, td) == 0 && ScenarioGame.CountTerrain(sx, sy, a.Radius, a.Text) == 0)
+                    Warn(t, "Set Terrain: nothing within " + a.Radius + " of (" + sx + "," + sy + ") could become " + a.Text + " (buildings' tiles, or off the board).");
                 BoardChanged();
                 return;
             }

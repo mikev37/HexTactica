@@ -8,21 +8,47 @@ using UnityEngine;
 /// <summary>
 /// The scenario script (ScenarioScriptData) to and from the scenario file's JSON: every public field of the trigger
 /// classes by name — numbers, flags, text, enums (by number), lists of text and lists of these classes. A field the
-/// file lacks keeps its default, and a key the code no longer has is skipped, so files survive fields being added or
+/// file lacks keeps its default (and a field at its default is not written), and a key the code no longer has is skipped, so files survive fields being added or
 /// removed (renaming one drops its value: keep names). Fields marked [ScenarioState] (progress in a game) are written
 /// only when <c>withState</c>.
 /// </summary>
 public static class ScenarioJson {
 
+    /// <summary>
+    /// <paramref name="o"/>'s fields, leaving out every one still at its default (what a new one of its class has): Read
+    /// gives a field the file lacks its default, so nothing is lost, and a script of hundreds of triggers stays small.
+    /// </summary>
     public static JSONObject Write(object o, bool withState) {
         JSONObject j = new JSONObject(JSONObject.Type.Object);
         if (o == null) return j;
+        object blank = Blank(o.GetType());
         foreach (FieldInfo f in Fields(o.GetType())) {
             if (!withState && f.GetCustomAttributes(typeof(ScenarioStateAttribute), false).Length > 0) continue;
-            JSONObject v = Value(f.FieldType, f.GetValue(o), withState);
+            object value = f.GetValue(o);
+            if (blank != null && IsDefault(f.FieldType, value, f.GetValue(blank))) continue;
+            JSONObject v = Value(f.FieldType, value, withState);
             if (v != null) j.AddField(f.Name, v);
         }
         return j;
+    }
+
+    static readonly Dictionary<Type, object> blanks = new Dictionary<Type, object>();
+    /// <summary>A new one of <paramref name="t"/>, its fields at their defaults (null: it has no parameterless constructor).</summary>
+    static object Blank(Type t) {
+        object b;
+        if (!blanks.TryGetValue(t, out b)) {
+            try { b = Activator.CreateInstance(t); } catch (Exception) { b = null; }
+            blanks[t] = b;
+        }
+        return b;
+    }
+
+    /// <summary>Is <paramref name="v"/> the default <paramref name="d"/>? Text: empty and missing alike. Lists: both empty (or missing). Classes: always written.</summary>
+    static bool IsDefault(Type t, object v, object d) {
+        if (t == typeof(string)) return string.IsNullOrEmpty((string)v) ? string.IsNullOrEmpty((string)d) : (string)v == (string)d;
+        if (t == typeof(int) || t == typeof(long) || t == typeof(float) || t == typeof(bool) || t.IsEnum) return Equals(v, d);
+        if (typeof(IList).IsAssignableFrom(t) && t.IsGenericType) return (v == null || ((IList)v).Count == 0) && (d == null || ((IList)d).Count == 0);
+        return false;
     }
 
     static JSONObject Value(Type t, object v, bool withState) {

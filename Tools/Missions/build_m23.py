@@ -12,16 +12,16 @@ ROOT = sys.argv[1]
 OUT = os.path.join(ROOT, "Assets/Resources/Campaign/Scenarios/2.3 The Deep Desert.dat")
 d = S.load(os.path.join(HERE, "maps", "2.3-proposed.dat"))
 US, REBELS, WARLORDS = 0, 112, 113
-# The Rebels' waves (owner, 2026-11-30: from the desert, places improvised; second note: they were fighting the Warlords
-# more than us): open sand on our side of the map, 11 or more from every Warlord building, 9 to 13 from our HQ and 3 or
-# more from any building: west, south, south-east. Owner, third note: 2 units at each, out of sight: 2 Rebels, or a Rebel
-# and a technical at one place a wave, in turn (west on day 3, south on day 6, south-east on day 9, west again on 12 ...).
-WAVE_FROM = [(-12, 1), (-3, 11), (1, 9)]
-# Oil blooms (owner, 2026-11-30): one every 3 days on our turn (days 2, 5, 8 ...: between the waves), at one of these
-# places picked at random among those free (no oil there already, nobody on it); Claude's places, open sand spread over
-# the desert, 2 or more from any building. Ours stepping on one: +10000 G; a Rebel or Warlord: +5000 to them. Ground
-# units only (owner, 2026-12-01: not aircraft). Either way, or after 6 of our turns, it is sand again.
-OIL_AT = [(0, 0), (-12, 4), (-6, 12), (-4, -8), (10, -12), (5, 7), (11, -3), (-7, 6)]
+# The Rebels' waves (owner, 2026-11-30, 2026-12-01): every 3 days from the Rebels' day 3, 2 units at each of 3 places
+# picked at random from 12 spread evenly over the map ("right now it's easy to predict rebels"), among those with nobody
+# within 3 (so the three are apart, and not on top of us; and out of sight anyway: Spawn Unit's Out Of Sight). The first
+# place picked gets a Rebel and a technical, the other two 2 Rebels each.
+# Oil blooms (owner, 2026-11-30, 2026-12-01): one every 3 days on our turn (days 2, 5, 8 ...: between the waves), at one
+# of 32 places spread evenly over the sand ("it's easy to camp oil blooms"), picked at random among those free (no oil
+# there, nobody on it). A ground unit of ours ending its move on one: +10000 G; a Rebel or Warlord's: +5000 to them
+# (owner: not aircraft). Either way, or after 6 of our turns, it is sand again.
+# The places are worked out below from the map (Claude's rule): each next one as far as can be from those already chosen.
+WAVE_PLACES, OIL_PLACES = 12, 32
 
 def side(pid, name, ai, eliminable, profile, banned):
     p = next(x for x in d["players"] if x["id"] == pid)
@@ -41,8 +41,25 @@ d["winText"], d["lossText"] = "Midhat's command is gone, and the oil is ours.", 
 hqs = {b["owner_id"]: (b["x"], b["y"]) for b in d["buildings"] if S.bkind(b) == "HQ"}
 assert hqs == {US: (-12, 12), WARLORDS: (4, -5)}, hqs
 T = {(t["x"], t["y"]): t for t in d["tiles"]}
-for xy in WAVE_FROM: assert T[xy]["terrain"] in ("Sand", "Dune"), (xy, T[xy]["terrain"])
-for xy in OIL_AT: assert T[xy]["terrain"] == "Sand", (xy, T[xy]["terrain"])
+def spread(n, ok):
+    """n tiles from those where ok(tile) holds, spread evenly: the most central first, then each the farthest from all
+    those already chosen (ties: the first in x, y order, so the build is the same every time)."""
+    cand = sorted((t["x"], t["y"]) for t in d["tiles"] if ok(t))
+    assert len(cand) >= n, (n, len(cand))
+    cx, cy = sum(x for x, _ in cand) / len(cand), sum(y for _, y in cand) / len(cand)
+    out = [min(cand, key=lambda c: (abs(c[0] - cx) + abs(c[1] - cy), c))]
+    while len(out) < n:
+        out.append(max(cand, key=lambda c: (min(S.dist(c, o) for o in out), -cand.index(c))))
+    return out
+BUILT = [(b["x"], b["y"]) for b in d["buildings"]]
+STARTS = {(u["x"], u["y"]) for u in d["units"]}
+OUR_HQ = next((b["x"], b["y"]) for b in d["buildings"] if b["owner_id"] == US and S.bkind(b) == "HQ")
+far = lambda t, r: min(S.dist((t["x"], t["y"]), b) for b in BUILT) >= r
+WAVE_AT = spread(WAVE_PLACES, lambda t: t["terrain"] in ("Sand", "Dune", "Barrens", "Cactus", "Grassland") and far(t, 3)
+                 and S.dist((t["x"], t["y"]), OUR_HQ) >= 6 and (t["x"], t["y"]) not in STARTS)
+OIL_AT = spread(OIL_PLACES, lambda t: t["terrain"] == "Sand" and far(t, 2) and (t["x"], t["y"]) not in STARTS)
+print("  wave places:", WAVE_AT)
+print("  oil places:", OIL_AT)
 
 story = S.from_yaml(open(os.path.join(HERE, "m23_story.yaml"), encoding="utf-8").read(), d)
 C = S.ENUMS["TriggerCondition"]; A = S.ENUMS["TriggerActionType"]
@@ -50,42 +67,40 @@ def spawn(kind, xy, tag):
     return {"Type": A["SpawnUnit"], "Side": REBELS, "UnitKind": kind, "TileX": xy[0], "TileY": xy[1], "Count": 1, "Value": 6,
             "UnitTag": tag, "ReadyToAct": True, "OutOfSight": True}
 gen = []
-for i, day in enumerate((3, 6, 9)):   # (each every 9 days: the technical's place goes round)
-    acts = [spawn(k, xy, "Wave") for j, xy in enumerate(WAVE_FROM) for k in (("Rebel", "Recon") if j == i else ("Rebel", "Rebel"))]
-    gen += [{"Name": "Rebels' day %d (wave)" % day, "Condition": C["DayReached"], "Enabled": False, "Side": REBELS, "Value": day, "Actions": []},
-            {"Name": "2.3 Waves, technical %s" % ("west", "south", "south-east")[i], "Condition": C["AllOf"],
-             "Parts": ["Rebels' day %d (wave)" % day], "Actions": acts, "Repeat": True, "RepeatEvery": 9, "TurnsOf": REBELS}]
-
 def act(kind, **kw):
     a = {"Type": A[kind]}; a.update(kw); return a
 def cond(name, kind, **kw):
     c = {"Name": name, "Condition": C[kind], "Enabled": False, "Actions": []}; c.update(kw); return c
-SIDE_NAME = {US: "ours", REBELS: "a Rebel's", WARLORDS: "a Warlord's"}
-gen += [cond("Oil places", "AnyOf", Parts=["Oil %d blooms" % (k + 1) for k in range(len(OIL_AT))])]
+
+# The waves: per place, "anyone near" and the two ways a wave can use it; the wave picks one lead place and two others.
+for j, (x, y) in enumerate(WAVE_AT):
+    n = j + 1
+    gen += [cond("Anyone near wave place %d" % n, "UnitsInArea", Side=-1, TileX=x, TileY=y, Radius=3),
+            cond("Wave lead at place %d" % n, "NoneOf", Parts=["Anyone near wave place %d" % n],
+                 Actions=[spawn("Rebel", (x, y), "Wave"), spawn("Recon", (x, y), "Wave")]),
+            cond("Wave at place %d" % n, "NoneOf", Parts=["Anyone near wave place %d" % n],
+                 Actions=[spawn("Rebel", (x, y), "Wave"), spawn("Rebel", (x, y), "Wave")])]
+gen += [cond("Wave lead places", "AnyOf", Parts=["Wave lead at place %d" % (j + 1) for j in range(len(WAVE_AT))]),
+        cond("Wave places", "AnyOf", Parts=["Wave at place %d" % (j + 1) for j in range(len(WAVE_AT))]),
+        cond("Rebels' day 3 (wave)", "DayReached", Side=REBELS, Value=3),
+        {"Name": "2.3 Waves", "Condition": C["AllOf"], "Parts": ["Rebels' day 3 (wave)"], "Repeat": True, "RepeatEvery": 3, "TurnsOf": REBELS,
+         "Actions": [act("FireRandom", Trigger="Wave lead places"), act("FireRandom", Trigger="Wave places"), act("FireRandom", Trigger="Wave places")]}]
+
+# The oil: per place, "oil there", "someone on it", its bloom and its drying up; taking one is one trigger per side.
 for k, (x, y) in enumerate(OIL_AT):
     n = k + 1
-    gone = ["2.3 Oil %d: %s" % (n, SIDE_NAME[sd]) for sd in (US, REBELS, WARLORDS)] + ["2.3 Oil %d dries up" % n]
-    def ends(keep):   # (an end of the bloom: the others' switched off, the place free again, the sight of it gone)
-        return [act("SetTerrain", TileX=x, TileY=y, Radius=0, Text="Sand")] + \
-               [act("DisableTrigger", Trigger=g) for g in gone if g != keep] + \
-               [act("ResetTrigger", Trigger="Oil %d blooms" % n), act("RevealArea", Side=US, On=False, MarkerId="oil %d" % n)]
-    gen += [
-        cond("Oil %d up" % n, "AfterTrigger", AfterTrigger="Oil %d blooms" % n),
-        cond("Someone on oil place %d" % n, "UnitsInArea", Side=-1, InArea=True, TileX=x, TileY=y, Radius=0),
-        cond("Oil %d blooms" % n, "NoneOf", Parts=["Oil %d up" % n, "Someone on oil place %d" % n], Actions=
-             [act("SetTerrain", TileX=x, TileY=y, Radius=0, Text="OilFields"),
-              act("RevealArea", Side=US, On=True, TileX=x, TileY=y, Radius=0, MarkerId="oil %d" % n)] +
-             sum([[act("ResetTrigger", Trigger=g), act("EnableTrigger", Trigger=g)] for g in gone], []) +
-             [act("CameraFocus", TileX=x, TileY=y, Zoom=17, Seconds=0.8), act("FireRandom", Trigger="Oil news")]),
-    ]
-    for sd, money in ((US, 10000), (REBELS, 5000), (WARLORDS, 5000)):
-        g = "2.3 Oil %d: %s" % (n, SIDE_NAME[sd])
-        gen += [{"Name": g, "Condition": C["UnitMoved"], "Enabled": False, "Side": sd, "InArea": True, "TileX": x, "TileY": y, "Radius": 0, "GroundOnly": True,
-                 "Actions": [act("GiveMoney", Side=sd, Value=money, Mode=S.ENUMS["ValueMode"]["Add"])] + ends(g)}]
-    g = "2.3 Oil %d dries up" % n
-    gen += [{"Name": g, "Condition": C["TurnStarted"], "Enabled": False, "Side": US, "Count": 6, "Actions": ends(g)}]
-gen += [cond("Ours took oil %d" % (k + 1), "AfterTrigger", AfterTrigger="2.3 Oil %d: ours" % (k + 1)) for k in range(len(OIL_AT))]
-next(t for t in story if t["Name"] == "2.3 Oil")["Parts"] = ["Ours took oil %d" % (k + 1) for k in range(len(OIL_AT))]   # (Asiri's "lifeblood")
+    gen += [cond("Oil at place %d" % n, "TerrainIs", TileX=x, TileY=y, Radius=0, OnTerrain="OilFields"),
+            cond("Someone on oil place %d" % n, "UnitsInArea", Side=-1, TileX=x, TileY=y, Radius=0),
+            cond("Oil %d blooms" % n, "NoneOf", Parts=["Oil at place %d" % n, "Someone on oil place %d" % n], Actions=[
+                act("SetTerrain", TileX=x, TileY=y, Radius=0, Text="OilFields"),
+                act("ResetTrigger", Trigger="2.3 Oil %d dries up" % n), act("EnableTrigger", Trigger="2.3 Oil %d dries up" % n),
+                act("CameraFocus", TileX=x, TileY=y, Zoom=17, Seconds=0.8), act("FireRandom", Trigger="Oil news")]),
+            {"Name": "2.3 Oil %d dries up" % n, "Condition": C["TurnStarted"], "Enabled": False, "Side": US, "Count": 6,
+             "Actions": [act("SetTerrain", TileX=x, TileY=y, Radius=0, Text="Sand")]}]   # (taken already: sand, nothing to do)
+gen += [cond("Oil places", "AnyOf", Parts=["Oil %d blooms" % (k + 1) for k in range(len(OIL_AT))])]
+for sd, money, who in ((US, 10000, "ours"), (REBELS, 5000, "a Rebel's"), (WARLORDS, 5000, "a Warlord's")):
+    gen += [{"Name": "2.3 Oil: %s" % who, "Condition": C["UnitMoved"], "Side": sd, "OnTerrain": "OilFields", "GroundOnly": True, "Repeat": True,
+             "Actions": [act("GiveMoney", Side=sd, Value=money, Mode=S.ENUMS["ValueMode"]["Add"]), act("SetTerrain", AtUnit="{unit}", Radius=0, Text="Sand")]}]
 gen += [{"Name": "2.3 Oil bloom", "Condition": C["DayReached"], "Side": US, "Value": 2, "Repeat": True, "RepeatEvery": 3, "TurnsOf": US,
          "Actions": [act("FireRandom", Trigger="Oil places")]}]   # (our days 2, 5, 8 ...)
 d["script"] = {"Triggers": story + gen}

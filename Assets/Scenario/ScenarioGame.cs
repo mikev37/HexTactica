@@ -644,6 +644,14 @@ public static class ScenarioGame {
         return n;
     }
 
+    /// <summary>Terrain Is: how many tiles within <paramref name="radius"/> of (x, y) are of a terrain named in <paramref name="names"/> (comma-separated).</summary>
+    public static int CountTerrain(int x, int y, int radius, string names) {
+        int n = 0;
+        if (string.IsNullOrEmpty(names)) return 0;
+        foreach (HexTile t in TilesNear(x, y, radius)) if (t.terrain != null && TerrainListed(names, TerrainName(t.terrain))) n++;
+        return n;
+    }
+
     /// <summary>Set Terrain: the tiles within <paramref name="radius"/> of (x, y) become <paramref name="td"/> (buildings' tiles left). How many changed.</summary>
     public static int SetTerrain(int x, int y, int radius, TerrainData td) {
         int n = 0;
