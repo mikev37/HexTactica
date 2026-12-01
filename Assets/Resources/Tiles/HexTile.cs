@@ -449,6 +449,19 @@ public class HexTile : MonoBehaviour
     }
 
     /// <summary>The terrain changed under whatever stands here: units that cannot be on it are lost; supply and sight are worked out again.</summary>
+    /// <summary>
+    /// A scenario lays new terrain on the tile (Set Terrain): as painting does, not a destruction, so there is nothing for
+    /// Repair Tile to put back. Not a building's tile (its ground is the building's). Units that cannot stand on the new
+    /// ground are lost; supply and sight are worked out again. False if nothing changed.
+    /// </summary>
+    public bool Retexture(TerrainData td) {
+        if (td == null || building != null || terrain == td) return false;
+        destroyedFrom.Clear();
+        SetTerrain(td);
+        AfterTerrainChange();
+        return true;
+    }
+
     void AfterTerrainChange() {
         if (occupier != null && occupier.Strength > 0 && !occupier.CanEnter(this)) occupier.Perish();
         if (GameController.gc != null && GameController.gc.players != null)

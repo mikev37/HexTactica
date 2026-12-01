@@ -1,9 +1,10 @@
 # 2.3 The Deep Desert (the owner's script, ACT_2_SCRIPT.md, Mission 2.3). build_m23.py sets the sides and rules and imports
 # this file with scenario.py. Decisions: MISSION_2_3.md.
 # Places: our HQ (-12,12); the Warlords' HQ (4,-5) and their green zone round (1,-3); neutral airports (0,7), (7,-12),
-# (11,-6), army bases (-10,4), (9,2). The Rebels hold nothing; their waves come out of the deep desert: north (-1,-10),
-# south (1,11), east (12,-12) (Claude's places, owner 2026-11-30: "you can improvise").
-# Win (owner, 2026-11-30, second answer): every desert village and the Warlords' HQ ours, as the objective now says. Oil is flavour.
+# (11,-6), army bases (-10,4), (9,2). The Rebels hold nothing; their waves come out of the desert on our side: west
+# (-12,1), south (-3,11), south-east (1,9) (Claude's places; owner 2026-11-30: improvise, then: they fought the Warlords
+# more than us). Oil blooms at one of 8 places every 3 days (build_m23.py).
+# Win (owner, 2026-11-30, second answer): every desert village and the Warlords' HQ ours, as the objective now says.
 
 # ---------------------------------------------------------------- named conditions
 - {name: Our turn, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 1}
@@ -56,6 +57,8 @@
 - name: 2.3 Mission start
   when: LevelStart
   do:
+  # (Owner, 2026-11-30: the Rebels fought the Warlords more than us. A lean toward our HQ, on top of their own plans.)
+  - AIBias: {Side: Rebels, TileX: -12, TileY: 12, Value: 6, On: true, MarkerId: Rebels toward us}
   - Dialogue:
     - "Midhat: Do not trust the devils who promise you gold, for they will bury you in the sand."
 # (Owner, 2026-11-30: 2.2's stealth lesson again, in other words, in case it was missed. Claude's lines. Our second turn,
@@ -161,6 +164,37 @@
   do:
   - Dialogue:
     - "Midhat: For the glory of God!"
+# ---------------------------------------------------------------- oil blooms (the blooms themselves: build_m23.py)
+# (Owner, 2026-11-30: the first two explained by Asiri, then just "Oil Bloom Spotted", with the camera on it. Each bloom
+# fires the one of these met now: Fire Random with one met. Asiri's lines are Claude's.)
+- {name: Oil lesson 1 given, when: AfterTrigger, Enabled: false, AfterTrigger: 2.3 Oil lesson 1}
+- {name: Oil lesson 2 given, when: AfterTrigger, Enabled: false, AfterTrigger: 2.3 Oil lesson 2}
+- {name: Oil lesson 2 not given, when: NoneOf, Enabled: false, Parts: [Oil lesson 2 given]}
+- {name: Oil news, when: AnyOf, Enabled: false, Parts: [2.3 Oil lesson 1, 2.3 Oil lesson 2, 2.3 Oil bloom spotted]}
+- name: 2.3 Oil lesson 1
+  when: NoneOf
+  Enabled: false
+  Parts: [Oil lesson 1 given]
+  do:
+  - Dialogue:
+    - "Asiri 2: My friend, look! Oil has bloomed up out of the sand!"
+    - "Asiri 2: Put any of your men on it and it is ours: 10000 G for the treasury! But the sand swallows it again within six days."
+    - "Asiri 2: And the bandits are thirsty too. Whoever stands on it first drinks from it."
+- name: 2.3 Oil lesson 2
+  when: AllOf
+  Enabled: false
+  Parts: [Oil lesson 1 given, Oil lesson 2 not given]
+  do:
+  - Dialogue:
+    - "Asiri 2: Another bloom, my friend! Do not let those rebel dogs drink what belongs to Mado!"
+- name: 2.3 Oil bloom spotted
+  when: AllOf
+  Enabled: false
+  Parts: [Oil lesson 2 given]
+  do:
+  - Dialogue:
+    - ": Oil Bloom Spotted"
+
 # (Owner, 2026-11-30: only when they fire on us.)
 - name: 2.3 From the dark
   when: FiredFromFog

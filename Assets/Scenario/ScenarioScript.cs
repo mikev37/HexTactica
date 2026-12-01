@@ -1300,6 +1300,25 @@ public class ScenarioScript : MonoBehaviour {
                 return;
             }
             case TriggerActionType.KeepTurn: if (GameController.gc != null) GameController.gc.KeepTurn(); return;
+            case TriggerActionType.SetTerrain: {
+                TerrainData td = GameAssets.Terrain(a.Text);
+                if (td == null) { Warn(t, "Set Terrain: no terrain named '" + a.Text + "'."); return; }
+                if (ScenarioGame.SetTerrain(a.TileX, a.TileY, a.Radius, td) == 0) Warn(t, "Set Terrain: nothing within " + a.Radius + " of (" + a.TileX + "," + a.TileY + ") became " + a.Text + " (a building's tile, or it already was).");
+                BoardChanged();
+                return;
+            }
+            case TriggerActionType.FireRandom: {
+                ScenarioTrigger from = Find(a.Trigger);
+                if (from == null || from.Parts == null || from.Parts.Count == 0) { Warn(t, "Fire Random: no trigger named '" + a.Trigger + "' with parts to pick from."); return; }
+                List<int> can = new List<int>();
+                foreach (string name in from.Parts) {
+                    ScenarioTrigger part = Find(name);
+                    if (part != null && part != t && IsMet(part, 1)) can.Add(triggers.IndexOf(part));
+                }
+                if (can.Count == 0) { Warn(t, "Fire Random: none of the parts of '" + a.Trigger + "' is met now: nothing fired."); return; }
+                Fire(can[ScenarioGame.RandomPick(can.Count, t.Name + "|" + t.TimesFired)]);
+                return;
+            }
             case TriggerActionType.SetAIProfile:
                 foreach (Player p in ScenarioGame.Players) if (p != null && ScenarioGame.SideIs(p, a.Side)) ScenarioGame.SetAIProfile(p, a.Text);
                 return;

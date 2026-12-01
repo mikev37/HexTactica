@@ -21,8 +21,8 @@ def side(pid, ai, eliminable, profile, banned):
     p = next(x for x in d["players"] if x["id"] == pid)
     p.update({"AI": ai, "aiProfile": profile, "eliminable": eliminable, "team": 0, "money": 0, "bannedUnits": banned})   # (team 0: a free-for-all)
 # Act 2's kits (owner, 2026-11-29; ACT_2_PLANNING.md): each side's profile and the units it may never buy.
-# (Owner, 2026-11-30: no air tankers or cargo planes for the player anywhere in Act 2.)
-side(US, False, True, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane")
+# (Owner, 2026-11-30: no air tankers, cargo planes or marines for the player anywhere in Act 2.)
+side(US, False, True, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Marine")
 side(REBELS, True, False, "Mado Rebels", "")
 side(AN, True, False, "Mado Peacekeepers", "Conscript")
 side(WARLORDS, True, False, "Mado Warlords", "Grunt,Marine")

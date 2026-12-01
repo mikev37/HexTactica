@@ -210,6 +210,10 @@ public enum TriggerActionType {
     SetAIProfile = 46,
     /// <summary>The end of turn the player has just asked for is called off: the side plays on, as if End turn had not been pressed. Put it before the trigger's lines (End Turn Asked); later, it still calls off an end that is waiting for the board to be still.</summary>
     KeepTurn = 47,
+    /// <summary>The tiles within Radius of the tile become the terrain named Text (as painted: not a destruction, so Repair Tile has nothing to put back): oil welling up in the sand, and drying up again. Not a building's tile; a unit that can't stand on the new ground is lost; supply and sight are worked out again. A save keeps it.</summary>
+    SetTerrain = 48,
+    /// <summary>Fire one of the parts of the trigger named Trigger (its Parts list), picked at random among those whose condition is met now: "oil wells up at one of these places". Each part is a trigger with actions (switched off, so it fires only this way). None met: nothing (a warning). The pick comes from the board as it stands (units, money, the day), so a replay or another device in the same game picks the same.</summary>
+    FireRandom = 49,
 }
 
 /// <summary>SetStat: which of a unit's values. Saved by number: append only.</summary>
@@ -282,7 +286,7 @@ public class TriggerAction {
     [ResourceName("ScenarioMarkers", typeof(GameObject), ResourceKind.Marker)] public string Marker = "Marker";
     [Tooltip("Show Marker: a name for this marker, so a Hide Marker action can remove it later (optional: without one, only Hide Marker's 'every marker' removes it). Showing a name again moves that marker. Hide Marker: the marker to remove, or every marker.")]
     [MarkerName] public string MarkerId = "";
-    [Tooltip("Show Marker: the text shown with the marker (empty: none).")]
+    [Tooltip("Show Marker: the text shown with the marker (empty: none). Set Terrain: the terrain's name (OilFields, Sand ...). Set AI Profile: the profile's name.")]
     public string Text = "";
 
     [Tooltip("Play Music: the track in Resources/Music/Special, by its clip's name (empty: one at random).")]
@@ -352,7 +356,7 @@ public class TriggerAction {
     [Tooltip("Set Stat: which value (Health is strength, 0 to 6; 0 destroys the unit).")]
     public UnitStat Stat = UnitStat.Health;
 
-    [Tooltip("Enable Trigger, Disable Trigger, Reset Trigger: the trigger, by name (empty: this one).")]
+    [Tooltip("Enable Trigger, Disable Trigger, Reset Trigger: the trigger, by name (empty: this one). Fire Random: the trigger whose parts it picks from.")]
     [TriggerName] public string Trigger = "";
     [Tooltip("Play Sound: the sound in Resources/Dialogue, by name.")]
     [ResourceName("Dialogue", typeof(AudioClip))] public string Sound = "";

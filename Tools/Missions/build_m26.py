@@ -19,8 +19,8 @@ def side(pid, name, ai, profile, banned, team=0, faction=None):
     assert p["personal_name"] == name, (pid, p["personal_name"])
     p.update({"AI": ai, "aiProfile": profile, "eliminable": pid == US, "team": team, "money": 0, "bannedUnits": banned})
     if faction: p["factionName"] = faction
-# (Owner, 2026-11-30: no air tankers or cargo planes for the player anywhere in Act 2.)
-side(US, "PMC Vyking", False, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane")
+# (Owner, 2026-11-30: no air tankers, cargo planes or marines for the player anywhere in Act 2.)
+side(US, "PMC Vyking", False, "", "Heavy Artillery,Conscript,AirTanker,Cargo Plane,Marine")
 side(EMPIRE, "Empire", True, "Mado Empire", "", team=1)       # (the script: the Rebels are allied to the Empire)
 side(REBELS, "Rebels", True, "Mado Rebels", "", team=1)
 side(COALITION, "Coalition", True, "Mado Coalition", "", faction="Coalition")   # (the map had it as Empire: owner, Coalition is Coalition)
