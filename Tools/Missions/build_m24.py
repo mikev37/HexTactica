@@ -1,4 +1,4 @@
-"""Act 2, mission 4: The Great Game, from the owner's map (2.4 Proposal.dat, main 32a5432; copied to maps/2.4-proposed.dat):
+"""Act 2, mission 4: The Great Game, from the owner's map (Assets/Resources/Campaign/Scenarios/2.4 Proposal.dat, read as it stands):
 writes 2.4 The Great Game.dat.
 
 Run: python3 Tools/Missions/build_m24.py <repo root>. The story triggers are in m24_story.yaml; this script sets the sides
@@ -11,7 +11,7 @@ import scenario as S
 
 ROOT = sys.argv[1]
 OUT = os.path.join(ROOT, "Assets/Resources/Campaign/Scenarios/2.4 The Great Game.dat")
-d = S.load(os.path.join(HERE, "maps", "2.4-proposed.dat"))
+d = S.load(os.path.join(ROOT, "Assets/Resources/Campaign/Scenarios/2.4 Proposal.dat"))   # (the owner's map as he edits it)
 US, REBELS, COALITION, WARLORDS, AN = 0, 113, 114, 115, 116
 REBEL_HQ = (-14, 6)   # (owner, 2026-12-01: further north than Claude's (-13,14), in case the player shores up the flank first)
 FOBS = [(-7, 6), (-3, 13), (-13, 4)]   # (the waves come on by the Rebels' three FOBs)
