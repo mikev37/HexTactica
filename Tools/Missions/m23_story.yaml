@@ -136,10 +136,11 @@
     - "Serge Vasiliev: Watch that plane. Aircraft can only be resupplied at an airport."
     - "Serge Vasiliev: If you're out of supply, your aircraft will start losing strength like every other unit."
 
-# ---------------------------------------------------------------- the oil (flavour, owner 2026-11-30): the first building we take out there
+# ---------------------------------------------------------------- the oil: the first bloom we take (owner, 2026-12-01; it was
+# the first building we took). Its parts, one per oil place ("Ours took oil N"), are build_m23.py's.
 - name: 2.3 Oil
-  when: BuildingCaptured
-  Side: PMC Vyking
+  when: AnyOf
+  Parts: []
   do:
   - Dialogue:
     - "Asiri 2: Excellent! The lifeblood of our new nation is secure! I knew you were the best of friends for me."

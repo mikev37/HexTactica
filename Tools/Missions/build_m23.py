@@ -84,6 +84,8 @@ for k, (x, y) in enumerate(OIL_AT):
                  "Actions": [act("GiveMoney", Side=sd, Value=money, Mode=S.ENUMS["ValueMode"]["Add"])] + ends(g)}]
     g = "2.3 Oil %d dries up" % n
     gen += [{"Name": g, "Condition": C["TurnStarted"], "Enabled": False, "Side": US, "Count": 6, "Actions": ends(g)}]
+gen += [cond("Ours took oil %d" % (k + 1), "AfterTrigger", AfterTrigger="2.3 Oil %d: ours" % (k + 1)) for k in range(len(OIL_AT))]
+next(t for t in story if t["Name"] == "2.3 Oil")["Parts"] = ["Ours took oil %d" % (k + 1) for k in range(len(OIL_AT))]   # (Asiri's "lifeblood")
 gen += [{"Name": "2.3 Oil bloom", "Condition": C["DayReached"], "Side": US, "Value": 2, "Repeat": True, "RepeatEvery": 3, "TurnsOf": US,
          "Actions": [act("FireRandom", Trigger="Oil places")]}]   # (our days 2, 5, 8 ...)
 d["script"] = {"Triggers": story + gen}
