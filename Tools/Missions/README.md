@@ -17,35 +17,16 @@ python3 Tools/Missions/scenario.py schema                    # regenerate schema
 - **How it writes:** a Python copy of the game's writer (ScenarioJson plus Defective JSON's pretty print), driven by `schema.json`. It was checked byte for byte against the game's own output for all 34 scenario scripts in the repo, and takes well under a second.
 - **schema.json:** generated from the code (`Tests/ScenarioSchema.cs`). After adding a field, condition or action, run `scenario.py schema`. `check` warns when a file has a field the schema doesn't know.
 
-These Python scripts write the campaign scenario files in `Assets/Resources/Campaign/Scenarios/`. A mission's triggers are written here as code (`say(...)`, `spawn(...)`, `trigger(...)`) rather than clicked together in the inspector. The output is the same file Save Scenario writes, line for line.
-
-Run from the repo root: `python3 Tools/Missions/<script>.py "$PWD"`.
-
-## Which script makes which mission
-| Mission | Script | Reads |
-|---|---|---|
-| 1.1–1.3 | `amend/m1.py`, `m2.py`, `m3.py` | The committed .dat. They patch triggers by name and keep the owner's Unity edits. |
-| 1.4 | `build_m4b.py` | `maps/1.4-proposed.dat` |
-| 1.5 | `build_m5.py` | `maps/1.5-proposed.dat` |
-| 1.6 | `build_m6.py` | `maps/1.6-proposed.dat` (includes the owner's eastern road) |
-| 1.7 | `build_m7.py` | `maps/1.7-proposed.dat` |
-| 1.8 | `build_m8.py` + `m8_story.yaml` (the story triggers, in scenario.py's YAML) | `maps/1.8-proposed.dat` |
-| 2.1 | `build_m21.py` + `m21_story.yaml` | `maps/2.1-proposed.dat` |
-| 2.2 Desert Quartet | `build_m22.py` + `m22_story.yaml` | `maps/2.2-proposed.dat` |
-| 2.3 The Deep Desert | `build_m23.py` + `m23_story.yaml` | `maps/2.3-proposed.dat` |
-| 2.4 The Great Game | `build_m24.py` + `m24_story.yaml` | `maps/2.4-proposed.dat` |
-| 2.5 Evacuation | `build_m25.py` + `m25_story.yaml` | `maps/2.5-proposed.dat` |
-| 2.6 Heat Haze | `build_m26.py` + `m26_story.yaml` (its disguises: `Resources/CampaignBuildings/Camouflaged FOB`, `Camouflaged HQ`) | `maps/2.6-proposed.dat` |
-| Campaign flags | `flag_m2.py`, `flag_m5.py`–`flag_m8.py` | `Assets/Scenes/Campaign.unity`. They write the flag's title, briefing, pars and dialogue. |
-| Act 2 flags | `flag_m21.py`, `flag_m22.py`, `flag_m23.py`, `flag_m24.py`, `flag_m25.py`, `flag_m26.py` (2.3 on: `act2_flags.py` copies the flag before) | `Assets/Scenes/Campaign 2.unity` (2.1's flag copied from Act 1's 1.2 flag, under Campaign 2's Flags) |
-
-The `build_*` scripts rebuild the whole mission from the proposed map. If the owner edits a built mission's map in Unity, copy that map into `maps/` first, or the rebuild drops the edit.
-
-## Helpers
-- `patch.py`: the trigger vocabulary (dialogue, camera, markers, spawns, orders, parts) and the condition and action numbers.
-- `unity_dat.py`: the builders' writer; it calls `scenario.save`.
-- `flags.py`: edits a mission flag's overrides in Campaign.unity.
-- `dump.py`: prints a scenario's triggers, for reading.
-
-## The owner's edits to built missions
-The owner edits the built mission (the `.dat` the game plays) in the map editor, not the proposal map a builder starts from. `scenario.save` keeps a fingerprint of each built mission it writes (`built.json`) and refuses to write over one that has changed since. `scenario.py edits <mission.dat>` lists what changed (tiles, buildings, units, fields, script) against the last build, read back from git. Carry those into the builder's source, then rebuild with `KEEP_EDITS=done`.
+## How missions are made and changed (owner, 2026-12-01)
+- **The mission file is the source.** `Assets/Resources/Campaign/Scenarios/<mission>.dat` is what the game plays and what
+  the owner edits in the map editor. Nothing regenerates it.
+- **A proposal map is used once:** the owner's proposal is turned into the mission by a one-off script, and then the
+  proposal is deleted. (The builders for 1.4–2.6, their story YAML and the proposal maps were removed on 2026-12-01; they
+  are in git history.)
+- **Every change after that is a one-off edit of the mission as it stands,** so the owner's editor changes are kept:
+  - triggers: `scenario.py export` the mission, edit the YAML, `scenario.py import` it back (only the triggers are replaced);
+  - anything else (tiles, buildings, units, sides): a short script that `scenario.load`s the mission, changes it and
+    `scenario.save`s it; `patch.py`'s `Mission` helps with triggers by name;
+  - campaign flags (title, briefing, pars, outros): `flags.py`'s helpers, or the owner in Unity.
+  Don't keep the script once it has run: commit the mission file.
+- **Run `check`** after every change.

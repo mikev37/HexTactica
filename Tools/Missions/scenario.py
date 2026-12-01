@@ -151,64 +151,7 @@ def load(path):
     d = json.load(open(path, encoding="utf-8"))
     if isinstance(d.get("script"), dict): d["script"] = _full("ScenarioScriptData", d["script"])
     return d
-# ------------------------------------------------------------------ built missions and the owner's edits
-# A builder writes a mission from its source map; the owner then edits the built mission in the map editor. Rebuilding
-# would write over those edits, so each built file's last written content is fingerprinted (built.json: its git blob id),
-# and a save over a file that has changed since is refused until its edits are carried into the source (`scenario.py
-# edits <file>` lists them). (Owner, 2026-12-01: "I edit the actual scenario".)
-BUILT = os.path.join(HERE, "built.json")
-
-def _blob(data):
-    import hashlib
-    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
-
-def _built():
-    try: return json.load(open(BUILT))
-    except Exception: return {}
-
-def save(path, d):
-    data = dumps(d).encode("utf-8")
-    key = os.path.basename(path)
-    guarded = "Campaign/Scenarios/" in path.replace("\\", "/") and "Proposal" not in key
-    fp = _built()
-    if guarded and os.path.exists(path) and key in fp and os.environ.get("KEEP_EDITS") != "done":
-        now = _blob(open(path, "rb").read())
-        if now != fp[key] and now != _blob(data):
-            raise SystemExit("%s was edited since its last build (in the map editor?): rebuilding would lose that. "
-                             "`python3 Tools/Missions/scenario.py edits \"%s\"` lists the edits; carry them into the builder's map, "
-                             "then run again with KEEP_EDITS=done." % (key, path))
-    open(path, "wb").write(data)
-    if guarded:
-        fp[key] = _blob(data)
-        json.dump(fp, open(BUILT, "w"), indent=1, sort_keys=True)
-
-def edits(path):
-    """What changed in a built mission since its last build: tiles, buildings, units, sides, rules."""
-    old_id = _built().get(os.path.basename(path))
-    if not old_id: print("no build recorded for", path); return 1
-    r = subprocess.run(["git", "cat-file", "-p", old_id], cwd=REPO, capture_output=True)
-    if r.returncode: print("the last build (%s) is not in git: commit builds before editing" % old_id); return 1
-    import tempfile
-    with tempfile.NamedTemporaryFile("wb", suffix=".dat", delete=False) as tmp: tmp.write(r.stdout)
-    a, b = load(tmp.name), load(path)
-    os.unlink(tmp.name)
-    def tiles(d): return {(t["x"], t["y"]): (t.get("terrain"), t.get("under")) for t in d.get("tiles", [])}
-    def blds(d): return {(x["x"], x["y"]): (bkind(x), x.get("owner_id"), x.get("personal_name")) for x in d.get("buildings", [])}
-    def units(d):
-        m = {}
-        for u in d.get("units", []): m.setdefault((u["x"], u["y"]), []).append((kind(u), u.get("owner_id"), u.get("personalName", ""), u.get("Strength"), u.get("Veterancy")))
-        return m
-    n = 0
-    for name, f in (("tile", tiles), ("building", blds), ("units", units)):
-        ta, tb = f(a), f(b)
-        for k in sorted(set(ta) | set(tb)):
-            if ta.get(k) != tb.get(k): print("%s %s: %s -> %s" % (name, k, ta.get(k), tb.get(k))); n += 1
-    for k in sorted(set(a) | set(b)):
-        if k in ("tiles", "buildings", "units", "script"): continue
-        if a.get(k) != b.get(k): print("field %s: %s -> %s" % (k, json.dumps(a.get(k))[:200], json.dumps(b.get(k))[:200])); n += 1
-    if a.get("script") != b.get("script"): print("script: changed (see `export`)"); n += 1
-    print("%d edits" % n)
-    return 0
+def save(path, d): open(path, "w", encoding="utf-8", newline="\n").write(dumps(d))
 
 # ------------------------------------------------------------------ names: sides, enums
 def side_names(d):
@@ -538,7 +481,6 @@ def main(argv):
                            capture_output=True, text=True)
         print(r.stdout[-2000:] + r.stderr[-2000:] if r.returncode else "schema.json written"); return r.returncode
     path = args[0]
-    if cmd == "edits": return edits(path)
     d = load(path)
     if cmd == "show": show(d, args[1:])
     elif cmd == "map": show_map(d)

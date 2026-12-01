@@ -8,10 +8,10 @@
 - **No per-mission tests in the repo.** Every new trigger condition or action gets one rule check.
 
 ## Missions
-- **Mission files** are written by the scripts in `Tools/Missions` (see its README). Keep every build script in the repo, never in a scratch folder outside it.
+- **Mission tools** live in `Tools/Missions` (see its README), never in a scratch folder outside the repo. One-off edit scripts are run and then dropped; the mission file is committed.
 - **Reading and editing a mission:** use `Tools/Missions/scenario.py` (`show`, `map`, `export`/`import`, `check`), not the raw .dat. Run `check` after any change to a mission. After changing the trigger classes, run `scenario.py schema`.
 - **The script:** the owner's script is the source. Fix obvious typos in the owner's lines, and say plainly which lines are Claude's.
-- **The owner edits built missions in the map editor** (the `.dat` the game plays), not the proposal maps. A builder regenerates the whole mission from its source map, so a rebuild would lose those edits: `scenario.py` refuses to save over a built mission that changed since its last build (fingerprints in `Tools/Missions/built.json`). Then run `scenario.py edits <mission.dat>`, carry each edit into the builder's source map (or the builder), and rerun with `KEEP_EDITS=done`. Commit every build, so its fingerprint can be read back from git.
+- **The mission file is the source** (the `.dat` the game plays, which the owner also edits in the map editor). A proposal map is turned into a mission once, then deleted. Every later change is a one-off edit of the mission as it stands (`scenario.py export`/`import` for triggers, a short `scenario.load`/`save` script for the rest); never regenerate a mission from a proposal. See `Tools/Missions/README.md`.
 - **Line length:** a dialogue line is at most 150 characters (`scenario.py check` warns past that; it does not split them). Split a longer line at a sentence into lines by the same speaker, without changing the words. Campaign-screen intros and outros follow the same rule.
 - **A trigger counts as fired when it starts,** before its lines finish and its later actions run. A condition that depends on those actions (After Trigger X, then the units X gives) must test their result too.
 - **Decisions:** record a mission's decisions in its project doc, and keep that doc and the Act 1 script doc current, including the open questions.
