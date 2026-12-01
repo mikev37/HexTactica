@@ -116,6 +116,31 @@ public static class CampaignProgress {
         return o;
     }
 
+    /// <summary>
+    /// Missions won before their unlocks were what the campaign now says: a flag added to the campaign after its mission
+    /// was won, or a game started (and saved: MatchSetup.StampMission keeps the mission whole) before the flag existed,
+    /// so its win unlocked nothing new. Every mission of <paramref name="missions"/> already won unlocks what it unlocks
+    /// now (missions and campaigns), quietly. Returns the missions newly unlocked (saved when there are any).
+    /// </summary>
+    public static List<string> CatchUp(IEnumerable<MissionInfo> missions) {
+        List<string> opened = new List<string>();
+        bool changed = false;
+        foreach (MissionInfo m in missions) {
+            if (m == null || !Get(m).completed) continue;
+            if (m.unlocks != null) foreach (string u in m.unlocks) {
+                if (string.IsNullOrEmpty(u) || u == m.key) continue;
+                Entry ue = Of(u, true);
+                if (ue.unlocked) continue;
+                ue.unlocked = changed = true;
+                if (!ue.blocked) opened.Add(u);
+            }
+            if (m.unlocksCampaigns != null) foreach (string c in m.unlocksCampaigns)
+                if (!string.IsNullOrEmpty(c) && campaigns.Add(c)) changed = true;
+        }
+        if (changed) Save();
+        return opened;
+    }
+
     /// <summary>A campaign (its scene's name) opened by a mission won.</summary>
     public static bool CampaignUnlocked(string campaign) { if (entries == null) Load(); return !string.IsNullOrEmpty(campaign) && campaigns.Contains(campaign); }
 

@@ -1,0 +1,1913 @@
+{
+"width":29,
+ "tiles":[{"x":-14,"y":14,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-14,"y":13,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-14,"y":12,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-14,"y":11,"z":3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-14,"y":10,"z":4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-14,"y":9,"z":5,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-14,"y":8,"z":6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-14,"y":7,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-14,"y":6,"z":8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-14,"y":5,"z":9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-14,"y":4,"z":10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-14,"y":3,"z":11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-14,"y":2,"z":12,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":"Barrens"},{"x":-14,"y":1,"z":13,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-14,"y":0,"z":14,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-13,"y":14,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-13,"y":13,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-13,"y":12,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-13,"y":11,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-13,"y":10,"z":3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-13,"y":9,"z":4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-13,"y":8,"z":5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-13,"y":7,"z":6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-13,"y":6,"z":7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-13,"y":5,"z":8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-13,"y":4,"z":9,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-13,"y":3,"z":10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-13,"y":2,"z":11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-13,"y":1,"z":12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-13,"y":0,"z":13,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-13,"y":-1,"z":14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":14,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":13,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":12,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":11,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":10,"z":2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":9,"z":3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":"Barrens"},{"x":-12,"y":8,"z":4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":7,"z":5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":6,"z":6,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-12,"y":5,"z":7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-12,"y":4,"z":8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":3,"z":9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":2,"z":10,"damage":0,"combatCount":0,"terrain":"Brown Mountains","destroyedFrom":"","under":""},{"x":-12,"y":1,"z":11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":0,"z":12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":-1,"z":13,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":-2,"z":14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":14,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-11,"y":13,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-11,"y":12,"z":-1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":11,"z":0,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":10,"z":1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":9,"z":2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":8,"z":3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":7,"z":4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":6,"z":5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":5,"z":6,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-11,"y":4,"z":7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-11,"y":3,"z":8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-11,"y":2,"z":9,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-11,"y":1,"z":10,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":-11,"y":0,"z":11,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":-11,"y":-1,"z":12,"damage":0,"combatCount":0,"terrain":"Brown Mountains","destroyedFrom":"","under":""},{"x":-11,"y":-2,"z":13,"damage":0,"combatCount":0,"terrain":"Brown Mountains","destroyedFrom":"","under":""},{"x":-11,"y":-3,"z":14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":14,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":13,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":12,"z":-2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":11,"z":-1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":10,"z":0,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":9,"z":1,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-10,"y":8,"z":2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":7,"z":3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":6,"z":4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":5,"z":5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-10,"y":4,"z":6,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-10,"y":3,"z":7,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-10,"y":2,"z":8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-10,"y":1,"z":9,"damage":0,"combatCount":0,"terrain":"MudFlats","destroyedFrom":"","under":""},{"x":-10,"y":0,"z":10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-10,"y":-1,"z":11,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":-10,"y":-2,"z":12,"damage":0,"combatCount":0,"terrain":"Suburbs","destroyedFrom":"","under":"Grassland"},{"x":-10,"y":-3,"z":13,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":-4,"z":14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":14,"z":-5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":13,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":12,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":11,"z":-2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":"Barrens"},{"x":-9,"y":10,"z":-1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":9,"z":0,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-9,"y":8,"z":1,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-9,"y":7,"z":2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":6,"z":3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":5,"z":4,"damage":0,"combatCount":0,"terrain":"MudFlats","destroyedFrom":"","under":""},{"x":-9,"y":4,"z":5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-9,"y":3,"z":6,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-9,"y":2,"z":7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-9,"y":1,"z":8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-9,"y":0,"z":9,"damage":0,"combatCount":0,"terrain":"Suburbs","destroyedFrom":"","under":"Grassland"},{"x":-9,"y":-1,"z":10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-9,"y":-2,"z":11,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":-9,"y":-3,"z":12,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":-9,"y":-4,"z":13,"damage":0,"combatCount":0,"terrain":"Suburbs","destroyedFrom":"","under":"Grassland"},{"x":-9,"y":-5,"z":14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":14,"z":-6,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-8,"y":13,"z":-5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":12,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":11,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":10,"z":-2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":9,"z":-1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":8,"z":0,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":7,"z":1,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-8,"y":6,"z":2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":5,"z":3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-8,"y":4,"z":4,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":-8,"y":3,"z":5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-8,"y":2,"z":6,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-8,"y":1,"z":7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-8,"y":0,"z":8,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Road"},{"x":-8,"y":-1,"z":9,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-8,"y":-2,"z":10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-8,"y":-3,"z":11,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-8,"y":-4,"z":12,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-8,"y":-5,"z":13,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-8,"y":-6,"z":14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":14,"z":-7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":13,"z":-6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":12,"z":-5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-7,"y":11,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":10,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":9,"z":-2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":8,"z":-1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":7,"z":0,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":6,"z":1,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-7,"y":5,"z":2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":4,"z":3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-7,"y":3,"z":4,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":-7,"y":2,"z":5,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Road"},{"x":-7,"y":1,"z":6,"damage":0,"combatCount":0,"terrain":"Bridge","destroyedFrom":"","under":""},{"x":-7,"y":0,"z":7,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":-7,"y":-1,"z":8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-7,"y":-2,"z":9,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Road"},{"x":-7,"y":-3,"z":10,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":-7,"y":-4,"z":11,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":-7,"y":-5,"z":12,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":-7,"y":-6,"z":13,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Road"},{"x":-7,"y":-7,"z":14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-6,"y":14,"z":-8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":"Barrens"},{"x":-6,"y":13,"z":-7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-6,"y":12,"z":-6,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":11,"z":-5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":10,"z":-4,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":9,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-6,"y":8,"z":-2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":7,"z":-1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-6,"y":6,"z":0,"damage":0,"combatCount":0,"terrain":"Brown Mountains","destroyedFrom":"","under":""},{"x":-6,"y":5,"z":1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-6,"y":4,"z":2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":3,"z":3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":2,"z":4,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":-6,"y":1,"z":5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":0,"z":6,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-6,"y":-1,"z":7,"damage":0,"combatCount":0,"terrain":"Suburbs","destroyedFrom":"","under":"Grassland"},{"x":-6,"y":-2,"z":8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":-3,"z":9,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":-4,"z":10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-6,"y":-5,"z":11,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":-6,"y":-6,"z":12,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-6,"y":-7,"z":13,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-6,"y":-8,"z":14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-5,"y":14,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-5,"y":13,"z":-8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-5,"y":12,"z":-7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-5,"y":11,"z":-6,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-5,"y":10,"z":-5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-5,"y":9,"z":-4,"damage":0,"combatCount":0,"terrain":"Brown Mountains","destroyedFrom":"","under":""},{"x":-5,"y":8,"z":-3,"damage":0,"combatCount":0,"terrain":"Hills","destroyedFrom":"","under":""},{"x":-5,"y":7,"z":-2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-5,"y":6,"z":-1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-5,"y":5,"z":0,"damage":0,"combatCount":0,"terrain":"Brown Mountains","destroyedFrom":"","under":""},{"x":-5,"y":4,"z":1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-5,"y":3,"z":2,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":-5,"y":2,"z":3,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":-5,"y":1,"z":4,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":-5,"y":0,"z":5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-5,"y":-1,"z":6,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-5,"y":-2,"z":7,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":-5,"y":-3,"z":8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-5,"y":-4,"z":9,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":-5,"y":-5,"z":10,"damage":0,"combatCount":0,"terrain":"Bridge","destroyedFrom":"","under":"Shallows"},{"x":-5,"y":-6,"z":11,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-5,"y":-7,"z":12,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-5,"y":-8,"z":13,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-5,"y":-9,"z":14,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-4,"y":14,"z":-10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-4,"y":13,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-4,"y":12,"z":-8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-4,"y":11,"z":-7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-4,"y":10,"z":-6,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-4,"y":9,"z":-5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-4,"y":8,"z":-4,"damage":0,"combatCount":0,"terrain":"Hills","destroyedFrom":"","under":""},{"x":-4,"y":7,"z":-3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-4,"y":6,"z":-2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-4,"y":5,"z":-1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-4,"y":4,"z":0,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-4,"y":3,"z":1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-4,"y":2,"z":2,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Road"},{"x":-4,"y":1,"z":3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-4,"y":0,"z":4,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-4,"y":-1,"z":5,"damage":0,"combatCount":0,"terrain":"Suburbs","destroyedFrom":"","under":"Grassland"},{"x":-4,"y":-2,"z":6,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-4,"y":-3,"z":7,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":-4,"y":-4,"z":8,"damage":0,"combatCount":0,"terrain":"Bridge","destroyedFrom":"","under":"Shallows"},{"x":-4,"y":-5,"z":9,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-4,"y":-6,"z":10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-4,"y":-7,"z":11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-4,"y":-8,"z":12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-4,"y":-9,"z":13,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-4,"y":-10,"z":14,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-3,"y":14,"z":-11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":13,"z":-10,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-3,"y":12,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-3,"y":11,"z":-8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-3,"y":10,"z":-7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-3,"y":9,"z":-6,"damage":0,"combatCount":0,"terrain":"MudFlats","destroyedFrom":"","under":""},{"x":-3,"y":8,"z":-5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-3,"y":7,"z":-4,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-3,"y":6,"z":-3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-3,"y":5,"z":-2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-3,"y":4,"z":-1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-3,"y":3,"z":0,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-3,"y":2,"z":1,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":-3,"y":1,"z":2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-3,"y":0,"z":3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-3,"y":-1,"z":4,"damage":0,"combatCount":0,"terrain":"Bridge","destroyedFrom":"","under":"Shallows"},{"x":-3,"y":-2,"z":5,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-3,"y":-3,"z":6,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-3,"y":-4,"z":7,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-3,"y":-5,"z":8,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-3,"y":-6,"z":9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-3,"y":-7,"z":10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-3,"y":-8,"z":11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-3,"y":-9,"z":12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-3,"y":-10,"z":13,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-3,"y":-11,"z":14,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":14,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":13,"z":-11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":12,"z":-10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-2,"y":11,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-2,"y":10,"z":-8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-2,"y":9,"z":-7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-2,"y":8,"z":-6,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-2,"y":7,"z":-5,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-2,"y":6,"z":-4,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-2,"y":5,"z":-3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-2,"y":4,"z":-2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-2,"y":3,"z":-1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-2,"y":2,"z":0,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":-2,"y":1,"z":1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-2,"y":0,"z":2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-2,"y":-1,"z":3,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-2,"y":-2,"z":4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-3,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-4,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-5,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-6,"z":8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-7,"z":9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-8,"z":10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-9,"z":11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-10,"z":12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-11,"z":13,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-2,"y":-12,"z":14,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":14,"z":-13,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":13,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":12,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-1,"y":11,"z":-10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":"Barrens"},{"x":-1,"y":10,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-1,"y":9,"z":-8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-1,"y":8,"z":-7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-1,"y":7,"z":-6,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":-1,"y":6,"z":-5,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Road"},{"x":-1,"y":5,"z":-4,"damage":0,"combatCount":0,"terrain":"Bridge","destroyedFrom":"","under":""},{"x":-1,"y":4,"z":-3,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Road"},{"x":-1,"y":3,"z":-2,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":-1,"y":2,"z":-1,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Road"},{"x":-1,"y":1,"z":0,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-1,"y":0,"z":1,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-1,"y":-1,"z":2,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":-1,"y":-2,"z":3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-3,"z":4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-4,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-5,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-6,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-7,"z":8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-8,"z":9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-9,"z":10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-10,"z":11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-11,"z":12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-12,"z":13,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":-1,"y":-13,"z":14,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":14,"z":-14,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":13,"z":-13,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":12,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":11,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":0,"y":10,"z":-10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":0,"y":9,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":0,"y":8,"z":-8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":0,"y":7,"z":-7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":0,"y":6,"z":-6,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":0,"y":5,"z":-5,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":0,"y":4,"z":-4,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":0,"y":3,"z":-3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":0,"y":2,"z":-2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":0,"y":1,"z":-1,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":0,"y":0,"z":0,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":0,"y":-1,"z":1,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":0,"y":-2,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-3,"z":3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-4,"z":4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-5,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-6,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-7,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-8,"z":8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-9,"z":9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-10,"z":10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-11,"z":11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-12,"z":12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-13,"z":13,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":0,"y":-14,"z":14,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":13,"z":-14,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":12,"z":-13,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":11,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":10,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":1,"y":9,"z":-10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":1,"y":8,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":1,"y":7,"z":-8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":1,"y":6,"z":-7,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":1,"y":5,"z":-6,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":1,"y":4,"z":-5,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":1,"y":3,"z":-4,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":1,"y":2,"z":-3,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":1,"y":1,"z":-2,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":1,"y":0,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-1,"z":0,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":1,"y":-2,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-3,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-4,"z":3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-5,"z":4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-6,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-7,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-8,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-9,"z":8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-10,"z":9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-11,"z":10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-12,"z":11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-13,"z":12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":1,"y":-14,"z":13,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":12,"z":-14,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":11,"z":-13,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":10,"z":-12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":2,"y":9,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":2,"y":8,"z":-10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":2,"y":7,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":2,"y":6,"z":-8,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":2,"y":5,"z":-7,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":2,"y":4,"z":-6,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":2,"y":3,"z":-5,"damage":0,"combatCount":0,"terrain":"Bridge","destroyedFrom":"","under":""},{"x":2,"y":2,"z":-4,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":2,"y":1,"z":-3,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":2,"y":0,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-1,"z":-1,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":2,"y":-2,"z":0,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":2,"y":-3,"z":1,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":2,"y":-4,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-5,"z":3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-6,"z":4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-7,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-8,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-9,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-10,"z":8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-11,"z":9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-12,"z":10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-13,"z":11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":2,"y":-14,"z":12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":11,"z":-14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":3,"y":10,"z":-13,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":3,"y":9,"z":-12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":3,"y":8,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":3,"y":7,"z":-10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":3,"y":6,"z":-9,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":3,"y":5,"z":-8,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":3,"y":4,"z":-7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":3,"y":3,"z":-6,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":3,"y":2,"z":-5,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":3,"y":1,"z":-4,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":3,"y":0,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-1,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-2,"z":-1,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":3,"y":-3,"z":0,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":3,"y":-4,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-5,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-6,"z":3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-7,"z":4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-8,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-9,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-10,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-11,"z":8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-12,"z":9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-13,"z":10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":3,"y":-14,"z":11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":10,"z":-14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":4,"y":9,"z":-13,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":4,"y":8,"z":-12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":4,"y":7,"z":-11,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":4,"y":6,"z":-10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":4,"y":5,"z":-9,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":4,"y":4,"z":-8,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":4,"y":3,"z":-7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":4,"y":2,"z":-6,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":4,"y":1,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":0,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-1,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-2,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-3,"z":-1,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":4,"y":-4,"z":0,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-5,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-6,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-7,"z":3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-8,"z":4,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":4,"y":-9,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-10,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-11,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-12,"z":8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-13,"z":9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":4,"y":-14,"z":10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":9,"z":-14,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":"Barrens"},{"x":5,"y":8,"z":-13,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":5,"y":7,"z":-12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":5,"y":6,"z":-11,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":5,"y":5,"z":-10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":5,"y":4,"z":-9,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":5,"y":3,"z":-8,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":5,"y":2,"z":-7,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":5,"y":1,"z":-6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":0,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-1,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-2,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-3,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-4,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-5,"z":0,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-6,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-7,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-8,"z":3,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":5,"y":-9,"z":4,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":5,"y":-10,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-11,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-12,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-13,"z":8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":5,"y":-14,"z":9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":8,"z":-14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":6,"y":7,"z":-13,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":6,"y":6,"z":-12,"damage":0,"combatCount":0,"terrain":"MudFlats","destroyedFrom":"","under":""},{"x":6,"y":5,"z":-11,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":6,"y":4,"z":-10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":6,"y":3,"z":-9,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":6,"y":2,"z":-8,"damage":0,"combatCount":0,"terrain":"Bridge","destroyedFrom":"","under":"Shallows"},{"x":6,"y":1,"z":-7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":0,"z":-6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-1,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-2,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-3,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-4,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-5,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-6,"z":0,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-7,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-8,"z":2,"damage":0,"combatCount":0,"terrain":"Bridge","destroyedFrom":"","under":"Shallows"},{"x":6,"y":-9,"z":3,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":6,"y":-10,"z":4,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":6,"y":-11,"z":5,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":6,"y":-12,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-13,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":6,"y":-14,"z":8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":7,"z":-14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":7,"y":6,"z":-13,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":7,"y":5,"z":-12,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":7,"y":4,"z":-11,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":7,"y":3,"z":-10,"damage":0,"combatCount":0,"terrain":"Road","destroyedFrom":"","under":""},{"x":7,"y":2,"z":-9,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":7,"y":1,"z":-8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":0,"z":-7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":-1,"z":-6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":-2,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":-3,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":-4,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":-5,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":-6,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":-7,"z":0,"damage":0,"combatCount":0,"terrain":"Bunker","destroyedFrom":"","under":"Grassland"},{"x":7,"y":-8,"z":1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":7,"y":-9,"z":2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":7,"y":-10,"z":3,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":7,"y":-11,"z":4,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":7,"y":-12,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":-13,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":7,"y":-14,"z":7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":6,"z":-14,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":8,"y":5,"z":-13,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":8,"y":4,"z":-12,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":8,"y":3,"z":-11,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":8,"y":2,"z":-10,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":8,"y":1,"z":-9,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":8,"y":0,"z":-8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-1,"z":-7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-2,"z":-6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-3,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-4,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-5,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-6,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-7,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-8,"z":0,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":8,"y":-9,"z":1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":8,"y":-10,"z":2,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":8,"y":-11,"z":3,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":8,"y":-12,"z":4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-13,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":8,"y":-14,"z":6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":5,"z":-14,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":9,"y":4,"z":-13,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":9,"y":3,"z":-12,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":9,"y":2,"z":-11,"damage":0,"combatCount":0,"terrain":"Bridge","destroyedFrom":"","under":"Shallows"},{"x":9,"y":1,"z":-10,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":9,"y":0,"z":-9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-1,"z":-8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-2,"z":-7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-3,"z":-6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-4,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-5,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-6,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-7,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-8,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-9,"z":0,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-10,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-11,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-12,"z":3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-13,"z":4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":9,"y":-14,"z":5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":4,"z":-14,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":10,"y":3,"z":-13,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":10,"y":2,"z":-12,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":10,"y":1,"z":-11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":0,"z":-10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-1,"z":-9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-2,"z":-8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-3,"z":-7,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":10,"y":-4,"z":-6,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":10,"y":-5,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-6,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-7,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-8,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-9,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-10,"z":0,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-11,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-12,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-13,"z":3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":10,"y":-14,"z":4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":3,"z":-14,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":11,"y":2,"z":-13,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":11,"y":1,"z":-12,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":11,"y":0,"z":-11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-1,"z":-10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-2,"z":-9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-3,"z":-8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":11,"y":-4,"z":-7,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":11,"y":-5,"z":-6,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":11,"y":-6,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-7,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-8,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-9,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-10,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-11,"z":0,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-12,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-13,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":11,"y":-14,"z":3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":2,"z":-14,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":12,"y":1,"z":-13,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":12,"y":0,"z":-12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-1,"z":-11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-2,"z":-10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-3,"z":-9,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-4,"z":-8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":12,"y":-5,"z":-7,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":12,"y":-6,"z":-6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-7,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-8,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-9,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-10,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-11,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-12,"z":0,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-13,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":12,"y":-14,"z":2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":1,"z":-14,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":13,"y":0,"z":-13,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-1,"z":-12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-2,"z":-11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-3,"z":-10,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-4,"z":-9,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":13,"y":-5,"z":-8,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":13,"y":-6,"z":-7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-7,"z":-6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-8,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-9,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-10,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-11,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-12,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-13,"z":0,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":13,"y":-14,"z":1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":0,"z":-14,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-1,"z":-13,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-2,"z":-12,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-3,"z":-11,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-4,"z":-10,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":14,"y":-5,"z":-9,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":14,"y":-6,"z":-8,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-7,"z":-7,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-8,"z":-6,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-9,"z":-5,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-10,"z":-4,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-11,"z":-3,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-12,"z":-2,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-13,"z":-1,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""},{"x":14,"y":-14,"z":0,"damage":0,"combatCount":0,"terrain":"Water","destroyedFrom":"","under":""}
+],
+
+"players":[{"personal_name":"PMC Vyking","id":0,"displayColor":{"r":0.0,"g":0.529411792755127,"b":1.0,"a":1.0},"factionName":"Federation","AI":false,"aiProfile":"","factionLocked":true,"money":0,"eliminated":false,"eliminable":true,"team":0,"bystander":false,"bannedUnits":"Heavy Artillery,Conscript,AirTanker,Cargo Plane,Marine,Destroyer,Battleship,Carrier,Submarine"},{"personal_name":"Rebels","id":113,"displayColor":{"r":1.0,"g":0.5,"b":0.0,"a":1.0},"factionName":"Rebels","AI":true,"aiProfile":"Mado Rebels","factionLocked":true,"money":0,"eliminated":false,"eliminable":false,"team":0,"bystander":false,"bannedUnits":""},{"personal_name":"Coalition","id":114,"displayColor":{"r":0.949999988079071,"g":0.8312000036239624,"b":0.0,"a":1.0},"factionName":"Coalition","AI":true,"aiProfile":"Mado Coalition","factionLocked":true,"money":0,"eliminated":false,"eliminable":false,"team":0,"bystander":false,"bannedUnits":""},{"personal_name":"Warlords","id":115,"displayColor":{"r":0.550000011920929,"g":0.2750000059604645,"b":0.0,"a":1.0},"factionName":"Union","AI":true,"aiProfile":"Mado Warlords","factionLocked":true,"money":0,"eliminated":false,"eliminable":false,"team":0,"bystander":false,"bannedUnits":"Grunt,Marine"},{"personal_name":"Peacekeepers","id":116,"displayColor":{"r":0.0,"g":0.8500000238418579,"b":0.75,"a":1.0},"factionName":"Union","AI":true,"aiProfile":"Mado Peacekeepers","factionLocked":true,"money":0,"eliminated":false,"eliminable":false,"team":0,"bystander":false,"bannedUnits":"Conscript"}
+],
+
+"active":0,
+"day":0,
+"purchases":"on",
+"allowedUnits":"",
+"fog":"on",
+"factionSpecialUnits":"on",
+"allies":"on",
+"fixedRules":"fog,purchases,factionSpecialUnits,allies",
+"rules":"sandbox",
+
+"buildings":[{"x":7,"y":6,"z":-13,"gameobject_name":"HQ(Clone)","personal_name":"Headquarters","type":0,"owner_id":0,"income":2000,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":4,"y":7,"z":-11,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":0,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":10,"y":4,"z":-14,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":0,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":6,"y":2,"z":-8,"gameobject_name":"NavalYard(Clone)","personal_name":"Naval yard","type":7,"owner_id":0,"income":0,"producesSupply":true,"supplyRange":3,"supplies":0,"suppliesMax":3,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":9,"y":2,"z":-11,"gameobject_name":"NavalYard(Clone)","personal_name":"Naval yard","type":7,"owner_id":0,"income":0,"producesSupply":true,"supplyRange":3,"supplies":0,"suppliesMax":3,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":3,"y":5,"z":-8,"gameobject_name":"Airport(Clone)","personal_name":"Airport","type":6,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":4,"y":4,"z":-8,"gameobject_name":"Runway(Clone)","personal_name":"Runway","type":8,"owner_id":0,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":9,"y":3,"z":-12,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":8,"y":2,"z":-10,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":4,"y":2,"z":-6,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":2,"y":5,"z":-7,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":1,"y":2,"z":-3,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-1,"y":4,"z":-3,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-1,"y":6,"z":-5,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-4,"y":2,"z":2,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-7,"y":2,"z":5,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-8,"y":0,"z":8,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":115,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-4,"y":-3,"z":7,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":115,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-5,"y":-2,"z":7,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":115,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-6,"y":-5,"z":11,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":115,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-5,"y":-4,"z":9,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":115,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-9,"y":-3,"z":12,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":115,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-10,"y":-2,"z":12,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":115,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-9,"y":-4,"z":13,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":115,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-9,"y":0,"z":9,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":115,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-6,"y":-1,"z":7,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":115,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-4,"y":-1,"z":5,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":115,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-4,"y":-4,"z":8,"gameobject_name":"NavalYard(Clone)","personal_name":"Naval yard","type":7,"owner_id":115,"income":0,"producesSupply":true,"supplyRange":3,"supplies":0,"suppliesMax":3,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-3,"y":-1,"z":4,"gameobject_name":"NavalYard(Clone)","personal_name":"Naval yard","type":7,"owner_id":115,"income":0,"producesSupply":true,"supplyRange":3,"supplies":0,"suppliesMax":3,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-5,"y":-5,"z":10,"gameobject_name":"NavalYard(Clone)","personal_name":"Naval yard","type":7,"owner_id":115,"income":0,"producesSupply":true,"supplyRange":3,"supplies":0,"suppliesMax":3,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-5,"y":1,"z":4,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":115,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-11,"y":1,"z":10,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":115,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-7,"y":-2,"z":9,"gameobject_name":"HQ(Clone)","personal_name":"Headquarters","type":0,"owner_id":115,"income":2000,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-7,"y":-6,"z":13,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":115,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":115},{"x":-12,"y":9,"z":3,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":113,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-9,"y":11,"z":-2,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":113,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-6,"y":14,"z":-8,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":113,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-1,"y":11,"z":-10,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":113,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":5,"y":9,"z":-14,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":113,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-14,"y":2,"z":12,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":113,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-7,"y":6,"z":1,"gameobject_name":"FOB(Clone)","personal_name":"Forward base","type":10,"owner_id":113,"income":0,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":6,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-3,"y":13,"z":-10,"gameobject_name":"FOB(Clone)","personal_name":"Forward base","type":10,"owner_id":113,"income":0,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":6,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-13,"y":4,"z":9,"gameobject_name":"FOB(Clone)","personal_name":"Forward base","type":10,"owner_id":113,"income":0,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":6,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-14,"y":9,"z":5,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":113,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-8,"y":14,"z":-6,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":113,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-14,"y":0,"z":14,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":113,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":8,"y":-11,"z":3,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":116,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":116},{"x":8,"y":-10,"z":2,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":116,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":116},{"x":6,"y":-11,"z":5,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":116,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":116},{"x":12,"y":-5,"z":-7,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":13,"y":-4,"z":-9,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":7,"y":-10,"z":3,"gameobject_name":"Runway(Clone)","personal_name":"Runway","type":8,"owner_id":116,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":116},{"x":7,"y":-7,"z":0,"gameobject_name":"Int. Ops(Clone)","personal_name":"Radar","type":1,"owner_id":116,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":116},{"x":6,"y":-8,"z":2,"gameobject_name":"NavalYard(Clone)","personal_name":"Naval yard","type":7,"owner_id":116,"income":0,"producesSupply":true,"supplyRange":3,"supplies":0,"suppliesMax":3,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":116},{"x":-1,"y":2,"z":-1,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-13,"y":14,"z":-1,"gameobject_name":"Hideout(Clone)","personal_name":"Village","type":0,"owner_id":113,"income":500,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113}
+],
+
+"units":[{"x":6,"y":-10,"z":4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":116,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Gunship(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":-9,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":116,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Marine Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":-8,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":116,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Marine Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":6,"y":-9,"z":3,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":116,"supplies":15,"fuel":70,"ammo":6,"gameobject_name":"Gunboat(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":4,"y":-8,"z":4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":116,"supplies":15,"fuel":70,"ammo":6,"gameobject_name":"Gunboat(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":3,"y":-14,"z":11,"Strength":6,"Veterancy":0,"personalName":"Coalition Patrol","active":true,"owner_id":114,"supplies":15,"fuel":70,"ammo":6,"gameobject_name":"Destroyer(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":1,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":1,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-3,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-2,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":-4,"z":12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":-3,"z":11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":-1,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-3,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":-2,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-4,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Truck(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-3,"y":-4,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":15,"fuel":70,"ammo":6,"gameobject_name":"Gunboat(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-3,"y":-2,"z":5,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":15,"fuel":70,"ammo":6,"gameobject_name":"Gunboat(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-4,"z":11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-5,"z":12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-1,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":115,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":3,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":6,"y":3,"z":-9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":3,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":4,"z":-9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":6,"y":4,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Truck(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":4,"z":-11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Truck(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":4,"y":5,"z":-9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":5,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":6,"y":5,"z":-11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":8,"y":4,"z":-12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":2,"gameobject_name":"Rocket Artillery(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":4,"y":3,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":3,"y":4,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":8,"y":3,"z":-11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":8,"y":5,"z":-13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":6,"z":4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Grunt Guerilla Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":8,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Grunt Guerilla Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-14,"y":6,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Grunt Guerilla Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":10,"z":-3,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Grunt Guerilla Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":13,"z":-4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Grunt Guerilla Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-4,"y":12,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Grunt Guerilla Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":5,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Grunt Guerilla Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-13,"y":10,"z":3,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":8,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":13,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":11,"z":-9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-14,"y":10,"z":4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":8,"z":4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":10,"z":0,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":7,"z":0,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":12,"z":-4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-4,"y":13,"z":-9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-13,"y":6,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-3,"y":11,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":9,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":7,"z":5,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":12,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-4,"y":14,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0}
+]
+,
+"description":"With the oil fields secured, the last remaining obstacle to total control are the old colonial Warlords who still cling to their fiefdoms. We can push them away from the coast and force them into the desert.",
+"winText":"That's a wrap. The coast is clear.",
+"lossText":"We got our asses handed to us.",
+"script":{
+	"Triggers":[
+		{
+			"Name":"Our turn",
+			"Enabled":false,
+			"Condition":5,
+			"Side":0,
+			"Value":1
+		},
+		{
+			"Name":"Our day 2",
+			"Enabled":false,
+			"Condition":5,
+			"Side":0,
+			"Value":2
+		},
+		{
+			"Name":"Coalition's turn",
+			"Enabled":false,
+			"Condition":5,
+			"Side":114,
+			"Value":1
+		},
+		{
+			"Name":"Coalition's day 2",
+			"Enabled":false,
+			"Condition":5,
+			"Side":114,
+			"Value":2
+		},
+		{
+			"Name":"Our HQ ours",
+			"Enabled":false,
+			"Condition":23,
+			"Side":0,
+			"BuildingKind":"HQ",
+			"InArea":true,
+			"TileX":7,
+			"TileY":6
+		},
+		{
+			"Name":"Our HQ lost",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Our HQ ours"
+			]
+		},
+		{
+			"Name":"Harbor clicked",
+			"Enabled":false,
+			"Condition":27,
+			"Side":0,
+			"BuildingKind":"NavalYard"
+		},
+		{
+			"Name":"Harbor never clicked",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Harbor clicked"
+			]
+		},
+		{
+			"Name":"Fighter built",
+			"Enabled":false,
+			"Condition":9,
+			"Side":0,
+			"UnitKind":"Fighter"
+		},
+		{
+			"Name":"No fighter yet",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Fighter built"
+			]
+		},
+		{
+			"Name":"A gunship seen",
+			"Enabled":false,
+			"Condition":29,
+			"UnitKind":"Gunship",
+			"SeenBy":0
+		},
+		{
+			"Name":"A fighter seen",
+			"Enabled":false,
+			"Condition":29,
+			"UnitKind":"Fighter",
+			"SeenBy":0
+		},
+		{
+			"Name":"A bomber seen",
+			"Enabled":false,
+			"Condition":29,
+			"UnitKind":"Bomber",
+			"SeenBy":0
+		},
+		{
+			"Name":"A transport helo seen",
+			"Enabled":false,
+			"Condition":29,
+			"UnitKind":"Transport Helo",
+			"SeenBy":0
+		},
+		{
+			"Name":"Enemy aircraft seen",
+			"Enabled":false,
+			"Condition":19,
+			"Parts":[
+				"A gunship seen",
+				"A fighter seen",
+				"A bomber seen",
+				"A transport helo seen"
+			]
+		},
+		{
+			"Name":"Near Warlord yard 1",
+			"Enabled":false,
+			"Condition":6,
+			"Side":0,
+			"InArea":true,
+			"TileX":-4,
+			"TileY":-4,
+			"Radius":4
+		},
+		{
+			"Name":"Near Warlord yard 2",
+			"Enabled":false,
+			"Condition":6,
+			"Side":0,
+			"InArea":true,
+			"TileX":-3,
+			"TileY":-1,
+			"Radius":4
+		},
+		{
+			"Name":"Near Warlord yard 3",
+			"Enabled":false,
+			"Condition":6,
+			"Side":0,
+			"InArea":true,
+			"TileX":-5,
+			"TileY":-5,
+			"Radius":4
+		},
+		{
+			"Name":"Near the Peacekeepers' yard",
+			"Enabled":false,
+			"Condition":6,
+			"Side":0,
+			"InArea":true,
+			"TileX":6,
+			"TileY":-8,
+			"Radius":4
+		},
+		{
+			"Name":"Warlord HQ taken",
+			"Enabled":false,
+			"Condition":17,
+			"AfterTrigger":"2.4 Warlord HQ captured"
+		},
+		{
+			"Name":"Rebel HQ hidden",
+			"Enabled":false,
+			"Condition":23,
+			"BuildingKind":"Hideout",
+			"InArea":true,
+			"TileX":-13,
+			"TileY":14
+		},
+		{
+			"Name":"Ours near the Rebel HQ",
+			"Enabled":false,
+			"Condition":6,
+			"Side":0,
+			"InArea":true,
+			"TileX":-13,
+			"TileY":14,
+			"Radius":3
+		},
+		{
+			"Name":"None of ours near the Rebel HQ",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Ours near the Rebel HQ"
+			]
+		},
+		{
+			"Name":"Ours next to the Rebel HQ",
+			"Enabled":false,
+			"Condition":6,
+			"Side":0,
+			"InArea":true,
+			"TileX":-13,
+			"TileY":14,
+			"Radius":1
+		},
+		{
+			"Name":"Rebel HQ ours",
+			"Enabled":false,
+			"Condition":23,
+			"Side":0,
+			"BuildingKind":"HQ",
+			"InArea":true,
+			"TileX":-13,
+			"TileY":14
+		},
+		{
+			"Name":"Coalition engaged",
+			"Enabled":false,
+			"Condition":17,
+			"AfterTrigger":"2.4 Don't touch my boats"
+		},
+		{
+			"Name":"Coalition at peace",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Coalition engaged"
+			]
+		},
+		{
+			"Name":"A Warlord ship seen by the Coalition",
+			"Enabled":false,
+			"Condition":29,
+			"Side":115,
+			"UnitKind":"Gunboat",
+			"SeenBy":114
+		},
+		{
+			"Name":"Patrol at A",
+			"Enabled":false,
+			"Condition":6,
+			"Side":114,
+			"UnitTag":"Coalition Patrol",
+			"InArea":true,
+			"TileX":2,
+			"TileY":-9,
+			"Radius":1
+		},
+		{
+			"Name":"Patrol at B",
+			"Enabled":false,
+			"Condition":6,
+			"Side":114,
+			"UnitTag":"Coalition Patrol",
+			"InArea":true,
+			"TileY":-3,
+			"Radius":1
+		},
+		{
+			"Name":"Patrol at C",
+			"Enabled":false,
+			"Condition":6,
+			"Side":114,
+			"UnitTag":"Coalition Patrol",
+			"InArea":true,
+			"TileX":4,
+			"Radius":1
+		},
+		{
+			"Name":"Pirate met",
+			"Enabled":false,
+			"Condition":17,
+			"AfterTrigger":"2.4 A pirate"
+		},
+		{
+			"Name":"2.4 Held back",
+			"Actions":[
+				{
+					"Type":41,
+					"TileX":7,
+					"TileY":-9,
+					"Radius":4,
+					"MarkerId":"AN ground",
+					"Side":116,
+					"NoFire":true,
+					"Outside":true
+				},
+				{
+					"Type":43,
+					"MarkerId":"AN no captures",
+					"Side":116,
+					"BuildingSide":-4
+				},
+				{
+					"Type":43,
+					"MarkerId":"AN no captures",
+					"Side":116,
+					"BuildingSide":0
+				},
+				{
+					"Type":43,
+					"MarkerId":"AN no captures",
+					"Side":116,
+					"BuildingSide":115
+				},
+				{
+					"Type":43,
+					"MarkerId":"AN no captures",
+					"Side":116,
+					"BuildingSide":113
+				},
+				{
+					"Type":43,
+					"MarkerId":"AN leaves us be",
+					"Side":116,
+					"UnitSide":0
+				},
+				{
+					"Type":43,
+					"MarkerId":"AN leaves the Warlords be",
+					"Side":116,
+					"UnitSide":115
+				},
+				{
+					"Type":43,
+					"MarkerId":"AN leaves the Rebels be",
+					"Side":116,
+					"UnitSide":113
+				},
+				{
+					"Type":43,
+					"MarkerId":"AN leaves the Coalition be",
+					"Side":116,
+					"UnitSide":114
+				},
+				{
+					"Type":43,
+					"MarkerId":"Coalition leaves us be",
+					"Side":114,
+					"UnitSide":0
+				},
+				{
+					"Type":43,
+					"MarkerId":"Coalition leaves the Warlords be",
+					"Side":114,
+					"UnitSide":115
+				},
+				{
+					"Type":43,
+					"MarkerId":"Coalition leaves the Rebels be",
+					"Side":114,
+					"UnitSide":113
+				},
+				{
+					"Type":43,
+					"MarkerId":"Coalition leaves the Peacekeepers be",
+					"Side":114,
+					"UnitSide":116
+				},
+				{
+					"Type":43,
+					"TileX":-13,
+					"TileY":14,
+					"Radius":3,
+					"MarkerId":"Warlords leave the hidden HQ",
+					"Side":115,
+					"InArea":true
+				}
+			]
+		},
+		{
+			"Name":"AN attacked by us",
+			"Condition":46,
+			"Side":116,
+			"KilledBy":0,
+			"Actions":[
+				{
+					"Type":43,
+					"On":false,
+					"MarkerId":"AN leaves us be",
+					"Side":116
+				}
+			]
+		},
+		{
+			"Name":"AN attacked by the Warlords",
+			"Condition":46,
+			"Side":116,
+			"KilledBy":115,
+			"Actions":[
+				{
+					"Type":43,
+					"On":false,
+					"MarkerId":"AN leaves the Warlords be",
+					"Side":116
+				}
+			]
+		},
+		{
+			"Name":"AN attacked by the Rebels",
+			"Condition":46,
+			"Side":116,
+			"KilledBy":113,
+			"Actions":[
+				{
+					"Type":43,
+					"On":false,
+					"MarkerId":"AN leaves the Rebels be",
+					"Side":116
+				}
+			]
+		},
+		{
+			"Name":"AN attacked by the Coalition",
+			"Condition":46,
+			"Side":116,
+			"KilledBy":114,
+			"Actions":[
+				{
+					"Type":43,
+					"On":false,
+					"MarkerId":"AN leaves the Coalition be",
+					"Side":116
+				}
+			]
+		},
+		{
+			"Name":"2.4 Mission start",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Asiri 2",
+							"Text":"My dearest friend! I hope you have brought your sunscreen! The coast is where we build our new future!"
+						},
+						{
+							"Character":"Asiri 2",
+							"Text":"A future of gleaming towers and international trade! All we have to do is clear out the last of these stubborn warlords."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"The port city of Marakai is the key. Control it, and the whole coast is ours. Get ready for a fight, kid. The warlords know they're cornered."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 The harbor",
+			"Condition":18,
+			"Parts":[
+				"Our day 2",
+				"Harbor never clicked"
+			],
+			"Actions":[
+				{
+					"Type":1,
+					"TileX":6,
+					"TileY":2,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"You'll need to get your hands on some naval units if you want to control the seas. The harbor is your shipyard."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Harbor clicked",
+			"Condition":27,
+			"Side":0,
+			"BuildingKind":"NavalYard",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Don't get any grand ideas, kid. A navy is expensive. We stick to what works for now. Gunboats and Haulers."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Gunboat built",
+			"Condition":9,
+			"Side":0,
+			"UnitKind":"Gunboat",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Pretty decent boat. It's got a cannon on it, so it won't get pushed around, and it can transport 2 infantry units or a vehicle."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Hauler built",
+			"Condition":9,
+			"Side":0,
+			"UnitKind":"Hauler",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"The most boring boat you'll ever see. It can't fight, but it can move four infantry or 2 vehicles."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"It's your only way of getting a tank across the ocean if you need to."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 A port not ours",
+			"Condition":19,
+			"Parts":[
+				"Near Warlord yard 1",
+				"Near Warlord yard 2",
+				"Near Warlord yard 3",
+				"Near the Peacekeepers' yard"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Heads up, they might have some old Union patrol boats in those harbors."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"They can't stand up to a real fight, but they can make capturing a port a pain."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Enemy aircraft",
+			"Condition":18,
+			"Parts":[
+				"Enemy aircraft seen",
+				"No fighter yet"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"Commander, be advised. Our reconnaissance indicates the rebels have somehow acquired advanced missile technology."
+						},
+						{
+							"Character":"Anna Casual",
+							"Text":"It's Union-grade, or better. Be cautious."
+						}
+					]
+				},
+				{
+					"Type":2,
+					"TileX":3,
+					"TileY":5,
+					"Marker":"Highlight",
+					"MarkerId":"airport",
+					"Text":"Airport"
+				},
+				{
+					"Type":1,
+					"TileX":3,
+					"TileY":5,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"We might consider making our own fighters to contest the skies."
+						}
+					]
+				},
+				{
+					"Type":3,
+					"MarkerId":"airport"
+				}
+			]
+		},
+		{
+			"Name":"2.4 Fighter built",
+			"Condition":9,
+			"Side":0,
+			"UnitKind":"Fighter",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Now you're talking. Nothing beats fighters for air superiority. These babies will make short work of their gunships and keep their bombers honest."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Warlord building captured",
+			"Condition":19,
+			"Parts":[
+				"Warlord building 1 taken",
+				"Warlord building 2 taken",
+				"Warlord building 3 taken",
+				"Warlord building 4 taken",
+				"Warlord building 5 taken",
+				"Warlord building 6 taken",
+				"Warlord building 7 taken",
+				"Warlord building 8 taken",
+				"Warlord building 9 taken",
+				"Warlord building 10 taken",
+				"Warlord building 11 taken",
+				"Warlord building 12 taken",
+				"Warlord building 13 taken",
+				"Warlord building 14 taken",
+				"Warlord building 15 taken",
+				"Warlord building 16 taken",
+				"Warlord building 17 taken"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Asiri 2",
+							"Text":"Another step towards a unified Mado! See, my friend? We are liberators!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Rebels take the Warlord HQ",
+			"Condition":3,
+			"Side":113,
+			"BuildingKind":"HQ",
+			"InArea":true,
+			"TileX":-7,
+			"TileY":-2,
+			"Actions":[
+				{
+					"Type":1,
+					"TileX":-7,
+					"TileY":-2,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Warlord",
+							"Text":"They came from nowhere! We're being overrun!"
+						},
+						{
+							"Character":"Midhat",
+							"Text":"The righteous have retaken this land in the name of God!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Warlord HQ captured",
+			"Condition":3,
+			"Side":0,
+			"BuildingKind":"HQ",
+			"InArea":true,
+			"TileX":-7,
+			"TileY":-2,
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Asiri 2",
+							"Text":"Another tyrant falls! The people cheer your name!"
+						},
+						{
+							"Character":"Fandala",
+							"Text":"Could I get some shoes for my child?"
+						},
+						{
+							"Character":"Asiri 2",
+							"Text":"Your child yearns for the mines!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Anna finds the Rebel HQ, ours there",
+			"Condition":18,
+			"Parts":[
+				"Warlord HQ taken",
+				"Rebel HQ hidden",
+				"Ours near the Rebel HQ"
+			],
+			"Actions":[
+				{
+					"Type":18,
+					"Trigger":"2.4 Anna finds the Rebel HQ"
+				},
+				{
+					"Type":18,
+					"Trigger":"2.4 Rebel HQ stumbled on"
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"Commander, I've located the Rebel HQ."
+						},
+						{
+							"Character":"Federation Soldier",
+							"Text":"We're under attack! Contacts everywhere! We can't hold them!"
+						}
+					]
+				},
+				{
+					"Type":20,
+					"TileX":-13,
+					"TileY":14,
+					"Radius":3,
+					"UnitSide":0,
+					"InArea":true
+				},
+				{
+					"Type":39,
+					"TileX":-13,
+					"TileY":14,
+					"BuildingKind":"None"
+				},
+				{
+					"Type":39,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"BuildingKind":"HQ"
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"HQ Guard",
+					"Count":3
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"HQ Guard",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"HQ Guard"
+				},
+				{
+					"Type":1,
+					"TileX":-13,
+					"TileY":14,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":34,
+					"TileX":-13,
+					"TileY":14,
+					"Radius":2,
+					"MarkerId":"rebel hq",
+					"Side":0
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"They're coordinating from that location. If we can take it out, their offensive will collapse."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Anna finds the Rebel HQ",
+			"Condition":18,
+			"Parts":[
+				"Warlord HQ taken",
+				"Rebel HQ hidden",
+				"None of ours near the Rebel HQ"
+			],
+			"Actions":[
+				{
+					"Type":18,
+					"Trigger":"2.4 Anna finds the Rebel HQ, ours there"
+				},
+				{
+					"Type":18,
+					"Trigger":"2.4 Rebel HQ stumbled on"
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"Commander, I've located the Rebel HQ."
+						}
+					]
+				},
+				{
+					"Type":39,
+					"TileX":-13,
+					"TileY":14,
+					"BuildingKind":"None"
+				},
+				{
+					"Type":39,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"BuildingKind":"HQ"
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"HQ Guard",
+					"Count":3
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"HQ Guard",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"HQ Guard"
+				},
+				{
+					"Type":1,
+					"TileX":-13,
+					"TileY":14,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":34,
+					"TileX":-13,
+					"TileY":14,
+					"Radius":2,
+					"MarkerId":"rebel hq",
+					"Side":0
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"They're coordinating from that location. If we can take it out, their offensive will collapse."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Rebel HQ stumbled on",
+			"Condition":18,
+			"Parts":[
+				"Rebel HQ hidden",
+				"Ours next to the Rebel HQ"
+			],
+			"Actions":[
+				{
+					"Type":18,
+					"Trigger":"2.4 Anna finds the Rebel HQ, ours there"
+				},
+				{
+					"Type":18,
+					"Trigger":"2.4 Anna finds the Rebel HQ"
+				},
+				{
+					"Type":39,
+					"TileX":-13,
+					"TileY":14,
+					"BuildingKind":"None"
+				},
+				{
+					"Type":39,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"BuildingKind":"HQ"
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"HQ Guard",
+					"Count":3
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"HQ Guard",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":14,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"HQ Guard"
+				},
+				{
+					"Type":1,
+					"TileX":-13,
+					"TileY":14,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":34,
+					"TileX":-13,
+					"TileY":14,
+					"Radius":2,
+					"MarkerId":"rebel hq",
+					"Side":0
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"They're coordinating from that location. If we can take it out, their offensive will collapse."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"Rebels' day 3",
+			"Enabled":false,
+			"Condition":5,
+			"Side":113,
+			"Value":3
+		},
+		{
+			"Name":"Rebels' day 6",
+			"Enabled":false,
+			"Condition":5,
+			"Side":113,
+			"Value":6
+		},
+		{
+			"Name":"Rebels' day 9",
+			"Enabled":false,
+			"Condition":5,
+			"Side":113,
+			"Value":9
+		},
+		{
+			"Name":"2.4 Union gunboat",
+			"Condition":29,
+			"Side":116,
+			"UnitKind":"Gunboat",
+			"SeenBy":0,
+			"Actions":[
+				{
+					"Type":1,
+					"AtUnit":"{unit}",
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Marek Kovac",
+							"Text":"This is a restricted zone. Turn back immediately."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"A Union boat hurt",
+			"Enabled":false,
+			"Condition":10,
+			"Side":116,
+			"UnitKind":"Gunboat",
+			"Value":3
+		},
+		{
+			"Name":"A Union boat out of supplies",
+			"Enabled":false,
+			"Condition":13,
+			"Side":116,
+			"UnitKind":"Gunboat"
+		},
+		{
+			"Name":"2.4 Union boat pulls back",
+			"Condition":19,
+			"Parts":[
+				"A Union boat hurt",
+				"A Union boat out of supplies"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"AN Peacekeeper",
+							"Text":"Colonel Kovacs, my patrol is taking damage, what are our orders?"
+						},
+						{
+							"Character":"Marek Kovac",
+							"Text":"Do not engage. We're pulling back to the established line."
+						}
+					]
+				},
+				{
+					"Type":26,
+					"TileX":13,
+					"TileY":-14,
+					"UnitTag":"{unit}",
+					"Force":true
+				},
+				{
+					"Type":24,
+					"Seconds":0.5,
+					"UntilStill":true
+				},
+				{
+					"Type":20,
+					"UnitTag":"{unit}",
+					"Withdraw":true
+				}
+			]
+		},
+		{
+			"Name":"2.4 Patrol starts",
+			"Condition":18,
+			"Parts":[
+				"Coalition's day 2",
+				"Coalition at peace"
+			],
+			"Actions":[
+				{
+					"Type":44,
+					"TileX":2,
+					"TileY":-9,
+					"MarkerId":"patrol",
+					"Side":114,
+					"UnitTag":"Coalition Patrol"
+				}
+			]
+		},
+		{
+			"Name":"2.4 Patrol to B",
+			"Condition":18,
+			"Parts":[
+				"Patrol at A",
+				"Coalition at peace"
+			],
+			"Repeat":true,
+			"Actions":[
+				{
+					"Type":44,
+					"On":false,
+					"MarkerId":"patrol",
+					"Side":114
+				},
+				{
+					"Type":44,
+					"TileY":-3,
+					"MarkerId":"patrol",
+					"Side":114,
+					"UnitTag":"Coalition Patrol"
+				}
+			]
+		},
+		{
+			"Name":"2.4 Patrol to C",
+			"Condition":18,
+			"Parts":[
+				"Patrol at B",
+				"Coalition at peace"
+			],
+			"Repeat":true,
+			"Actions":[
+				{
+					"Type":44,
+					"On":false,
+					"MarkerId":"patrol",
+					"Side":114
+				},
+				{
+					"Type":44,
+					"TileX":4,
+					"MarkerId":"patrol",
+					"Side":114,
+					"UnitTag":"Coalition Patrol"
+				}
+			]
+		},
+		{
+			"Name":"2.4 Patrol to A",
+			"Condition":18,
+			"Parts":[
+				"Patrol at C",
+				"Coalition at peace"
+			],
+			"Repeat":true,
+			"Actions":[
+				{
+					"Type":44,
+					"On":false,
+					"MarkerId":"patrol",
+					"Side":114
+				},
+				{
+					"Type":44,
+					"TileX":2,
+					"TileY":-9,
+					"MarkerId":"patrol",
+					"Side":114,
+					"UnitTag":"Coalition Patrol"
+				}
+			]
+		},
+		{
+			"Name":"2.4 Coalition destroyer sighted",
+			"Condition":29,
+			"Side":114,
+			"SeenBy":0,
+			"Actions":[
+				{
+					"Type":1,
+					"AtUnit":"{unit}",
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"What is the Coalition doing here?"
+						},
+						{
+							"Character":"Mitch",
+							"Text":"Babydoll, we're exercising a Freedom of navigation mission pursuant to Allied Resolution 48,"
+						},
+						{
+							"Character":"Mitch",
+							"Text":"the Golden Eagle's rights to protect its commercial interests."
+						},
+						{
+							"Character":"Asiri 2",
+							"Text":"What?! Another foreign army in my country?!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Don't touch my boats",
+			"Condition":46,
+			"Side":114,
+			"KilledBy":0,
+			"Actions":[
+				{
+					"Type":44,
+					"On":false,
+					"MarkerId":"patrol",
+					"Side":114
+				},
+				{
+					"Type":43,
+					"On":false,
+					"Side":114
+				},
+				{
+					"Type":1,
+					"AtUnit":"{unit}",
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Mitch",
+							"Text":"DON'T. TOUCH. MY. BOATS!"
+						}
+					]
+				},
+				{
+					"Type":8,
+					"TileX":3,
+					"TileY":-13,
+					"Side":114,
+					"UnitKind":"Battleship",
+					"UnitTag":"Mitch's Fleet"
+				},
+				{
+					"Type":8,
+					"TileX":4,
+					"TileY":-14,
+					"Side":114,
+					"UnitKind":"Destroyer",
+					"UnitTag":"Mitch's Fleet"
+				},
+				{
+					"Type":8,
+					"TileX":2,
+					"TileY":-12,
+					"Side":114,
+					"UnitKind":"Gunship",
+					"UnitTag":"Mitch's Fleet",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":5,
+					"TileY":-13,
+					"Side":114,
+					"UnitKind":"Fighter",
+					"UnitTag":"Mitch's Fleet",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":1,
+					"TileY":-11,
+					"Side":114,
+					"UnitKind":"Bomber",
+					"UnitTag":"Mitch's Fleet",
+					"Count":2
+				},
+				{
+					"Type":44,
+					"TileX":7,
+					"TileY":6,
+					"MarkerId":"at our HQ",
+					"Side":114
+				}
+			]
+		},
+		{
+			"Name":"2.4 Steam off",
+			"Condition":13,
+			"Side":114,
+			"UnitKind":"Destroyer",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Mitch",
+							"Text":"Mission accomplished. Steam off."
+						}
+					]
+				},
+				{
+					"Type":44,
+					"On":false,
+					"Side":114,
+					"UnitTag":"{unit}"
+				},
+				{
+					"Type":26,
+					"TileX":3,
+					"TileY":-14,
+					"UnitTag":"{unit}",
+					"Force":true
+				},
+				{
+					"Type":24,
+					"Seconds":0.5,
+					"UntilStill":true
+				},
+				{
+					"Type":20,
+					"UnitTag":"{unit}",
+					"Withdraw":true
+				}
+			]
+		},
+		{
+			"Name":"2.4 A pirate",
+			"Condition":18,
+			"Parts":[
+				"A Warlord ship seen by the Coalition",
+				"Coalition's turn",
+				"Coalition at peace"
+			],
+			"Actions":[
+				{
+					"Type":34,
+					"AtUnit":"{unit}",
+					"Radius":2,
+					"MarkerId":"pirate",
+					"Side":0
+				},
+				{
+					"Type":1,
+					"AtUnit":"{unit}",
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Coalition Soldier",
+							"Text":"We're being approached by a surface naval combatant vessel, sir! No national affiliation found!"
+						},
+						{
+							"Character":"Mitch",
+							"Text":"Means he's a pirate. Blast him."
+						}
+					]
+				},
+				{
+					"Type":43,
+					"On":false,
+					"MarkerId":"Coalition leaves the Warlords be",
+					"Side":114
+				},
+				{
+					"Type":26,
+					"UnitSide":114,
+					"UnitTag":"Coalition Patrol",
+					"Target":"{unit}",
+					"Force":true
+				}
+			]
+		},
+		{
+			"Name":"2.4 Pirate shown",
+			"Condition":18,
+			"Parts":[
+				"Pirate met",
+				"Our turn"
+			],
+			"Actions":[
+				{
+					"Type":34,
+					"On":false,
+					"MarkerId":"pirate"
+				}
+			]
+		},
+		{
+			"Name":"2.4 Victory",
+			"Condition":18,
+			"Parts":[
+				"Warlord HQ taken",
+				"Rebel HQ ours"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"That's a wrap. The coast is clear."
+						},
+						{
+							"Character":"Anna Casual",
+							"Text":"I wouldn't be so sure..."
+						},
+						{
+							"Character":"Asiri 2",
+							"Text":"I shall have a statue of you built in the capital square, my dearest friend!"
+						}
+					]
+				},
+				{
+					"Type":6,
+					"Side":0
+				}
+			]
+		},
+		{
+			"Name":"2.4 Defeat",
+			"Condition":19,
+			"Parts":[
+				"Our HQ lost"
+			],
+			"Actions":[
+				{
+					"Type":7,
+					"Side":0
+				}
+			]
+		},
+		{
+			"Name":"Warlord building 1 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-8
+		},
+		{
+			"Name":"Warlord building 2 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-4,
+			"TileY":-3
+		},
+		{
+			"Name":"Warlord building 3 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-5,
+			"TileY":-2
+		},
+		{
+			"Name":"Warlord building 4 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-6,
+			"TileY":-5
+		},
+		{
+			"Name":"Warlord building 5 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-5,
+			"TileY":-4
+		},
+		{
+			"Name":"Warlord building 6 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-9,
+			"TileY":-3
+		},
+		{
+			"Name":"Warlord building 7 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-10,
+			"TileY":-2
+		},
+		{
+			"Name":"Warlord building 8 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-9,
+			"TileY":-4
+		},
+		{
+			"Name":"Warlord building 9 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-9
+		},
+		{
+			"Name":"Warlord building 10 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-6,
+			"TileY":-1
+		},
+		{
+			"Name":"Warlord building 11 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-4,
+			"TileY":-1
+		},
+		{
+			"Name":"Warlord building 12 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-4,
+			"TileY":-4
+		},
+		{
+			"Name":"Warlord building 13 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-3,
+			"TileY":-1
+		},
+		{
+			"Name":"Warlord building 14 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-5,
+			"TileY":-5
+		},
+		{
+			"Name":"Warlord building 15 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-5,
+			"TileY":1
+		},
+		{
+			"Name":"Warlord building 16 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-11,
+			"TileY":1
+		},
+		{
+			"Name":"Warlord building 17 taken",
+			"Enabled":false,
+			"Condition":3,
+			"Side":0,
+			"InArea":true,
+			"TileX":-7,
+			"TileY":-6
+		},
+		{
+			"Name":"2.4 Wave, day 3",
+			"Condition":18,
+			"Parts":[
+				"Rebels' day 3"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-3,
+					"TileY":13,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-3,
+					"TileY":13,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-3,
+					"TileY":13,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":4,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":4,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":4,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Midhat",
+							"Text":"The devil whispers of wealth, but the soul of the people is stronger than gold."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Wave, day 6",
+			"Condition":18,
+			"Parts":[
+				"Rebels' day 6"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Anti Air Missile Truck",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-3,
+					"TileY":13,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-3,
+					"TileY":13,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-3,
+					"TileY":13,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":4,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":4,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":4,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"Commander, I don't think these fanatics are acting on their own. Their weapons are too advanced to be scrounged."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.4 Wave, day 9",
+			"Condition":18,
+			"Parts":[
+				"Rebels' day 9"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-7,
+					"TileY":6,
+					"Side":113,
+					"UnitKind":"Anti Air Missile Truck",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-3,
+					"TileY":13,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-3,
+					"TileY":13,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-3,
+					"TileY":13,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":4,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":4,
+					"Side":113,
+					"UnitKind":"Grunt",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-13,
+					"TileY":4,
+					"Side":113,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Midhat",
+							"Text":"The holy flame burns brightest against the darkness!"
+						}
+					]
+				}
+			]
+		}
+	]
+}
+}

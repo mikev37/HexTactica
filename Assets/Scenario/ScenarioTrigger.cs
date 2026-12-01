@@ -99,7 +99,7 @@ public enum TriggerCondition {
     BuildingDamaged = 42,
     /// <summary>The board is shown under a campaign mission's briefing, before it starts: the trigger's markers, camera and revealed ground are shown there (nothing else is done; it never fires in play).</summary>
     Briefing = 43,
-    /// <summary>A unit matching the unit filter fired at a side that did not see it before the shot (it gave itself away: artillery firing from the fog): Count times.</summary>
+    /// <summary>A unit matching the unit filter fired at a side that did not see it before the shot (it gave itself away: artillery firing from the fog): Count times. Seen By: the side fired on (the player, by default; Any: anyone).</summary>
     FiredFromFog = 44,
     /// <summary>A unit matching the unit filter was attacked and held: the attacker lost more strength than it dealt ("you can't beat a dug-in defense head-on"). Killed By: the attacker's side (Any: anyone). Count times.</summary>
     AttackRepulsed = 45,
@@ -111,6 +111,8 @@ public enum TriggerCondition {
     TurnLosses = 48,
     /// <summary>The player asks to end *Side*'s turn (the End turn button, or Space), before it ends: Count times. With a Keep Turn action first in the trigger, the turn is not ended ("you ended your turn without building: have it back").</summary>
     EndTurnAsked = 49,
+    /// <summary>Now: at least Count tiles within Radius of the tile are of a terrain named in On Terrain (comma-separated): "the oil is still there", "this place is sand (no oil on it)".</summary>
+    TerrainIs = 50,
 }
 
 /// <summary>What a trigger does. Saved by number: append only (see the top of this file).</summary>
@@ -210,6 +212,10 @@ public enum TriggerActionType {
     SetAIProfile = 46,
     /// <summary>The end of turn the player has just asked for is called off: the side plays on, as if End turn had not been pressed. Put it before the trigger's lines (End Turn Asked); later, it still calls off an end that is waiting for the board to be still.</summary>
     KeepTurn = 47,
+    /// <summary>The tiles within Radius of the tile (or of At Unit's: {unit}, the unit that set the trigger off) become the terrain named Text (as painted: not a destruction, so Repair Tile has nothing to put back): oil welling up in the sand, and the oil taken. Not a building's tile; a unit that can't stand on the new ground is lost; supply and sight are worked out again. A save keeps it.</summary>
+    SetTerrain = 48,
+    /// <summary>Fire one of the parts of the trigger named Trigger (its Parts list), picked at random among those whose condition is met now: "oil wells up at one of these places". Each part is a trigger with actions (switched off, so it fires only this way). None met: nothing (a warning). The pick comes from the board as it stands (units, money, the day), so a replay or another device in the same game picks the same.</summary>
+    FireRandom = 49,
 }
 
 /// <summary>SetStat: which of a unit's values. Saved by number: append only.</summary>
@@ -282,7 +288,7 @@ public class TriggerAction {
     [ResourceName("ScenarioMarkers", typeof(GameObject), ResourceKind.Marker)] public string Marker = "Marker";
     [Tooltip("Show Marker: a name for this marker, so a Hide Marker action can remove it later (optional: without one, only Hide Marker's 'every marker' removes it). Showing a name again moves that marker. Hide Marker: the marker to remove, or every marker.")]
     [MarkerName] public string MarkerId = "";
-    [Tooltip("Show Marker: the text shown with the marker (empty: none).")]
+    [Tooltip("Show Marker: the text shown with the marker (empty: none). Set Terrain: the terrain's name (OilFields, Sand ...). Set AI Profile: the profile's name.")]
     public string Text = "";
 
     [Tooltip("Play Music: the track in Resources/Music/Special, by its clip's name (empty: one at random).")]
@@ -352,7 +358,7 @@ public class TriggerAction {
     [Tooltip("Set Stat: which value (Health is strength, 0 to 6; 0 destroys the unit).")]
     public UnitStat Stat = UnitStat.Health;
 
-    [Tooltip("Enable Trigger, Disable Trigger, Reset Trigger: the trigger, by name (empty: this one).")]
+    [Tooltip("Enable Trigger, Disable Trigger, Reset Trigger: the trigger, by name (empty: this one). Fire Random: the trigger whose parts it picks from.")]
     [TriggerName] public string Trigger = "";
     [Tooltip("Play Sound: the sound in Resources/Dialogue, by name.")]
     [ResourceName("Dialogue", typeof(AudioClip))] public string Sound = "";
@@ -414,9 +420,9 @@ public class ScenarioTrigger {
     [SideChoice(true)] public long Side = TriggerSide.Any;
     [Tooltip("Unit conditions: only units of this kind (the unit prefab's name: Grunt, Tank ...; a faction's version counts as its base unit). Empty: any kind.")]
     [ResourceName("Units", typeof(Unit), ResourceKind.Unit)] public string UnitKind = "";
-    [Tooltip("Unit Spotted: who spots the unit (the player, by default).")]
+    [Tooltip("Unit Spotted: who spots the unit (the player, by default). Fired From Fog: the side fired on. Only Seen: whose sight.")]
     [SideChoice(false)] public long SeenBy = TriggerSide.Human;
-    /// <summary>Units At Most / At Least: only units the Seen By side sees now ("none of them in sight").</summary>
+    /// <summary>Units At Most / At Least: only units the Seen By side sees now ("none of them in sight"). Unit Killed, Unit Attacked: only what the Seen By side saw happen (the unit's or the shooter's tile in its sight).</summary>
     public bool OnlySeen;
     /// <summary>Units At Most / At Least: only units that can attack (no supply units, trucks, empty transports' kind).</summary>
     public bool ArmedOnly;
@@ -424,6 +430,8 @@ public class ScenarioTrigger {
     public int LostAtLeast;
     /// <summary>Count only units still able to act this turn (not spent): "a unit of ours can still move".</summary>
     public bool ReadyOnly;
+    /// <summary>Unit Moved: only units on the ground, not aircraft (jets, helicopters, missiles): "a plane over the oil doesn't pump it".</summary>
+    public bool GroundOnly;
     /// <summary>Unit Attacked: only shots at a unit that none of the attacker's side's units had in sight before the shot ("his rockets hit something his men could not see").</summary>
     public bool Unseen;
     /// <summary>Unit Killed: only units killed by a unit of this kind (empty: by any). "Their rockets killed one of ours."</summary>

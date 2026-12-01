@@ -269,7 +269,8 @@ public static partial class Scenarios {
                             Act(TriggerActionType.ProtectGround, x => { x.TileX = -2; x.TileY = 0; x.Radius = 0; }),
                             Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.UnitTag = "Rider"; x.Target = "Lorry"; }),
                             Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.UnitTag = "Ambusher"; x.TargetSide = Red; x.FromTile = true; x.TileX = 5; x.TileY = -3; })),
-                        Trig("From the fog", TriggerCondition.FiredFromFog, t => { t.Side = Blue; t.UnitKind = "Artillery"; }),
+                        Trig("From the fog", TriggerCondition.FiredFromFog, t => { t.Side = Blue; t.UnitKind = "Artillery"; t.SeenBy = Red; }),
+                        Trig("From the fog at Blue", TriggerCondition.FiredFromFog, t => { t.Side = Blue; t.UnitKind = "Artillery"; t.SeenBy = Blue; }),
                         Trig("Two armed", TriggerCondition.UnitsAtMost, t => { t.Side = Red; t.Value = 2; t.ArmedOnly = true; }),
                         Trig("Forced", TriggerCondition.AfterTrigger, t => { t.Enabled = false; t.AfterTrigger = "Start"; },
                             Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.UnitTag = "Hiker"; x.TileX = 6; x.TileY = -6; x.Force = true; }),
@@ -281,7 +282,7 @@ public static partial class Scenarios {
                         Trig("Unplaced", TriggerCondition.LevelStart, t => { t.Enabled = false; }, Act(TriggerActionType.PlaceBuilding, x => { x.BuildingKind = "None"; x.TileX = 0; x.TileY = 4; })),
                         Trig("Allies", TriggerCondition.TurnStarted, t => { t.Side = Red; }, Act(TriggerActionType.SetTeam, x => { x.Side = Red; x.Value = 4; }), Act(TriggerActionType.SetTeam, x => { x.Side = Blue; x.Value = 4; })));
              },
-             "More scenario functions (Act 1, mission 5): Unit Killed By (a Red grunt killed by Blue's tank counts for By Blue, not By Red); Protect Ground (a protected tile takes no damage); Order Units boarding a transport named as its target; Order Units attacking from a set tile (From Tile); Set Team (with alliances on, two sides put on one team are allies, no longer hostile); Order Units Force (the whole way, however far; boarding a transport too); two units ordered at one target take different tiles; Place Building, and Place Building None taking it away; Destroy Units Withdraw (gone, nobody's kill); Units At Most Armed Only; Fired From Fog (artillery the target's side did not see).");
+             "More scenario functions (Act 1, mission 5): Unit Killed By (a Red grunt killed by Blue's tank counts for By Blue, not By Red); Protect Ground (a protected tile takes no damage); Order Units boarding a transport named as its target; Order Units attacking from a set tile (From Tile); Set Team (with alliances on, two sides put on one team are allies, no longer hostile); Order Units Force (the whole way, however far; boarding a transport too); two units ordered at one target take different tiles; Place Building, and Place Building None taking it away; Destroy Units Withdraw (gone, nobody's kill); Units At Most Armed Only; Fired From Fog (artillery the target's side did not see; Seen By: the side fired on, Act 2 mission 3: the Rebels' line only when they fire on the player).");
         n++;
         make("script-ai-objective", "scriptAIObjective", (a, o) => {
                  Rig.PlaceBuilding("City", o, -3, 0); Put("Grunt", o, -3, 0);
@@ -442,11 +443,73 @@ public static partial class Scenarios {
              },
              "A side's banned units (Player.bannedUnits, Act 2: the warlords buy no grunts, the peacekeepers no conscripts): saved in the scenario file and read back; Red's HQ no longer offers a grunt (by its base name too) but still offers supplies; Blue's HQ, with nothing banned, offers the grunt.");
         n++;
+        make("script-reveal-at-unit", "scriptRevealAtUnit", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Put("Grunt", o, 4, 0);
+                 Script(Trig("Show the spy", TriggerCondition.TurnStarted, t => { t.Side = Blue; t.Count = 2; },
+                     Act(TriggerActionType.RevealArea, x => { x.Side = Blue; x.AtUnit = "Spy"; x.Radius = 1; x.MarkerId = "spy"; })));
+             },
+             "Reveal Area round a unit (At Unit; Act 2, mission 4: the Coalition meets a pirate): with fog on, Blue sees the tiles round Red's unit named Spy, far out of its own sight; the unit moved off, the reveal stays where it was.");
+        n++;
+        make("script-set-terrain", "scriptSetTerrain", (a, o) => {
+                 Put("Grunt", a, -2, 0);
+                 Rig.PlaceBuilding("City", o, 1, 0);
+                 Script(Trig("Oil", TriggerCondition.LevelStart, t => { },
+                     Act(TriggerActionType.SetTerrain, x => { x.TileX = 0; x.TileY = 0; x.Radius = 1; x.Text = "OilFields"; }),
+                     Act(TriggerActionType.RepairTile, x => { x.TileX = 0; x.TileY = 0; x.Radius = 1; })),
+                        Trig("Dried up", TriggerCondition.TurnStarted, t => { t.Side = Red; },
+                     Act(TriggerActionType.SetTerrain, x => { x.TileX = 0; x.TileY = 0; x.Text = "Sand"; })),
+                        Trig("Taken", TriggerCondition.UnitMoved, t => { t.Side = Blue; t.OnTerrain = "OilFields"; t.Repeat = true; },
+                     Act(TriggerActionType.SetTerrain, x => { x.AtUnit = "{unit}"; x.Text = "Grassland"; })));
+             },
+             "Set Terrain (Act 2, mission 3: oil blooms in the desert and dries up): the tiles round (0,0) become OilFields, the city's tile keeps its ground, Repair Tile has nothing to put back; on Red's turn (0,0) alone becomes Sand. At Unit {unit}: Blue's grunt moving onto the oil turns its own tile to Grassland (the oil taken), the others stay oil.");
+        n++;
+        make("script-terrain-is", "scriptTerrainIs", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Script(Trig("Oil", TriggerCondition.LevelStart, t => { }, Act(TriggerActionType.SetTerrain, x => { x.TileX = 2; x.TileY = 0; x.Radius = 1; x.Text = "OilFields"; })),
+                        Trig("Oil at (2,0)", TriggerCondition.TerrainIs, t => { t.TileX = 2; t.TileY = 0; t.OnTerrain = "OilFields"; t.Repeat = true; }),
+                        Trig("7 oil round (2,0)", TriggerCondition.TerrainIs, t => { t.TileX = 2; t.TileY = 0; t.Radius = 1; t.OnTerrain = "OilFields, Sand"; t.Count = 7; }),
+                        Trig("8 oil round (2,0)", TriggerCondition.TerrainIs, t => { t.TileX = 2; t.TileY = 0; t.Radius = 1; t.OnTerrain = "OilFields"; t.Count = 8; }),
+                        Trig("Oil at (-4,0)", TriggerCondition.TerrainIs, t => { t.TileX = -4; t.TileY = 0; t.OnTerrain = "OilFields"; }));
+             },
+             "Terrain Is (Act 2, mission 3: is the oil still there?): after (2,0) and round it become OilFields, \"(2,0) is oil\" and \"7 tiles round it are oil or sand\" are met, \"8\" (only 7 tiles) and \"(-4,0) is oil\" are not.");
+        n++;
+        make("script-fire-random", "scriptFireRandom", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Script(Trig("Pick", TriggerCondition.LevelStart, t => { }, Act(TriggerActionType.FireRandom, x => { x.Trigger = "Spots"; })),
+                        Trig("Spots", TriggerCondition.AnyOf, t => { t.Enabled = false; t.Parts = new List<string> { "Never", "Here", "There" }; }),
+                        Trig("Never", TriggerCondition.UnitsAtLeast, t => { t.Enabled = false; t.Side = Blue; t.Value = 99; },
+                     Act(TriggerActionType.GiveMoney, x => { x.Side = Blue; x.Value = 1; x.Mode = ValueMode.Add; })),
+                        Trig("Here", TriggerCondition.UnitsAtMost, t => { t.Enabled = false; t.Side = Blue; t.Value = 99; },
+                     Act(TriggerActionType.GiveMoney, x => { x.Side = Blue; x.Value = 10; x.Mode = ValueMode.Add; })),
+                        Trig("There", TriggerCondition.UnitsAtMost, t => { t.Enabled = false; t.Side = Blue; t.Value = 99; },
+                     Act(TriggerActionType.GiveMoney, x => { x.Side = Blue; x.Value = 100; x.Mode = ValueMode.Add; })));
+             },
+             "Fire Random (Act 2, mission 3: oil at one of the places it can be): one of the parts met now fires, once (Blue gets 10 or 100, never the unmet part's 1); the same board and salt pick the same, and different salts pick each of two.");
+        n++;
+        make("script-ground-only", "scriptGroundOnly", (a, o) => {
+                 Put("Grunt", a, -3, 0);
+                 Put("Fighter", a, -3, 2);
+                 Put("Grunt", o, 5, 0);
+                 Script(Trig("On the ground", TriggerCondition.UnitMoved, t => { t.Side = Blue; t.InArea = true; t.TileX = -2; t.TileY = 1; t.Radius = 1; t.GroundOnly = true; t.Repeat = true; }),
+                        Trig("Anything", TriggerCondition.UnitMoved, t => { t.Side = Blue; t.InArea = true; t.TileX = -2; t.TileY = 1; t.Radius = 1; t.Repeat = true; }));
+             },
+             "Ground Only on Unit Moved (Act 2, mission 3: aircraft don't take oil blooms): Blue's fighter flying into the area counts for the plain trigger, not the Ground Only one; its grunt walking in counts for both.");
+        n++;
+        make("script-killed-only-seen", "scriptKilledOnlySeen", (a, o) => {
+                 Put("Grunt", a, -5, 0);
+                 Put("Grunt", o, -4, 0);
+                 Put("Grunt", o, 5, 0);
+                 Script(Trig("Seen death", TriggerCondition.UnitKilled, t => { t.Side = Red; t.OnlySeen = true; t.SeenBy = Blue; t.Repeat = true; }),
+                        Trig("Any death", TriggerCondition.UnitKilled, t => { t.Side = Red; t.Repeat = true; }));
+             },
+             "Only Seen on Unit Killed (and Unit Attacked; Act 2, mission 2: the Warlords' battle line only for a fight the player saw): with fog on, a Red unit dying in the fog far from Blue counts for the plain trigger but not the Only Seen one; one dying next to Blue's grunt counts for both.");
+        n++;
         make("mission-tally", "scriptMissionTally", (a, o) => { Put("Grunt", o, 0, 0); },
              "The mission rating's tally (MissionRating.Tally, from the game log): turns are the days the player moved on, each once (a turn logged twice, at a load, is one day); an enemy unit killed by the player, starved out of supply or ditched out of fuel is the player's kill; an ally's is nobody's; the player's own losses whatever the cause.");
         n++;
         make("campaign-progress", "scriptCampaignProgress", (a, o) => { Put("Grunt", o, 0, 0); },
-             "The campaign (Campaign scene, campaign.dat): Act 1's flags linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6, each scenario in the campaign folder; only 1.1 on the map at first; a loss unlocks nothing; a win unlocks the next and is kept on file (read back: still won, the next still there), on down the chain; stars by the pars, added on a better win and never taken away; bonus stars of their own, up to 5 in all; a fork closes the other mission; of Act 1, only 1.8 opens Campaign 2; the map's pan and zoom.");
+             "The campaign (Campaign scene, campaign.dat): Act 1's flags linked 1.1 > 1.2 > 1.3 > 1.4 > 1.5 > 1.6, each scenario in the campaign folder; only 1.1 on the map at first; a loss unlocks nothing; a win unlocks the next and is kept on file (read back: still won, the next still there), on down the chain; stars by the pars, added on a better win and never taken away; bonus stars of their own, up to 5 in all; a fork closes the other mission; of Act 1, only 1.8 opens Campaign 2; Act 2's flags linked 2.1 > ... > 2.6, and a mission won before its next flag existed opening it on the campaign screen (CampaignProgress.CatchUp); the map's pan and zoom.");
         n++;
         return n;
     }
@@ -752,7 +815,36 @@ public static partial class Scenarios {
             detail += "; the most bonus stars: 1.2 " + b2 + ", 1.5 " + b5 + ", 1.7 " + b7 + ", 1.8 " + b8 + " " + most;
             bonusOwn = bonusOwn && most;
             detail += "; a bonus star is its own (slow win +1: " + slowBonus + "), at most 5 in all (" + MissionRating.Count(five) + "), a penalty takes the last earned (" + docked + ") " + bonusOwn;
-            return bonusOwn && files && linked && placed && stamped && campaignsOk && atFirst && lostNothing && unlocked && kept && notLost && rated && fork && saved && reset && mapView && chain && down && noCampaign2;
+            // Act 2 (Campaign 2): 2.1 > 2.2 > ... > 2.6, each with its scenario. A mission won from a game begun before its next
+            // flag existed (a save keeps the mission as it was then: no unlocks) opens nothing; the campaign screen's catch-up
+            // (CampaignProgress.CatchUp, with the missions as the scene has them now) opens it (owner, 2026-11-30: 2.3 won, no 2.4).
+            Dictionary<string, Vector2> anchors2;
+            List<MissionInfo> act2 = SceneMissions("Campaign 2", out anchors2);
+            string[] names2 = { "2.1 Savannah Sunrise", "2.2 Desert Quartet", "2.3 The Deep Desert", "2.4 The Great Game", "2.5 Evacuation", "2.6 Heat Haze" };
+            bool chain2 = true;
+            for (int i = 0; i < names2.Length; i++) {
+                MissionInfo mi = act2.Find(m => m.Name == names2[i]), next = i + 1 < names2.Length ? act2.Find(m => m.Name == names2[i + 1]) : null;
+                chain2 &= mi != null && mi.scenario == names2[i] && File.Exists(Path.Combine(scenarios, mi.ScenarioName + ".dat")) && mi.availableAtStart == (i == 0)
+                       && (next == null ? mi.unlocks.Count == 0 : mi.unlocks.Count == 1 && mi.unlocks[0] == next.key);
+            }
+            bool caughtUp = false;
+            MissionInfo s23 = act2.Find(m => m.Name == "2.3 The Deep Desert"), s24 = act2.Find(m => m.Name == "2.4 The Great Game");
+            if (chain2 && s23 != null && s24 != null) {
+                CampaignProgress.Reset();
+                MissionInfo stale = MissionInfo.FromJson(new Defective.JSON.JSONObject(s23.ToJson().Print()));
+                stale.unlocks.Clear();
+                CampaignProgress.Attempt(stale);
+                CampaignProgress.Finish(stale, new MissionTally { recorded = true, won = true, turns = 1 });
+                bool hidden = !CampaignProgress.Visible(s24);
+                List<string> opened2 = CampaignProgress.CatchUp(act2);
+                List<string> again2 = CampaignProgress.CatchUp(act2);
+                CampaignProgress.Load();
+                caughtUp = hidden && opened2.Count == 1 && opened2[0] == s24.key && again2.Count == 0 && CampaignProgress.Visible(s24) && CampaignProgress.Playable(s24)
+                        && !CampaignProgress.Visible(act2.Find(m => m.Name == "2.5 Evacuation"));
+                CampaignProgress.Reset();
+            }
+            detail += "; Act 2 linked 2.1 > ... > 2.6, each scenario in the campaign folder " + chain2 + " (" + act2.Count + " flags read); 2.3 won from a game begun before 2.4's flag: 2.4 hidden, then opened by the campaign screen's catch-up, once, and kept " + caughtUp;
+            return bonusOwn && files && linked && placed && stamped && campaignsOk && atFirst && lostNothing && unlocked && kept && notLost && rated && fork && saved && reset && mapView && chain && down && noCampaign2 && chain2 && caughtUp;
         } finally {
             CampaignProgress.FilePath = fileWas;
             CampaignProgress.Pending = null;
@@ -1199,8 +1291,8 @@ public static partial class Scenarios {
                 gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh(); settle();
                 bool unseenFirst = !FogOfWar.Sees(o, gun);
                 gun.active = true; ScenarioGame.Order(gun, victim, null); settle();
-                bool fog = unseenFirst && Fired(s, "From the fog") == 1;
-                r.Add("artillery firing from the fog counted " + fog);
+                bool fog = unseenFirst && Fired(s, "From the fog") == 1 && Fired(s, "From the fog at Blue") == 0;
+                r.Add("artillery firing from the fog counted, for the side fired on (Seen By Red) and not another (Seen By Blue) " + fog);
                 gc.fogOfWar = false; FogOfWar.Changed(); FogOfWar.Refresh();
                 int guard = 0;
                 while (victim.RealStrength > 0 && guard++ < 10) { tank.active = true; ScenarioGame.Order(tank, victim, null); settle(); }
@@ -1513,6 +1605,71 @@ public static partial class Scenarios {
                 bool blueGrunt = blue.Exists(n => n.StartsWith("Grunt"));
                 detail = "read back from the file " + read + " ('" + o.bannedUnits + "'); Red's HQ offers " + string.Join(",", red.ToArray()) + ": no grunt, supplies still " + noGrunt + "; Blue's offers " + string.Join(",", blue.ToArray()) + ": a grunt " + blueGrunt;
                 return read && noGrunt && blueGrunt;
+            }
+            case "scriptSetTerrain": {
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                Func<int, int, string> at = (x, y) => Rig.At(x, y).terrain != null ? Rig.At(x, y).terrain.name : "-";
+                bool oil = at(0, 0) == "OilFields" && at(-1, 0) == "OilFields" && at(0, 1) == "OilFields" && at(1, 0) != "OilFields" && Rig.At(1, 0).building != null;
+                gc.EndTurn(); for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                bool dried = at(0, 0) == "Sand" && at(-1, 0) == "OilFields";
+                gc.EndTurn(); for (int i = 0; i < 3; i++) s.Tick(0.2f);   // (Blue's turn again)
+                Unit g = Rig.At(-2, 0).occupier;
+                bool moved = ScenarioGame.Order(g, null, Rig.At(-1, 0)); for (int i = 0; i < 6; i++) s.Tick(0.2f);
+                bool taken = moved && at(-1, 0) == "Grassland" && at(0, 1) == "OilFields" && Fired(s, "Taken") == 1;
+                detail = "oil round (0,0), not on the city, not undone by Repair Tile " + oil + " (" + at(0, 0) + ", city's " + at(1, 0) + "); (0,0) sand on Red's turn, the rest still oil " + dried
+                        + "; the grunt onto (-1,0)'s oil (" + moved + ") turned that tile alone to grass, at {unit} " + taken + " (" + at(-1, 0) + ")";
+                return oil && dried && taken;
+            }
+            case "scriptTerrainIs": {
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                bool yes = Fired(s, "Oil at (2,0)") >= 1 && Fired(s, "7 oil round (2,0)") == 1, no = Fired(s, "8 oil round (2,0)") == 0 && Fired(s, "Oil at (-4,0)") == 0;
+                detail = "(2,0) oil, 7 round it oil or sand " + yes + "; not 8, not (-4,0) " + no;
+                return yes && no;
+            }
+            case "scriptFireRandom": {
+                int was = a.money;
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                int got = a.money - was;
+                bool one = (got == 10 || got == 100) && Fired(s, "Never") == 0 && Fired(s, "Here") + Fired(s, "There") == 1;
+                bool same = ScenarioGame.RandomPick(2, "x") == ScenarioGame.RandomPick(2, "x");
+                bool both = false; int first = ScenarioGame.RandomPick(2, "salt0");
+                for (int i = 1; i < 40 && !both; i++) both = ScenarioGame.RandomPick(2, "salt" + i) != first;
+                detail = "one met part fired, once (Blue +" + got + ") " + one + "; the same board and salt pick the same " + same + "; different salts pick both " + both;
+                return one && same && both;
+            }
+            case "scriptGroundOnly": {
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                Unit jet = Rig.At(-3, 2).occupier, man = Rig.At(-3, 0).occupier;
+                bool flew = jet != null && ScenarioGame.Order(jet, null, Rig.At(-2, 2)); for (int i = 0; i < 6; i++) s.Tick(0.2f);
+                bool air = flew && Fired(s, "Anything") == 1 && Fired(s, "On the ground") == 0;
+                bool walked = man != null && ScenarioGame.Order(man, null, Rig.At(-2, 0)); for (int i = 0; i < 6; i++) s.Tick(0.2f);
+                bool ground = walked && Fired(s, "Anything") == 2 && Fired(s, "On the ground") == 1;
+                detail = "the fighter flew in (" + flew + "): counted only by the plain trigger " + air + "; the grunt walked in (" + walked + "): by both " + ground;
+                return air && ground;
+            }
+            case "scriptKilledOnlySeen": {
+                gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh();
+                for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                Rig.At(5, 0).occupier.Perish(); for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                bool far = Fired(s, "Any death") == 1 && Fired(s, "Seen death") == 0;
+                Rig.At(-4, 0).occupier.Perish(); for (int i = 0; i < 3; i++) s.Tick(0.2f);
+                bool near = Fired(s, "Any death") == 2 && Fired(s, "Seen death") == 1;
+                gc.fogOfWar = false; FogOfWar.Reset(); FogOfWar.Refresh();
+                detail = "the death in the fog counted only by the plain trigger " + far + "; the one in Blue's sight by both " + near;
+                return far && near;
+            }
+            case "scriptRevealAtUnit": {
+                Unit spy = Rig.At(4, 0).occupier; spy.personal_name = "Spy";   // (the file keeps no names: named here)
+                gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh();
+                int g = 0; do { gc.EndTurn(); s.Tick(0.2f); } while ((gc.activePlayer != a || Fired(s, "Show the spy") == 0) && g++ < 6);
+                for (int i = 0; i < 4; i++) s.Tick(0.2f);
+                FogOfWar.Changed(); FogOfWar.Refresh();
+                bool seen = FogOfWar.TileVisible(a, Rig.At(4, 0)) && FogOfWar.TileVisible(a, Rig.At(5, 0)), far = !FogOfWar.TileVisible(a, Rig.At(4, 3));
+                ScenarioGame.Place(new List<Unit> { spy }, 4, 3, true); FogOfWar.Changed(); FogOfWar.Refresh(); s.Tick(0.2f);
+                bool stays = FogOfWar.TileVisible(a, Rig.At(5, 0)) && !FogOfWar.TileVisible(a, Rig.At(4, 4));
+                gc.fogOfWar = false; FogOfWar.Reset(); FogOfWar.Refresh();
+                detail = "round the spy seen " + seen + ", beyond it not " + far + "; the spy moved off, the reveal stays where it was " + stays;
+                return seen && far && stays;
             }
             case "scriptNewFunctions8": {
                 int guard = 0;

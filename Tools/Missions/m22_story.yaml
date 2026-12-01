@@ -1,7 +1,8 @@
-# 2.2 (the owner's script, ACT_2_SCRIPT.md, Mission 2.2; the name for the flag is open). build_m22.py sets the sides
+# 2.2 Desert Quartet (the owner's script, ACT_2_SCRIPT.md, Mission 2.2). build_m22.py sets the sides
 # and rules and imports this file with scenario.py. Decisions: MISSION_2_2.md.
 # Places: our HQ (-11,11); the nearest neutral Army Base (-6,9) (the one Serge points at); the runway (-10,1) to the north;
-# the Peacekeepers' HQ (-5,-3) and their ground round (-4,-3); the Warlords' HQ (8,2); the Rebels' HQ (11,-11).
+# the Peacekeepers' HQ (-5,-3) and their ground round (-4,-3); the Rebels' HQ (8,2) and the Warlords' (11,-11) (swapped
+# from the owner's map by build_m22.py).
 
 # ---------------------------------------------------------------- named conditions
 - {name: Our turn, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 1}
@@ -27,8 +28,8 @@
   Enabled: false
   Side: PMC Vyking
   InArea: true
-  TileX: 8
-  TileY: -9
+  TileX: 7
+  TileY: 1
   Radius: 6
 - {name: Hidden Rebel seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Rebel}
 - {name: Hidden guerilla seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Grunt Guerilla Variant}
@@ -48,8 +49,9 @@
 - {name: We hit a Rebel, when: UnitAttacked, Enabled: false, Side: Rebels, KilledBy: PMC Vyking}
 - {name: A Rebel hit us, when: UnitAttacked, Enabled: false, Side: PMC Vyking, KilledBy: Rebels}
 - {name: Rebels fighting us, when: AnyOf, Enabled: false, Parts: [We hit a Rebel, A Rebel hit us]}
-- {name: Rebel killed by Warlords, when: UnitKilled, Enabled: false, Side: Rebels, KilledBy: Warlords}
-- {name: Warlord killed by Rebels, when: UnitKilled, Enabled: false, Side: Warlords, KilledBy: Rebels}
+# (Owner, 2026-11-30: lines about fights between the other sides only for a fight the player saw: Only Seen.)
+- {name: Rebel killed by Warlords, when: UnitKilled, Enabled: false, Side: Rebels, KilledBy: Warlords, OnlySeen: true, SeenBy: PMC Vyking}
+- {name: Warlord killed by Rebels, when: UnitKilled, Enabled: false, Side: Warlords, KilledBy: Rebels, OnlySeen: true, SeenBy: PMC Vyking}
 # Cities
 - {name: A city damaged, when: BuildingDamaged, Enabled: false, BuildingKind: City, Value: 30}
 - {name: A settlement damaged, when: BuildingDamaged, Enabled: false, BuildingKind: Settlement, Value: 30}
@@ -107,14 +109,28 @@
   - HideMarker: {MarkerId: base}
 
 # ---------------------------------------------------------------- the Peacekeepers
+# (Owner, 2026-11-30: a warning when one of ours enters their ground. The line is Claude's.)
+- name: 2.2 AN zone warning
+  when: UnitsInArea
+  Side: PMC Vyking
+  InArea: true
+  TileX: -4
+  TileY: -3
+  Radius: 4
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Marek Kovac: This is Colonel Kovacs of the Allied Nations. You are entering a peacekeeping zone. Turn back now."
 - name: 2.2 AN engaged
   when: UnitAttacked
   Side: Peacekeepers
+  OnlySeen: true
+  SeenBy: PMC Vyking
   do:
   - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "AN Peacekeeper: Allied Nations Peacekeeper! We're under attack! Requesting immediate support!"
-    - "Marek Kovac: Negative, our rules of engagement do not permit us to secure the base. Maintain position and hold the line."
+    - "Marek Kovac: Negative, our rules of engagement do not permit us to chase after hostiles. Maintain position and hold the line."
     - "Marek Kovac: This is a peacekeeping mission, not a war."
 # (The defensive line: their ground drawn in round the HQ.)
 - name: 2.2 AN overrun
@@ -146,6 +162,8 @@
   when: UnitKilled
   Side: Peacekeepers
   KilledBy: Rebels
+  OnlySeen: true
+  SeenBy: PMC Vyking
   do:
   - Dialogue:
     - "Rebel: God is Great!"
@@ -153,6 +171,8 @@
   when: UnitAttacked
   Side: Rebels
   KilledBy: Peacekeepers
+  OnlySeen: true
+  SeenBy: PMC Vyking
   do:
   - Dialogue:
     - "AN Peacekeeper: Contact with hostiles!"
@@ -165,6 +185,18 @@
   BuildingKind: ArmyBase
   do:
   - ResetTrigger: {Trigger: Two of our turns since the base}
+# (Owner, 2026-11-30: the base first clicked, once ours: the other factions hold bases too, and the real objective.)
+- name: 2.2 Base clicked
+  when: BuildingSelected
+  Side: PMC Vyking
+  BuildingKind: ArmyBase
+  InArea: true
+  TileX: -6
+  TileY: 9
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: We got here fast, but it looks like the other factions have all also grabbed some bases. We'll need to push them out of this region to keep our edge."
+    - ": New objective: Capture at least 2 enemy HQs."
 - name: 2.2 The airbase
   when: AllOf
   Parts: [Base taken, Two of our turns since the base]
@@ -189,6 +221,14 @@
   - CameraFocus: {TileX: -10, TileY: 1, Zoom: 17, Seconds: 0.8}
   - Dialogue:
     - "Serge Vasiliev: The runway is ours. We're in business now, kid."
+# (Owner, 2026-11-30: clicking our runway. The owner's line.)
+- name: 2.2 Runway clicked
+  when: BuildingSelected
+  Side: PMC Vyking
+  BuildingKind: Runway
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: There are no tools here to assemble any more helicopters."
 - name: 2.2 Battle Copter
   when: UnitSelected
   Side: PMC Vyking
@@ -244,10 +284,12 @@
   do:
   - Dialogue:
     - "Serge Vasiliev: One less warlord to worry about. Keep it up."
+# (Owner, 2026-11-30: the Peacekeepers having Union armour is no surprise; the Rebels or Warlords having it is.)
+- {name: A Rebel tank seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Tank}
+- {name: A Warlord tank seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Warlords, UnitKind: Tank}
 - name: 2.2 Enemy tank
-  when: UnitSpotted
-  SeenBy: PMC Vyking
-  UnitKind: Tank
+  when: AnyOf
+  Parts: [A Rebel tank seen, A Warlord tank seen]
   do:
   - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
   - Dialogue:
@@ -273,8 +315,8 @@
   Side: PMC Vyking
   BuildingKind: HQ
   InArea: true
-  TileX: 11
-  TileY: -11
+  TileX: 8
+  TileY: 2
   do:
   - Dialogue:
     - "Serge Vasiliev: One less nest of vipers to worry about."

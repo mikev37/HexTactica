@@ -305,6 +305,19 @@ public class ScenarioScript : MonoBehaviour {
         };
     }
 
+    /// <summary>
+    /// Only Seen, on Unit Killed and Unit Attacked: the Seen By side saw it happen, the unit's tile (<paramref name="at"/>)
+    /// or the shooter's (<paramref name="from"/>) in its sight, or the unit its own or an ally's ("a fight in the player's
+    /// sight", not one across the map in the fog). Off: always.
+    /// </summary>
+    static bool Witnessed(ScenarioTrigger t, Unit u, HexTile at, HexTile from) {
+        if (!t.OnlySeen) return true;
+        foreach (Player p in ScenarioGame.Players)
+            if (p != null && !p.eliminated && ScenarioGame.SideIs(p, t.SeenBy)
+                && (Player.Friendly(p, u.owner) || FogOfWar.TileVisible(p, at) || (from != null && FogOfWar.TileVisible(p, from)))) return true;
+        return false;
+    }
+
     // Supply Contact: worked out once per change of sight and turn (it solves the network), per side asked.
     readonly Dictionary<long, int> contacts = new Dictionary<long, int>();
     int contactsVersion = -1, contactsDay = -1;
@@ -366,6 +379,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerCondition.DayReached:
                 return ScenarioGame.Day >= t.Value && (t.Side == TriggerSide.Any || (GameController.gc != null && ScenarioGame.SideIs(GameController.gc.activePlayer, t.Side)));
             case TriggerCondition.UnitsInArea: return ScenarioGame.CountUnits(uf) >= count;
+            case TriggerCondition.TerrainIs: return ScenarioGame.CountTerrain(t.TileX, t.TileY, t.Radius, t.OnTerrain) >= count;
             case TriggerCondition.MoneyAtLeast:
                 foreach (Player p in ScenarioGame.Players) if (ScenarioGame.SideIs(p, t.Side) && !p.eliminated && p.money >= t.Value) return true;
                 return false;
@@ -602,6 +616,7 @@ public class ScenarioScript : MonoBehaviour {
         Unit killer = Unit.KilledByUnit;
         Count(TriggerCondition.UnitKilled, t => (t.Value == 0 || t.Value == how) && (t.KilledBy == TriggerSide.Any || (by != null && ScenarioGame.SideIs(by, t.KilledBy)))
                                                && (string.IsNullOrEmpty(t.KillerKind) || (killer != null && ScenarioGame.IsKind(killer, t.KillerKind)))
+                                               && Witnessed(t, u, at, killer != null ? killer.RealTile : null)
                                                && ScenarioGame.MatchesAt(u, at, UnitFilter.Of(t)), u);
         // Dying is being damaged down to nothing (unless the frame already saw it at 0).
         Seen was;
@@ -660,7 +675,7 @@ public class ScenarioScript : MonoBehaviour {
             int i = GameController.gc.players.IndexOf(defender.owner);
             Seen was;
             if (i >= 0 && i < 63 && seen.TryGetValue(attacker, out was) && (was.seenBy & (1L << i)) == 0 && Player.Hostile(attacker.owner, defender.owner))
-                Count(TriggerCondition.FiredFromFog, t => ScenarioGame.MatchesAt(attacker, from ?? attacker.RealTile, UnitFilter.Of(t)), attacker);
+                Count(TriggerCondition.FiredFromFog, t => ScenarioGame.SideIs(defender.owner, t.SeenBy) && ScenarioGame.MatchesAt(attacker, from ?? attacker.RealTile, UnitFilter.Of(t)), attacker);
         }
         // Fired on (counted where the defender stood, by the attacker's side and kind, and the strength the shot took;
         // Unseen: none of the attacker's side had the defender in sight as of the last frame).
@@ -673,7 +688,8 @@ public class ScenarioScript : MonoBehaviour {
         if (attacker != null)
             Count(TriggerCondition.UnitAttacked, t => (!t.Unseen || unseen) && (t.KilledBy == TriggerSide.Any || ScenarioGame.SideIs(attacker.owner, t.KilledBy))
                                                      && (string.IsNullOrEmpty(t.KillerKind) || ScenarioGame.IsKind(attacker, t.KillerKind))
-                                                     && o.damageToDefender >= t.LostAtLeast && ScenarioGame.MatchesAt(defender, fought, UnitFilter.Of(t)), defender);
+                                                     && o.damageToDefender >= t.LostAtLeast && Witnessed(t, defender, fought, from ?? attacker.RealTile)
+                                                     && ScenarioGame.MatchesAt(defender, fought, UnitFilter.Of(t)), defender);
         // Held: the attacker came off worse than the defender (counted where the defender stood).
         if (attacker != null && o.damageToAttacker > o.damageToDefender)
             Count(TriggerCondition.AttackRepulsed, t => (t.KilledBy == TriggerSide.Any || ScenarioGame.SideIs(attacker.owner, t.KilledBy)) && ScenarioGame.MatchesAt(defender, fought, UnitFilter.Of(t)), defender);
@@ -1258,8 +1274,16 @@ public class ScenarioScript : MonoBehaviour {
                 return;
             case TriggerActionType.RevealArea: {
                 if (a.On) {
-                    string id = string.IsNullOrEmpty(a.MarkerId) ? "reveal:" + a.TileX + "," + a.TileY : a.MarkerId;
-                    ShownReveal rv = new ShownReveal { Id = id, Side = a.Side, TileX = a.TileX, TileY = a.TileY, Radius = Mathf.Max(0, a.Radius) };
+                    int rx = a.TileX, ry = a.TileY;
+                    if (!string.IsNullOrEmpty(a.AtUnit)) {   // (round a unit, where it stands as the action runs: the reveal stays there)
+                        Unit u = NamedFor(a.AtUnit, r);
+                        HexTile at = u != null && u.RealTile != null ? u.RealTile : u != null && u.trasnporter != null ? u.trasnporter.RealTile : null;
+                        if (at == null && IsSubject(a.AtUnit) && r != null) at = r.SubjectAt;
+                        if (at == null) { Warn(t, "Reveal Area: no unit named '" + a.AtUnit + "' on the board."); return; }
+                        rx = at.x; ry = at.y;
+                    }
+                    string id = string.IsNullOrEmpty(a.MarkerId) ? "reveal:" + rx + "," + ry : a.MarkerId;
+                    ShownReveal rv = new ShownReveal { Id = id, Side = a.Side, TileX = rx, TileY = ry, Radius = Mathf.Max(0, a.Radius) };
                     reveals.Add(rv);
                     Reveal(rv);
                 } else {
@@ -1277,6 +1301,35 @@ public class ScenarioScript : MonoBehaviour {
                 return;
             }
             case TriggerActionType.KeepTurn: if (GameController.gc != null) GameController.gc.KeepTurn(); return;
+            case TriggerActionType.SetTerrain: {
+                TerrainData td = GameAssets.Terrain(a.Text);
+                if (td == null) { Warn(t, "Set Terrain: no terrain named '" + a.Text + "'."); return; }
+                int sx = a.TileX, sy = a.TileY;
+                if (!string.IsNullOrEmpty(a.AtUnit)) {   // (round a unit: where it stands as this runs; {unit}: the subject's tile if it is gone)
+                    Unit u = NamedFor(a.AtUnit, r);
+                    HexTile at = u != null && u.RealTile != null ? u.RealTile : u != null && u.trasnporter != null ? u.trasnporter.RealTile : null;
+                    if (at == null && IsSubject(a.AtUnit) && r != null) at = r.SubjectAt;
+                    if (at == null) { Warn(t, "Set Terrain: no unit '" + a.AtUnit + "' on the board."); return; }
+                    sx = at.x; sy = at.y;
+                }
+                // (Tiles already of that terrain are left as they are: "dry up" after the oil was taken does nothing.)
+                if (ScenarioGame.SetTerrain(sx, sy, a.Radius, td) == 0 && ScenarioGame.CountTerrain(sx, sy, a.Radius, a.Text) == 0)
+                    Warn(t, "Set Terrain: nothing within " + a.Radius + " of (" + sx + "," + sy + ") could become " + a.Text + " (buildings' tiles, or off the board).");
+                BoardChanged();
+                return;
+            }
+            case TriggerActionType.FireRandom: {
+                ScenarioTrigger from = Find(a.Trigger);
+                if (from == null || from.Parts == null || from.Parts.Count == 0) { Warn(t, "Fire Random: no trigger named '" + a.Trigger + "' with parts to pick from."); return; }
+                List<int> can = new List<int>();
+                foreach (string name in from.Parts) {
+                    ScenarioTrigger part = Find(name);
+                    if (part != null && part != t && IsMet(part, 1)) can.Add(triggers.IndexOf(part));
+                }
+                if (can.Count == 0) { Warn(t, "Fire Random: none of the parts of '" + a.Trigger + "' is met now: nothing fired."); return; }
+                Fire(can[ScenarioGame.RandomPick(can.Count, t.Name + "|" + t.TimesFired)]);
+                return;
+            }
             case TriggerActionType.SetAIProfile:
                 foreach (Player p in ScenarioGame.Players) if (p != null && ScenarioGame.SideIs(p, a.Side)) ScenarioGame.SetAIProfile(p, a.Text);
                 return;

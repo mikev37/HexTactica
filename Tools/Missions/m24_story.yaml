@@ -1,0 +1,334 @@
+# 2.4 The Great Game (the owner's script, ACT_2_SCRIPT.md, Mission 2.4). build_m24.py sets the sides and rules, hides the
+# Rebels' HQ as a village and writes the waves and the HQ's reveal into this file's triggers. Decisions: MISSION_2_4.md.
+# Places: our HQ (7,6), airport (3,5), naval yards (6,2) (9,2); the Warlords' HQ (-7,-2), their port round (-7,-3), their
+# naval yards (-4,-4) (-3,-1) (-5,-5); the Peacekeepers round (7,-9), their naval yard (6,-8); the Rebels in the south-west,
+# their FOBs (-7,6) (-3,13) (-13,4), their hidden HQ at (-13,14) (Claude's place, owner 2026-11-30: somewhere the player
+# won't likely find it); the Coalition destroyer from (3,-14), its patrol A (2,-9), B (0,-3), C (4,0) (Claude's).
+# Turn order: us, Peacekeepers, Warlords, Coalition, Rebels.
+
+# ---------------------------------------------------------------- named conditions
+- {name: Our turn, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 1}
+- {name: Our day 2, when: DayReached, Enabled: false, Side: PMC Vyking, Value: 2}
+- {name: Coalition's turn, when: DayReached, Enabled: false, Side: Coalition, Value: 1}
+- {name: Coalition's day 2, when: DayReached, Enabled: false, Side: Coalition, Value: 2}
+- name: Our HQ ours
+  when: BuildingOwned
+  Enabled: false
+  Side: PMC Vyking
+  BuildingKind: HQ
+  InArea: true
+  TileX: 7
+  TileY: 6
+- {name: Our HQ lost, when: NoneOf, Enabled: false, Parts: [Our HQ ours]}
+- {name: Harbor clicked, when: BuildingSelected, Enabled: false, Side: PMC Vyking, BuildingKind: NavalYard}
+- {name: Harbor never clicked, when: NoneOf, Enabled: false, Parts: [Harbor clicked]}
+- {name: Fighter built, when: UnitBuilt, Enabled: false, Side: PMC Vyking, UnitKind: Fighter}
+- {name: No fighter yet, when: NoneOf, Enabled: false, Parts: [Fighter built]}
+- {name: A gunship seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, UnitKind: Gunship}
+- {name: A fighter seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, UnitKind: Fighter}
+- {name: A bomber seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, UnitKind: Bomber}
+- {name: A transport helo seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, UnitKind: Transport Helo}
+- {name: Enemy aircraft seen, when: AnyOf, Enabled: false, Parts: [A gunship seen, A fighter seen, A bomber seen, A transport helo seen]}
+# ("Approaching a port that's not yours": one of ours within 4 of an enemy naval yard.)
+- {name: Near Warlord yard 1, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -4, TileY: -4, Radius: 4}
+- {name: Near Warlord yard 2, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -3, TileY: -1, Radius: 4}
+- {name: Near Warlord yard 3, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -5, TileY: -5, Radius: 4}
+- {name: Near the Peacekeepers' yard, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: 6, TileY: -8, Radius: 4}
+# The Rebels' HQ
+- {name: Warlord HQ taken, when: AfterTrigger, Enabled: false, AfterTrigger: 2.4 Warlord HQ captured}
+# (Hidden: the Hideout still on its tile. By its prefab's name: a building kind also matches its type, and the Hideout is of
+# the HQ type, so "HQ" there held from the start and the reveal never came.)
+- {name: Rebel HQ hidden, when: BuildingOwned, Enabled: false, Side: Any, BuildingKind: Hideout, InArea: true, TileX: -13, TileY: 14}
+- {name: Ours near the Rebel HQ, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -13, TileY: 14, Radius: 3}
+- {name: None of ours near the Rebel HQ, when: NoneOf, Enabled: false, Parts: [Ours near the Rebel HQ]}
+- {name: Ours next to the Rebel HQ, when: UnitsInArea, Enabled: false, Side: PMC Vyking, InArea: true, TileX: -13, TileY: 14, Radius: 1}
+- {name: Rebel HQ ours, when: BuildingOwned, Enabled: false, Side: PMC Vyking, BuildingKind: HQ, InArea: true, TileX: -13, TileY: 14}
+# The Coalition
+- {name: Coalition engaged, when: AfterTrigger, Enabled: false, AfterTrigger: 2.4 Don't touch my boats}
+- {name: Coalition at peace, when: NoneOf, Enabled: false, Parts: [Coalition engaged]}
+- {name: A Warlord ship seen by the Coalition, when: UnitSpotted, Enabled: false, SeenBy: Coalition, Side: Warlords, UnitKind: Gunboat}
+- {name: Patrol at A, when: UnitsInArea, Enabled: false, Side: Coalition, UnitTag: Coalition Patrol, InArea: true, TileX: 2, TileY: -9, Radius: 1}
+- {name: Patrol at B, when: UnitsInArea, Enabled: false, Side: Coalition, UnitTag: Coalition Patrol, InArea: true, TileX: 0, TileY: -3, Radius: 1}
+- {name: Patrol at C, when: UnitsInArea, Enabled: false, Side: Coalition, UnitTag: Coalition Patrol, InArea: true, TileX: 4, TileY: 0, Radius: 1}
+- {name: Pirate met, when: AfterTrigger, Enabled: false, AfterTrigger: 2.4 A pirate}
+
+# ---------------------------------------------------------------- held back: the Peacekeepers (as in 2.2), the Coalition (patrols until engaged)
+- name: 2.4 Held back
+  when: LevelStart
+  do:
+  - AINoGoZone: {Side: Peacekeepers, On: true, MarkerId: AN ground, TileX: 7, TileY: -9, Radius: 4, Outside: true, NoFire: true}
+  - AIIgnore: {Side: Peacekeepers, BuildingSide: Neutral, On: true, MarkerId: AN no captures}
+  - AIIgnore: {Side: Peacekeepers, BuildingSide: PMC Vyking, On: true, MarkerId: AN no captures}
+  - AIIgnore: {Side: Peacekeepers, BuildingSide: Warlords, On: true, MarkerId: AN no captures}
+  - AIIgnore: {Side: Peacekeepers, BuildingSide: Rebels, On: true, MarkerId: AN no captures}
+  - AIIgnore: {Side: Peacekeepers, UnitSide: PMC Vyking, On: true, MarkerId: AN leaves us be}
+  - AIIgnore: {Side: Peacekeepers, UnitSide: Warlords, On: true, MarkerId: AN leaves the Warlords be}
+  - AIIgnore: {Side: Peacekeepers, UnitSide: Rebels, On: true, MarkerId: AN leaves the Rebels be}
+  - AIIgnore: {Side: Peacekeepers, UnitSide: Coalition, On: true, MarkerId: AN leaves the Coalition be}
+  - AIIgnore: {Side: Coalition, UnitSide: PMC Vyking, On: true, MarkerId: Coalition leaves us be}
+  - AIIgnore: {Side: Coalition, UnitSide: Warlords, On: true, MarkerId: Coalition leaves the Warlords be}
+  - AIIgnore: {Side: Coalition, UnitSide: Rebels, On: true, MarkerId: Coalition leaves the Rebels be}
+  - AIIgnore: {Side: Coalition, UnitSide: Peacekeepers, On: true, MarkerId: Coalition leaves the Peacekeepers be}
+  # (Owner, 2026-11-30: the Warlords' AI leaves the hidden Rebel HQ's corner alone.)
+  - AIIgnore: {Side: Warlords, InArea: true, TileX: -13, TileY: 14, Radius: 3, On: true, MarkerId: Warlords leave the hidden HQ}
+- {name: AN attacked by us, when: UnitAttacked, Side: Peacekeepers, KilledBy: PMC Vyking, do: [{AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves us be, On: false}}]}
+- {name: AN attacked by the Warlords, when: UnitAttacked, Side: Peacekeepers, KilledBy: Warlords, do: [{AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves the Warlords be, On: false}}]}
+- {name: AN attacked by the Rebels, when: UnitAttacked, Side: Peacekeepers, KilledBy: Rebels, do: [{AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves the Rebels be, On: false}}]}
+- {name: AN attacked by the Coalition, when: UnitAttacked, Side: Peacekeepers, KilledBy: Coalition, do: [{AIIgnore: {Side: Peacekeepers, MarkerId: AN leaves the Coalition be, On: false}}]}
+
+# ---------------------------------------------------------------- the start
+- name: 2.4 Mission start
+  when: LevelStart
+  do:
+  - Dialogue:
+    - "Asiri 2: My dearest friend! I hope you have brought your sunscreen! The coast is where we build our new future!"
+    - "Asiri 2: A future of gleaming towers and international trade! All we have to do is clear out the last of these stubborn warlords."
+    - "Serge Vasiliev: The port city of Marakai is the key. Control it, and the whole coast is ours. Get ready for a fight, kid. The warlords know they're cornered."
+
+# ---------------------------------------------------------------- the navy
+- name: 2.4 The harbor
+  when: AllOf
+  Parts: [Our day 2, Harbor never clicked]
+  do:
+  - CameraFocus: {TileX: 6, TileY: 2, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Anna Casual: You'll need to get your hands on some naval units if you want to control the seas. The harbor is your shipyard."
+- name: 2.4 Harbor clicked
+  when: BuildingSelected
+  Side: PMC Vyking
+  BuildingKind: NavalYard
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Don't get any grand ideas, kid. A navy is expensive. We stick to what works for now. Gunboats and Haulers."
+- name: 2.4 Gunboat built
+  when: UnitBuilt
+  Side: PMC Vyking
+  UnitKind: Gunboat
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Pretty decent boat. It's got a cannon on it, so it won't get pushed around, and it can transport 2 infantry units or a vehicle."
+- name: 2.4 Hauler built
+  when: UnitBuilt
+  Side: PMC Vyking
+  UnitKind: Hauler
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: The most boring boat you'll ever see. It can't fight, but it can move four infantry or 2 vehicles."
+    - "Serge Vasiliev: It's your only way of getting a tank across the ocean if you need to."
+- name: 2.4 A port not ours
+  when: AnyOf
+  Parts: [Near Warlord yard 1, Near Warlord yard 2, Near Warlord yard 3, Near the Peacekeepers' yard]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Heads up, they might have some old Union patrol boats in those harbors."
+    - "Serge Vasiliev: They can't stand up to a real fight, but they can make capturing a port a pain."
+
+# ---------------------------------------------------------------- the air
+- name: 2.4 Enemy aircraft
+  when: AllOf
+  Parts: [Enemy aircraft seen, No fighter yet]
+  do:
+  - Dialogue:
+    - "Anna Casual: Commander, be advised. Our reconnaissance indicates the rebels have somehow acquired advanced missile technology."
+    - "Anna Casual: It's Union-grade, or better. Be cautious."
+  - ShowMarker: {Marker: Highlight, MarkerId: airport, TileX: 3, TileY: 5, Text: Airport}
+  - CameraFocus: {TileX: 3, TileY: 5, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Anna Casual: We might consider making our own fighters to contest the skies."
+  - HideMarker: {MarkerId: airport}
+- name: 2.4 Fighter built
+  when: UnitBuilt
+  Side: PMC Vyking
+  UnitKind: Fighter
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: Now you're talking. Nothing beats fighters for air superiority. These babies will make short work of their gunships and keep their bombers honest."
+
+# ---------------------------------------------------------------- the Warlords
+- name: 2.4 Warlord building captured
+  when: BuildingCaptured
+  Side: PMC Vyking
+  InArea: true
+  TileX: -7
+  TileY: -3
+  Radius: 6
+  do:
+  - Dialogue:
+    - "Asiri 2: Another step towards a unified Mado! See, my friend? We are liberators!"
+- name: 2.4 Rebels take the Warlord HQ
+  when: BuildingCaptured
+  Side: Rebels
+  BuildingKind: HQ
+  InArea: true
+  TileX: -7
+  TileY: -2
+  do:
+  - CameraFocus: {TileX: -7, TileY: -2, Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Warlord: They came from nowhere! We're being overrun!"
+    - "Midhat: The righteous have retaken this land in the name of God!"
+# (Owner: the Warlord HQ, whoever holds it by then, must be ours for the next trigger: the Rebel HQ.)
+- name: 2.4 Warlord HQ captured
+  when: BuildingCaptured
+  Side: PMC Vyking
+  BuildingKind: HQ
+  InArea: true
+  TileX: -7
+  TileY: -2
+  do:
+  - Dialogue:
+    - "Asiri 2: Another tyrant falls! The people cheer your name!"
+    - "Fandala: Could I get some shoes for my child?"
+    - "Asiri 2: Your child yearns for the mines!"
+
+# ---------------------------------------------------------------- the Rebels' HQ (its reveal: build_m24.py adds the actions)
+# Anna finds it once the Warlord HQ is ours; ours within 3 of it then are overrun first. Found early (one of ours next to
+# the disguised village, owner 2026-11-30), it shows itself there and then.
+- name: 2.4 Anna finds the Rebel HQ, ours there
+  when: AllOf
+  Parts: [Warlord HQ taken, Rebel HQ hidden, Ours near the Rebel HQ]
+  do:
+  - Dialogue:
+    - "Anna Casual: Commander, I've located the Rebel HQ."
+    - "Federation Soldier: We're under attack! Contacts everywhere! We can't hold them!"
+  - DestroyUnits: {UnitSide: PMC Vyking, InArea: true, TileX: -13, TileY: 14, Radius: 3}
+- name: 2.4 Anna finds the Rebel HQ
+  when: AllOf
+  Parts: [Warlord HQ taken, Rebel HQ hidden, None of ours near the Rebel HQ]
+  do:
+  - Dialogue:
+    - "Anna Casual: Commander, I've located the Rebel HQ."
+- name: 2.4 Rebel HQ stumbled on
+  when: AllOf
+  Parts: [Rebel HQ hidden, Ours next to the Rebel HQ]
+  do: []
+
+# ---------------------------------------------------------------- the Rebels' waves (build_m24.py: days 3, 6, 9 on their turn)
+- {name: Rebels' day 3, when: DayReached, Enabled: false, Side: Rebels, Value: 3}
+- {name: Rebels' day 6, when: DayReached, Enabled: false, Side: Rebels, Value: 6}
+- {name: Rebels' day 9, when: DayReached, Enabled: false, Side: Rebels, Value: 9}
+
+# ---------------------------------------------------------------- the Peacekeepers
+- name: 2.4 Union gunboat
+  when: UnitSpotted
+  SeenBy: PMC Vyking
+  Side: Peacekeepers
+  UnitKind: Gunboat
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Marek Kovac: This is a restricted zone. Turn back immediately."
+- {name: A Union boat hurt, when: UnitDamaged, Enabled: false, Side: Peacekeepers, UnitKind: Gunboat, Value: 3}
+- {name: A Union boat out of supplies, when: UnitStarving, Enabled: false, Side: Peacekeepers, UnitKind: Gunboat}
+- name: 2.4 Union boat pulls back
+  when: AnyOf
+  Parts: [A Union boat hurt, A Union boat out of supplies]
+  do:
+  - Dialogue:
+    - "AN Peacekeeper: Colonel Kovacs, my patrol is taking damage, what are our orders?"
+    - "Marek Kovac: Do not engage. We're pulling back to the established line."
+  # (It leaves by the north-east edge.)
+  - OrderUnits: {UnitTag: "{unit}", TileX: 13, TileY: -14, Force: true}
+  - Wait: {Seconds: 0.5, UntilStill: true}
+  - DestroyUnits: {UnitTag: "{unit}", Withdraw: true}
+
+# ---------------------------------------------------------------- the Coalition
+# (Owner: it patrols from set triggers unless the player engages it. From its second day: A, B, C and round again.)
+- name: 2.4 Patrol starts
+  when: AllOf
+  Parts: [Coalition's day 2, Coalition at peace]
+  do:
+  - AICommit: {Side: Coalition, UnitTag: Coalition Patrol, TileX: 2, TileY: -9, On: true, MarkerId: patrol}
+- name: 2.4 Patrol to B
+  when: AllOf
+  Parts: [Patrol at A, Coalition at peace]
+  Repeat: true
+  do:
+  - AICommit: {Side: Coalition, MarkerId: patrol, On: false}
+  - AICommit: {Side: Coalition, UnitTag: Coalition Patrol, TileX: 0, TileY: -3, On: true, MarkerId: patrol}
+- name: 2.4 Patrol to C
+  when: AllOf
+  Parts: [Patrol at B, Coalition at peace]
+  Repeat: true
+  do:
+  - AICommit: {Side: Coalition, MarkerId: patrol, On: false}
+  - AICommit: {Side: Coalition, UnitTag: Coalition Patrol, TileX: 4, TileY: 0, On: true, MarkerId: patrol}
+- name: 2.4 Patrol to A
+  when: AllOf
+  Parts: [Patrol at C, Coalition at peace]
+  Repeat: true
+  do:
+  - AICommit: {Side: Coalition, MarkerId: patrol, On: false}
+  - AICommit: {Side: Coalition, UnitTag: Coalition Patrol, TileX: 2, TileY: -9, On: true, MarkerId: patrol}
+- name: 2.4 Coalition destroyer sighted
+  when: UnitSpotted
+  SeenBy: PMC Vyking
+  Side: Coalition
+  do:
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Anna Casual: What is the Coalition doing here?"
+    - "Mitch: Babydoll, we're exercising a Freedom of navigation mission pursuant to Allied Resolution 48,"
+    - "Mitch: the Golden Eagle's rights to protect its commercial interests."
+    - "Asiri 2: What?! Another foreign army in my country?!"
+# (Owner: not a scripted game over, but fine if it ends as one. The fleet comes on from the north and goes for our HQ.)
+- name: 2.4 Don't touch my boats
+  when: UnitAttacked
+  Side: Coalition
+  KilledBy: PMC Vyking
+  do:
+  - AICommit: {Side: Coalition, MarkerId: patrol, On: false}
+  - AIIgnore: {Side: Coalition, On: false}
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Mitch: DON'T. TOUCH. MY. BOATS!"
+  - SpawnUnit: {Side: Coalition, UnitKind: Battleship, TileX: 3, TileY: -13, Count: 1, Value: 6, UnitTag: Mitch's Fleet, ReadyToAct: true}
+  - SpawnUnit: {Side: Coalition, UnitKind: Destroyer, TileX: 4, TileY: -14, Count: 1, Value: 6, UnitTag: Mitch's Fleet, ReadyToAct: true}
+  - SpawnUnit: {Side: Coalition, UnitKind: Gunship, TileX: 2, TileY: -12, Count: 2, Value: 6, UnitTag: Mitch's Fleet, ReadyToAct: true}
+  - SpawnUnit: {Side: Coalition, UnitKind: Fighter, TileX: 5, TileY: -13, Count: 2, Value: 6, UnitTag: Mitch's Fleet, ReadyToAct: true}
+  - SpawnUnit: {Side: Coalition, UnitKind: Bomber, TileX: 1, TileY: -11, Count: 2, Value: 6, UnitTag: Mitch's Fleet, ReadyToAct: true}
+  - AICommit: {Side: Coalition, TileX: 7, TileY: 6, On: true, MarkerId: at our HQ}
+- name: 2.4 Steam off
+  when: UnitStarving
+  Side: Coalition
+  UnitKind: Destroyer
+  do:
+  - Dialogue:
+    - "Mitch: Mission accomplished. Steam off."
+  - AICommit: {Side: Coalition, UnitTag: "{unit}", On: false}
+  - OrderUnits: {UnitTag: "{unit}", TileX: 3, TileY: -14, Force: true}
+  - Wait: {Seconds: 0.5, UntilStill: true}
+  - DestroyUnits: {UnitTag: "{unit}", Withdraw: true}
+# (A Warlord ship the Coalition sees, on the Coalition's turn: shown to us; the destroyer takes it for a pirate.)
+- name: 2.4 A pirate
+  when: AllOf
+  Parts: [A Warlord ship seen by the Coalition, Coalition's turn, Coalition at peace]
+  do:
+  - RevealArea: {Side: PMC Vyking, AtUnit: "{unit}", Radius: 2, On: true, MarkerId: pirate}
+  - CameraFocus: {AtUnit: "{unit}", Zoom: 17, Seconds: 0.8}
+  - Dialogue:
+    - "Coalition Soldier: We're being approached by a surface naval combatant vessel, sir! No national affiliation found!"
+    - "Mitch: Means he's a pirate. Blast him."
+  - AIIgnore: {Side: Coalition, MarkerId: Coalition leaves the Warlords be, On: false}
+  - OrderUnits: {UnitSide: Coalition, UnitTag: Coalition Patrol, Target: "{unit}", Force: true}
+- name: 2.4 Pirate shown
+  when: AllOf
+  Parts: [Pirate met, Our turn]
+  do:
+  - RevealArea: {MarkerId: pirate, On: false}
+
+# ---------------------------------------------------------------- the end
+- name: 2.4 Victory
+  when: AllOf
+  Parts: [Warlord HQ taken, Rebel HQ ours]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: That's a wrap. The coast is clear."
+    - "Anna Casual: I wouldn't be so sure..."
+    - "Asiri 2: I shall have a statue of you built in the capital square, my dearest friend!"
+  - Win: {Side: PMC Vyking}
+- name: 2.4 Defeat
+  when: AnyOf
+  Parts: [Our HQ lost]
+  do:
+  - Lose: {Side: PMC Vyking}

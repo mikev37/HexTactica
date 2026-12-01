@@ -1,0 +1,3780 @@
+{
+"width":25,
+ "tiles":[{"x":-10,"y":10,"z":0,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":9,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-10,"y":8,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-10,"y":7,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-10,"y":6,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-10,"y":5,"z":5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":4,"z":6,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-10,"y":3,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":2,"z":8,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":-10,"y":1,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-10,"y":0,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-9,"y":10,"z":-1,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-9,"y":9,"z":0,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-9,"y":8,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-9,"y":7,"z":2,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-9,"y":6,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-9,"y":5,"z":4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":4,"z":5,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":-9,"y":3,"z":6,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-9,"y":2,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":1,"z":8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":0,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-9,"y":-1,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-8,"y":10,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-8,"y":9,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-8,"y":8,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-8,"y":7,"z":1,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-8,"y":6,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-8,"y":5,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-8,"y":4,"z":4,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-8,"y":3,"z":5,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":-8,"y":2,"z":6,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-8,"y":1,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":0,"z":8,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-8,"y":-1,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-8,"y":-2,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-7,"y":10,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-7,"y":9,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-7,"y":8,"z":-1,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-7,"y":7,"z":0,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-7,"y":6,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-7,"y":5,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-7,"y":4,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-7,"y":3,"z":4,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-7,"y":2,"z":5,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-7,"y":1,"z":6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":0,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":"Barrens"},{"x":-7,"y":-1,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-7,"y":-2,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-7,"y":-3,"z":10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":"Barrens"},{"x":-6,"y":10,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":9,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":8,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":7,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":6,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":5,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":4,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":3,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":2,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":1,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":0,"z":6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":-1,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-6,"y":-2,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":-3,"z":9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-6,"y":-4,"z":10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-5,"y":10,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":9,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":8,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":7,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":6,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":5,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":4,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":3,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":2,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":1,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":0,"z":5,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-5,"y":-1,"z":6,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-5,"y":-2,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-5,"y":-3,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":-4,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":-5,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":10,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":9,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":8,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":7,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":6,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":5,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":4,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":3,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":2,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":1,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":0,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":-1,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":-2,"z":6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":-3,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-4,"y":-4,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":-5,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":-6,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":10,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":9,"z":-6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-3,"y":8,"z":-5,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":-3,"y":7,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":6,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":5,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":4,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":3,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":2,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":1,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":0,"z":3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":"Barrens"},{"x":-3,"y":-1,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":-2,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":-3,"z":6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-3,"y":-4,"z":7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":-5,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":-6,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":-7,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":10,"z":-8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":9,"z":-7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-2,"y":8,"z":-6,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":-2,"y":7,"z":-5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-2,"y":6,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":"Barrens"},{"x":-2,"y":5,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":4,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":3,"z":-1,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-2,"y":2,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":1,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":0,"z":2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-2,"y":-1,"z":3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-2,"y":-2,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":-3,"z":5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-2,"y":-4,"z":6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":-5,"z":7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":-6,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":-7,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":-8,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":10,"z":-9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":9,"z":-8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-1,"y":8,"z":-7,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-1,"y":7,"z":-6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-1,"y":6,"z":-5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-1,"y":5,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":4,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":3,"z":-2,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-1,"y":2,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":1,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":0,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":-1,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":-2,"z":3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-1,"y":-3,"z":4,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":-1,"y":-4,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":-5,"z":6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":-6,"z":7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":-7,"z":8,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-1,"y":-8,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":-9,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":10,"z":-10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":9,"z":-9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":8,"z":-8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":0,"y":7,"z":-7,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":0,"y":6,"z":-6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":0,"y":5,"z":-5,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":0,"y":4,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":3,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":2,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":1,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":0,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":-1,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":-2,"z":2,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":0,"y":-3,"z":3,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":0,"y":-4,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":-5,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":-6,"z":6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":-7,"z":7,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":0,"y":-8,"z":8,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":0,"y":-9,"z":9,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":0,"y":-10,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":9,"z":-10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":8,"z":-9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":7,"z":-8,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":1,"y":6,"z":-7,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":1,"y":5,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":4,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":3,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":2,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":1,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":0,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":-1,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":-2,"z":1,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":1,"y":-3,"z":2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":1,"y":-4,"z":3,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":1,"y":-5,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":-6,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":-7,"z":6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":-8,"z":7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":-9,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":-10,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":8,"z":-10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":7,"z":-9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":6,"z":-8,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":2,"y":5,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":4,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":3,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":2,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":1,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":0,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":-1,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":-2,"z":0,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":2,"y":-3,"z":1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":2,"y":-4,"z":2,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":2,"y":-5,"z":3,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":2,"y":-6,"z":4,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":2,"y":-7,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":-8,"z":6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":-9,"z":7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":-10,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":7,"z":-10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":6,"z":-9,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":3,"y":5,"z":-8,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":3,"y":4,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":3,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":2,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":1,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":0,"z":-3,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":3,"y":-1,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":-2,"z":-1,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":3,"y":-3,"z":0,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":3,"y":-4,"z":1,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":3,"y":-5,"z":2,"damage":0,"combatCount":0,"terrain":"Shallows","destroyedFrom":"","under":""},{"x":3,"y":-6,"z":3,"damage":0,"combatCount":0,"terrain":"Hills","destroyedFrom":"","under":""},{"x":3,"y":-7,"z":4,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Grassland"},{"x":3,"y":-8,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":-9,"z":6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":-10,"z":7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":6,"z":-10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":5,"z":-9,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":4,"y":4,"z":-8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":3,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":2,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":1,"z":-5,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":4,"y":0,"z":-4,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":4,"y":-1,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":-2,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":-3,"z":-1,"damage":0,"combatCount":0,"terrain":"Forest","destroyedFrom":"","under":""},{"x":4,"y":-4,"z":0,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":4,"y":-5,"z":1,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Hills"},{"x":4,"y":-6,"z":2,"damage":0,"combatCount":0,"terrain":"Grassland","destroyedFrom":"","under":""},{"x":4,"y":-7,"z":3,"damage":0,"combatCount":0,"terrain":"Brown Mountains","destroyedFrom":"","under":""},{"x":4,"y":-8,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":-9,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":-10,"z":6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":5,"z":-10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":4,"z":-9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":3,"z":-8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":2,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":1,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":0,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":-1,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":-2,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":-3,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":-4,"z":-1,"damage":0,"combatCount":0,"terrain":"Brown Mountains","destroyedFrom":"","under":""},{"x":5,"y":-5,"z":0,"damage":0,"combatCount":0,"terrain":"Hills","destroyedFrom":"","under":""},{"x":5,"y":-6,"z":1,"damage":0,"combatCount":0,"terrain":"Brown Mountains","destroyedFrom":"","under":""},{"x":5,"y":-7,"z":2,"damage":0,"combatCount":0,"terrain":"Hills","destroyedFrom":"","under":""},{"x":5,"y":-8,"z":3,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":5,"y":-9,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":-10,"z":5,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":6,"y":4,"z":-10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":6,"y":3,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":6,"y":2,"z":-8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":6,"y":1,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":6,"y":0,"z":-6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":6,"y":-1,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":6,"y":-2,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":6,"y":-3,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":6,"y":-4,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":6,"y":-5,"z":-1,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":6,"y":-6,"z":0,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":6,"y":-7,"z":1,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":6,"y":-8,"z":2,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":6,"y":-9,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":6,"y":-10,"z":4,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":7,"y":3,"z":-10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":7,"y":2,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":7,"y":1,"z":-8,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":"Barrens"},{"x":7,"y":0,"z":-7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":7,"y":-1,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":7,"y":-2,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":7,"y":-3,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":7,"y":-4,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":7,"y":-5,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":7,"y":-6,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":7,"y":-7,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":7,"y":-8,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":7,"y":-9,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":7,"y":-10,"z":3,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":8,"y":2,"z":-10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":8,"y":1,"z":-9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":8,"y":0,"z":-8,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":8,"y":-1,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":8,"y":-2,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":8,"y":-3,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":8,"y":-4,"z":-4,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":8,"y":-5,"z":-3,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":8,"y":-6,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":8,"y":-7,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":8,"y":-8,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":8,"y":-9,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":8,"y":-10,"z":2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":9,"y":1,"z":-10,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":9,"y":0,"z":-9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":9,"y":-1,"z":-8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":9,"y":-2,"z":-7,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":9,"y":-3,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":9,"y":-4,"z":-5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":9,"y":-5,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":9,"y":-6,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":9,"y":-7,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":9,"y":-8,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":9,"y":-9,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":9,"y":-10,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":10,"y":0,"z":-10,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":10,"y":-1,"z":-9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":10,"y":-2,"z":-8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":10,"y":-3,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":10,"y":-4,"z":-6,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":10,"y":-5,"z":-5,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":10,"y":-6,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":10,"y":-7,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":"Barrens"},{"x":10,"y":-8,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":10,"y":-9,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":10,"y":-10,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":12,"z":0,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-12,"y":11,"z":1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":10,"z":2,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":-12,"y":9,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":8,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":7,"z":5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":6,"z":6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":5,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-12,"y":4,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":3,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":2,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":1,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-12,"y":0,"z":12,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-11,"y":12,"z":-1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":11,"z":0,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":10,"z":1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":9,"z":2,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-11,"y":8,"z":3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-11,"y":7,"z":4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-11,"y":6,"z":5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":5,"z":6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":4,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-11,"y":3,"z":8,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":-11,"y":2,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-11,"y":1,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-11,"y":0,"z":11,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-11,"y":-1,"z":12,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-10,"y":12,"z":-2,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":11,"z":-1,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-10,"y":-1,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-10,"y":-2,"z":12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-9,"y":12,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-9,"y":11,"z":-2,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":-9,"y":-2,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-9,"y":-3,"z":12,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-8,"y":12,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-8,"y":11,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-8,"y":-3,"z":11,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-8,"y":-4,"z":12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":12,"z":-5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":-7,"y":11,"z":-4,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-7,"y":-4,"z":11,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":-7,"y":-5,"z":12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":12,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":11,"z":-5,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":-5,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-6,"y":-6,"z":12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":12,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":11,"z":-6,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":-6,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-5,"y":-7,"z":12,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-4,"y":12,"z":-8,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-4,"y":11,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-4,"y":-7,"z":11,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-4,"y":-8,"z":12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":12,"z":-9,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-3,"y":11,"z":-8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":-8,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-3,"y":-9,"z":12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":12,"z":-10,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-2,"y":11,"z":-9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":-9,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-2,"y":-10,"z":12,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":-1,"y":12,"z":-11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":11,"z":-10,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":-1,"y":-10,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":-1,"y":-11,"z":12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":12,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":11,"z":-11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":-11,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":0,"y":-12,"z":12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":11,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":10,"z":-11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":-11,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":1,"y":-12,"z":11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":10,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":9,"z":-11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":-11,"z":9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":2,"y":-12,"z":10,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":9,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":8,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":3,"y":-11,"z":8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":3,"y":-12,"z":9,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":4,"y":8,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":4,"y":7,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":4,"y":-11,"z":7,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":4,"y":-12,"z":8,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":5,"y":7,"z":-12,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":5,"y":6,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":5,"y":-11,"z":6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":"Barrens"},{"x":5,"y":-12,"z":7,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":6,"y":6,"z":-12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":6,"y":5,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":6,"y":-11,"z":5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":6,"y":-12,"z":6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":7,"y":5,"z":-12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":"Barrens"},{"x":7,"y":4,"z":-11,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":7,"y":-11,"z":4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":7,"y":-12,"z":5,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":8,"y":4,"z":-12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":8,"y":3,"z":-11,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":8,"y":-11,"z":3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":8,"y":-12,"z":4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":9,"y":3,"z":-12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":9,"y":2,"z":-11,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":9,"y":-11,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":9,"y":-12,"z":3,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":10,"y":2,"z":-12,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":10,"y":1,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":10,"y":-11,"z":1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":10,"y":-12,"z":2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":11,"y":1,"z":-12,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":11,"y":0,"z":-11,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":11,"y":-1,"z":-10,"damage":0,"combatCount":0,"terrain":"Mesa","destroyedFrom":"","under":""},{"x":11,"y":-2,"z":-9,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":11,"y":-3,"z":-8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":11,"y":-4,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":11,"y":-5,"z":-6,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":11,"y":-6,"z":-5,"damage":0,"combatCount":0,"terrain":"Urban","destroyedFrom":"","under":"Barrens"},{"x":11,"y":-7,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":11,"y":-8,"z":-3,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":11,"y":-9,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":11,"y":-10,"z":-1,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":11,"y":-11,"z":0,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":11,"y":-12,"z":1,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":12,"y":0,"z":-12,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":12,"y":-1,"z":-11,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":12,"y":-2,"z":-10,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":12,"y":-3,"z":-9,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":12,"y":-4,"z":-8,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":12,"y":-5,"z":-7,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":12,"y":-6,"z":-6,"damage":0,"combatCount":0,"terrain":"Cactus","destroyedFrom":"","under":""},{"x":12,"y":-7,"z":-5,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":12,"y":-8,"z":-4,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":12,"y":-9,"z":-3,"damage":0,"combatCount":0,"terrain":"Barrens","destroyedFrom":"","under":""},{"x":12,"y":-10,"z":-2,"damage":0,"combatCount":0,"terrain":"Sand","destroyedFrom":"","under":""},{"x":12,"y":-11,"z":-1,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""},{"x":12,"y":-12,"z":0,"damage":0,"combatCount":0,"terrain":"Dune","destroyedFrom":"","under":""}
+],
+
+"players":[{"personal_name":"PMC Vyking","id":0,"displayColor":{"r":0.0,"g":0.529411792755127,"b":1.0,"a":1.0},"factionName":"Federation","AI":false,"aiProfile":"","factionLocked":true,"money":0,"eliminated":false,"eliminable":true,"team":0,"bystander":false,"bannedUnits":"Heavy Artillery,Conscript,AirTanker,Cargo Plane,Marine"},{"personal_name":"Rebels","id":112,"displayColor":{"r":1.0,"g":0.5,"b":0.0,"a":1.0},"factionName":"Rebels","AI":true,"aiProfile":"Test","factionLocked":true,"money":0,"eliminated":false,"eliminable":false,"team":0,"bystander":false,"bannedUnits":""},{"personal_name":"Warlords","id":113,"displayColor":{"r":0.550000011920929,"g":0.2750000059604645,"b":0.0,"a":1.0},"factionName":"Union","AI":true,"aiProfile":"","factionLocked":true,"money":0,"eliminated":false,"eliminable":false,"team":0,"bystander":false,"bannedUnits":"Grunt,Marine"}
+],
+
+"active":0,
+"day":0,
+"purchases":"on",
+"allowedUnits":"",
+"fog":"on",
+"factionSpecialUnits":"on",
+"allies":"on",
+"fixedRules":"fog,purchases,factionSpecialUnits,allies",
+"rules":"sandbox",
+
+"buildings":[{"x":-12,"y":12,"z":0,"gameobject_name":"HQ(Clone)","personal_name":"Headquarters","type":0,"owner_id":0,"income":2000,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":-9,"y":10,"z":-1,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":-9,"y":11,"z":-2,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":-11,"y":9,"z":2,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":-1,"y":8,"z":-7,"gameobject_name":"Runway(Clone)","personal_name":"Runway","type":8,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-10,"y":4,"z":6,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":9,"y":2,"z":-11,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":10,"y":-5,"z":-5,"gameobject_name":"Runway(Clone)","personal_name":"Runway","type":8,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":8,"y":3,"z":-11,"gameobject_name":"Runway(Clone)","personal_name":"Runway","type":8,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-9,"y":3,"z":6,"gameobject_name":"Runway(Clone)","personal_name":"Runway","type":8,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-7,"y":-3,"z":10,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":5,"y":-11,"z":6,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":10,"y":-7,"z":-3,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":7,"y":5,"z":-12,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":7,"y":1,"z":-8,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-2,"y":6,"z":-4,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-3,"y":0,"z":3,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-7,"y":0,"z":7,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":0,"y":7,"z":-7,"gameobject_name":"Airport(Clone)","personal_name":"Airport","type":6,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":4,"y":-5,"z":1,"gameobject_name":"HQ(Clone)","personal_name":"Headquarters","type":0,"owner_id":113,"income":2000,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":0,"y":-3,"z":3,"gameobject_name":"Airport(Clone)","personal_name":"Airport","type":6,"owner_id":113,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":3,"y":-3,"z":0,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":113,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":1,"y":-2,"z":1,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":113,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":0,"y":-2,"z":2,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":113,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":3,"y":-7,"z":4,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":113,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-9,"y":9,"z":0,"gameobject_name":"Airport(Clone)","personal_name":"Airport","type":6,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":-8,"y":2,"z":6,"gameobject_name":"Airport(Clone)","personal_name":"Airport","type":6,"owner_id":-1,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":11,"y":-6,"z":-5,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":7,"y":-12,"z":5,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":9,"y":-12,"z":3,"gameobject_name":"Runway(Clone)","personal_name":"Runway","type":8,"owner_id":-1,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1}
+],
+
+"units":[{"x":-6,"y":4,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":7,"z":-2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":9,"z":-4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":2,"y":3,"z":-5,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-4,"y":2,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":1,"y":0,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":-1,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-3,"y":-8,"z":11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":-5,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":10,"y":-9,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":8,"y":-2,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":3,"y":-10,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":0,"y":-2,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":1,"y":-2,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":2,"y":-2,"z":0,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":-3,"z":4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Conscript Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":0,"y":-3,"z":3,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":0,"gameobject_name":"Transport Helo(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":1,"y":-4,"z":3,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":1,"y":-3,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":0,"gameobject_name":"Transport Helo(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":2,"y":-3,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Wheeled Artillery Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":4,"y":-4,"z":0,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Wheeled Artillery Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":11,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":10,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":12,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":11,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":12,"z":-2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":12,"z":-3,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":10,"z":0,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":11,"z":0,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":12,"z":-4,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":2,"gameobject_name":"Rocket Artillery(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":9,"z":0,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":12,"z":-5,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":10,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Battle Copter(Clone)","transporterIndexPlusOne":0,"suppressed":0}
+]
+,
+"description":"The desert holds many secrets, and many resources. We need the oil fields to fund our operations.",
+"winText":"Midhat's command is gone, and the oil is ours.",
+"lossText":"The desert has reclaimed its own.",
+"script":{
+	"Triggers":[
+		{
+			"Name":"Our turn",
+			"Enabled":false,
+			"Condition":5,
+			"Side":0,
+			"Value":1
+		},
+		{
+			"Name":"Our HQ ours",
+			"Enabled":false,
+			"Condition":23,
+			"Side":0,
+			"BuildingKind":"HQ",
+			"InArea":true,
+			"TileX":-12,
+			"TileY":12
+		},
+		{
+			"Name":"Our HQ lost",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Our HQ ours"
+			]
+		},
+		{
+			"Name":"A village no one holds",
+			"Enabled":false,
+			"Condition":23,
+			"Side":-4,
+			"BuildingKind":"Village"
+		},
+		{
+			"Name":"A village the Warlords hold",
+			"Enabled":false,
+			"Condition":23,
+			"Side":113,
+			"BuildingKind":"Village"
+		},
+		{
+			"Name":"A village the Rebels hold",
+			"Enabled":false,
+			"Condition":23,
+			"Side":112,
+			"BuildingKind":"Village"
+		},
+		{
+			"Name":"A village not ours",
+			"Enabled":false,
+			"Condition":19,
+			"Parts":[
+				"A village no one holds",
+				"A village the Warlords hold",
+				"A village the Rebels hold"
+			]
+		},
+		{
+			"Name":"Warlord HQ ours",
+			"Enabled":false,
+			"Condition":23,
+			"Side":0,
+			"BuildingKind":"HQ",
+			"InArea":true,
+			"TileX":4,
+			"TileY":-5
+		},
+		{
+			"Name":"Every village ours",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"A village not ours"
+			]
+		},
+		{
+			"Name":"Fighter built",
+			"Enabled":false,
+			"Condition":9,
+			"Side":0,
+			"UnitKind":"Fighter"
+		},
+		{
+			"Name":"Bomber built",
+			"Enabled":false,
+			"Condition":9,
+			"Side":0,
+			"UnitKind":"Bomber"
+		},
+		{
+			"Name":"Transport plane built",
+			"Enabled":false,
+			"Condition":9,
+			"Side":0,
+			"UnitKind":"Transport Plane"
+		},
+		{
+			"Name":"Fighter low",
+			"Enabled":false,
+			"Condition":16,
+			"Side":0,
+			"UnitKind":"Fighter",
+			"Value":25
+		},
+		{
+			"Name":"Bomber low",
+			"Enabled":false,
+			"Condition":16,
+			"Side":0,
+			"UnitKind":"Bomber",
+			"Value":25
+		},
+		{
+			"Name":"Transport plane low",
+			"Enabled":false,
+			"Condition":16,
+			"Side":0,
+			"UnitKind":"Transport Plane",
+			"Value":25
+		},
+		{
+			"Name":"Fighter crashed",
+			"Enabled":false,
+			"Condition":2,
+			"Side":0,
+			"UnitKind":"Fighter",
+			"Value":2
+		},
+		{
+			"Name":"Bomber crashed",
+			"Enabled":false,
+			"Condition":2,
+			"Side":0,
+			"UnitKind":"Bomber",
+			"Value":2
+		},
+		{
+			"Name":"Transport plane crashed",
+			"Enabled":false,
+			"Condition":2,
+			"Side":0,
+			"UnitKind":"Transport Plane",
+			"Value":2
+		},
+		{
+			"Name":"Fighter dry",
+			"Enabled":false,
+			"Condition":14,
+			"Side":0,
+			"UnitKind":"Fighter"
+		},
+		{
+			"Name":"Bomber dry",
+			"Enabled":false,
+			"Condition":14,
+			"Side":0,
+			"UnitKind":"Bomber"
+		},
+		{
+			"Name":"Fighter cut off",
+			"Enabled":false,
+			"Condition":24,
+			"Side":0,
+			"UnitKind":"Fighter"
+		},
+		{
+			"Name":"Bomber cut off",
+			"Enabled":false,
+			"Condition":24,
+			"Side":0,
+			"UnitKind":"Bomber"
+		},
+		{
+			"Name":"Transport plane cut off",
+			"Enabled":false,
+			"Condition":24,
+			"Side":0,
+			"UnitKind":"Transport Plane"
+		},
+		{
+			"Name":"Rebels' day 3",
+			"Enabled":false,
+			"Condition":5,
+			"Side":112,
+			"Value":3
+		},
+		{
+			"Name":"Rebels' day 6",
+			"Enabled":false,
+			"Condition":5,
+			"Side":112,
+			"Value":6
+		},
+		{
+			"Name":"Rebels' day 9",
+			"Enabled":false,
+			"Condition":5,
+			"Side":112,
+			"Value":9
+		},
+		{
+			"Name":"A Rebel revealed",
+			"Enabled":false,
+			"Condition":29,
+			"Side":112,
+			"SeenBy":0
+		},
+		{
+			"Name":"No Rebel revealed yet",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"A Rebel revealed"
+			]
+		},
+		{
+			"Name":"Our second turn",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":2
+		},
+		{
+			"Name":"2.3 Mission start",
+			"Actions":[
+				{
+					"Type":45,
+					"TileX":-12,
+					"TileY":12,
+					"MarkerId":"Rebels toward us",
+					"Side":112
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Midhat",
+							"Text":"Do not trust the devils who promise you gold, for they will bury you in the sand."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Stealth reminder",
+			"Condition":18,
+			"Parts":[
+				"Our second turn",
+				"No Rebel revealed yet"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Remember, kid: these tribals hide in plain sight."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Unless a ground unit of ours gets within 2 tiles, you won't see them, and you can't shoot what you can't see."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Send the infantry ahead through the towns and rough ground, and keep the expensive gear behind them."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Dunes",
+			"Condition":38,
+			"Side":0,
+			"OnTerrain":"Dune",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Those are dunes. The sand here changes the terrain depending on the wind. Sometimes it's easy going, sometimes it's not."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Airport",
+			"Condition":27,
+			"Side":0,
+			"BuildingKind":"Airport",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"That's an airport. You can guess what those are for. Build some air cover. We might need it."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 First plane",
+			"Condition":19,
+			"Parts":[
+				"Fighter built",
+				"Bomber built",
+				"Transport plane built"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Aviation is great for breaking through enemy lines; they have unparalleled movement, range, sight and are not targetable by most enemy units."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"There's some drawbacks though: unlike normal units, they do not re-fuel, re-arm or re-supply in supplied ground."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"You need to return them to the airport to resupply."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Transport plane",
+			"Condition":19,
+			"Parts":[
+				"Transport plane built"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Good choice for rapid redeployment of assets. The transport plane can paradrop infantry and supplies to units a far distance away."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"There's a catch though: units can be dropped off anywhere but they can only load in the airport."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Also like every other plane, it can only resupply in airports and runways, so it's not reliable for holding a frontline."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Bomber",
+			"Condition":19,
+			"Parts":[
+				"Bomber built"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Heh. Bombers. My favorite. These things hit hard, can't be countered from the ground, and can level cities from a distance."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"The only thing that can reliably touch them are fighters and AA guns and missiles. They are even ranged, able to strike beyond the horizon."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Fighter",
+			"Condition":19,
+			"Parts":[
+				"Fighter built"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"A fighter. It can't touch anything on the ground, but anything in the air is fair game: jets, helicopters, even missiles in flight."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"The Warlords have choppers and an airport out here. Keep a fighter up over our boys and their birds stay grounded."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Low on fuel",
+			"Condition":19,
+			"Parts":[
+				"Fighter low",
+				"Bomber low",
+				"Transport plane low"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Your bird is running low on fuel. Get it back to base, or it's scrap."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Crashed",
+			"Condition":19,
+			"Parts":[
+				"Fighter crashed",
+				"Bomber crashed",
+				"Transport plane crashed"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Dammit, your plane crashed. I'm docking that from your pay."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Out of ammo",
+			"Condition":19,
+			"Parts":[
+				"Fighter dry",
+				"Bomber dry"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Your bird's dry on ammo. Get it back to an airport or it's just a very expensive spotter."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Out of supply",
+			"Condition":19,
+			"Parts":[
+				"Fighter cut off",
+				"Bomber cut off",
+				"Transport plane cut off"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Watch that plane. Aircraft can only be resupplied at an airport."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"If you're out of supply, your aircraft will start losing strength like every other unit."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil",
+			"Condition":17,
+			"AfterTrigger":"2.3 Oil: ours",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Asiri 2",
+							"Text":"Excellent! The lifeblood of our new nation is secure! I knew you were the best of friends for me."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Wave line, day 3",
+			"Condition":18,
+			"Parts":[
+				"Rebels' day 3"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Midhat",
+							"Text":"The desert provides!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Wave line, day 6",
+			"Condition":18,
+			"Parts":[
+				"Rebels' day 6"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Midhat",
+							"Text":"A new generation of warriors rises to fight the invaders!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Wave line, day 9",
+			"Condition":18,
+			"Parts":[
+				"Rebels' day 9"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Midhat",
+							"Text":"For the glory of God!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"Oil lesson 1 given",
+			"Enabled":false,
+			"Condition":17,
+			"AfterTrigger":"2.3 Oil lesson 1"
+		},
+		{
+			"Name":"Oil lesson 2 given",
+			"Enabled":false,
+			"Condition":17,
+			"AfterTrigger":"2.3 Oil lesson 2"
+		},
+		{
+			"Name":"Oil lesson 2 not given",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil lesson 2 given"
+			]
+		},
+		{
+			"Name":"Oil news",
+			"Enabled":false,
+			"Condition":19,
+			"Parts":[
+				"2.3 Oil lesson 1",
+				"2.3 Oil lesson 2",
+				"2.3 Oil bloom spotted"
+			]
+		},
+		{
+			"Name":"2.3 Oil lesson 1",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil lesson 1 given"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Asiri 2",
+							"Text":"My friend, look! Oil has bloomed up out of the sand!"
+						},
+						{
+							"Character":"Asiri 2",
+							"Text":"Put any of your men on it and it is ours: 10000 G for the treasury! But the sand swallows it again within six days."
+						},
+						{
+							"Character":"Asiri 2",
+							"Text":"And the bandits are thirsty too. Whoever stands on it first drinks from it."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil lesson 2",
+			"Enabled":false,
+			"Condition":18,
+			"Parts":[
+				"Oil lesson 1 given",
+				"Oil lesson 2 not given"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Asiri 2",
+							"Text":"Another bloom, my friend! Do not let those rebel dogs drink what belongs to Mado!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil bloom spotted",
+			"Enabled":false,
+			"Condition":18,
+			"Parts":[
+				"Oil lesson 2 given"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Text":"Oil Bloom Spotted"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 From the dark",
+			"Condition":44,
+			"Side":112,
+			"SeenBy":0,
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Rebel",
+							"Text":"From the dark, we strike! You cannot see us coming!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 The green zone",
+			"Condition":6,
+			"Side":0,
+			"InArea":true,
+			"TileX":1,
+			"TileY":-3,
+			"Radius":3,
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Looks like the desert warlords are here too. And they've got some Union armor."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Warlords bleeding",
+			"Condition":2,
+			"Side":113,
+			"KilledBy":0,
+			"Count":2,
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Warlord",
+							"Text":"This is my territory! You dare bring your war here?"
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.3 Victory",
+			"Condition":18,
+			"Parts":[
+				"Every village ours",
+				"Warlord HQ ours"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"That's the last of them. Midhat's command is gone, and the oil is ours. Nice work."
+						}
+					]
+				},
+				{
+					"Type":6,
+					"Side":0
+				}
+			]
+		},
+		{
+			"Name":"2.3 Defeat",
+			"Condition":19,
+			"Parts":[
+				"Our HQ lost"
+			],
+			"Actions":[
+				{
+					"Type":7,
+					"Side":0
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 1",
+			"Enabled":false,
+			"Condition":6,
+			"TileY":1,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 1",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 1"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileY":1,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileY":1,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 1",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 1"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileY":1,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileY":1,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 2",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-12,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 2",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 2"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-12,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 2",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 2"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 3",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":1,
+			"TileY":-12,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 3",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 3"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":1,
+					"TileY":-12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":1,
+					"TileY":-12,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 3",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 3"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":1,
+					"TileY":-12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":1,
+					"TileY":-12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 4",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":12,
+			"TileY":-11,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 4",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 4"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":12,
+					"TileY":-11,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":12,
+					"TileY":-11,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 4",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 4"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":12,
+					"TileY":-11,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":12,
+					"TileY":-11,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 5",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-6,
+			"TileY":12,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 5",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 5"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-6,
+					"TileY":12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-6,
+					"TileY":12,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 5",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 5"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-6,
+					"TileY":12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-6,
+					"TileY":12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 6",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":12,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 6",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 6"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":12,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 6",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 6"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 7",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-9,
+			"TileY":6,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 7",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 7"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-9,
+					"TileY":6,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-9,
+					"TileY":6,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 7",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 7"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-9,
+					"TileY":6,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-9,
+					"TileY":6,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 8",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":3,
+			"TileY":7,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 8",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 8"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":3,
+					"TileY":7,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":3,
+					"TileY":7,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 8",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 8"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":3,
+					"TileY":7,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":3,
+					"TileY":7,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 9",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-4,
+			"TileY":-4,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 9",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 9"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-4,
+					"TileY":-4,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-4,
+					"TileY":-4,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 9",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 9"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-4,
+					"TileY":-4,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-4,
+					"TileY":-4,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 10",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":7,
+			"TileY":-4,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 10",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 10"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":7,
+					"TileY":-4,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":7,
+					"TileY":-4,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 10",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 10"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":7,
+					"TileY":-4,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":7,
+					"TileY":-4,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 11",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-1,
+			"TileY":12,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 11",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 11"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-1,
+					"TileY":12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-1,
+					"TileY":12,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 11",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 11"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-1,
+					"TileY":12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":-1,
+					"TileY":12,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Anyone near wave place 12",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":4,
+			"TileY":2,
+			"Radius":3
+		},
+		{
+			"Name":"Wave lead at place 12",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 12"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":4,
+					"TileY":2,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":4,
+					"TileY":2,
+					"Side":112,
+					"UnitKind":"Recon",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave at place 12",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Anyone near wave place 12"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":4,
+					"TileY":2,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				},
+				{
+					"Type":8,
+					"TileX":4,
+					"TileY":2,
+					"Side":112,
+					"UnitKind":"Rebel",
+					"UnitTag":"Wave",
+					"OutOfSight":true
+				}
+			]
+		},
+		{
+			"Name":"Wave lead places",
+			"Enabled":false,
+			"Condition":19,
+			"Parts":[
+				"Wave lead at place 1",
+				"Wave lead at place 2",
+				"Wave lead at place 3",
+				"Wave lead at place 4",
+				"Wave lead at place 5",
+				"Wave lead at place 6",
+				"Wave lead at place 7",
+				"Wave lead at place 8",
+				"Wave lead at place 9",
+				"Wave lead at place 10",
+				"Wave lead at place 11",
+				"Wave lead at place 12"
+			]
+		},
+		{
+			"Name":"Wave places",
+			"Enabled":false,
+			"Condition":19,
+			"Parts":[
+				"Wave at place 1",
+				"Wave at place 2",
+				"Wave at place 3",
+				"Wave at place 4",
+				"Wave at place 5",
+				"Wave at place 6",
+				"Wave at place 7",
+				"Wave at place 8",
+				"Wave at place 9",
+				"Wave at place 10",
+				"Wave at place 11",
+				"Wave at place 12"
+			]
+		},
+		{
+			"Name":"Rebels' day 3 (wave)",
+			"Enabled":false,
+			"Condition":5,
+			"Side":112,
+			"Value":3
+		},
+		{
+			"Name":"2.3 Waves",
+			"Condition":18,
+			"Parts":[
+				"Rebels' day 3 (wave)"
+			],
+			"TurnsOf":112,
+			"Repeat":true,
+			"RepeatEvery":3,
+			"Actions":[
+				{
+					"Type":49,
+					"Trigger":"Wave lead places"
+				},
+				{
+					"Type":49,
+					"Trigger":"Wave places"
+				},
+				{
+					"Type":49,
+					"Trigger":"Wave places"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 1",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields"
+		},
+		{
+			"Name":"Someone on oil place 1",
+			"Enabled":false,
+			"Condition":6
+		},
+		{
+			"Name":"Oil 1 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 1",
+				"Someone on oil place 1"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 1 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 1 dries up"
+				},
+				{
+					"Type":1,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 1 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 2",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-12,
+			"TileY":1
+		},
+		{
+			"Name":"Someone on oil place 2",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-12,
+			"TileY":1
+		},
+		{
+			"Name":"Oil 2 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 2",
+				"Someone on oil place 2"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-12,
+					"TileY":1,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 2 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 2 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-12,
+					"TileY":1,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 2 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-12,
+					"TileY":1,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 3",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-6,
+			"TileY":12
+		},
+		{
+			"Name":"Someone on oil place 3",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-6,
+			"TileY":12
+		},
+		{
+			"Name":"Oil 3 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 3",
+				"Someone on oil place 3"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-6,
+					"TileY":12,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 3 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 3 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-6,
+					"TileY":12,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 3 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-6,
+					"TileY":12,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 4",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-1,
+			"TileY":-11
+		},
+		{
+			"Name":"Someone on oil place 4",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-1,
+			"TileY":-11
+		},
+		{
+			"Name":"Oil 4 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 4",
+				"Someone on oil place 4"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-1,
+					"TileY":-11,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 4 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 4 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-1,
+					"TileY":-11,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 4 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-1,
+					"TileY":-11,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 5",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":12,
+			"TileY":-10
+		},
+		{
+			"Name":"Someone on oil place 5",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":12,
+			"TileY":-10
+		},
+		{
+			"Name":"Oil 5 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 5",
+				"Someone on oil place 5"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":12,
+					"TileY":-10,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 5 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 5 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":12,
+					"TileY":-10,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 5 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":12,
+					"TileY":-10,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 6",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":5,
+			"TileY":7
+		},
+		{
+			"Name":"Someone on oil place 6",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":5,
+			"TileY":7
+		},
+		{
+			"Name":"Oil 6 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 6",
+				"Someone on oil place 6"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":5,
+					"TileY":7,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 6 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 6 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":5,
+					"TileY":7,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 6 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":5,
+					"TileY":7,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 7",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-10,
+			"TileY":7
+		},
+		{
+			"Name":"Someone on oil place 7",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-10,
+			"TileY":7
+		},
+		{
+			"Name":"Oil 7 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 7",
+				"Someone on oil place 7"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-10,
+					"TileY":7,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 7 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 7 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-10,
+					"TileY":7,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 7 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-10,
+					"TileY":7,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 8",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":8,
+			"TileY":-1
+		},
+		{
+			"Name":"Someone on oil place 8",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":8,
+			"TileY":-1
+		},
+		{
+			"Name":"Oil 8 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 8",
+				"Someone on oil place 8"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":8,
+					"TileY":-1,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 8 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 8 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":8,
+					"TileY":-1,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 8 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":8,
+					"TileY":-1,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 9",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-5,
+			"TileY":-4
+		},
+		{
+			"Name":"Someone on oil place 9",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-5,
+			"TileY":-4
+		},
+		{
+			"Name":"Oil 9 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 9",
+				"Someone on oil place 9"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-5,
+					"TileY":-4,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 9 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 9 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-5,
+					"TileY":-4,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 9 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-5,
+					"TileY":-4,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 10",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":4,
+			"TileY":-9
+		},
+		{
+			"Name":"Someone on oil place 10",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":4,
+			"TileY":-9
+		},
+		{
+			"Name":"Oil 10 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 10",
+				"Someone on oil place 10"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":4,
+					"TileY":-9,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 10 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 10 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":4,
+					"TileY":-9,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 10 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":4,
+					"TileY":-9,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 11",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-4,
+			"TileY":6
+		},
+		{
+			"Name":"Someone on oil place 11",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-4,
+			"TileY":6
+		},
+		{
+			"Name":"Oil 11 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 11",
+				"Someone on oil place 11"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-4,
+					"TileY":6,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 11 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 11 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-4,
+					"TileY":6,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 11 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-4,
+					"TileY":6,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 12",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":2,
+			"TileY":4
+		},
+		{
+			"Name":"Someone on oil place 12",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":2,
+			"TileY":4
+		},
+		{
+			"Name":"Oil 12 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 12",
+				"Someone on oil place 12"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":2,
+					"TileY":4,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 12 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 12 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":2,
+					"TileY":4,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 12 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":2,
+					"TileY":4,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 13",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-6,
+			"TileY":1
+		},
+		{
+			"Name":"Someone on oil place 13",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-6,
+			"TileY":1
+		},
+		{
+			"Name":"Oil 13 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 13",
+				"Someone on oil place 13"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-6,
+					"TileY":1,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 13 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 13 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-6,
+					"TileY":1,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 13 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-6,
+					"TileY":1,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 14",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-1,
+			"TileY":10
+		},
+		{
+			"Name":"Someone on oil place 14",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-1,
+			"TileY":10
+		},
+		{
+			"Name":"Oil 14 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 14",
+				"Someone on oil place 14"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-1,
+					"TileY":10,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 14 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 14 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-1,
+					"TileY":10,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 14 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-1,
+					"TileY":10,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 15",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":5,
+			"TileY":-3
+		},
+		{
+			"Name":"Someone on oil place 15",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":5,
+			"TileY":-3
+		},
+		{
+			"Name":"Oil 15 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 15",
+				"Someone on oil place 15"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":5,
+					"TileY":-3,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 15 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 15 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":5,
+					"TileY":-3,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 15 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":5,
+					"TileY":-3,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 16",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-2,
+			"TileY":-2
+		},
+		{
+			"Name":"Someone on oil place 16",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-2,
+			"TileY":-2
+		},
+		{
+			"Name":"Oil 16 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 16",
+				"Someone on oil place 16"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-2,
+					"TileY":-2,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 16 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 16 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-2,
+					"TileY":-2,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 16 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-2,
+					"TileY":-2,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 17",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-1,
+			"TileY":-6
+		},
+		{
+			"Name":"Someone on oil place 17",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-1,
+			"TileY":-6
+		},
+		{
+			"Name":"Oil 17 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 17",
+				"Someone on oil place 17"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-1,
+					"TileY":-6,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 17 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 17 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-1,
+					"TileY":-6,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 17 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-1,
+					"TileY":-6,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 18",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":7,
+			"TileY":-8
+		},
+		{
+			"Name":"Someone on oil place 18",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":7,
+			"TileY":-8
+		},
+		{
+			"Name":"Oil 18 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 18",
+				"Someone on oil place 18"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":7,
+					"TileY":-8,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 18 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 18 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":7,
+					"TileY":-8,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 18 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":7,
+					"TileY":-8,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 19",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":10,
+			"TileY":-12
+		},
+		{
+			"Name":"Someone on oil place 19",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":10,
+			"TileY":-12
+		},
+		{
+			"Name":"Oil 19 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 19",
+				"Someone on oil place 19"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":10,
+					"TileY":-12,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 19 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 19 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":10,
+					"TileY":-12,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 19 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":10,
+					"TileY":-12,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 20",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":12,
+			"TileY":-5
+		},
+		{
+			"Name":"Someone on oil place 20",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":12,
+			"TileY":-5
+		},
+		{
+			"Name":"Oil 20 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 20",
+				"Someone on oil place 20"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":12,
+					"TileY":-5,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 20 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 20 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":12,
+					"TileY":-5,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 20 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":12,
+					"TileY":-5,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 21",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-12,
+			"TileY":4
+		},
+		{
+			"Name":"Someone on oil place 21",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-12,
+			"TileY":4
+		},
+		{
+			"Name":"Oil 21 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 21",
+				"Someone on oil place 21"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-12,
+					"TileY":4,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 21 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 21 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-12,
+					"TileY":4,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 21 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-12,
+					"TileY":4,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 22",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-10,
+			"TileY":-2
+		},
+		{
+			"Name":"Someone on oil place 22",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-10,
+			"TileY":-2
+		},
+		{
+			"Name":"Oil 22 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 22",
+				"Someone on oil place 22"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-10,
+					"TileY":-2,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 22 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 22 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-10,
+					"TileY":-2,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 22 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-10,
+					"TileY":-2,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 23",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-9
+		},
+		{
+			"Name":"Someone on oil place 23",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-9
+		},
+		{
+			"Name":"Oil 23 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 23",
+				"Someone on oil place 23"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-9,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 23 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 23 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-9,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 23 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-9,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 24",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-8,
+			"TileY":8
+		},
+		{
+			"Name":"Someone on oil place 24",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-8,
+			"TileY":8
+		},
+		{
+			"Name":"Oil 24 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 24",
+				"Someone on oil place 24"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-8,
+					"TileY":8,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 24 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 24 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-8,
+					"TileY":8,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 24 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-8,
+					"TileY":8,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 25",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-7,
+			"TileY":-5
+		},
+		{
+			"Name":"Someone on oil place 25",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-7,
+			"TileY":-5
+		},
+		{
+			"Name":"Oil 25 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 25",
+				"Someone on oil place 25"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-7,
+					"TileY":-5,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 25 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 25 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-7,
+					"TileY":-5,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 25 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-7,
+					"TileY":-5,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 26",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-7,
+			"TileY":4
+		},
+		{
+			"Name":"Someone on oil place 26",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-7,
+			"TileY":4
+		},
+		{
+			"Name":"Oil 26 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 26",
+				"Someone on oil place 26"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-7,
+					"TileY":4,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 26 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 26 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-7,
+					"TileY":4,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 26 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-7,
+					"TileY":4,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 27",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-7,
+			"TileY":10
+		},
+		{
+			"Name":"Someone on oil place 27",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-7,
+			"TileY":10
+		},
+		{
+			"Name":"Oil 27 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 27",
+				"Someone on oil place 27"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-7,
+					"TileY":10,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 27 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 27 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-7,
+					"TileY":10,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 27 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-7,
+					"TileY":10,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 28",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-4,
+			"TileY":-8
+		},
+		{
+			"Name":"Someone on oil place 28",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-4,
+			"TileY":-8
+		},
+		{
+			"Name":"Oil 28 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 28",
+				"Someone on oil place 28"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-4,
+					"TileY":-8,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 28 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 28 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-4,
+					"TileY":-8,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 28 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-4,
+					"TileY":-8,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 29",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-4,
+			"TileY":3
+		},
+		{
+			"Name":"Someone on oil place 29",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-4,
+			"TileY":3
+		},
+		{
+			"Name":"Oil 29 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 29",
+				"Someone on oil place 29"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-4,
+					"TileY":3,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 29 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 29 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-4,
+					"TileY":3,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 29 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-4,
+					"TileY":3,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 30",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-4,
+			"TileY":9
+		},
+		{
+			"Name":"Someone on oil place 30",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-4,
+			"TileY":9
+		},
+		{
+			"Name":"Oil 30 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 30",
+				"Someone on oil place 30"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-4,
+					"TileY":9,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 30 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 30 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-4,
+					"TileY":9,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 30 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-4,
+					"TileY":9,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 31",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileX":-1,
+			"TileY":4
+		},
+		{
+			"Name":"Someone on oil place 31",
+			"Enabled":false,
+			"Condition":6,
+			"TileX":-1,
+			"TileY":4
+		},
+		{
+			"Name":"Oil 31 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 31",
+				"Someone on oil place 31"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-1,
+					"TileY":4,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 31 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 31 dries up"
+				},
+				{
+					"Type":1,
+					"TileX":-1,
+					"TileY":4,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 31 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileX":-1,
+					"TileY":4,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil at place 32",
+			"Enabled":false,
+			"Condition":50,
+			"OnTerrain":"OilFields",
+			"TileY":12
+		},
+		{
+			"Name":"Someone on oil place 32",
+			"Enabled":false,
+			"Condition":6,
+			"TileY":12
+		},
+		{
+			"Name":"Oil 32 blooms",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Oil at place 32",
+				"Someone on oil place 32"
+			],
+			"Actions":[
+				{
+					"Type":48,
+					"TileY":12,
+					"Text":"OilFields"
+				},
+				{
+					"Type":22,
+					"Trigger":"2.3 Oil 32 dries up"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.3 Oil 32 dries up"
+				},
+				{
+					"Type":1,
+					"TileY":12,
+					"Zoom":17,
+					"Seconds":0.800000011920929
+				},
+				{
+					"Type":49,
+					"Trigger":"Oil news"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil 32 dries up",
+			"Enabled":false,
+			"Condition":21,
+			"Side":0,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":48,
+					"TileY":12,
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"Oil places",
+			"Enabled":false,
+			"Condition":19,
+			"Parts":[
+				"Oil 1 blooms",
+				"Oil 2 blooms",
+				"Oil 3 blooms",
+				"Oil 4 blooms",
+				"Oil 5 blooms",
+				"Oil 6 blooms",
+				"Oil 7 blooms",
+				"Oil 8 blooms",
+				"Oil 9 blooms",
+				"Oil 10 blooms",
+				"Oil 11 blooms",
+				"Oil 12 blooms",
+				"Oil 13 blooms",
+				"Oil 14 blooms",
+				"Oil 15 blooms",
+				"Oil 16 blooms",
+				"Oil 17 blooms",
+				"Oil 18 blooms",
+				"Oil 19 blooms",
+				"Oil 20 blooms",
+				"Oil 21 blooms",
+				"Oil 22 blooms",
+				"Oil 23 blooms",
+				"Oil 24 blooms",
+				"Oil 25 blooms",
+				"Oil 26 blooms",
+				"Oil 27 blooms",
+				"Oil 28 blooms",
+				"Oil 29 blooms",
+				"Oil 30 blooms",
+				"Oil 31 blooms",
+				"Oil 32 blooms"
+			]
+		},
+		{
+			"Name":"2.3 Oil: ours",
+			"Condition":38,
+			"Side":0,
+			"GroundOnly":true,
+			"OnTerrain":"OilFields",
+			"Repeat":true,
+			"Actions":[
+				{
+					"Type":19,
+					"Side":0,
+					"Value":10000,
+					"Mode":1
+				},
+				{
+					"Type":48,
+					"AtUnit":"{unit}",
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil: a Rebel's",
+			"Condition":38,
+			"Side":112,
+			"GroundOnly":true,
+			"OnTerrain":"OilFields",
+			"Repeat":true,
+			"Actions":[
+				{
+					"Type":19,
+					"Side":112,
+					"Value":5000,
+					"Mode":1
+				},
+				{
+					"Type":48,
+					"AtUnit":"{unit}",
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil: a Warlord's",
+			"Condition":38,
+			"Side":113,
+			"GroundOnly":true,
+			"OnTerrain":"OilFields",
+			"Repeat":true,
+			"Actions":[
+				{
+					"Type":19,
+					"Side":113,
+					"Value":5000,
+					"Mode":1
+				},
+				{
+					"Type":48,
+					"AtUnit":"{unit}",
+					"Text":"Sand"
+				}
+			]
+		},
+		{
+			"Name":"2.3 Oil bloom",
+			"Condition":5,
+			"Side":0,
+			"Value":2,
+			"TurnsOf":0,
+			"Repeat":true,
+			"RepeatEvery":3,
+			"Actions":[
+				{
+					"Type":49,
+					"Trigger":"Oil places"
+				}
+			]
+		}
+	]
+}
+}

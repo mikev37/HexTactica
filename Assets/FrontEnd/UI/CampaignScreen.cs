@@ -192,6 +192,11 @@ public class CampaignScreen : MonoBehaviour {
             rt.anchoredPosition = new Vector2(at.x * step.x * (1f + mapGap), at.y * step.y * (1f + mapGap));
         }
 
+        // Missions won before what they unlock was added (or played from a save made before) unlock it now.
+        List<MissionInfo> all = new List<MissionInfo>();
+        foreach (CampaignMap cm in maps) foreach (Mission m in cm.Missions) all.Add(m.Info);
+        CampaignProgress.CatchUp(all);
+
         // The missions, and what the last one played changed.
         CampaignProgress.Outcome result = CampaignProgress.TakePending();
         Mission played = null;
