@@ -203,7 +203,8 @@ in the open": Unit Damaged, Cover Below 2. "Someone walks onto a hill": Unit Mov
 
 **{unit}**: a unit name of `{unit}` in an action (Unit Name, Attack Unit, Camera Focus's On Unit) means the unit the
 trigger fired about: who entered the area, was selected, was hit, fired first. For All Of / Any Of, the first part that
-is met and has one. ("When a grunt comes near the city, the tank attacks *that* grunt.")
+is met and has one. A unit's state (Unit Starving, Out Of Ammo, Out Of Fuel, Cut Off) names the first matching unit in that
+state. ("When a grunt comes near the city, the tank attacks *that* grunt.")
 
 If an action matches nothing, it says so once in the console: no unit to give, no side by that name, no such marker
 prefab. It never fails silently.
@@ -303,9 +304,9 @@ means every unit). The map editor's "All units" list is what you can place on th
 purchases off, the HUD doesn't show gold.
 
 A side can also be barred from units of its own: the player's **Banned Units** (`"bannedUnits"` in its `players` entry:
-comma-separated unit names, a base name covering its faction's versions: "Grunt, Marine"). Its buildings never offer them,
+comma-separated unit names, a base name covering its faction's versions: "Grunt, Marine"; `*` for every unit). Its buildings never offer them,
 to the player or the AI (Building.CanBuild). Act 2's warlords buy no grunts or marines and its peacekeepers no
-conscripts, though both field the Union's kit.
+conscripts, though both field the Union's kit; in 2.4 the warlords' navy is gunboats only and the peacekeepers build nothing.
 
 ## Sides that can't be knocked out
 
