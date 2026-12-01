@@ -110,6 +110,15 @@
   - Dialogue:
     - "Serge Vasiliev: Heh. Bombers. My favorite. These things hit hard, can't be countered from the ground, and can level cities from a distance."
     - "Serge Vasiliev: The only thing that can reliably touch them are fighters and AA guns and missiles. They are even ranged, able to strike beyond the horizon."
+# (Owner, 2026-12-01: fighters allowed again; the script has no line for them here, so these are Claude's. A fighter fires
+# only at aircraft: helicopters, jets and missiles in flight.)
+- name: 2.3 Fighter
+  when: AnyOf
+  Parts: [Fighter built]
+  do:
+  - Dialogue:
+    - "Serge Vasiliev: A fighter. It can't touch anything on the ground, but anything in the air is fair game: jets, helicopters, even missiles in flight."
+    - "Serge Vasiliev: The Warlords have choppers and an airport out here. Keep a fighter up over our boys and their birds stay grounded."
 - name: 2.3 Low on fuel
   when: AnyOf
   Parts: [Fighter low, Bomber low, Transport plane low]
