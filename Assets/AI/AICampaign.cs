@@ -404,6 +404,7 @@ namespace HexTactica.AI {
 
         static List<CampaignObjective> Candidates(AIMap map, AIProfile p) {
             List<CampaignObjective> list = new List<CampaignObjective>();
+            if (p.campaignMaxTurns == 0) return list;   // campaignMaxTurns 0: no campaign objectives at all (the ordinary AI still plays)
             Building home = GameController.HQOf(map.player);
             bool attrition = GameController.gc != null && GameController.gc.rules == RuleSet.Attrition;
 

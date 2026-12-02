@@ -24,7 +24,7 @@ MonoBehaviour:
   fogAggression: 1
   objectiveSpread: 0
   objectiveForceRatio: 3
-  campaignMaxTurns: 1
+  campaignMaxTurns: 0
   campaignReserveShare: 1
   hqDefenseWeight: 1
   capturePull: 0
