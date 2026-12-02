@@ -57,7 +57,7 @@ namespace HexTactica.AI {
         public float objectiveSpread = 0.5f;
         [Tooltip("A task force needs this many times the enemy combat power that could fight where it is going.")]
         public float objectiveForceRatio = 1.1f;
-        [Tooltip("Breadth first: no front further than this many turns away (the slowest unit it needs, riding where a transport can take it) while any objective is nearer. 0: no cutoff.")]
+        [Tooltip("Breadth first: no front further than this many turns away (the slowest unit it needs, riding where a transport can take it) while any objective is nearer. -1: no cutoff. 0: no campaign objectives at all (the ordinary AI still plays).")]
         public int campaignMaxTurns = 3;
         [Tooltip("Campaign: this share of the army's power stays in the reserve: a new task force is taken on only while what is committed stays within the rest.")]
         public float campaignReserveShare = 0.33f;
