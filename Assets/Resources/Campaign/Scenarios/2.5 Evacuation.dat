@@ -19,7 +19,7 @@
 "buildings":[{"x":8,"y":1,"z":-9,"gameobject_name":"HQ(Clone)","personal_name":"Headquarters","type":0,"owner_id":0,"income":2000,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":5,"y":7,"z":-12,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":6,"y":6,"z":-12,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":11,"y":-6,"z":-5,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":11,"y":-5,"z":-6,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":13,"y":0,"z":-13,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":10,"y":2,"z":-12,"gameobject_name":"Runway(Clone)","personal_name":"Runway","type":8,"owner_id":0,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":6,"y":4,"z":-10,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":0,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":7,"y":-2,"z":-5,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":0,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":3,"y":-2,"z":-1,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":0,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":9,"y":3,"z":-12,"gameobject_name":"Airport(Clone)","personal_name":"Airport","type":6,"owner_id":0,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0},{"x":-6,"y":-7,"z":13,"gameobject_name":"HQ(Clone)","personal_name":"Headquarters","type":0,"owner_id":113,"income":2000,"producesSupply":true,"supplyRange":8,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":0,"y":-13,"z":13,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":113,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-13,"y":2,"z":11,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":113,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":6,"y":-13,"z":7,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":113,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-13,"y":6,"z":7,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":113,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-6,"y":-1,"z":7,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":113,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":2,"y":-9,"z":7,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":113,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":4,"y":-7,"z":3,"gameobject_name":"City(Clone)","personal_name":"City","type":2,"owner_id":113,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-9,"y":-1,"z":10,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":113,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":0,"y":-9,"z":9,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":113,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":0,"y":-4,"z":4,"gameobject_name":"Village(Clone)","personal_name":"City","type":2,"owner_id":113,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":113},{"x":-11,"y":10,"z":1,"gameobject_name":"Int. Ops(Clone)","personal_name":"Radar","type":1,"owner_id":112,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":-9,"y":10,"z":-1,"gameobject_name":"Runway(Clone)","personal_name":"Runway","type":8,"owner_id":112,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":-10,"y":9,"z":1,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":112,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":-13,"y":13,"z":0,"gameobject_name":"FOB(Clone)","personal_name":"Forward base","type":10,"owner_id":112,"income":0,"producesSupply":true,"supplyRange":8,"supplies":6,"suppliesMax":6,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":-12,"y":11,"z":1,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":112,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":-11,"y":12,"z":-1,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":112,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":-11,"y":9,"z":2,"gameobject_name":"Bunker(Clone)","personal_name":"Bunker","type":1,"owner_id":112,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":-9,"y":11,"z":-2,"gameobject_name":"Bunker(Clone)","personal_name":"Bunker","type":1,"owner_id":112,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":-5,"y":9,"z":-4,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-2,"y":3,"z":-1,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-6,"y":5,"z":1,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":5,"y":-6,"z":1,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":11,"y":-10,"z":-1,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-10,"y":5,"z":5,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":0,"y":-2,"z":2,"gameobject_name":"Settlement(Clone)","personal_name":"City","type":2,"owner_id":-1,"income":500,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":-1},{"x":-10,"y":11,"z":-1,"gameobject_name":"Airport(Clone)","personal_name":"Airport","type":6,"owner_id":112,"income":1000,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":112},{"x":11,"y":-2,"z":-9,"gameobject_name":"ArmyBase(Clone)","personal_name":"Army Base","type":5,"owner_id":0,"income":0,"producesSupply":false,"supplyRange":0,"supplies":0,"suppliesMax":0,"damageLevel":0,"capturePoints":0,"capturingPlayerId":-1,"hasHome":true,"home_id":0}
 ],
 
-"units":[{"x":-9,"y":10,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Gunship(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":11,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Gunship(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":9,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-13,"y":12,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Truck(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":13,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Truck(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":12,"z":-1,"Strength":6,"Veterancy":0,"personalName":"AN Ride Helo","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":0,"gameobject_name":"Transport Helo(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":8,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-13,"y":11,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":10,"z":2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":13,"z":-2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":11,"z":1,"Strength":6,"Veterancy":0,"personalName":"AN Grunt 2","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":10,"z":1,"Strength":6,"Veterancy":0,"personalName":"AN Grunt 3","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":12,"z":0,"Strength":6,"Veterancy":0,"personalName":"AN Grunt 1","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":9,"z":0,"Strength":6,"Veterancy":0,"personalName":"AN Grunt 4","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":9,"z":2,"Strength":6,"Veterancy":0,"personalName":"AN Ride APC","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"APC(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":11,"z":-2,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"APC(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-3,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-2,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-1,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-5,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-4,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-3,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":-7,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":-6,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":-5,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":0,"y":-8,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":0,"y":-7,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":0,"y":-6,"z":6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-4,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-1,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":-8,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":2,"y":-9,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":1,"y":-12,"z":11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":0,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-6,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":4,"fuel":30,"ammo":6,"gameobject_name":"Tank Rebel Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-8,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":4,"fuel":30,"ammo":6,"gameobject_name":"Tank Rebel Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":-5,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Quad Cannon(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-4,"y":-9,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Quad Cannon(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-3,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-2,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":-7,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":-6,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-6,"z":11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Rebel Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":-8,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Rebel Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":-12,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":2,"gameobject_name":"Rocket Artillery(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-13,"y":1,"z":12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":3,"gameobject_name":"Anti Air Missile Truck(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":2,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":3,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":4,"z":-9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":1,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":2,"z":-9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":5,"z":-12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Gunner Anti Air(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":8,"y":4,"z":-12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Battle Copter(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":1,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":-1,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":4,"y":3,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":6,"y":1,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":0,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":4,"y":4,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":6,"y":2,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":5,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":2,"gameobject_name":"Rocket Artillery(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":3,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":2,"gameobject_name":"Rocket Artillery(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":9,"y":1,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":11,"y":-1,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":9,"y":3,"z":-12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":64,"ammo":2,"gameobject_name":"Bomber(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":4,"z":-11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":9,"y":2,"z":-11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":8,"y":-2,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":7,"z":-12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":3,"y":3,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":0,"z":-5,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0}
+"units":[{"x":-9,"y":10,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Gunship(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":11,"z":-1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Gunship(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":9,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-13,"y":12,"z":1,"Strength":6,"Veterancy":0,"personalName":"AN Ride Truck 1","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Truck(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":13,"z":-1,"Strength":6,"Veterancy":0,"personalName":"AN Ride Truck 2","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Truck(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":12,"z":-1,"Strength":6,"Veterancy":0,"personalName":"AN Ride Helo","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":0,"gameobject_name":"Transport Helo(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":8,"z":1,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-13,"y":11,"z":2,"Strength":6,"Veterancy":0,"personalName":"AN Supply 1","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":10,"z":2,"Strength":6,"Veterancy":0,"personalName":"AN Supply 2","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":13,"z":-2,"Strength":6,"Veterancy":0,"personalName":"AN Supply 3","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":11,"z":1,"Strength":6,"Veterancy":0,"personalName":"AN Grunt 2","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":10,"z":1,"Strength":6,"Veterancy":0,"personalName":"AN Grunt 3","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-12,"y":12,"z":0,"Strength":6,"Veterancy":0,"personalName":"AN Grunt 1","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":9,"z":0,"Strength":6,"Veterancy":0,"personalName":"AN Grunt 4","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Union Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-11,"y":9,"z":2,"Strength":6,"Veterancy":0,"personalName":"AN Ride APC","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"APC(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-9,"y":11,"z":-2,"Strength":6,"Veterancy":0,"personalName":"AN Ride APC 2","active":true,"owner_id":112,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"APC(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-3,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-2,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-1,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-5,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-4,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-3,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":-7,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":-6,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":-5,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":0,"y":-8,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":0,"y":-7,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":0,"y":-6,"z":6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Rebel(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-4,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-1,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-2,"y":-8,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":2,"y":-9,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":1,"y":-12,"z":11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-10,"y":0,"z":10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies Cache(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-7,"y":-6,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":4,"fuel":30,"ammo":6,"gameobject_name":"Tank Rebel Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-8,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":4,"fuel":30,"ammo":6,"gameobject_name":"Tank Rebel Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-8,"y":-5,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Quad Cannon(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-4,"y":-9,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Quad Cannon(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-3,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-6,"y":-2,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":-7,"z":8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":-6,"z":7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":5,"fuel":30,"ammo":6,"gameobject_name":"Recon Technical Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-5,"y":-6,"z":11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Rebel Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":-8,"z":9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Rebel Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-1,"y":-12,"z":13,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":2,"gameobject_name":"Rocket Artillery(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":-13,"y":1,"z":12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":113,"supplies":3,"fuel":30,"ammo":3,"gameobject_name":"Anti Air Missile Truck(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":2,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":3,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":4,"z":-9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":1,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":2,"z":-9,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":5,"z":-12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Gunner Anti Air(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":8,"y":4,"z":-12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Battle Copter(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":1,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":-1,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":4,"y":3,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":6,"y":1,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"IFV Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":0,"z":-7,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Grunt Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":4,"y":4,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":6,"y":2,"z":-8,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Recon Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":5,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":2,"gameobject_name":"Rocket Artillery(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":3,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":2,"gameobject_name":"Rocket Artillery(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":9,"y":1,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":11,"y":-1,"z":-10,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Tank Federation Variant(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":9,"y":3,"z":-12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":64,"ammo":2,"gameobject_name":"Bomber(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":7,"y":4,"z":-11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":9,"y":2,"z":-11,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":8,"y":-2,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":7,"z":-12,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":3,"y":3,"z":-6,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0},{"x":5,"y":0,"z":-5,"Strength":6,"Veterancy":0,"personalName":"","active":true,"owner_id":0,"supplies":3,"fuel":30,"ammo":6,"gameobject_name":"Supplies(Clone)","transporterIndexPlusOne":0,"suppressed":0}
 ]
 ,
 "description":"With the warlords defeated and Mado united, the remnants of the Allied Nations peacekeeping force are finally withdrawing. We have a mandate from the president to secure the interior of the country and replace them before the rebels can seize their equipment.",
@@ -170,7 +170,19 @@
 			]
 		},
 		{
-			"Name":"AN's first turn boarding",
+			"Name":"AN waits",
+			"Condition":21,
+			"Side":112,
+			"Actions":[
+				{
+					"Type":23,
+					"UnitSide":112,
+					"Value":0
+				}
+			]
+		},
+		{
+			"Name":"AN Loads",
 			"Condition":5,
 			"Side":112,
 			"Actions":[
@@ -201,6 +213,994 @@
 					"UnitTag":"AN Grunt 4",
 					"Target":"AN Ride APC",
 					"Force":true
+				},
+				{
+					"Type":26,
+					"UnitSide":112,
+					"UnitTag":"AN Supply 1",
+					"Target":"AN Ride Truck 1",
+					"Force":true
+				},
+				{
+					"Type":26,
+					"UnitSide":112,
+					"UnitTag":"AN Supply 3",
+					"Target":"AN Ride Truck 2",
+					"Force":true
+				},
+				{
+					"Type":26,
+					"UnitSide":112,
+					"UnitTag":"AN Supply 2",
+					"Target":"AN Ride APC 2",
+					"Force":true
+				}
+			]
+		},
+		{
+			"Name":"creep 1",
+			"Condition":21,
+			"Side":112,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-13,
+					"TileY":13,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":-9,
+					"TileY":9,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 2",
+			"Condition":21,
+			"Side":112,
+			"Count":2,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-12,
+					"TileY":12,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":-8,
+					"TileY":8,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 3",
+			"Condition":21,
+			"Side":112,
+			"Count":3,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-11,
+					"TileY":11,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":-7,
+					"TileY":7,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 4",
+			"Condition":21,
+			"Side":112,
+			"Count":4,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-10,
+					"TileY":10,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":-6,
+					"TileY":6,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 5",
+			"Condition":21,
+			"Side":112,
+			"Count":5,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-9,
+					"TileY":9,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":-5,
+					"TileY":5,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 6",
+			"Condition":21,
+			"Side":112,
+			"Count":6,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-8,
+					"TileY":8,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":-4,
+					"TileY":4,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 7",
+			"Condition":21,
+			"Side":112,
+			"Count":7,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-7,
+					"TileY":7,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":-3,
+					"TileY":3,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 8",
+			"Condition":21,
+			"Side":112,
+			"Count":8,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-6,
+					"TileY":6,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":-2,
+					"TileY":2,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 9",
+			"Condition":21,
+			"Side":112,
+			"Count":9,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-5,
+					"TileY":5,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":-1,
+					"TileY":1,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 10",
+			"Condition":21,
+			"Side":112,
+			"Count":10,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-4,
+					"TileY":4,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 11",
+			"Condition":21,
+			"Side":112,
+			"Count":11,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-3,
+					"TileY":3,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":1,
+					"TileY":-1,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 12",
+			"Condition":21,
+			"Side":112,
+			"Count":12,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-2,
+					"TileY":2,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":2,
+					"TileY":-2,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 13",
+			"Condition":21,
+			"Side":112,
+			"Count":13,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-1,
+					"TileY":1,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":3,
+					"TileY":-3,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 14",
+			"Condition":21,
+			"Side":112,
+			"Count":14,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":4,
+					"TileY":-4,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 15",
+			"Condition":21,
+			"Side":112,
+			"Count":15,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":1,
+					"TileY":-1,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":5,
+					"TileY":-5,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 16",
+			"Condition":21,
+			"Side":112,
+			"Count":16,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":2,
+					"TileY":-2,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":6,
+					"TileY":-6,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 17",
+			"Condition":21,
+			"Side":112,
+			"Count":17,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":3,
+					"TileY":-3,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":7,
+					"TileY":-7,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 18",
+			"Condition":21,
+			"Side":112,
+			"Count":18,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":4,
+					"TileY":-4,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":8,
+					"TileY":-8,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 19",
+			"Condition":21,
+			"Side":112,
+			"Count":19,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":5,
+					"TileY":-5,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":9,
+					"TileY":-9,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 20",
+			"Condition":21,
+			"Side":112,
+			"Count":20,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":6,
+					"TileY":-6,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":10,
+					"TileY":-10,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 21",
+			"Condition":21,
+			"Side":112,
+			"Count":21,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":7,
+					"TileY":-7,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":11,
+					"TileY":-11,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 22",
+			"Condition":21,
+			"Side":112,
+			"Count":22,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":8,
+					"TileY":-8,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":11,
+					"TileY":-12,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 23",
+			"Condition":21,
+			"Side":112,
+			"Count":23,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":9,
+					"TileY":-9,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":11,
+					"TileY":-13,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 24",
+			"Condition":21,
+			"Side":112,
+			"Count":24,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":10,
+					"TileY":-10,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":11,
+					"TileY":-13,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 25",
+			"Condition":21,
+			"Side":112,
+			"Count":25,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":11,
+					"TileY":-11,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":11,
+					"TileY":-13,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 26",
+			"Condition":21,
+			"Side":112,
+			"Count":26,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":11,
+					"TileY":-12,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":11,
+					"TileY":-13,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
+				}
+			]
+		},
+		{
+			"Name":"creep 27",
+			"Condition":21,
+			"Side":112,
+			"Count":27,
+			"Actions":[
+				{
+					"Type":41,
+					"On":false,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":11,
+					"TileY":-13,
+					"Radius":2,
+					"MarkerId":"creep",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"On":false,
+					"MarkerId":"creep ahead",
+					"Side":112
+				},
+				{
+					"Type":42,
+					"TileX":11,
+					"TileY":-13,
+					"Radius":2,
+					"MarkerId":"creep ahead",
+					"Side":112
 				}
 			]
 		},
