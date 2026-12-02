@@ -170,10 +170,9 @@
 			]
 		},
 		{
-			"Name":"AN's day 1 boarding",
+			"Name":"AN's first turn boarding",
 			"Condition":5,
 			"Side":112,
-			"Value":1,
 			"Actions":[
 				{
 					"Type":26,
