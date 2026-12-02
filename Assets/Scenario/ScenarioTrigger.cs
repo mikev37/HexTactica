@@ -113,6 +113,8 @@ public enum TriggerCondition {
     EndTurnAsked = 49,
     /// <summary>Now: at least Count tiles within Radius of the tile are of a terrain named in On Terrain (comma-separated): "the oil is still there", "this place is sand (no oil on it)".</summary>
     TerrainIs = 50,
+    /// <summary>At least Count units matching the unit filter are trapped: standing in AI no-go ground (the side's AI No-Go Zone) with no tile they could move to outside it ("we're cut off"). Count times.</summary>
+    UnitTrapped = 51,
 }
 
 /// <summary>What a trigger does. Saved by number: append only (see the top of this file).</summary>

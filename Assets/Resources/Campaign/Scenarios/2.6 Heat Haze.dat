@@ -317,8 +317,7 @@
 				},
 				{
 					"Type":8,
-					"TileX":-7,
-					"TileY":10,
+					"TileX":3,
 					"Side":0,
 					"UnitKind":"Anna",
 					"UnitTag":"Anna"
@@ -333,7 +332,7 @@
 					"Lines":[
 						{
 							"Character":"Anna Casual",
-							"Text":"Not only do I have extended range, I can detect hidden units from 2 tiles away. Keep me safe, I'm getting close to a lead."
+							"Text":"Keep me safe, I'm getting close to a lead."
 						}
 					]
 				},
@@ -356,6 +355,22 @@
 						{
 							"Character":"Anna Casual",
 							"Text":"I'll get a good viewpoint from this mountain."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.6 Anna selected",
+			"Condition":26,
+			"Side":0,
+			"UnitTag":"Anna",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"Not only do I have extended range, I can detect hidden units from 2 tiles away."
 						}
 					]
 				}

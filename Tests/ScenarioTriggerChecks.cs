@@ -260,6 +260,16 @@ public static partial class Scenarios {
              },
              "The scenario functions added for Act 1's playtest: Unit Killed's How (in action, starved); Unit Moved outside an area; Units At Most counting only units in sight; Building Damaged (half its health gone); Unload Proposed (a unit picked in its transport's panel); Unit Moved not counting boarding or riding; Bonus Stars (-1 and +2: one more star in the rating, a star taken from a perfect result); Reveal Area (the ground shown through the fog past the end of the turn, then hidden by name); Highlight UI (the hook told the panel's name); a trigger switched on after its click was made counts the click (the unit already selected); the dialogue box's Next while a later Dialogue of the same trigger is to come, Close at the last; the script holds an AI while its actions run; the camera on a unit that has died goes where it fell; Briefing: its marker shown under the briefing, its line not said, never fired in play; Unit Cut Off keeps its real reading while a move's preview is on the board.");
         n++;
+        make("script-unit-trapped", "scriptUnitTrapped", (a, o) => {
+                 Put("Grunt", a, 0, 0); Put("Grunt", a, 6, 0);
+                 Script(Trig("Zone", TriggerCondition.LevelStart, null,
+                             Act(TriggerActionType.AINoGoZone, x => { x.Side = Blue; x.TileX = 0; x.TileY = 0; x.Radius = 3; x.MarkerId = "zone"; x.On = true; })),
+                        Trig("Cut off", TriggerCondition.UnitTrapped, t => { t.Side = Blue; },
+                             Act(TriggerActionType.Dialogue, x => { x.Lines.Add(new DialogueLine { Character = "Anna", Text = "Cut off." }); })),
+                        Trig("Both cut off", TriggerCondition.UnitTrapped, t => { t.Side = Blue; t.Count = 2; },
+                             Act(TriggerActionType.Dialogue, x => { x.Lines.Add(new DialogueLine { Character = "Anna", Text = "Both." }); })));
+             },
+             "A unit trapped: standing in its side's AI no-go ground with no tile it can end its move on outside it (Unit Trapped). A grunt in a radius-3 no-go zone with its whole reach inside it counts; a grunt outside, with ground to go to, does not; so Cut off fires once and Both cut off (two needed) never does.");
         make("script-new-functions-2", "scriptNewFunctions2", (a, o) => {
                  Put("Grunt", o, 0, 0); Put("Tank", a, 2, 0); Put("Grunt", a, -3, 3); Put("Truck", a, -4, 3); Put("Grunt", o, 4, -2); Put("Tank", a, 6, -2);
                  Put("Grunt", a, 6, 1); Put("Grunt", a, 7, 0); Put("Grunt", o, 4, 3); Put("Grunt", a, -6, 0); Put("Supplies", o, -2, 5); Put("Artillery", a, 0, -4); Put("Supplies", a, -1, 6);
@@ -1263,6 +1273,16 @@ public static partial class Scenarios {
                 ScenarioGame.CameraFocusHook = null; ScenarioGame.HighlightUIHook = null;
                 detail = string.Join("; ", r.ToArray());
                 return brief && first && last && waiting && released && caught && stars && rating && lit == "TransportPanel" && shown && kept && how && cam && hidden && seen && off && wrecked && picked && rode && lifted && keptReading && never;
+            }
+            case "scriptUnitTrapped": {
+                Unit trapped = Rig.At(0, 0).occupier, free = Rig.At(6, 0).occupier;
+                Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };
+                settle();
+                bool trappedOk = ScenarioGame.Trapped(trapped);
+                bool freeOk = !ScenarioGame.Trapped(free);
+                bool fired = Fired(s, "Cut off") == 1 && Fired(s, "Both cut off") == 0;
+                detail = "trapped in the zone with no way out " + trappedOk + "; free outside it " + freeOk + "; Cut off fired once, Both cut off not " + fired;
+                return trappedOk && freeOk && fired;
             }
             case "scriptNewFunctions2": {
                 Unit victim = Rig.At(0, 0).occupier, tank = Rig.At(2, 0).occupier, rider = Rig.At(-3, 3).occupier, lorry = Rig.At(-4, 3).occupier;
