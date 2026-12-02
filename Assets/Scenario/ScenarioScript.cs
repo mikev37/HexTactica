@@ -390,6 +390,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerCondition.UnitOutOfAmmo: return ScenarioGame.CountUnits(uf, u => u.OutOfAmmo) >= count;
             case TriggerCondition.UnitOutOfFuel: return ScenarioGame.CountUnits(uf, u => u.OutOfFuel) >= count;
             case TriggerCondition.UnitLowOnFuel: { int pc = t.Value; return ScenarioGame.CountUnits(uf, u => ScenarioGame.LowOnFuel(u, pc)) >= count; }
+            case TriggerCondition.UnitTrapped: return ScenarioGame.CountUnits(uf, ScenarioGame.Trapped) >= count;
             case TriggerCondition.UnitCutOff: {
                 // A move previewed on the board publishes its what-if supply: the real reading is kept until it is gone.
                 if (SupplyNetwork.Previewing) return t.CutOffMet;

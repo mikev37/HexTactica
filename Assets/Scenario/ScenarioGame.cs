@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using HexTactica.AI;
 
 /// <summary>Which units a trigger or action means: whose, what kind, what name, where.</summary>
 public struct UnitFilter {
@@ -456,6 +457,21 @@ public static class ScenarioGame {
 
     /// <summary>Standing (or carried) outside its side's supply.</summary>
     public static bool CutOff(Unit u) { HexTile t = u.RealTile; return t != null && u.owner != null && !t.isSupplied(u.owner); }
+
+    /// <summary>
+    /// Trapped: standing in its side's AI no-go ground, with no tile it could end its move on (free, and it can reach it)
+    /// outside that ground. Its own tile is not counted (it can stay there only if that is outside the no-go).
+    /// </summary>
+    public static bool Trapped(Unit u) {
+        HexTile start = u.RealTile;
+        AIPlayer ai = u.owner == null ? null : u.owner.GetComponent<AIPlayer>();
+        AIGuide g = start == null || ai == null ? null : ai.guidance;   // (the side's guidance, between its turns too)
+        if (g == null || !g.InNoGo(start)) return false;
+        HexGenerator.forAllTiles(x => { x.G = 0; x.parent = null; return 0; });
+        foreach (HexTile t in start.CheckMovementRange(u))
+            if (t != start && t.CanEndTurnHere(u) && (t.occupier == null || t.occupier == u) && !g.InNoGo(t)) return false;
+        return true;
+    }
 
     // ------------------------------------------------------------------ actions
 

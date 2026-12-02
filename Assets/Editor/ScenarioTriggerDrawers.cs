@@ -36,6 +36,7 @@ static class TriggerFields {
             case TriggerCondition.UnitOutOfAmmo:
             case TriggerCondition.UnitOutOfFuel:
             case TriggerCondition.UnitCutOff: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Count" };
+            case TriggerCondition.UnitTrapped: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Count" };
             case TriggerCondition.Ambush:
             case TriggerCondition.UnitMoved: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "GroundOnly", "Count" };
             case TriggerCondition.UnitDamaged: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "LostAtLeast", "Count" };

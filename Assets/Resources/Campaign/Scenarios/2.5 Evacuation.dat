@@ -1375,6 +1375,25 @@
 			]
 		},
 		{
+			"Name":"2.5 Cut off",
+			"Condition":51,
+			"Side":112,
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"AN Peacekeeper",
+							"Text":"We're cut off!"
+						},
+						{
+							"Character":"Marek Kovac",
+							"Text":"Don't Panic. Just advance slowly to the exit objective."
+						}
+					]
+				}
+			]
+		},
+		{
 			"Name":"2.5 Extracted",
 			"Condition":1,
 			"Side":112,
