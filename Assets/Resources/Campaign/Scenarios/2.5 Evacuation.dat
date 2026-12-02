@@ -219,6 +219,19 @@
 			]
 		},
 		{
+			"Name":"Peacekeepers' income zeroed",
+			"Condition":21,
+			"Side":112,
+			"Repeat":true,
+			"Actions":[
+				{
+					"Type":19,
+					"Side":112,
+					"Value":0
+				}
+			]
+		},
+		{
 			"Name":"creep 1",
 			"Condition":21,
 			"Side":112,
