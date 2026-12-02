@@ -77,7 +77,6 @@ namespace HexTactica.Multiplayer {
         /// <summary>The lobby's name: the scenario's at first, the host's to change until the game starts.</summary>
         public string name = "";
         public string host = "";
-        public string hostName = "";
         public MpState state = MpState.Lobby;
         /// <summary>The game's version on the host's device (Application.version): a device with another does not join.</summary>
         public string appVersion = "";
@@ -117,7 +116,7 @@ namespace HexTactica.Multiplayer {
 
         public string ToJson() {
             JSONObject j = new JSONObject(JSONObject.Type.Object);
-            j.AddField("code", code); j.AddField("epoch", epoch); j.AddField("name", name); j.AddField("host", host); j.AddField("hostName", hostName);
+            j.AddField("code", code); j.AddField("epoch", epoch); j.AddField("name", name); j.AddField("host", host);
             j.AddField("state", (int)state); j.AddField("appVersion", appVersion);
             JSONObject sl = new JSONObject(JSONObject.Type.Array); foreach (MpSlot s in slots) sl.Add(s.ToJson()); j.AddField("slots", sl);
             JSONObject ms = new JSONObject(JSONObject.Type.Array); foreach (MpMember m in members) ms.Add(m.ToJson()); j.AddField("members", ms);
@@ -136,7 +135,7 @@ namespace HexTactica.Multiplayer {
             JSONObject j = new JSONObject(text);
             if (j.GetField("code") == null) return null;
             MpGame g = new MpGame {
-                code = MpJson.Str(j, "code"), epoch = MpJson.Str(j, "epoch"), name = MpJson.Str(j, "name"), host = MpJson.Str(j, "host"), hostName = MpJson.Str(j, "hostName"),
+                code = MpJson.Str(j, "code"), epoch = MpJson.Str(j, "epoch"), name = MpJson.Str(j, "name"), host = MpJson.Str(j, "host"),
                 state = (MpState)MpJson.Int(j, "state"), appVersion = MpJson.Str(j, "appVersion"),
                 turnSeconds = MpJson.Int(j, "turnSeconds"), fog = MpJson.Bool(j, "fog"), purchases = MpJson.Bool(j, "purchases"),
                 specialUnits = MpJson.Bool(j, "specialUnits"), allies = MpJson.Bool(j, "allies"),
@@ -169,7 +168,6 @@ namespace HexTactica.Multiplayer {
     /// <summary>One entry of a networked game's log: what one device added in one go, in order.</summary>
     public class MpEntry {
         public int n;
-        public string by = "";
         public string kind = MpEntryKind.Orders;
         /// <summary>When it was written (the writer's clock, UTC).</summary>
         public string at = "";
@@ -177,12 +175,12 @@ namespace HexTactica.Multiplayer {
 
         public JSONObject ToJson() {
             JSONObject j = new JSONObject(JSONObject.Type.Object);
-            j.AddField("n", n); j.AddField("by", by); j.AddField("kind", kind); j.AddField("at", at);
+            j.AddField("n", n); j.AddField("kind", kind); j.AddField("at", at);
             JSONObject ls = new JSONObject(JSONObject.Type.Array); foreach (string l in lines) ls.Add(l); j.AddField("lines", ls);
             return j;
         }
         public static MpEntry FromJson(JSONObject j) {
-            MpEntry e = new MpEntry { n = MpJson.Int(j, "n"), by = MpJson.Str(j, "by"), kind = MpJson.Str(j, "kind"), at = MpJson.Str(j, "at") };
+            MpEntry e = new MpEntry { n = MpJson.Int(j, "n"), kind = MpJson.Str(j, "kind"), at = MpJson.Str(j, "at") };
             foreach (JSONObject l in MpJson.List(j, "lines")) e.lines.Add(l.stringValue ?? "");
             return e;
         }

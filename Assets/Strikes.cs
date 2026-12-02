@@ -22,8 +22,6 @@ public class Strike {
     public bool splash;
     /// <summary>Not hit by it (the splash of a shot: the unit that fired, and the one it fired on).</summary>
     public Unit spareA, spareB;
-    /// <summary>The round it was fired in.</summary>
-    public int day;
     /// <summary>The other sides that saw it launched: they saw the unit that fired it as it fired (FogOfWar.Sees), or had a
     /// unit within its launchSeenWithin. Filled before it goes in the air, never changed after. Only the hostile ones among
     /// them know it is coming (Strikes.KnownTo); every one is warned on screen (LaunchWarning).</summary>
@@ -79,7 +77,6 @@ public struct StrikeData {
     public string kind;
     public int strength, veterancy, attackBonus;
     public int fromX, fromY, x, y;
-    public int day;
     /// <summary>The ids of the enemy sides that saw it launched, comma separated ("" none: a file from before this was kept).</summary>
     public string seenBy;
 
@@ -89,7 +86,6 @@ public struct StrikeData {
         strength = s.strength; veterancy = s.veterancy; attackBonus = s.attackBonus;
         fromX = s.from != null ? s.from.x : 0; fromY = s.from != null ? s.from.y : 0;
         x = s.target != null ? s.target.x : 0; y = s.target != null ? s.target.y : 0;
-        day = s.day;
         List<string> ids = new List<string>();
         foreach (Player p in s.seenBy) if (p != null) ids.Add(p.id.ToString(System.Globalization.CultureInfo.InvariantCulture));
         seenBy = string.Join(",", ids.ToArray());
@@ -107,7 +103,7 @@ public struct StrikeData {
             return null;
         }
         Strike s = new Strike { owner = p, kind = kind, weapon = prefab, strength = strength, veterancy = veterancy, attackBonus = attackBonus,
-                                from = HexGenerator.hg.get(fromX, fromY, -fromX - fromY), target = to, day = day };
+                                from = HexGenerator.hg.get(fromX, fromY, -fromX - fromY), target = to };
         foreach (string id in (seenBy ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) {
             long n;
             if (!long.TryParse(id.Trim(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out n)) continue;
@@ -262,8 +258,8 @@ public static class Strikes {
             for (int i = 0; i < now.Length; i++) {
                 StrikeData d = new StrikeData(now[i]);
                 sb.Append(i > 0 ? "," : "").Append(string.Format(inv,
-                    "\n{{\"owner_id\":{0},\"kind\":\"{1}\",\"strength\":{2},\"veterancy\":{3},\"attackBonus\":{4},\"fromX\":{5},\"fromY\":{6},\"x\":{7},\"y\":{8},\"day\":{9},\"seenBy\":\"{10}\"}}",
-                    d.owner_id, (d.kind ?? "").Replace("\\", "/").Replace("\"", "'"), d.strength, d.veterancy, d.attackBonus, d.fromX, d.fromY, d.x, d.y, d.day, d.seenBy));
+                    "\n{{\"owner_id\":{0},\"kind\":\"{1}\",\"strength\":{2},\"veterancy\":{3},\"attackBonus\":{4},\"fromX\":{5},\"fromY\":{6},\"x\":{7},\"y\":{8},\"seenBy\":\"{9}\"}}",
+                    d.owner_id, (d.kind ?? "").Replace("\\", "/").Replace("\"", "'"), d.strength, d.veterancy, d.attackBonus, d.fromX, d.fromY, d.x, d.y, d.seenBy));
             }
             sb.Append("\n]");
         }
@@ -341,8 +337,7 @@ public static class Strikes {
         Building atk = Building.GarrisonFor(u, from);
         return new Strike {
             owner = u.owner, kind = GameController.UnitName(u), weapon = u, strength = u.Strength, veterancy = u.Veterancy,
-            attackBonus = atk != null ? atk.attackBonus : 0, from = from, target = target,
-            day = GameController.gc != null ? GameController.gc.days : 0
+            attackBonus = atk != null ? atk.attackBonus : 0, from = from, target = target
         };
     }
 

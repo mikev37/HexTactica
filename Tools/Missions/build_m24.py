@@ -41,9 +41,9 @@ T = {(t["x"], t["y"]): t for t in d["tiles"]}
 assert T[REBEL_HQ]["terrain"] in ("Sand", "Barrens") and not any((b["x"], b["y"]) == REBEL_HQ for b in d["buildings"])
 
 # ---------------------------------------------------------------- the Rebels' HQ, a village to look at (1.8's Hideout: it supplies)
-# (Its fields as the Hideout prefab has them, as 1.8's: an HQ's type, the village's income, supply out to 8.)
+# (Only the fields the game reads: the Hideout prefab gives its type, income and supply range.)
 hide = {"x": REBEL_HQ[0], "y": REBEL_HQ[1], "z": -REBEL_HQ[0] - REBEL_HQ[1], "gameobject_name": "Hideout(Clone)", "personal_name": "Village",
-        "type": 0, "owner_id": REBELS, "income": 500, "producesSupply": True, "supplyRange": 8, "supplies": 0, "suppliesMax": 0,
+        "owner_id": REBELS, "supplies": 0,
         "damageLevel": 0, "capturePoints": 0, "capturingPlayerId": -1, "hasHome": True, "home_id": REBELS}
 d["buildings"].append(hide)
 assert S.bkind(hide) == "Hideout", S.bkind(hide)

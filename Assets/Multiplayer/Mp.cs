@@ -205,7 +205,7 @@ namespace HexTactica.Multiplayer {
                 if (was.game != null && !was.game.Finished) continue;   // in use
                 MpGame g = new MpGame {
                     code = code, epoch = Guid.NewGuid().ToString("N").Substring(0, 8), name = string.IsNullOrEmpty(name) ? "Game" : name,
-                    host = Me, hostName = PlayerName, appVersion = Application.version, state = MpState.Lobby
+                    host = Me, appVersion = Application.version, state = MpState.Lobby
                 };
                 g.members.Add(new MpMember { id = Me, name = PlayerName });
                 MpWritten sc = await Store.Write(DataId(g), KeyScenario(g), scenarioText ?? "", null);
@@ -449,7 +449,7 @@ namespace HexTactica.Multiplayer {
             MpValue was; got.TryGetValue(key, out was);
             List<MpEntry> chunk = was != null ? MpEntry.ChunkFromJson(was.value) : new List<MpEntry>();
             if (c * size + chunk.Count != expected) return new MpResult { conflict = true };
-            chunk.Add(new MpEntry { n = expected, by = Me, kind = kind, at = MpJson.Now(), lines = lines ?? new List<string>() });
+            chunk.Add(new MpEntry { n = expected, kind = kind, at = MpJson.Now(), lines = lines ?? new List<string>() });
             MpWritten w = await Store.Write(DataId(g), key, MpEntry.ChunkToJson(chunk), was != null ? was.writeLock : null);
             if (w.conflict) return new MpResult { conflict = true };
             if (!w.ok) return MpResult.Fail(LastError = w.error ?? "Could not write to the game store.");

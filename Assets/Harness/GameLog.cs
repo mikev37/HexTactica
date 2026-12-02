@@ -587,9 +587,8 @@ namespace HexTactica.Harness {
                     if (!first) sb.Append(',');
                     first = false;
                     sb.Append(string.Format(CultureInfo.InvariantCulture,
-                        "\n{{\"x\":{0},\"y\":{1},\"z\":{2},\"gameobject_name\":{3},\"personal_name\":{4},\"type\":{5},\"owner_id\":{6},\"income\":{7},\"producesSupply\":{8},\"supplyRange\":{9},\"supplies\":{10},\"suppliesMax\":{11},\"damageLevel\":{12},\"capturePoints\":{13},\"capturingPlayerId\":{14}}}",
-                        bd.x, bd.y, bd.z, Q(bd.gameobject_name), Q(bd.personal_name), bd.type, bd.owner_id, bd.income, bd.producesSupply ? "true" : "false",
-                        bd.supplyRange, bd.supplies, bd.suppliesMax, bd.damageLevel, bd.capturePoints, bd.capturingPlayerId));
+                        "\n{{\"x\":{0},\"y\":{1},\"z\":{2},\"gameobject_name\":{3},\"personal_name\":{4},\"owner_id\":{5},\"supplies\":{6},\"damageLevel\":{7},\"capturePoints\":{8},\"capturingPlayerId\":{9}}}",
+                        bd.x, bd.y, bd.z, Q(bd.gameobject_name), Q(bd.personal_name), bd.owner_id, bd.supplies, bd.damageLevel, bd.capturePoints, bd.capturingPlayerId));
                 }
                 sb.Append("\n]");
             }

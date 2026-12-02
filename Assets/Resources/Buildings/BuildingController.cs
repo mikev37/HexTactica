@@ -97,13 +97,8 @@ public struct BuildingData {
     public int x, y, z;
     public string gameobject_name;
     public string personal_name;
-    public int type;
     public long owner_id;
-    public int income;
-    public bool producesSupply;
-    public int supplyRange;
     public int supplies;
-    public int suppliesMax;
     /// <summary>Health the building has lost (older saves: always 0).</summary>
     public int damageLevel;
     public int capturePoints;
@@ -118,13 +113,8 @@ public struct BuildingData {
         z = b.tile != null ? b.tile.z : 0;
         gameobject_name = b.gameObject.name;
         personal_name = b.personal_name;
-        type = (int)b.type;
         owner_id = b.owner != null ? b.owner.id : -1;
-        income = b.income;
-        producesSupply = b.producesSupply;
-        supplyRange = b.supplyRange;
         supplies = b.supplies;
-        suppliesMax = b.suppliesMax;
         damageLevel = b.damage;
         capturePoints = b.capturePoints;
         capturingPlayerId = b.capturingPlayer != null ? b.capturingPlayer.id : -1;

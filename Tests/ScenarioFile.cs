@@ -158,8 +158,8 @@ public static class ScenarioFile {
             f = false;
             long oid = b.owner != null ? b.owner.id : -1;
             long cid = b.capturingPlayer != null ? b.capturingPlayer.id : -1;
-            sb.Append(string.Format("\n{{\"x\":{0},\"y\":{1},\"z\":{2},\"gameobject_name\":\"{3}\",\"personal_name\":\"{4}\",\"type\":{5},\"owner_id\":{6},\"income\":{7},\"producesSupply\":{8},\"supplyRange\":{9},\"supplies\":{10},\"suppliesMax\":{11},\"damageLevel\":0,\"capturePoints\":{12},\"capturingPlayerId\":{13}}}",
-                b.tile.x, b.tile.y, b.tile.z, b.name.Replace("(Clone)", ""), b.personal_name, (int)b.type, oid, b.income, b.producesSupply ? "true" : "false", b.supplyRange, b.supplies, b.suppliesMax, b.capturePoints, cid));
+            sb.Append(string.Format("\n{{\"x\":{0},\"y\":{1},\"z\":{2},\"gameobject_name\":\"{3}\",\"personal_name\":\"{4}\",\"owner_id\":{5},\"supplies\":{6},\"damageLevel\":0,\"capturePoints\":{7},\"capturingPlayerId\":{8}}}",
+                b.tile.x, b.tile.y, b.tile.z, b.name.Replace("(Clone)", ""), b.personal_name, oid, b.supplies, b.capturePoints, cid));
         }
         sb.Append("\n],\n\"units\":[");
         f = true;
@@ -283,7 +283,6 @@ public static class ScenarioFile {
             int n;
             if (b.ContainsKey("capturePoints") && int.TryParse(b["capturePoints"], out n) && (n > 0 || owner == null)) made.capturePoints = n;
             if (b.ContainsKey("supplies") && int.TryParse(b["supplies"], out n)) made.supplies = n;
-            if (b.ContainsKey("income") && int.TryParse(b["income"], out n)) made.income = n;   // (as the game's loader: a board saved in play keeps what it was earning)
             long cid = b.ContainsKey("capturingPlayerId") ? long.Parse(b["capturingPlayerId"]) : -1;
             made.capturingPlayer = sideOf(cid);
         }
@@ -369,7 +368,7 @@ public static class ScenarioFile {
         foreach (Dictionary<string, string> s in Array(json, Strikes.FileKey)) {
             Func<string, int> n = k => { int v; return s.ContainsKey(k) && int.TryParse(s[k], out v) ? v : 0; };
             new StrikeData { owner_id = s.ContainsKey("owner_id") ? long.Parse(s["owner_id"]) : -1, kind = s.ContainsKey("kind") ? s["kind"] : "", strength = n("strength"), veterancy = n("veterancy"),
-                             attackBonus = n("attackBonus"), fromX = n("fromX"), fromY = n("fromY"), x = n("x"), y = n("y"), day = n("day"),
+                             attackBonus = n("attackBonus"), fromX = n("fromX"), fromY = n("fromY"), x = n("x"), y = n("y"),
                              seenBy = s.ContainsKey("seenBy") ? s["seenBy"] : "" }.Load();
         }
         foreach (Dictionary<string, string> s in Array(json, Strikes.LitKey)) {

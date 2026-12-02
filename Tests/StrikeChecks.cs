@@ -55,7 +55,7 @@ public static partial class Scenarios {
             Put("Grunt", a, -4, 0);
             if (incoming > 0) {
                 Unit prefab = PrefabLoader.Load("Missile");
-                Strike s = new Strike { owner = a, kind = "Missile", weapon = prefab, strength = 6, from = Rig.At(-4, 0), target = Rig.At(3, 0), day = 1 };
+                Strike s = new Strike { owner = a, kind = "Missile", weapon = prefab, strength = 6, from = Rig.At(-4, 0), target = Rig.At(3, 0) };
                 if (incoming == 1) s.seenBy.Add(o);
                 Strikes.Add(s);
             }
@@ -125,7 +125,9 @@ public static partial class Scenarios {
     static bool StrikeCheck(ScenarioFile.Loaded l, out string detail) {
         GameController gc = Rig.gc;
         Player a = l.ai, o = l.other;
-        foreach (Building b in Building.all) if (b != null) b.income = 0;
+        // No income for the money the checks count. Not the replay: a recording replays with the buildings' own income
+        // (a game file carries none), so it plays on the real income too.
+        if (l.meta.Get("check", "") != "strikeLogReplay") foreach (Building b in Building.all) if (b != null) b.income = 0;
         switch (l.meta.Get("check", "")) {
             case "strikeMissile": {
                 gc.fogOfWar = true; FogOfWar.Reset(); FogOfWar.Changed(); FogOfWar.Refresh();
