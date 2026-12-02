@@ -327,7 +327,7 @@ static partial class FrontEndScenes {
         blocked.gameObject.SetActive(false);
 
         GameObject stars = Go("Stars", g.transform);
-        Place((RectTransform)stars.transform, new Vector2(0.5f, 1f), new Vector2(0f, -124f), new Vector2(120f, 36f));
+        Place((RectTransform)stars.transform, new Vector2(0.5f, 1f), new Vector2(0f, -124f), new Vector2(204f, 36f));   // (room for 5: the pars' 3 and 2 bonus stars)
         HorizontalLayoutGroup h = HLayout(stars, 0, 6f);
         h.childAlignment = TextAnchor.MiddleCenter;
         f.stars = new[] { Star(stars.transform, "Speed", 36f), Star(stars.transform, "Aggression", 36f), Star(stars.transform, "Defense", 36f) };

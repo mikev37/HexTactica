@@ -480,7 +480,8 @@ def main(argv):
         r = subprocess.run(["bash", "Tests/run.sh", "Assets"], cwd=REPO, env=dict(os.environ, PROBE="schema", OUT=os.path.join(HERE, "schema.json")),
                            capture_output=True, text=True)
         print(r.stdout[-2000:] + r.stderr[-2000:] if r.returncode else "schema.json written"); return r.returncode
-    path = args[0]; d = load(path)
+    path = args[0]
+    d = load(path)
     if cmd == "show": show(d, args[1:])
     elif cmd == "map": show_map(d)
     elif cmd == "units": show_units(d, args[1] if len(args) > 1 else None)

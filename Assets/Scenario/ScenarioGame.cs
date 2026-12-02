@@ -222,11 +222,16 @@ public static class ScenarioGame {
     }
 
     /// <summary>Near Enemy: a unit of a side at war with <paramref name="u"/>'s stands within <paramref name="range"/> tiles of it.</summary>
-    public static bool NearEnemy(Unit u, int range) {
+    public static bool NearEnemy(Unit u, int range) { return NearEnemy(u, range, TriggerSide.Any, null); }
+
+    /// <summary>As NearEnemy, the enemy only of <paramref name="side"/> (Any: any) and of kind <paramref name="kind"/> (empty: any).</summary>
+    public static bool NearEnemy(Unit u, int range, long side, string kind) {
         HexTile at = u.RealTile;
         if (at == null || UnitController.uc == null) return false;
         foreach (Unit e in UnitController.uc.units) {
             if (e == null || e == u || e.RealStrength <= 0 || !Player.Hostile(e.owner, u.owner)) continue;
+            if (side != TriggerSide.Any && !SideIs(e.owner, side)) continue;
+            if (!string.IsNullOrEmpty(kind) && !IsKind(e, kind)) continue;
             HexTile et = e.RealTile;
             if (et != null && Distance(et.x, et.y, at.x, at.y) <= range) return true;
         }

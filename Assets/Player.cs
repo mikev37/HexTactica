@@ -34,6 +34,7 @@ public class Player : MonoBehaviour
         string based = b != null ? GameController.UnitName(b) : own;
         foreach (string n in bannedUnits.Split(',')) {
             string t = n.Trim();
+            if (t == "*") return true;   // (every unit: a side that builds nothing, e.g. 2.4's Peacekeepers)
             if (t.Length > 0 && (string.Equals(t, own, System.StringComparison.OrdinalIgnoreCase) || string.Equals(t, based, System.StringComparison.OrdinalIgnoreCase))) return true;
         }
         return false;
