@@ -137,20 +137,6 @@
 			"KillerKind":"Anti Air Missile Truck"
 		},
 		{
-			"Name":"A village taken",
-			"Enabled":false,
-			"Condition":3,
-			"Side":0,
-			"BuildingKind":"Village"
-		},
-		{
-			"Name":"A settlement taken",
-			"Enabled":false,
-			"Condition":3,
-			"Side":0,
-			"BuildingKind":"Settlement"
-		},
-		{
 			"Name":"Rebel fired from the fog",
 			"Enabled":false,
 			"Condition":44,
@@ -174,18 +160,6 @@
 				{
 					"Type":22,
 					"Trigger":"Rebel fired from the fog"
-				}
-			]
-		},
-		{
-			"Name":"AN waits",
-			"Condition":21,
-			"Side":112,
-			"Actions":[
-				{
-					"Type":23,
-					"UnitSide":112,
-					"Value":0
 				}
 			]
 		},
@@ -568,12 +542,11 @@
 			]
 		},
 		{
-			"Name":"2.5 A village",
-			"Condition":19,
-			"Parts":[
-				"A village taken",
-				"A settlement taken"
-			],
+			"Name":"2.5 Crown jewels",
+			"Condition":23,
+			"Side":0,
+			"BuildingKind":"Settlement",
+			"Count":5,
 			"Actions":[
 				{
 					"Lines":[

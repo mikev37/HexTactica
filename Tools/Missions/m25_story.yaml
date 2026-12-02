@@ -27,8 +27,6 @@
 - {name: An AA missile truck seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Anti Air Missile Truck}
 - {name: Lost to a missile, when: UnitKilled, Enabled: false, Side: PMC Vyking, KillerKind: Missile}
 - {name: Lost to an AA missile truck, when: UnitKilled, Enabled: false, Side: PMC Vyking, KillerKind: Anti Air Missile Truck}
-- {name: A village taken, when: BuildingCaptured, Enabled: false, Side: PMC Vyking, BuildingKind: Village}
-- {name: A settlement taken, when: BuildingCaptured, Enabled: false, Side: PMC Vyking, BuildingKind: Settlement}
 # (Ambush, owner 2026-11-29: we were moving and hit an invisible unit: a Rebel firing from the fog during our turn.)
 - {name: Rebel fired from the fog, when: FiredFromFog, Enabled: false, Side: Rebels}
 - {name: Ambushed on our turn, when: AllOf, Enabled: false, Parts: [Rebel fired from the fog, Our turn]}
@@ -38,13 +36,6 @@
   Repeat: true
   do:
   - ResetTrigger: {Trigger: Rebel fired from the fog}
-
-# ---------------------------------------------------------------- the Peacekeepers stay put until they leave (their first turn)
-- name: AN waits
-  when: TurnStarted
-  Side: Peacekeepers
-  do:
-  - ReadyUnits: {UnitSide: Peacekeepers, Value: 0}
 
 # ---------------------------------------------------------------- the start
 - name: 2.5 Mission start
@@ -173,9 +164,13 @@
   do:
   - Dialogue:
     - "Serge Vasiliev: Watch yourself with those missile launchers, kid. Getting hit by one of those will ruin your whole day."
-- name: 2.5 A village
-  when: AnyOf
-  Parts: [A village taken, A settlement taken]
+# (Claude's gate, 2026-12-01: the crown jewels wait until we hold 5 settlements, the 2 we start with and 3 more of the
+# 7 neutral ones; before, one captured settlement or village played them.)
+- name: 2.5 Crown jewels
+  when: BuildingOwned
+  Side: PMC Vyking
+  BuildingKind: Settlement
+  Count: 5
   do:
   - Dialogue:
     - "Asiri 3: Exquisite! The crown jewels of our new republic are yours, brother! The markets will sing your name!"
