@@ -81,23 +81,29 @@
 			]
 		},
 		{
-			"Name":"Convoy under way",
-			"Enabled":false,
-			"Condition":17,
-			"AfterTrigger":"2.5 The outpost abandoned"
+			"Name":"Lost 5 Peacekeepers",
+			"Condition":2,
+			"Side":112,
+			"Count":5
 		},
 		{
-			"Name":"One got out",
-			"Enabled":false,
-			"Condition":17,
-			"AfterTrigger":"2.5 Extracted"
+			"Name":"Lost 10 Peacekeepers",
+			"Condition":2,
+			"Side":112,
+			"Count":10
 		},
 		{
-			"Name":"None got out",
-			"Enabled":false,
+			"Name":"Under 5 lost",
 			"Condition":20,
 			"Parts":[
-				"One got out"
+				"Lost 5 Peacekeepers"
+			]
+		},
+		{
+			"Name":"Under 10 lost",
+			"Condition":20,
+			"Parts":[
+				"Lost 10 Peacekeepers"
 			]
 		},
 		{
@@ -298,11 +304,6 @@
 					]
 				},
 				{
-					"Type":10,
-					"Side":-4,
-					"BuildingSide":112
-				},
-				{
 					"Type":26,
 					"TileX":10,
 					"TileY":-13,
@@ -350,9 +351,8 @@
 			"Name":"2.5 All out",
 			"Condition":18,
 			"Parts":[
-				"Convoy under way",
-				"One got out",
-				"No Peacekeepers left"
+				"No Peacekeepers left",
+				"Under 5 lost"
 			],
 			"Actions":[
 				{
@@ -370,11 +370,34 @@
 			]
 		},
 		{
+			"Name":"2.5 Mixed",
+			"Condition":18,
+			"Parts":[
+				"No Peacekeepers left",
+				"Lost 5 Peacekeepers",
+				"Under 10 lost"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Marek Kovac",
+							"Text":"This is Colonel Kovacs. Some of our people made it out. The rest we lost on the road, and we will remember them."
+						},
+						{
+							"Character":"Serge Vasiliev",
+							"Text":"Could've gone better. Could've gone a lot worse, too."
+						}
+					]
+				}
+			]
+		},
+		{
 			"Name":"2.5 Wiped out",
 			"Condition":18,
 			"Parts":[
 				"No Peacekeepers left",
-				"None got out"
+				"Lost 10 Peacekeepers"
 			],
 			"Actions":[
 				{

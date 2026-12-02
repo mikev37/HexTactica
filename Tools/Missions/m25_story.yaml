@@ -19,9 +19,12 @@
   TileX: 8
   TileY: 1
 - {name: Our HQ lost, when: NoneOf, Enabled: false, Parts: [Our HQ ours]}
-- {name: Convoy under way, when: AfterTrigger, Enabled: false, AfterTrigger: 2.5 The outpost abandoned}
-- {name: One got out, when: AfterTrigger, Enabled: false, AfterTrigger: 2.5 Extracted}
-- {name: None got out, when: NoneOf, Enabled: false, Parts: [One got out]}
+# (Endings by losses, owner 2026-12-01: 16 Peacekeeper units. Lost 10+ (60%+): wiped out. Lost 5 to 9 (30-60%): mixed.
+# Lost 0 to 4 (0-30%): all out. Counted from the start, any way they die.)
+- {name: Lost 5 Peacekeepers, when: UnitKilled, Side: Peacekeepers, Value: 0, Count: 5}
+- {name: Lost 10 Peacekeepers, when: UnitKilled, Side: Peacekeepers, Value: 0, Count: 10}
+- {name: Under 5 lost, when: NoneOf, Parts: [Lost 5 Peacekeepers]}
+- {name: Under 10 lost, when: NoneOf, Parts: [Lost 10 Peacekeepers]}
 - {name: No Peacekeepers left, when: UnitsAtMost, Enabled: false, Side: Peacekeepers, Value: 0}
 - {name: A missile seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Missile}
 - {name: An AA missile truck seen, when: UnitSpotted, Enabled: false, SeenBy: PMC Vyking, Side: Rebels, UnitKind: Anti Air Missile Truck}
@@ -75,7 +78,6 @@
   do:
   - Dialogue:
     - "Marek Kovac: The outpost is being abandoned. All personnel, proceed with the evacuation convoy."
-  - GiveBuilding: {Side: Neutral, BuildingSide: Peacekeepers}
   # (Owner: told to move to the extraction point. Ordered toward it at their own pace, each of their turns from now; the
   # game's paths keep wheels on the road. Their AI, low in aggression, still fights what blocks them.)
   - OrderUnits: {UnitSide: Peacekeepers, TileX: 10, TileY: -13}
@@ -99,14 +101,22 @@
   - DestroyUnits: {UnitTag: "{unit}", Withdraw: true}
 - name: 2.5 All out
   when: AllOf
-  Parts: [Convoy under way, One got out, No Peacekeepers left]
+  Parts: [No Peacekeepers left, Under 5 lost]
   do:
   - Dialogue:
     - "Marek Kovac: This is Colonel Kovacs. All AN personnel have successfully withdrawn from Mado. We are transmitting the security codes to the new Mado government."
     - "Serge Vasiliev: They're gone."
+# (Claude's line, for the mixed ending: some made it out, some did not.)
+- name: 2.5 Mixed
+  when: AllOf
+  Parts: [No Peacekeepers left, Lost 5 Peacekeepers, Under 10 lost]
+  do:
+  - Dialogue:
+    - "Marek Kovac: This is Colonel Kovacs. Some of our people made it out. The rest we lost on the road, and we will remember them."
+    - "Serge Vasiliev: Could've gone better. Could've gone a lot worse, too."
 - name: 2.5 Wiped out
   when: AllOf
-  Parts: [No Peacekeepers left, None got out]
+  Parts: [No Peacekeepers left, Lost 10 Peacekeepers]
   do:
   - Dialogue:
     - "Marek Kovac: This is a disaster. We've lost an entire company."
