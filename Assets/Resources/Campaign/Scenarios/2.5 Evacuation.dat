@@ -304,29 +304,49 @@
 					]
 				},
 				{
-					"Type":26,
+					"Type":44,
 					"TileX":10,
 					"TileY":-13,
-					"UnitSide":112
+					"MarkerId":"convoy",
+					"Side":112,
+					"Count":0
 				},
 				{
-					"Type":17,
-					"Trigger":"2.5 Convoy moves"
-				}
-			]
-		},
-		{
-			"Name":"2.5 Convoy moves",
-			"Enabled":false,
-			"Condition":21,
-			"Side":112,
-			"Repeat":true,
-			"Actions":[
+					"Type":41,
+					"TileX":7,
+					"TileY":6,
+					"Radius":11,
+					"MarkerId":"convoy edge",
+					"Side":112
+				},
 				{
-					"Type":26,
-					"TileX":10,
-					"TileY":-13,
-					"UnitSide":112
+					"Type":41,
+					"TileY":13,
+					"Radius":11,
+					"MarkerId":"convoy edge",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":13,
+					"Radius":11,
+					"MarkerId":"convoy edge",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-13,
+					"Radius":11,
+					"MarkerId":"convoy edge",
+					"Side":112
+				},
+				{
+					"Type":41,
+					"TileX":-4,
+					"TileY":-9,
+					"Radius":11,
+					"MarkerId":"convoy edge",
+					"Side":112
 				}
 			]
 		},

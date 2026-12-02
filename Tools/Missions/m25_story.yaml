@@ -78,17 +78,15 @@
   do:
   - Dialogue:
     - "Marek Kovac: The outpost is being abandoned. All personnel, proceed with the evacuation convoy."
-  # (Owner: told to move to the extraction point. Ordered toward it at their own pace, each of their turns from now; the
-  # game's paths keep wheels on the road. Their AI, low in aggression, still fights what blocks them.)
-  - OrderUnits: {UnitSide: Peacekeepers, TileX: 10, TileY: -13}
-  - EnableTrigger: {Trigger: 2.5 Convoy moves}
-- name: 2.5 Convoy moves
-  when: TurnStarted
-  Enabled: false
-  Side: Peacekeepers
-  Repeat: true
-  do:
-  - OrderUnits: {UnitSide: Peacekeepers, TileX: 10, TileY: -13}
+  # (Owner, 2026-12-01: a campaign target, not a per-turn order. The AI picks its own way and fights. The no-go zones keep
+  # the convoy on the road: five inside zones of radius 11 (owner's centres); the end of the road is never reached except
+  # by the extraction. The small pocket of off-road ground beside the extraction point is left open, owner's call.)
+  - AICommit: {Side: Peacekeepers, On: true, MarkerId: convoy, TileX: 10, TileY: -13, Count: 0}
+  - AINoGoZone: {Side: Peacekeepers, On: true, MarkerId: convoy edge, TileX: 7, TileY: 6, Radius: 11}
+  - AINoGoZone: {Side: Peacekeepers, On: true, MarkerId: convoy edge, TileX: 0, TileY: 13, Radius: 11}
+  - AINoGoZone: {Side: Peacekeepers, On: true, MarkerId: convoy edge, TileX: 13, TileY: 0, Radius: 11}
+  - AINoGoZone: {Side: Peacekeepers, On: true, MarkerId: convoy edge, TileX: -13, TileY: 0, Radius: 11}
+  - AINoGoZone: {Side: Peacekeepers, On: true, MarkerId: convoy edge, TileX: -4, TileY: -9, Radius: 11}
 - name: 2.5 Extracted
   when: UnitEnters
   Side: Peacekeepers
