@@ -340,6 +340,14 @@
 					]
 				},
 				{
+					"Type":42,
+					"TileX":-11,
+					"TileY":11,
+					"Radius":3,
+					"MarkerId":"outpost base",
+					"Side":112
+				},
+				{
 					"Type":44,
 					"TileX":10,
 					"TileY":-13,
