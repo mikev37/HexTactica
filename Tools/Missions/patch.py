@@ -1,8 +1,10 @@
 """Amends a campaign mission's scenario file in place: the file as it is in the repo (the owner's Save Scenario edits
 kept) is read, triggers are changed, added or removed by name, and it is written back exactly as Save Scenario writes it
-(unity_dat). Use: m = Mission(repo, "1.1 Field Exercises"); m.add(...); m.save()."""
+(scenario.save). Use: m = Mission(repo, "1.1 Field Exercises"); m.add(...); m.save()."""
 import json, copy
-import unity_dat
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scenario
 
 HUMAN, AI, ANY = -2, -3, -1
 
@@ -105,5 +107,5 @@ class Mission:
 
     def save(self):
         self.check()
-        unity_dat.write(self.path, self.d, self.repo)
+        scenario.save(self.path, self.d)
         print(self.path.split("/")[-1], len(self.T), "triggers")

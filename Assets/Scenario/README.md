@@ -98,7 +98,7 @@ units or buildings must match at least.
 | Building Damaged (42) | now: at least *Count* matching buildings have lost *Value* % of their health or more (a destroyed one too): "the city is half wrecked" | kind, in area, % |
 | Attack Repulsed (45) | a matching unit is attacked and holds: the attacker loses more strength than it deals. *Killed By*: the attacker's side (Any: anyone). *Count* times | side, kind, name, in area, terrain |
 | Unit Attacked (46) | a matching unit is fired on. *Killed By*: the attacker's side; *Killer Kind*: the attacker's kind; *Unseen*: only shots at a unit none of the attacker's side had in sight; *Lost At Least*: only a shot that took that much strength or more (6 from full strength: killed in one shot). *Only Seen*: only shots *Seen By* saw, as Unit Killed. *Count* times | side, kind, name, in area, terrain, attacker's side, attacker's kind, lost, only seen |
-| Near Enemy (47) | now: at least *Count* matching units stand within *Value* tiles of an enemy unit (a side at war with theirs). *Ready Only*: only units still able to act | side, kind, name, in area, ready only |
+| Near Enemy (47) | now: at least *Count* matching units stand within *Value* tiles of an enemy unit (a side at war with theirs). *Ready Only*: only units still able to act. *Killed By* / *Killer Kind*, if set: only an enemy of that side / kind (2.4: a Warlord gunboat within reach of the Coalition ship) | side, kind, name, in area, ready only |
 | Turn Losses (48) | over one turn of the *Killed By* side: at least *Value* matching units destroyed by it, or in supply when that turn began and cut off when it ends; judged as that turn ends, *Count* times | side, kind, name, in area, killed by |
 | End Turn Asked (49) | the player asks to end *Side*'s turn (End turn, or Space), before it ends: *Count* times. Looked at there and then, so a *Keep Turn* first in the trigger's actions gives the turn back ("you ended your turn without building") | on whose turn |
 | Terrain Is (50) | now: at least *Count* tiles within *Radius* of the tile are of a terrain named in *On Terrain* (comma-separated): "the oil is still there", "this place is sand" | tile, radius, terrain |
@@ -203,7 +203,8 @@ in the open": Unit Damaged, Cover Below 2. "Someone walks onto a hill": Unit Mov
 
 **{unit}**: a unit name of `{unit}` in an action (Unit Name, Attack Unit, Camera Focus's On Unit) means the unit the
 trigger fired about: who entered the area, was selected, was hit, fired first. For All Of / Any Of, the first part that
-is met and has one. ("When a grunt comes near the city, the tank attacks *that* grunt.")
+is met and has one. A unit's state (Unit Starving, Out Of Ammo, Out Of Fuel, Cut Off) names the first matching unit in that
+state. ("When a grunt comes near the city, the tank attacks *that* grunt.")
 
 If an action matches nothing, it says so once in the console: no unit to give, no side by that name, no such marker
 prefab. It never fails silently.
@@ -303,9 +304,9 @@ means every unit). The map editor's "All units" list is what you can place on th
 purchases off, the HUD doesn't show gold.
 
 A side can also be barred from units of its own: the player's **Banned Units** (`"bannedUnits"` in its `players` entry:
-comma-separated unit names, a base name covering its faction's versions: "Grunt, Marine"). Its buildings never offer them,
+comma-separated unit names, a base name covering its faction's versions: "Grunt, Marine"; `*` for every unit). Its buildings never offer them,
 to the player or the AI (Building.CanBuild). Act 2's warlords buy no grunts or marines and its peacekeepers no
-conscripts, though both field the Union's kit.
+conscripts, though both field the Union's kit; in 2.4 the warlords' navy is gunboats only and the peacekeepers build nothing.
 
 ## Sides that can't be knocked out
 

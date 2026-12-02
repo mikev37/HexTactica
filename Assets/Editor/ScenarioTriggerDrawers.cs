@@ -20,7 +20,7 @@ static class TriggerFields {
             case TriggerCondition.UnitKilled: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "Value", "KilledBy", "KillerKind", "OnlySeen", "SeenBy", "Count" };
             case TriggerCondition.AttackRepulsed: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "KilledBy", "Count" };
             case TriggerCondition.UnitAttacked: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "OnTerrain", "CoverBelow", "KilledBy", "KillerKind", "LostAtLeast", "Unseen", "OnlySeen", "SeenBy", "Count" };
-            case TriggerCondition.NearEnemy: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Value", "ReadyOnly", "Count" };
+            case TriggerCondition.NearEnemy: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Value", "ReadyOnly", "KilledBy", "KillerKind", "Count" };
             case TriggerCondition.TurnLosses: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "KilledBy", "Value", "Count" };
             case TriggerCondition.EndTurnAsked: return new[] { "Side", "Count" };
             case TriggerCondition.TerrainIs: return new[] { "Area", "OnTerrain", "Count" };
@@ -79,6 +79,8 @@ static class TriggerFields {
                 if (c == TriggerCondition.TurnOver || c == TriggerCondition.TurnStarted || c == TriggerCondition.DayReached) return "On Whose Turn";
                 if (c == TriggerCondition.SupplyContact) return "Whose Supply";
                 return "Whose Units";
+            case "KilledBy": if (c == TriggerCondition.NearEnemy) return "Enemy Side"; return null;
+            case "KillerKind": if (c == TriggerCondition.NearEnemy) return "Enemy Kind"; return null;
             case "Value":
                 switch (c) {
                     case TriggerCondition.DayReached: return "Day";
