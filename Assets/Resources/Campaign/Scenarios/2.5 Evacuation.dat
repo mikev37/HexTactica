@@ -191,28 +191,28 @@
 				{
 					"Type":26,
 					"UnitSide":112,
-					"UnitTag":"AN Grunt 3",
+					"UnitTag":"AN Supply 1",
 					"Target":"AN Ride APC",
 					"Force":true
 				},
 				{
 					"Type":26,
 					"UnitSide":112,
-					"UnitTag":"AN Grunt 4",
+					"UnitTag":"AN Grunt 3",
 					"Target":"AN Ride Recon",
 					"Force":true
 				},
 				{
 					"Type":26,
 					"UnitSide":112,
-					"UnitTag":"AN Supply 1",
+					"UnitTag":"AN Supply 2",
 					"Target":"AN Ride APC 2",
 					"Force":true
 				},
 				{
 					"Type":26,
 					"UnitSide":112,
-					"UnitTag":"AN Supply 2",
+					"UnitTag":"AN Supply 3",
 					"Target":"AN Ride APC 2",
 					"Force":true
 				}
