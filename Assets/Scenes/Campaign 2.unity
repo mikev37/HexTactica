@@ -351,6 +351,8 @@ MonoBehaviour:
   title: Campaign 2
   availableAtStart: 0
   flags: {fileID: 401}
+  afterAllMissions:
+  - {fileID: 1683507804}
 --- !u!1 &400
 GameObject:
   m_ObjectHideFlags: 0
