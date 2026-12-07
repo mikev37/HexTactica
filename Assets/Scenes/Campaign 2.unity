@@ -2235,7 +2235,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
       propertyPath: endingOutros.Array.data[0].lines.Array.data[0].Text
-      value: 'We lost her. Finja got away clean.'
+      value: 'We lost her. That woman got away clean.'
       objectReference: {fileID: 0}
     - target: {fileID: 7364205516402891153, guid: 6ac3376308d45044d9fddc0c6d58ff97, type: 3}
       propertyPath: endingOutros.Array.data[0].lines.Array.data[0].Portrait
