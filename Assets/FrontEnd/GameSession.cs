@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
 /// Runs the game scene for the front end (nothing on screen of its own): opens what the main menu asked for
@@ -29,7 +30,44 @@ public class GameSession : MonoBehaviour {
         new GameObject("GameSession").AddComponent<GameSession>();
     }
 
-    void Awake() { Instance = this; }
+    void Awake() { Instance = this; ShowCover(); }
+
+    /// <summary>Seconds the black cover takes to lift once the game is open.</summary>
+    const float CoverFadeSeconds = 0.4f;
+    CanvasGroup cover;
+    GameObject coverRoot;
+
+    /// <summary>
+    /// Black over the whole screen from the scene's first frame, so the scene's own default board (grass and its hexes)
+    /// never shows before the game opened from the menus is in place. Lifted by Reveal once the game is open.
+    /// </summary>
+    void ShowCover() {
+        coverRoot = new GameObject("LoadCover");
+        coverRoot.AddComponent<RectTransform>();
+        Canvas canvas = coverRoot.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 32000;   // over the overlay scenes (pre-game, menus) while it lifts
+        coverRoot.AddComponent<GraphicRaycaster>();   // blocks clicks through the cover
+        cover = coverRoot.AddComponent<CanvasGroup>();
+        Image black = coverRoot.AddComponent<Image>();
+        black.color = Color.black;
+        black.raycastTarget = true;
+        RectTransform rt = coverRoot.GetComponent<RectTransform>();
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+    }
+
+    /// <summary>Lifts the cover: two frames for the board to draw, then a fade from black.</summary>
+    IEnumerator Reveal() {
+        yield return null;
+        yield return null;
+        for (float t = 0f; t < CoverFadeSeconds; t += Time.unscaledDeltaTime) {
+            if (cover != null) cover.alpha = 1f - t / CoverFadeSeconds;
+            yield return null;
+        }
+        if (coverRoot != null) Destroy(coverRoot);
+        cover = null; coverRoot = null;
+    }
 
     void OnDestroy() {
         if (Instance == this) Instance = null;
@@ -100,6 +138,7 @@ public class GameSession : MonoBehaviour {
                 break;
         }
         ready = true;
+        yield return Reveal();
     }
 
     /// <summary>A networked game opened from the store (the overlay says so if it cannot be: MpSession.Notice).</summary>
