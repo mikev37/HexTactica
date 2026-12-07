@@ -24,7 +24,7 @@
 ,
 "description":"The rebellion is more resilient than we thought. They're still getting advanced weapons from somewhere. Anna is tracking the source, while we secure the territory from their desperate attacks.",
 "winText":"This is a total clusterfuck.",
-"lossText":"We lost the trail. Finja is too careful.",
+"lossText":"We lost the trail. That woman is too careful.",
 "script":{
 	"Triggers":[
 		{
@@ -733,7 +733,7 @@
 				{
 					"Lines":[
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"Now, now. Little spy. You've poked your nose where it doesn't belong."
 						},
 						{
@@ -741,7 +741,7 @@
 							"Text":"Who the hell are you?"
 						},
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"A friend to the downtrodden. A supplier of freedom. And someone who really dislikes spies."
 						},
 						{
@@ -989,7 +989,7 @@
 				{
 					"Lines":[
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"Well now I really can't let you leave."
 						}
 					]
@@ -1080,7 +1080,7 @@
 				{
 					"Lines":[
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"Damn... That woman got away. No use hiding now - Clear the skies."
 						}
 					]
@@ -1096,7 +1096,7 @@
 				{
 					"Lines":[
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"You Federation mercenaries are all the same. Cheap thugs for hire."
 						}
 					]
@@ -1112,7 +1112,7 @@
 				{
 					"Lines":[
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"You've got spirit, I'll give you that."
 						}
 					]
@@ -1276,7 +1276,7 @@
 				{
 					"Lines":[
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"Target acquired."
 						}
 					]
@@ -1354,7 +1354,7 @@
 				{
 					"Lines":[
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"Well, my work here is done. Toodles!"
 						}
 					]
@@ -1381,7 +1381,7 @@
 				{
 					"Lines":[
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"Shit. Well, time for plan B."
 						}
 					]
@@ -1416,7 +1416,7 @@
 				{
 					"Lines":[
 						{
-							"Character":"Funji",
+							"Character":"Funji_1",
 							"Text":"Shit. Well, time for plan B."
 						}
 					]
@@ -1451,7 +1451,7 @@
 						},
 						{
 							"Character":"Anna Casual",
-							"Text":"I figured out who that woman was - it's Finja Muki, an Empire Deep State Operative."
+							"Text":"I figured out who that woman was - an Empire Deep State Operative."
 						},
 						{
 							"Character":"Mitch",
