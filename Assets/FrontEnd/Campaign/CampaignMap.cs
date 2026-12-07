@@ -18,6 +18,8 @@ public class CampaignMap : MonoBehaviour {
     public bool availableAtStart;
     [Tooltip("Where its missions are: a child of this map, stretched over it, holding a Mission Flag per mission.")]
     public RectTransform flags;
+    [Tooltip("Shown only once every mission on this map is completed (won). Off until then.")]
+    public List<GameObject> afterAllMissions = new List<GameObject>();
 
     string sceneName;
 
@@ -49,6 +51,8 @@ public class CampaignMap : MonoBehaviour {
     public bool Open { get { return availableAtStart || CampaignProgress.CampaignUnlocked(Id); } }
 
     void Start() {
+        bool allDone = Missions.TrueForAll(m => CampaignProgress.Get(m.Info).completed);
+        foreach (GameObject g in afterAllMissions) if (g != null) g.SetActive(allDone);
         // Played on its own (no hub loaded): open the hub, looking at this campaign.
         if (HubOpen) return;
         string hub = FrontEndSettings.Get.campaignScene;
