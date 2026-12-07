@@ -1146,6 +1146,23 @@
 			]
 		},
 		{
+			"Name":"2.6 Flame tank in cover",
+			"Condition":46,
+			"KillerKind":"Flame Tank",
+			"KilledBy":112,
+			"OnTerrain":"Brown Mountains,Urban,Bunker,Mesa,Forest,Hills,Cactus,Suburbs",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"Holy shit, that's a flame tank! It's an Empire special unit, and it can ignore cover!"
+						}
+					]
+				}
+			]
+		},
+		{
 			"Name":"2.6 Rebel funds",
 			"Condition":21,
 			"Side":113,
