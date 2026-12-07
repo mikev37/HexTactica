@@ -1471,15 +1471,39 @@
 		},
 		{
 			"Name":"2.6 Defeat",
-			"Condition":19,
+			"Condition":18,
 			"Parts":[
-				"Our HQ lost"
+				"Our HQ lost",
+				"Base revealed"
 			],
 			"Actions":[
 				{
 					"Type":7,
 					"Side":0
 				}
+			]
+		},
+		{
+			"Name":"2.6 Defeat, base not found",
+			"Condition":18,
+			"Parts":[
+				"Our HQ lost",
+				"Base not found"
+			],
+			"Actions":[
+				{
+					"Type":7,
+					"Text":"Base not found",
+					"Side":0
+				}
+			]
+		},
+		{
+			"Name":"Base not found",
+			"Enabled":false,
+			"Condition":20,
+			"Parts":[
+				"Base revealed"
 			]
 		}
 	]
