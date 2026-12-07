@@ -49,11 +49,11 @@
 			"Value":1
 		},
 		{
-			"Name":"Empire's turn",
+			"Name":"Empire's day 12",
 			"Enabled":false,
 			"Condition":5,
 			"Side":112,
-			"Value":1
+			"Value":12
 		},
 		{
 			"Name":"Our HQ ours",
@@ -392,6 +392,7 @@
 				},
 				{
 					"Type":7,
+					"Text":"Anna killed",
 					"Side":0
 				}
 			]
@@ -1162,15 +1163,8 @@
 					"UnitTag":"Coalition Destroyer"
 				},
 				{
-					"Type":26,
-					"TileX":-7,
-					"TileY":13,
-					"UnitSide":114,
-					"UnitTag":"Coalition Destroyer"
-				},
-				{
 					"Type":17,
-					"Trigger":"2.6 To the coast"
+					"Trigger":"2.6 Hold position"
 				}
 			]
 		},
@@ -1187,6 +1181,44 @@
 					"TileY":13,
 					"UnitSide":114,
 					"UnitTag":"Coalition Destroyer"
+				}
+			]
+		},
+		{
+			"Name":"2.6 Hold position",
+			"Enabled":false,
+			"Condition":21,
+			"Side":114,
+			"Repeat":true,
+			"Actions":[
+				{
+					"Type":26,
+					"UnitSide":114,
+					"UnitTag":"Coalition Destroyer"
+				}
+			]
+		},
+		{
+			"Name":"Coalition's day 10",
+			"Enabled":false,
+			"Condition":5,
+			"Side":114,
+			"Value":10
+		},
+		{
+			"Name":"2.6 Approach the coast",
+			"Condition":18,
+			"Parts":[
+				"Coalition's day 10"
+			],
+			"Actions":[
+				{
+					"Type":18,
+					"Trigger":"2.6 Hold position"
+				},
+				{
+					"Type":17,
+					"Trigger":"2.6 To the coast"
 				}
 			]
 		},
@@ -1224,7 +1256,7 @@
 			"Parts":[
 				"Destroyer seen",
 				"Destroyer afloat",
-				"Empire's turn"
+				"Empire's day 12"
 			],
 			"Actions":[
 				{
