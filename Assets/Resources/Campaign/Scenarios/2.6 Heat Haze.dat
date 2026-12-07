@@ -293,6 +293,15 @@
 					"MarkerId":"Coalition leaves the Empire be",
 					"Side":114,
 					"UnitSide":112
+				},
+				{
+					"Type":43,
+					"TileX":-1,
+					"TileY":-4,
+					"Radius":1,
+					"MarkerId":"Rebels ignore the Int Ops",
+					"Side":113,
+					"InArea":true
 				}
 			]
 		},
@@ -371,6 +380,23 @@
 						{
 							"Character":"Anna Casual",
 							"Text":"Not only do I have extended range, I can detect hidden units from 2 tiles away."
+						}
+					]
+				}
+			]
+		},
+		{
+			"Name":"2.6 Anna discovered",
+			"Condition":29,
+			"Side":0,
+			"SeenBy":113,
+			"UnitTag":"Anna",
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Anna Casual",
+							"Text":"Shit! They can see me!"
 						}
 					]
 				}
