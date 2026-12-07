@@ -736,6 +736,14 @@
 			"Radius":5,
 			"Actions":[
 				{
+					"Type":22,
+					"Trigger":"Rebel turns since the reveal"
+				},
+				{
+					"Type":22,
+					"Trigger":"Empire turns since the reveal"
+				},
+				{
 					"Type":18,
 					"Trigger":"2.6 Anna killed"
 				},
@@ -1030,14 +1038,6 @@
 					"Type":34,
 					"On":false,
 					"MarkerId":"base"
-				},
-				{
-					"Type":22,
-					"Trigger":"Rebel turns since the reveal"
-				},
-				{
-					"Type":22,
-					"Trigger":"Empire turns since the reveal"
 				},
 				{
 					"Type":17,
