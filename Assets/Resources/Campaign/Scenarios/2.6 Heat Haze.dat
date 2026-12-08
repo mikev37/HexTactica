@@ -1303,6 +1303,13 @@
 			],
 			"Actions":[
 				{
+					"Type":34,
+					"AtUnit":"Coalition Destroyer",
+					"Radius":3,
+					"MarkerId":"destroyer",
+					"Side":0
+				},
+				{
 					"Type":8,
 					"AtUnit":"Coalition Destroyer",
 					"Side":112,
@@ -1353,6 +1360,14 @@
 				{
 					"Type":18,
 					"Trigger":"2.6 To the coast"
+				},
+				{
+					"Type":34,
+					"TileX":-7,
+					"TileY":13,
+					"Radius":3,
+					"MarkerId":"destroyer wreck",
+					"Side":0
 				},
 				{
 					"Lines":[
