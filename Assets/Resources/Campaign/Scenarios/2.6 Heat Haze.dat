@@ -94,6 +94,13 @@
 			"Count":2
 		},
 		{
+			"Name":"Empire turns since the sinking",
+			"Enabled":false,
+			"Condition":21,
+			"Side":112,
+			"Count":3
+		},
+		{
 			"Name":"Rebels' third turn since the reveal",
 			"Enabled":false,
 			"Condition":18,
@@ -1303,6 +1310,10 @@
 			],
 			"Actions":[
 				{
+					"Type":22,
+					"Trigger":"Empire turns since the sinking"
+				},
+				{
 					"Type":34,
 					"AtUnit":"Coalition Destroyer",
 					"Radius":3,
@@ -1347,6 +1358,20 @@
 					"Type":20,
 					"UnitSide":114,
 					"UnitTag":"Coalition Destroyer"
+				}
+			]
+		},
+		{
+			"Name":"2.6 Submarines withdraw",
+			"Condition":18,
+			"Parts":[
+				"Empire turns since the sinking"
+			],
+			"Actions":[
+				{
+					"Type":20,
+					"UnitSide":112,
+					"UnitTag":"Empire Submarine"
 				}
 			]
 		},
