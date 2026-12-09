@@ -348,7 +348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 435b4189c6aa47debdda2dd27f7029b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CampaignMap
-  title: Campaign 2
+  title: Mado
   availableAtStart: 0
   flags: {fileID: 401}
   afterAllMissions:
