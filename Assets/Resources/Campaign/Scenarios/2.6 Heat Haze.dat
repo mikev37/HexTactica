@@ -94,6 +94,13 @@
 			"Count":2
 		},
 		{
+			"Name":"Empire turns since the sinking",
+			"Enabled":false,
+			"Condition":21,
+			"Side":112,
+			"Count":3
+		},
+		{
 			"Name":"Rebels' third turn since the reveal",
 			"Enabled":false,
 			"Condition":18,
@@ -220,6 +227,30 @@
 			"InArea":true,
 			"TileX":-11,
 			"TileY":-3
+		},
+		{
+			"Name":"FOB east ours",
+			"Enabled":false,
+			"Condition":23,
+			"Side":0,
+			"InArea":true,
+			"TileX":11,
+			"TileY":-8
+		},
+		{
+			"Name":"FOB west ours",
+			"Enabled":false,
+			"Condition":23,
+			"Side":0,
+			"InArea":true,
+			"TileX":-11,
+			"TileY":-3
+		},
+		{
+			"Name":"Empire has no units",
+			"Enabled":false,
+			"Condition":22,
+			"Side":112
 		},
 		{
 			"Name":"Destroyer seen",
@@ -728,9 +759,8 @@
 			"Name":"2.6 The Empire's base",
 			"Condition":38,
 			"Side":0,
-			"UnitTag":"Anna",
 			"InArea":true,
-			"OnTerrain":"Brown Mountains",
+			"OnTerrain":"Brown Mountains,Barrens,Hills,Grassland",
 			"TileX":-1,
 			"TileY":-11,
 			"Radius":5,
@@ -760,7 +790,7 @@
 				},
 				{
 					"Type":1,
-					"AtUnit":"Anna",
+					"AtUnit":"{unit}",
 					"Zoom":17,
 					"Seconds":0.800000011920929
 				},
@@ -1030,8 +1060,12 @@
 				},
 				{
 					"Type":20,
+					"TileX":-1,
+					"TileY":-11,
+					"Radius":5,
 					"UnitSide":0,
 					"UnitTag":"Anna",
+					"InArea":true,
 					"Withdraw":true
 				},
 				{
@@ -1046,6 +1080,84 @@
 			]
 		},
 		{
+			"Name":"2.6 Rebel reinforcements east, first turn",
+			"Condition":18,
+			"Parts":[
+				"Base revealed",
+				"Rebels' turn",
+				"FOB east ours"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":13,
+					"TileY":-8,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":13,
+					"TileY":-8,
+					"Side":113,
+					"UnitKind":"Insurgent"
+				}
+			]
+		},
+		{
+			"Name":"2.6 Rebel reinforcements west, first turn",
+			"Condition":18,
+			"Parts":[
+				"Base revealed",
+				"Rebels' turn",
+				"FOB west ours"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-12,
+					"TileY":-2,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":-12,
+					"TileY":-2,
+					"Side":113,
+					"UnitKind":"Insurgent"
+				}
+			]
+		},
+		{
+			"Name":"2.6 Rebel reinforcements HQ, first turn",
+			"Condition":18,
+			"Parts":[
+				"Base revealed",
+				"Rebels' turn",
+				"Rebel HQ ours"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":9,
+					"TileY":-14,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":9,
+					"TileY":-14,
+					"Side":113,
+					"UnitKind":"Insurgent"
+				}
+			]
+		},
+		{
 			"Name":"2.6 Rebels' friends",
 			"Condition":18,
 			"Parts":[
@@ -1053,6 +1165,18 @@
 				"Rebels' turn"
 			],
 			"Actions":[
+				{
+					"Type":18,
+					"Trigger":"2.6 Rebel reinforcements east, first turn"
+				},
+				{
+					"Type":18,
+					"Trigger":"2.6 Rebel reinforcements west, first turn"
+				},
+				{
+					"Type":18,
+					"Trigger":"2.6 Rebel reinforcements HQ, first turn"
+				},
 				{
 					"Lines":[
 						{
@@ -1064,12 +1188,99 @@
 			]
 		},
 		{
+			"Name":"2.6 Rebel reinforcements east, third turn",
+			"Condition":18,
+			"Parts":[
+				"Rebels' third turn since the reveal",
+				"FOB east ours"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":13,
+					"TileY":-8,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":13,
+					"TileY":-8,
+					"Side":113,
+					"UnitKind":"Insurgent"
+				}
+			]
+		},
+		{
+			"Name":"2.6 Rebel reinforcements west, third turn",
+			"Condition":18,
+			"Parts":[
+				"Rebels' third turn since the reveal",
+				"FOB west ours"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":-12,
+					"TileY":-2,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":-12,
+					"TileY":-2,
+					"Side":113,
+					"UnitKind":"Insurgent"
+				}
+			]
+		},
+		{
+			"Name":"2.6 Rebel reinforcements HQ, third turn",
+			"Condition":18,
+			"Parts":[
+				"Rebels' third turn since the reveal",
+				"Rebel HQ ours"
+			],
+			"Actions":[
+				{
+					"Type":8,
+					"TileX":9,
+					"TileY":-14,
+					"Side":113,
+					"UnitKind":"Rebel",
+					"Count":2
+				},
+				{
+					"Type":8,
+					"TileX":9,
+					"TileY":-14,
+					"Side":113,
+					"UnitKind":"Insurgent"
+				}
+			]
+		},
+		{
 			"Name":"2.6 The Empire provides",
 			"Condition":18,
 			"Parts":[
 				"Rebels' third turn since the reveal"
 			],
 			"Actions":[
+				{
+					"Type":18,
+					"Trigger":"2.6 Rebel reinforcements east, third turn"
+				},
+				{
+					"Type":18,
+					"Trigger":"2.6 Rebel reinforcements west, third turn"
+				},
+				{
+					"Type":18,
+					"Trigger":"2.6 Rebel reinforcements HQ, third turn"
+				},
 				{
 					"Lines":[
 						{
@@ -1303,6 +1514,17 @@
 			],
 			"Actions":[
 				{
+					"Type":22,
+					"Trigger":"Empire turns since the sinking"
+				},
+				{
+					"Type":34,
+					"AtUnit":"Coalition Destroyer",
+					"Radius":3,
+					"MarkerId":"destroyer",
+					"Side":0
+				},
+				{
 					"Type":8,
 					"AtUnit":"Coalition Destroyer",
 					"Side":112,
@@ -1344,6 +1566,62 @@
 			]
 		},
 		{
+			"Name":"2.6 Submarines withdraw",
+			"Condition":18,
+			"Parts":[
+				"Empire turns since the sinking"
+			],
+			"Actions":[
+				{
+					"Type":20,
+					"UnitSide":112,
+					"UnitTag":"Empire Submarine"
+				}
+			]
+		},
+		{
+			"Name":"2.6 Boat attacked",
+			"Condition":46,
+			"Side":114,
+			"KilledBy":0,
+			"UnitTag":"Coalition Destroyer",
+			"Actions":[
+				{
+					"Type":18,
+					"Trigger":"2.6 Who touched my boats"
+				},
+				{
+					"Type":18,
+					"Trigger":"2.6 An act of war"
+				},
+				{
+					"Lines":[
+						{
+							"Character":"Mitch",
+							"Text":"SON OF A BITCH! Who touched my boats!?"
+						},
+						{
+							"Character":"Mitch",
+							"Text":"That was an act of war! All hands, battle stations! We are invading Mado!"
+						},
+						{
+							"Character":"Asiri 3",
+							"Text":"Wha...?"
+						},
+						{
+							"Character":"Funji_1",
+							"Text":"That was easier than expected..."
+						}
+					]
+				},
+				{
+					"Type":20,
+					"UnitSide":114,
+					"UnitTag":"Coalition Destroyer"
+				}
+			]
+		},
+		{
 			"Name":"2.6 Who touched my boats",
 			"Condition":18,
 			"Parts":[
@@ -1353,6 +1631,14 @@
 				{
 					"Type":18,
 					"Trigger":"2.6 To the coast"
+				},
+				{
+					"Type":34,
+					"TileX":-7,
+					"TileY":13,
+					"Radius":3,
+					"MarkerId":"destroyer wreck",
+					"Side":0
 				},
 				{
 					"Lines":[
@@ -1503,6 +1789,29 @@
 						{
 							"Character":"Serge Vasiliev",
 							"Text":"This is a total clusterfuck."
+						}
+					]
+				},
+				{
+					"Type":6,
+					"Side":0
+				}
+			]
+		},
+		{
+			"Name":"2.6 Empire routed",
+			"Condition":18,
+			"Parts":[
+				"Empire's second turn since the reveal",
+				"Empire has no units",
+				"Rebel HQ ours"
+			],
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Funji_1",
+							"Text":"Well, my work here is done. Toodles!"
 						}
 					]
 				},
