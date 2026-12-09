@@ -29,6 +29,19 @@ public class MissionInfo {
     [NonSerialized] bool factionLooked;
 
     public string Title { get { return string.IsNullOrEmpty(title) ? Name : title; } }
+    /// <summary>The title as shown: its number first (owner, 2026-12-09: "missions in a campaign need numbers").</summary>
+    public string NumberedTitle { get { return Numbered(NumberOf(ScenarioName), Title); } }
+    /// <summary>The mission's number, from its scenario's name ("1.2 Combat Trials" → "1.2"); "" if it has none.</summary>
+    public static string NumberOf(string scenario) {
+        System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(scenario ?? "", @"^\s*(\d+(\.\d+)+)\b");
+        return m.Success ? m.Groups[1].Value : "";
+    }
+
+    /// <summary>The title with its number before it ("1.2 Combat Trials"), unless the title already starts with it.</summary>
+    public static string Numbered(string number, string title) {
+        if (string.IsNullOrEmpty(number) || (title ?? "").StartsWith(number)) return title;
+        return number + " " + title;
+    }
     /// <summary>Its name in its scene (the key's last part).</summary>
     public string Name { get { int i = key.LastIndexOf('/'); return i >= 0 ? key.Substring(i + 1) : key; } }
     public string ScenarioName { get { return string.IsNullOrEmpty(scenario) ? Name : scenario; } }

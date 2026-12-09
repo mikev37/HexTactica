@@ -311,7 +311,10 @@ public static class ScenarioGame {
     /// Target Fresh: "the tank goes for a fresh squad"); ties: one in <paramref name="minCover"/> terrain cover or more,
     /// then the nearest. Null if none is in reach.
     /// </summary>
-    public static Unit StrongestInReach(Unit u, long side, int minCover) {
+    public static Unit StrongestInReach(Unit u, long side, int minCover) { return StrongestInReach(u, side, minCover, null); }
+
+    /// <summary>As StrongestInReach, of <paramref name="kind"/> only (empty: any).</summary>
+    public static Unit StrongestInReach(Unit u, long side, int minCover, string kind) {
         if (u == null || u.tile == null) return null;
         List<HexTile> from = new List<HexTile> { u.tile };
         if (u.moveAndAttack) {
@@ -319,7 +322,7 @@ public static class ScenarioGame {
             foreach (HexTile t in f.Tiles) if (t != u.tile && f.ReachableThisTurn(t) && t.occupier == null && t.CanEndTurnHere(u)) from.Add(t);
         }
         Unit best = null; int bestS = -1, bestC = -1, bestD = int.MaxValue;
-        foreach (Unit e in Units(new UnitFilter { side = side })) {
+        foreach (Unit e in Units(new UnitFilter { side = side, kind = kind })) {
             if (e.owner == u.owner || e.RealTile == null || !u.CanAttack(e)) continue;
             bool reach = false;
             foreach (HexTile t in from) if (u.CanAttackFrom(t, e)) { reach = true; break; }

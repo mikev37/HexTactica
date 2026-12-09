@@ -40,7 +40,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter {
     [Tooltip("The Next button's label on the last line.")]
     public string closeText = "Close";
     [Tooltip("Keys that act as the Next button. (Not Space: Space also ends the turn.)")]
-    public KeyCode[] advanceKeys = { KeyCode.Return, KeyCode.KeypadEnter };
+    public KeyCode[] advanceKeys = { KeyCode.Return, KeyCode.KeypadEnter, KeyCode.Space };   // (Space too: owner, 2026-12-09)
     [Tooltip("Letters per second the text is written out at (0: the whole line at once). Next while it is being written shows the whole line first.")]
     public float lettersPerSecond = 60f;
     [Tooltip("Played as the box opens (empty: nothing).")]
@@ -93,7 +93,7 @@ public class DialogueBox : MonoBehaviour, IDialoguePresenter {
 
     void Update() {
         if (!open) return;
-        if (advanceKeys != null) foreach (KeyCode k in advanceKeys) if (Input.GetKeyDown(k)) { Next(); break; }
+        if (advanceKeys != null) foreach (KeyCode k in advanceKeys) if (Input.GetKeyDown(k)) { ScenarioDialogue.AdvancedOnFrame = Time.frameCount; Next(); break; }
         if (text != null && lettersPerSecond > 0f && letters < int.MaxValue) {
             letters = Mathf.FloorToInt((Time.unscaledTime - shownSince) * lettersPerSecond);
             text.maxVisibleCharacters = letters;

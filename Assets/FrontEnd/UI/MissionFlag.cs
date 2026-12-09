@@ -49,7 +49,7 @@ public class MissionFlag : MonoBehaviour {
     /// <summary>Show <paramref name="m"/> as it stands: <paramref name="stars"/> are the stars shown as earned (the rest empty).</summary>
     public void Show(Mission m, Color colour, bool complete, bool blocked, MissionStars shown) {
         mission = m;
-        if (title != null) title.text = m != null ? m.Title : "";
+        if (title != null) title.text = m != null ? m.NumberedTitle : "";
         if (flag != null) flag.color = blocked ? new Color(colour.r * blockedTint.r, colour.g * blockedTint.g, colour.b * blockedTint.b, colour.a * blockedTint.a) : colour;
         if (completeMark != null) completeMark.SetActive(complete);
         if (blockedMark != null) blockedMark.SetActive(blocked);

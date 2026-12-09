@@ -208,9 +208,11 @@ public static partial class Scenarios {
                  Rig.At(-2, 2).terrain = T("Forest"); Rig.At(2, -2).terrain = T("Grassland"); Rig.At(3, -3).terrain = T("Grassland");
                  Script(Trig("Exposed", TriggerCondition.UnitsExposed, t => { t.Side = Red; t.UnitKind = "Grunt"; t.Value = 2; t.Count = 2; }),
                         Trig("On the city", TriggerCondition.LevelStart, null,
-                            Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.UnitKind = "Tank"; x.TargetSide = Red; x.TargetOnTile = true; x.TileX = 0; x.TileY = 0; })));
+                            Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.UnitKind = "Tank"; x.TargetSide = Red; x.TargetOnTile = true; x.TileX = 0; x.TileY = 0; })),
+                        Trig("Grunt first", TriggerCondition.LevelStart, t => { t.Enabled = false; },
+                            Act(TriggerActionType.OrderUnits, x => { x.UnitSide = Blue; x.UnitKind = "Tank"; x.Target = "Sup"; x.TargetKind = "Grunt"; })));
              },
-             "Order Units' targets and Units Exposed: a Blue tank ordered at whoever holds the city (Target On Tile) attacks the Red grunt on it, not a nearer one; Units Exposed (grunts on cover below 2) counts the grunt on grass and the one on the city's ground (cover 2 is not below 2: not that one), not the one in the forest; Target Exposed picks the grunt on the grass, never the supply unit (it cannot use cover).");
+             "Order Units' targets and Units Exposed: a Blue tank ordered at whoever holds the city (Target On Tile) attacks the Red grunt on it, not a nearer one; Units Exposed (grunts on cover below 2) counts the grunt on grass and the one on the city's ground (cover 2 is not below 2: not that one), not the one in the forest; Target Exposed picks the grunt on the grass, never the supply unit (it cannot use cover); Target Kind Grunt: a tank told to attack the supply unit attacks a grunt in its reach instead.");
         n++;
         make("script-terrain-moved-fresh", "scriptTerrainMovedFresh", (a, o) => {
                  Put("Grunt", o, -3, 0); Put("Grunt", o, 2, -1); Put("Grunt", o, 3, -2); Put("Tank", a, 5, -2);
@@ -1161,7 +1163,14 @@ public static partial class Scenarios {
                 bool exposedMet = s.IsMet(s.Find("Exposed"), 0) == (ScenarioGame.CountUnits(new UnitFilter { side = Red, kind = "Grunt" }, u => u.RealTile.terrain.cover < 2) >= 2);
                 Unit pick = ScenarioGame.NearestExposed(tank2, Red, 2);
                 bool exposed = pick == onGrass && pick != sup;
-                detail = "the tank went for the grunt on the city " + city + " (city " + onCity.Strength + ", grass " + onGrass.Strength + "); Units Exposed as counted " + exposedMet + " (" + exposedCount + "); Target Exposed picks the grunt on the grass, not the supply unit " + exposed + " (" + (pick != null ? pick.name : "none") + ")";
+                // Target Kind (1.2): told to hit the supplies, it hits a grunt in reach instead.
+                int grass0 = onGrass.Strength, trees0 = inTrees.Strength;
+                sup.personal_name = "Sup";
+                foreach (Unit tk in new[] { Rig.At(3, 0).occupier, tank2 }) if (tk != null) tk.active = true;
+                s.Find("Grunt first").Enabled = true; for (int i = 0; i < 6; i++) s.Tick(0.2f);
+                bool kind = sup.Strength == 6 && (onGrass.Strength < grass0 || inTrees.Strength < trees0);
+                city &= kind;
+                detail = "Target Kind Grunt: the supplies spared and a grunt hit " + kind + "; the tank went for the grunt on the city " + city + " (city " + onCity.Strength + ", grass " + onGrass.Strength + "); Units Exposed as counted " + exposedMet + " (" + exposedCount + "); Target Exposed picks the grunt on the grass, not the supply unit " + exposed + " (" + (pick != null ? pick.name : "none") + ")";
                 return city && exposedMet && exposed;
             }
             case "scriptTerrainMovedFresh": {

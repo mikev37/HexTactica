@@ -387,7 +387,7 @@ public class CampaignScreen : MonoBehaviour {
         CampaignProgress.Entry e = CampaignProgress.Get(Info(m));
         MissionInfo info = Info(m);
         bool file = GameFiles.CampaignScenarioPath(info.ScenarioName) != null;
-        if (missionTitle != null) missionTitle.text = info.Title;
+        if (missionTitle != null) missionTitle.text = info.NumberedTitle;
         if (missionFaction != null) {
             missionFaction.text = m.faction != null ? (string.IsNullOrEmpty(m.faction.campaignName) ? m.faction.name : m.faction.campaignName) : "";
             missionFaction.color = m.faction != null ? m.faction.flagColor : noFactionColor;

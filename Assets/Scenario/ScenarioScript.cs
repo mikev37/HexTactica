@@ -1118,6 +1118,11 @@ public class ScenarioScript : MonoBehaviour {
                         if (target == null && !a.TargetOnTile && a.Value > 0 && !a.TargetExposed) target = ScenarioGame.NearestOf(u, a.TargetSide, a.Value);
                         if (target == null && !a.TargetOnTile) target = ScenarioGame.NearestOf(u, a.TargetSide);
                     }
+                    // A target of Target Kind first, if one is in reach (1.2: not the supplies while a grunt is there).
+                    if (target != null && !string.IsNullOrEmpty(a.TargetKind) && !ScenarioGame.IsKind(target, a.TargetKind) && !a.InPlace) {
+                        Unit pick = ScenarioGame.StrongestInReach(u, a.TargetSide != TriggerSide.Any ? a.TargetSide : target.owner.id, 0, a.TargetKind);
+                        if (pick != null) target = pick;
+                    }
                     if (target == null && !string.IsNullOrEmpty(a.Target)) { Warn(t, "Order Units: no unit named '" + a.Target + "' to attack."); continue; }
                     if (a.InPlace && target == null) { ScenarioGame.ReadyUnits(new List<Unit> { u }, false); continue; }   // (nobody beside it: it holds)
                     if (!ScenarioGame.Order(u, target, ScenarioGame.Tile(a.TileX, a.TileY), from, a.Force))

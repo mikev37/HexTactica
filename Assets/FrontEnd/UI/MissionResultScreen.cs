@@ -79,7 +79,7 @@ public class MissionResultScreen : MonoBehaviour {
         if (finishedOutcome != null && game.Length > 0 && finishedGame == game) { o = finishedOutcome; CampaignProgress.Pending = o; }
         else { o = CampaignProgress.Finish(m, tally); finishedGame = game; finishedOutcome = o; }
 
-        if (title != null) title.text = m != null ? m.Title : "";
+        if (title != null) title.text = m != null ? m.NumberedTitle : "";
         if (headline != null) headline.text = won ? wonHeadline : lostHeadline;
         if (said != null) said.text = gc != null ? ScenarioScript.EndText(won) : "";
         int parTurns = m != null ? m.parTurns : 0, parKills = m != null ? m.parKills : 0, parLosses = m != null ? m.parLosses : 0;

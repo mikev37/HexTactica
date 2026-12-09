@@ -35,7 +35,7 @@ public class MissionBriefing : MonoBehaviour {
     void Start() {
         MissionInfo m = MatchSetup.Mission;
         if (m == null) return;
-        if (title != null) title.text = m.Title;
+        if (title != null) title.text = m.NumberedTitle;
         Color colour = m.faction != null ? m.faction.flagColor : noFactionColor;
         if (faction != null) {
             faction.text = m.faction != null ? (string.IsNullOrEmpty(m.faction.campaignName) ? m.faction.name : m.faction.campaignName) : "";

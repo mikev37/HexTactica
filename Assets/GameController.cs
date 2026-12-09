@@ -331,7 +331,8 @@ public class GameController : MonoBehaviour
             });
         }
         // Space ends the turn of a human player only: an AI ends its own (and may be thinking on another thread).
-        if (Input.GetKeyDown(KeyCode.Space)) HumanEndTurn();
+        // (Not while a line is up, nor on the press that closed the last one: Space moves dialogue on.)
+        if (Input.GetKeyDown(KeyCode.Space) && !ScenarioDialogue.Showing && ScenarioDialogue.AdvancedOnFrame != Time.frameCount) HumanEndTurn();
     }
 
     /// <summary>

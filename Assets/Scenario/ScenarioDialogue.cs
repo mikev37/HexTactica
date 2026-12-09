@@ -44,6 +44,8 @@ public static class ScenarioDialogue {
 
     /// <summary>A line is on screen (the game is held).</summary>
     public static bool Showing { get { return showing; } }
+    /// <summary>The frame a key last moved a line on (DialogueBox): that key press is the dialogue's, not the board's (Space ends the turn there).</summary>
+    public static int AdvancedOnFrame = -1;
 
     /// <summary>The line on screen, or null.</summary>
     public static DialogueLine Current { get { return showing ? current.line : null; } }

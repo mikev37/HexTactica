@@ -630,7 +630,7 @@ MonoBehaviour:
   voice: {fileID: 2604012443731530569}
   nextText: Next
   closeText: Close
-  advanceKeys: 0d0000000f010000i
+  advanceKeys: 0d0000000f01000020000000
   lettersPerSecond: 60
   openSound: {fileID: 0}
   voiceVolume: 1

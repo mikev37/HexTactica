@@ -331,6 +331,8 @@ public class TriggerAction {
     public bool TargetOnTile;
     /// <summary>Order Units with a target: attack it from the tile (TileX, TileY) if it can get there and fire from it (a scripted ambush from that exact spot); else as usual.</summary>
     public bool FromTile;
+    /// <summary>Order Units: a target of this kind if one is in reach this turn, before the one it would pick (1.2: the tank goes for a grunt, not the supplies). Empty: any.</summary>
+    public string TargetKind = "";
     /// <summary>Order Units with Target Side: each attacks from where it stands (the nearest of Target Side it can hit from there), without moving; one with nobody in reach holds (has used its turn). A unit in the middle of a formation fires at no one.</summary>
     public bool InPlace;
     /// <summary>Order Units: the whole way, however far, this turn (no movement or fuel limit: the script says where it goes); not only as far as it could go.</summary>

@@ -72,6 +72,8 @@ public class Mission : MonoBehaviour {
 
     /// <summary>Its name on the flag: Title, or the object's name.</summary>
     public string Title { get { return string.IsNullOrEmpty(title) ? name : title; } }
+    /// <summary>The title as shown: its number first, from its scenario's name.</summary>
+    public string NumberedTitle { get { return MissionInfo.Numbered(MissionInfo.NumberOf(scenario), Title); } }
 
         /// <summary>Its campaign: the CampaignMap it stands on (its scene's name), else its scene's name.</summary>
     string Scene {

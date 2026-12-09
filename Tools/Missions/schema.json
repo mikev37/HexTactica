@@ -90,6 +90,7 @@
   {"name":"TargetExposed","type":"bool","default":false,"tags":[]},
   {"name":"TargetOnTile","type":"bool","default":false,"tags":[]},
   {"name":"FromTile","type":"bool","default":false,"tags":[]},
+  {"name":"TargetKind","type":"string","default":"","tags":[]},
   {"name":"InPlace","type":"bool","default":false,"tags":[]},
   {"name":"Force","type":"bool","default":false,"tags":[]},
   {"name":"Withdraw","type":"bool","default":false,"tags":[]},
