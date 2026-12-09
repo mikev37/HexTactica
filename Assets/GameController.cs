@@ -373,6 +373,15 @@ public class GameController : MonoBehaviour
     /// </summary>
     public Unit SelectNextIdle() {
         if (gameOver || endTurnPending || Paused || HexTactica.Harness.Replay.Active || !FogOfWar.IsHuman(activePlayer)) return null;
+        Unit next = NextIdle();
+        if (NextUnitAsked != null) NextUnitAsked(activePlayer, next);
+        return next;
+    }
+
+    /// <summary>The player has used Next unit (SelectNextIdle), on the side given; the unit it selected, or null.</summary>
+    public static event System.Action<Player, Unit> NextUnitAsked;
+
+    Unit NextIdle() {
         List<Unit> idle = new List<Unit>();
         foreach (Unit u in activePlayer.units)
             if (u != null && u.active && u.tile != null && u.Strength > 0 && (u.trasnporter == null || u.trasnporter == u)) idle.Add(u);

@@ -115,6 +115,8 @@ public enum TriggerCondition {
     TerrainIs = 50,
     /// <summary>At least Count units matching the unit filter are trapped: standing in AI no-go ground (the side's AI No-Go Zone) with no tile they could move to outside it ("we're cut off"). Count times.</summary>
     UnitTrapped = 51,
+    /// <summary>The player uses Next unit (the HUD button) on *Side*'s turn: Count times. The unit it selects is the trigger's unit (none when no unit is left to move).</summary>
+    NextUnitAsked = 52,
 }
 
 /// <summary>What a trigger does. Saved by number: append only (see the top of this file).</summary>

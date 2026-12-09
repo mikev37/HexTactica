@@ -83,6 +83,7 @@ public class ScenarioScript : MonoBehaviour {
         GameController.TurnEnding += OnTurnEnding;
         GameController.TurnStarted += OnTurnStarted;
         GameController.EndTurnAsked += OnEndTurnAsked;
+        GameController.NextUnitAsked += OnNextUnitAsked;
         HexTile.UnitSelected += OnUnitSelected;
         HexTile.BuildingOpened += OnBuildingOpened;
         HexTile.MoveProposed += OnMoveProposed;
@@ -104,6 +105,7 @@ public class ScenarioScript : MonoBehaviour {
             BuildingController.Produced -= OnProduced;
             GameController.TurnEnding -= OnTurnEnding;
             GameController.EndTurnAsked -= OnEndTurnAsked;
+            GameController.NextUnitAsked -= OnNextUnitAsked;
             GameController.TurnStarted -= OnTurnStarted;
             HexTile.UnitSelected -= OnUnitSelected;
             HexTile.BuildingOpened -= OnBuildingOpened;
@@ -274,6 +276,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerCondition.StrikeLaunched:
             case TriggerCondition.Briefing:
             case TriggerCondition.EndTurnAsked:
+            case TriggerCondition.NextUnitAsked:
                 return false;
             case TriggerCondition.AllOf:
             case TriggerCondition.AnyOf:
@@ -375,6 +378,7 @@ public class ScenarioScript : MonoBehaviour {
             case TriggerCondition.TurnStarted:
             case TriggerCondition.TurnLosses:
             case TriggerCondition.EndTurnAsked:
+            case TriggerCondition.NextUnitAsked:
                 return t.Events >= count;
             case TriggerCondition.DayReached:
                 return ScenarioGame.Day >= t.Value && (t.Side == TriggerSide.Any || (GameController.gc != null && ScenarioGame.SideIs(GameController.gc.activePlayer, t.Side)));
@@ -748,6 +752,11 @@ public class ScenarioScript : MonoBehaviour {
     }
 
     /// <summary>The player asked to end their turn: counted, and the triggers looked at at once, so a Keep Turn among them calls it off before it ends.</summary>
+    void OnNextUnitAsked(Player p, Unit u) {
+        if (!Counting) return;
+        Count(TriggerCondition.NextUnitAsked, t => ScenarioGame.SideIs(p, t.Side), u);
+    }
+
     void OnEndTurnAsked(Player p) {
         if (!Counting) return;
         Count(TriggerCondition.EndTurnAsked, t => ScenarioGame.SideIs(p, t.Side));

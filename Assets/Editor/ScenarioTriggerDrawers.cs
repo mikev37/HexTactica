@@ -23,6 +23,7 @@ static class TriggerFields {
             case TriggerCondition.NearEnemy: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "Value", "ReadyOnly", "KilledBy", "KillerKind", "Count" };
             case TriggerCondition.TurnLosses: return new[] { "Side", "UnitKind", "UnitTag", "InArea", "KilledBy", "Value", "Count" };
             case TriggerCondition.EndTurnAsked: return new[] { "Side", "Count" };
+            case TriggerCondition.NextUnitAsked: return new[] { "Side", "Count" };
             case TriggerCondition.TerrainIs: return new[] { "Area", "OnTerrain", "Count" };
             case TriggerCondition.UnloadProposed:
             case TriggerCondition.UnitBuilt:
@@ -97,6 +98,7 @@ static class TriggerFields {
                     case TriggerCondition.NearEnemy: return "Within Tiles";
                     case TriggerCondition.TurnLosses: return "Units Lost In One Turn";
                     case TriggerCondition.EndTurnAsked: return "End Turn Asked";
+                    case TriggerCondition.NextUnitAsked: return "Next Unit Asked";
                     case TriggerCondition.UnitKilled: return "How (0 Any, 1 In Action, 2 Starved)";
                     case TriggerCondition.BuildingDamaged: return "Health Lost % At Least";
                 }
@@ -255,6 +257,7 @@ static class TriggerFields {
             case TriggerCondition.UnitAttacked: return units + " is fired on" + (string.IsNullOrEmpty(t.KillerKind) ? "" : " by a " + t.KillerKind) + (t.Unseen ? " it was not seen by" : "") + (t.LostAtLeast > 0 ? " (a shot taking " + t.LostAtLeast + " or more)" : "") + (t.OnlySeen ? " in " + Side(t.SeenBy) + "'s sight" : "") + times;
             case TriggerCondition.NearEnemy: return units + " within " + t.Value + " of an enemy";
             case TriggerCondition.EndTurnAsked: return Side(t.Side) + " asks to end the turn" + times;
+            case TriggerCondition.NextUnitAsked: return Side(t.Side) + " uses Next unit" + times;
             case TriggerCondition.TerrainIs: return Mathf.Max(1, t.Count) + "+ tiles of " + (string.IsNullOrEmpty(t.OnTerrain) ? "(no terrain named)" : t.OnTerrain) + " in " + area;
             case TriggerCondition.TurnLosses: return Mathf.Max(1, t.Value) + " of " + units + " destroyed or cut off in one turn of the Killed By side" + times;
             case TriggerCondition.BuildingCaptured: return building + " taken by " + Side(t.Side) + times;

@@ -447,9 +447,11 @@ public static partial class Scenarios {
         make("script-new-functions-8", "scriptNewFunctions8", (a, o) => {
                  Put("Grunt", a, 0, 0); Put("Grunt", o, 4, 0);
                  Script(Trig("Not yet", TriggerCondition.EndTurnAsked, t => { t.Side = Blue; }, Act(TriggerActionType.KeepTurn, null), Money(Blue, 5)),
-                        Trig("Red asks", TriggerCondition.EndTurnAsked, t => { t.Side = Red; }, Money(Red, 3)));
+                        Trig("Red asks", TriggerCondition.EndTurnAsked, t => { t.Side = Red; }, Money(Red, 3)),
+                        Trig("Next unit", TriggerCondition.NextUnitAsked, t => { t.Side = Blue; }),
+                        Trig("Red next", TriggerCondition.NextUnitAsked, t => { t.Side = Red; }));
              },
-             "End Turn Asked and Keep Turn (Act 2, mission 1: \"you ended your turn without building\": the turn given back): Blue asks to end its turn, the trigger fires there and then and keeps it (still Blue's turn, same day); asked again, with the trigger spent, the turn ends; Red's trigger counts only Red's asks.");
+             "End Turn Asked and Keep Turn (Act 2, mission 1: \"you ended your turn without building\": the turn given back): Blue asks to end its turn, the trigger fires there and then and keeps it (still Blue's turn, same day); asked again, with the trigger spent, the turn ends; Red's trigger counts only Red's asks. Next Unit Asked (Act 1, mission 1: Anna explains the button): Blue uses Next unit, the trigger fires with the grunt it selected as its unit; Red's does not.");
         n++;
         make("script-banned-units", "scriptBannedUnits", (a, o) => {
                  o.bannedUnits = "Grunt, Marine";
@@ -1715,13 +1717,18 @@ public static partial class Scenarios {
                 while (gc.activePlayer != a && guard++ < 10) { gc.EndTurn(); s.Tick(0.1f); }
                 s.Tick(0.1f);
                 int day = gc.days;
+                HexTileUIData ui = ScriptableObject.CreateInstance<HexTileUIData>();   // (the tiles' looks, as ui-next-unit sets them: Next unit clicks a tile)
+                foreach (HexTile t in Rig.hg.tiles) { t.overlay = Rig.New<SpriteRenderer>(); t.arrow = Rig.New<SpriteRenderer>(); t.uiData = ui; t.state = UIState.FREE; }
+                foreach (Unit u in Rig.uc.units) if (u.textArea == null) u.textArea = Rig.New<UnityEngine.UI.Text>();
+                Unit picked = gc.SelectNextIdle(); s.Tick(0.1f);
+                bool next = picked == Rig.At(0, 0).occupier && Fired(s, "Next unit") == 1 && s.SubjectFor("Next unit") == picked && Fired(s, "Red next") == 0;
                 gc.AskEndTurn(); s.Tick(0.1f);
                 bool kept = gc.activePlayer == a && gc.days == day && Fired(s, "Not yet") == 1 && a.money >= 5;
                 bool redNot = Fired(s, "Red asks") == 0;
                 gc.AskEndTurn(); s.Tick(0.1f);
                 bool ended = gc.activePlayer != a && Fired(s, "Not yet") == 1;
-                detail = "the first ask kept (still Blue's turn, same day, fired once) " + kept + "; Red's trigger untouched by Blue's ask " + redNot + "; the second ask ended the turn " + ended;
-                return kept && redNot && ended;
+                detail = "Next unit: the grunt selected, the trigger fired about it, Red's not " + next + " (" + (picked != null ? picked.name : "none") + "); the first ask kept (still Blue's turn, same day, fired once) " + kept + "; Red's trigger untouched by Blue's ask " + redNot + "; the second ask ended the turn " + ended;
+                return next && kept && redNot && ended;
             }
             case "scriptNewFunctions6": {
                 Action settle = () => { for (int i = 0; i < 6; i++) s.Tick(0.2f); };

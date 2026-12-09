@@ -1229,6 +1229,22 @@
 			]
 		},
 		{
+			"Name":"1.25 Next unit",
+			"Condition":52,
+			"Side":-2,
+			"WaitForAnimations":false,
+			"Actions":[
+				{
+					"Lines":[
+						{
+							"Character":"Anna",
+							"Text":"That's the Next unit button. It selects your next unit that can still move or attack, and puts the camera on it."
+						}
+					]
+				}
+			]
+		},
+		{
 			"Name":"Alpha idle",
 			"Enabled":false,
 			"Condition":20,
