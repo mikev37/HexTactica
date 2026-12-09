@@ -552,8 +552,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8206448415615671062, guid: 888429453f2faca4397ab41472a848d7, type: 3}
       propertyPath: Targeting
-      value: 0
+      value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 8206448415615671062, guid: 888429453f2faca4397ab41472a848d7, type: 3}
+      propertyPath: fireSound
+      value: 
+      objectReference: {fileID: 8300000, guid: dfa759f309d281b4f86a2fd90f9b2840, type: 3}
     - target: {fileID: 8206448415615671062, guid: 888429453f2faca4397ab41472a848d7, type: 3}
       propertyPath: detectRange
       value: 0

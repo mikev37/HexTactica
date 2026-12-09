@@ -1215,7 +1215,7 @@ PrefabInstance:
     - target: {fileID: 9081080694409079478, guid: ad64bcfa04ecfae5de3c17baa5ae5452, type: 3}
       propertyPath: fireSound
       value: 
-      objectReference: {fileID: 8300000, guid: c2ebed0a0f9dc4e429754b1dd9c5c9c7, type: 3}
+      objectReference: {fileID: 8300000, guid: 4b2e1b2e3f6433245bb43c8b14d58cb4, type: 3}
     - target: {fileID: 9081080694409079478, guid: ad64bcfa04ecfae5de3c17baa5ae5452, type: 3}
       propertyPath: maxWeight
       value: 1

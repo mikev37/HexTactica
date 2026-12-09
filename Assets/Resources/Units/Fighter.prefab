@@ -60,8 +60,9 @@ MonoBehaviour:
   orderSound: {fileID: 8300000, guid: bcec7955c1f355549aab04c925c58283, type: 3}
   moveBurstSound: {fileID: 8300000, guid: ab39abb5aa50e294b962d081b382c5ea, type: 3}
   moveLoopSound: {fileID: 0}
-  fireSound: {fileID: 8300000, guid: f4e2d63149cf99d42bb10a278e155d21, type: 3}
+  fireSound: {fileID: 8300000, guid: 757c138779c12e642b48c77c14d09358, type: 3}
   dieSound: {fileID: 8300000, guid: b80c8eb261bf4cf478acd1f22613a9b3, type: 3}
+  strikeSound: {fileID: 0}
   moveLoopFadeOut: 0.5
   moveLoopEndPitch: 0.6
   textArea: {fileID: 2292730749608960515}
@@ -122,6 +123,17 @@ MonoBehaviour:
   parachutePrefab: {fileID: 0}
   dropHeight: 0.6
   dropSpeed: 0.6
+  targetsGround: 0
+  blastRadius: 0
+  selfDestructs: 0
+  ballistic: 0
+  launchSeenWithin: 0
+  launchRevealRadius: 0
+  strikeRevealRadius: 0
+  craterTerrain: {fileID: 0}
+  buildingDamage: 0
+  arrivalSpread: 1
+  arrivalStagger: 0.2
   threatValue: 0
   attacking: 0
   target: {fileID: 0}
