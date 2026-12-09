@@ -1,0 +1,603 @@
+fileFormatVersion: 2
+guid: 440eeea171d21bf4388909238c9ab551
+importerOverride:
+  nativeImporterType: 2089858483
+  scriptedImporterType:
+    serializedVersion: 2
+    Hash: b10b55a1aa6a1aa32521bc0cab59632e
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 300
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationMethod: 0
+    spriteTessellationDetail: -1
+    spriteGeometrySubdivision: 0
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: e381ffe3fe5324941964506d0cb81130
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: cannon
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 12711
+      y: 1904
+      width: 1890
+      height: 1375
+    spriteID: ff0b0eac1db42b541889ec3b8d163e47
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 12711, y: 1904}
+    spritePosition: {x: 2408, y: 1437}
+  - name: tank
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 9748
+      y: 4
+      width: 2955
+      height: 2170
+    spriteID: 5fce8a5a3d1f61e4ba8a4912f49ff6d2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 9748, y: 4}
+    spritePosition: {x: 918, y: 232}
+  - name: turret
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 8958
+      y: 3340
+      width: 1996
+      height: 580
+    spriteID: 2d70f6db41aafb64b82c042dee1bcc51
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 8958, y: 3340}
+    spritePosition: {x: 1178, y: 1308}
+  - name: peeps
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 8709
+      y: 2663
+      width: 985
+      height: 523
+    spriteID: f300ab49775db2b4d9f263c7aef1a7ac
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 8709, y: 2663}
+    spritePosition: {x: 1904, y: 1730}
+  - name: ground
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4086
+      y: 3340
+      width: 4864
+      height: 317
+    spriteID: 5cf0ee70f05f1fd42a746f6bfac8b6f2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4086, y: 3340}
+    spritePosition: {x: 0, y: 0}
+  - name: dust1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4876
+      y: 2663
+      width: 3825
+      height: 652
+    spriteID: 92260cfe4e54ebf4384f92b6f04a75ac
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4876, y: 2663}
+    spritePosition: {x: 0, y: 161}
+  - name: dust2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 3340
+      width: 4074
+      height: 774
+    spriteID: 2ffd0e2d7b7cedf4c81408aa12036cf5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 3340}
+    spritePosition: {x: 0, y: 145}
+  - name: dust3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 9748
+      y: 2182
+      width: 2728
+      height: 1108
+    spriteID: faa205ae2c8aad848a1508bae49da8e3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 9748, y: 2182}
+    spritePosition: {x: 0, y: 99}
+  - name: dust4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 12711
+      y: 4
+      width: 3356
+      height: 1892
+    spriteID: 7f9757e5e2fffdc49bb8ad58ab482c4e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 12711, y: 4}
+    spritePosition: {x: 0, y: 70}
+  - name: mountains
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4876
+      y: 4
+      width: 4864
+      height: 2651
+    spriteID: d39e1bc50a1683d419264535e56e132c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4876, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: jets
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 14609
+      y: 1904
+      width: 1010
+      height: 1160
+    spriteID: 403934a4677a12049b63ac5c38952773
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 14609, y: 1904}
+    spritePosition: {x: 3466, y: 1939}
+  - name: trails
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4122
+      width: 1069
+      height: 1091
+    spriteID: aa866eaeb7237be43a3da74865c378da
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4122}
+    spritePosition: {x: 3073, y: 1721}
+  - name: sky
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 4864
+      height: 3328
+    spriteID: 96de77476e1bed94cb6eb5b60080d747
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 0, y: 0}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: cannon
+    spriteName: cannon
+    isGroup: 0
+    parentIndex: -1
+    spriteID: ff0b0eac1db42b541889ec3b8d163e47
+    layerID: 16
+    mosaicPosition: {x: 12711, y: 1904}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: tank
+    spriteName: tank
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 5fce8a5a3d1f61e4ba8a4912f49ff6d2
+    layerID: 15
+    mosaicPosition: {x: 9748, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: turret
+    spriteName: turret
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 2d70f6db41aafb64b82c042dee1bcc51
+    layerID: 14
+    mosaicPosition: {x: 8958, y: 3340}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: peeps
+    spriteName: peeps
+    isGroup: 0
+    parentIndex: -1
+    spriteID: f300ab49775db2b4d9f263c7aef1a7ac
+    layerID: 13
+    mosaicPosition: {x: 8709, y: 2663}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: ground
+    spriteName: ground
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 5cf0ee70f05f1fd42a746f6bfac8b6f2
+    layerID: 12
+    mosaicPosition: {x: 4086, y: 3340}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: dust1
+    spriteName: dust1
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 92260cfe4e54ebf4384f92b6f04a75ac
+    layerID: 10
+    mosaicPosition: {x: 4876, y: 2663}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: dust2
+    spriteName: dust2
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 2ffd0e2d7b7cedf4c81408aa12036cf5
+    layerID: 9
+    mosaicPosition: {x: 4, y: 3340}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: dust3
+    spriteName: dust3
+    isGroup: 0
+    parentIndex: -1
+    spriteID: faa205ae2c8aad848a1508bae49da8e3
+    layerID: 8
+    mosaicPosition: {x: 9748, y: 2182}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: dust4
+    spriteName: dust4
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 7f9757e5e2fffdc49bb8ad58ab482c4e
+    layerID: 7
+    mosaicPosition: {x: 12711, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: mountains
+    spriteName: mountains
+    isGroup: 0
+    parentIndex: -1
+    spriteID: d39e1bc50a1683d419264535e56e132c
+    layerID: 6
+    mosaicPosition: {x: 4876, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: jets
+    spriteName: jets
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 403934a4677a12049b63ac5c38952773
+    layerID: 5
+    mosaicPosition: {x: 14609, y: 1904}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: trails
+    spriteName: trails
+    isGroup: 0
+    parentIndex: -1
+    spriteID: aa866eaeb7237be43a3da74865c378da
+    layerID: 4
+    mosaicPosition: {x: 4, y: 4122}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: sky
+    spriteName: sky
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 96de77476e1bed94cb6eb5b60080d747
+    layerID: 3
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 639323547382471237
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []
