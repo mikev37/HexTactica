@@ -126,3 +126,9 @@ namespace UnityEngine {
     public enum EventType { Repaint, Layout }
     public enum FocusType { Passive, Keyboard }
 }
+namespace UnityEditor.Build {
+    public interface IOrderedCallback { int callbackOrder { get; } }
+    public interface IPreprocessBuildWithReport : IOrderedCallback { void OnPreprocessBuild(UnityEditor.Build.Reporting.BuildReport report); }
+    public interface IPostprocessBuildWithReport : IOrderedCallback { void OnPostprocessBuild(UnityEditor.Build.Reporting.BuildReport report); }
+}
+namespace UnityEditor.Build.Reporting { public class BuildReport { } }
